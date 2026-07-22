@@ -107,9 +107,16 @@ def run_gepa_baseline(cfg, run_dir: Path, engine) -> dict:
 
     run_dir = Path(run_dir)
     adapter = P2SGepaAdapter(engine.executor, run_dir / "gepa_artifacts")
-    seed_skill = (Path(__file__).resolve().parents[2] / "third_party" / "Trace2Skill"
-                  / "spreadsheet_agent" / "skills" / "xlsx" / "SKILL.md")
-    seed_text = seed_skill.read_text(encoding="utf-8") if seed_skill.exists() else ""
+    # seed parity with the other arms: a cold-start draft, not a human skill
+    seed_path = run_dir / "seed_skill" / "SKILL.md"
+    if not seed_path.exists():
+        from ..operators.base import OperatorContext
+        seed_path.parent.mkdir(parents=True, exist_ok=True)
+        engine.operators["draft"].propose(OperatorContext(
+            parents=[], staging_skill_dir=seed_path.parent,
+            bridge=engine.bridge,
+            capability_description=engine.adapter.capability_description()))
+    seed_text = seed_path.read_text(encoding="utf-8")
     trainset = engine.train_tasks or engine.val_tasks
     result = gepa.optimize(
         seed_candidate={"SKILL.md": seed_text},

@@ -85,7 +85,8 @@ class Engine:
         from .operators.trace2skill_op import Trace2SkillOperator
 
         oc = self.cfg.operators
-        examples = [t.instructions for t in self.val_tasks[:3]]
+        example_pool = self.train_tasks or self.val_tasks
+        examples = [t.instructions for t in example_pool[:3]]
         return {
             "draft": DraftOperator(example_instructions=examples),
             "skillopt": SkillOptOperator(max_edits=oc.skillopt_max_edits),
