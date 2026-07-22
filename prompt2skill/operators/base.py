@@ -52,10 +52,13 @@ class NodeView:
                            verifier_message=rec.verifier_output_tail)
 
     def traces(self, *, failures_only: bool = False, limit: int | None = None) -> list[TraceDigest]:
+        """Evidence traces for operators: train-split rollouts when available
+        (SkillOpt-style data hygiene), falling back to val traces otherwise."""
+        train_recs = [r for r in self.records
+                      if getattr(r, "split", "val") == "train" and r.passed is not None]
+        pool = train_recs or [r for r in self.records if r.passed is not None]
         out: list[TraceDigest] = []
-        for rec in self.records:
-            if rec.passed is None:
-                continue
+        for rec in pool:
             if failures_only and rec.passed:
                 continue
             d = self.load_trace(rec)

@@ -20,12 +20,39 @@ def make_split(tasks: list[Task], seed: int, val_tasks: int, test_tasks: int) ->
             "seed": seed}
 
 
+SKILLOPT_SPLIT_DIR = (Path(__file__).resolve().parents[2] / "third_party"
+                      / "skillopt_splits" / "spreadsheetbench")
+
+
+def load_skillopt_split(tasks: list[Task]) -> dict:
+    """SkillOpt's published train 80 / val 40 / test 280 split of Verified-400.
+
+    Train supplies operator trace evidence, val is the gate/score set, test is
+    evaluated once — mirroring their trainer's data hygiene exactly.
+    """
+    known = {t.task_id for t in tasks}
+    out = {"source": "skillopt_id_split"}
+    for name in ("train", "val", "test"):
+        ids = [str(d["id"]) for d in json.loads(
+            (SKILLOPT_SPLIT_DIR / f"{name}.json").read_text(encoding="utf-8"))]
+        missing = [i for i in ids if i not in known]
+        if missing:
+            raise ValueError(f"skillopt split {name}: {len(missing)} ids not in dataset "
+                             f"(e.g. {missing[:3]})")
+        out[name] = sorted(ids)
+    return out
+
+
 def freeze_split(run_dir: Path, tasks: list[Task], seed: int,
-                 val_tasks: int, test_tasks: int) -> dict:
+                 val_tasks: int, test_tasks: int, *,
+                 source: str = "random") -> dict:
     """Create split.json once; on resume, return the existing one untouched."""
     path = Path(run_dir) / "split.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    split = make_split(tasks, seed, val_tasks, test_tasks)
+    if source == "skillopt":
+        split = load_skillopt_split(tasks)
+    else:
+        split = make_split(tasks, seed, val_tasks, test_tasks)
     write_json_atomic(path, split)
     return split

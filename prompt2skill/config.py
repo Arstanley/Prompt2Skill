@@ -20,6 +20,7 @@ class SplitConfig:
     val_tasks: int = 15
     test_tasks: int = 5
     seed: int = 0
+    source: str = "random"       # random | skillopt (their 80/40/280 manifests)
 
 
 @dataclass
@@ -38,6 +39,7 @@ class RolloutConfig:
     per_rollout_cap_usd: float = 0.75
     max_turns: int = 50
     max_retries: int = 2
+    train_batch: int = 24        # evidence rollouts on train split per expansion
 
 
 @dataclass

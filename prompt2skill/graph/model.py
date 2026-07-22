@@ -55,6 +55,7 @@ class EvalRecord:
     skill_loaded: bool | None = None
     trace_path: str | None = None
     error: str | None = None     # timeout | api_error | verifier_error | ...
+    split: str = "val"           # val = scoring/gate; train = operator evidence only
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -94,14 +95,17 @@ class EvalSummary:
 def summarize(node_id: str, records: list[EvalRecord]) -> tuple[EvalSummary, set[tuple[str, int]]]:
     """Build a summary plus the set of completed (task, replicate) cells.
 
-    A cell counts as completed if any attempt for it produced a valid (non-error)
-    result; later attempts for an already-valid cell are ignored to keep pass
-    rates unbiased under retries.
+    Only split=="val" records count toward the pass rate and cells — train
+    rollouts are operator evidence, never score. A cell counts as completed if
+    any attempt for it produced a valid (non-error) result; later attempts for
+    an already-valid cell are ignored to keep pass rates unbiased under retries.
     """
     s = EvalSummary(node_id=node_id)
     seen: set[tuple[str, int]] = set()
     for r in records:
         s.cost_usd += r.cost_usd
+        if getattr(r, "split", "val") != "val":
+            continue
         if r.passed is None:
             s.errors += 1
             continue

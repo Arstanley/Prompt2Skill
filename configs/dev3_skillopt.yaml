@@ -1,0 +1,17 @@
+# dev3: SkillOpt's 80/40/280 split — train=evidence, val=gate, test=held out
+run: {name: dev3-skillopt, seed: 0, budget_usd: null, max_rollouts: 750}
+benchmark:
+  adapter: spreadsheetbench
+  domains: [spreadsheetbench]
+  split: {source: skillopt, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 3, timeout_s: 1800, max_turns: 40, train_batch: 40}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators:
+  enabled: [draft, skillopt]
+  skillopt_max_edits: 4
+policy: {name: skillopt_greedy, params: {max_edit_steps: 8}}
+allocator:
+  name: halving
+  rung0_tasks: 40
+  rungs:
+    - {tasks: full, reps: 1}

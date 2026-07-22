@@ -112,7 +112,8 @@ class T2SLocalExecutor:
                 rec = EvalRecord(rollout_id=rid, node_id=req.node_id,
                                  task_id=req.task.task_id, replicate=req.replicate,
                                  passed=None, error="rollout_timeout",
-                                 duration_s=float(self.rollout_timeout_s))
+                                 duration_s=float(self.rollout_timeout_s),
+                                 split=req.split)
                 self.ledger.record("rollout", f"{rid}-meta", 0.0, detail="timeout")
                 return rec
 
@@ -165,6 +166,7 @@ class T2SLocalExecutor:
             output_tokens=client.total_completion_tokens,
             duration_s=round(duration, 2), trace_path=trace_path,
             error=error[:2000] if error else None,
+            split=req.split,
         )
         # LLM tokens were billed per call (kind=rollout_llm); this event counts the
         # rollout itself for the max_rollouts cap.

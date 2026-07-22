@@ -16,7 +16,8 @@ from ..policy.base import Action, EvaluateAction, ExpandAction, PolicyObservatio
 class SkillOptGreedyPolicy:
     name = "skillopt_greedy"
 
-    def __init__(self, max_rung: int = 1, max_consecutive_failures: int = 6):
+    def __init__(self, max_rung: int = 1, max_consecutive_failures: int = 6,
+                 max_edit_steps: int | None = None):
         self.head: str | None = None
         self.head_mean = -1.0
         self.best_mean = -1.0
@@ -25,6 +26,8 @@ class SkillOptGreedyPolicy:
         self.max_rung = max_rung
         self.max_consecutive_failures = max_consecutive_failures
         self.consecutive_failures = 0
+        self.max_edit_steps = max_edit_steps   # SkillOpt paper: 4 epochs x 2 = 8
+        self.edit_steps = 0
         self.drafted = False
         self.pending_eval: str | None = None
 
@@ -38,6 +41,9 @@ class SkillOptGreedyPolicy:
             return StopAction("draft failed")
         if self.consecutive_failures >= self.max_consecutive_failures:
             return StopAction("operator kept rejecting steps")
+        if self.max_edit_steps is not None and self.edit_steps >= self.max_edit_steps:
+            return StopAction(f"completed {self.max_edit_steps} edit steps (paper budget)")
+        self.edit_steps += 1
         return ExpandAction((self.head,), "skillopt")
 
     def observe(self, obs: PolicyObservation) -> None:
@@ -84,7 +90,7 @@ class SkillOptGreedyPolicy:
     def state_dict(self) -> dict:
         return {k: getattr(self, k) for k in
                 ("head", "head_mean", "best_mean", "best_step", "step_count",
-                 "drafted", "pending_eval", "consecutive_failures")}
+                 "drafted", "pending_eval", "consecutive_failures", "edit_steps")}
 
     def load_state_dict(self, d: dict) -> None:
         for k, v in d.items():
@@ -135,7 +141,9 @@ def make_baseline_policy(cfg, budget_fraction):
     name = cfg.policy.name
     max_rung = len(cfg.allocator.rungs) - 1
     if name == "skillopt_greedy":
-        return SkillOptGreedyPolicy(max_rung=max_rung)
+        return SkillOptGreedyPolicy(
+            max_rung=max_rung,
+            max_edit_steps=cfg.policy.params.get("max_edit_steps"))
     if name == "trace2skill_scripted":
         return Trace2SkillScriptedPolicy(
             n_consolidations=cfg.policy.params.get("n_consolidations", 2),

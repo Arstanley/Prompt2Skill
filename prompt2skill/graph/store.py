@@ -193,6 +193,11 @@ class GraphStore:
         _s, cells = summarize(node_id, self.eval_records(node_id))
         return cells
 
+    def train_cells(self, node_id: str) -> set[tuple[str, int]]:
+        """Completed (task, replicate) evidence rollouts (split=='train')."""
+        return {(r.task_id, r.replicate) for r in self.eval_records(node_id)
+                if r.split == "train" and r.passed is not None}
+
     # ---------- views ----------
 
     def node(self, node_id: str) -> NodeMeta:

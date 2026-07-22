@@ -110,13 +110,15 @@ def run_gepa_baseline(cfg, run_dir: Path, engine) -> dict:
     seed_skill = (Path(__file__).resolve().parents[2] / "third_party" / "Trace2Skill"
                   / "spreadsheet_agent" / "skills" / "xlsx" / "SKILL.md")
     seed_text = seed_skill.read_text(encoding="utf-8") if seed_skill.exists() else ""
+    trainset = engine.train_tasks or engine.val_tasks
     result = gepa.optimize(
         seed_candidate={"SKILL.md": seed_text},
-        trainset=engine.val_tasks,
+        trainset=trainset,                       # reflection minibatches (train 80)
+        valset=engine.val_tasks if engine.train_tasks else None,  # Pareto/gate (val 40)
         adapter=adapter,
         reflection_lm=engine.bridge.gepa_lm(),
         max_metric_calls=cfg.run.max_rollouts,
-        reflection_minibatch_size=min(4, len(engine.val_tasks)),
+        reflection_minibatch_size=min(6, len(trainset)),
         run_dir=str(run_dir / "gepa_state"),
         display_progress_bar=False,
     )

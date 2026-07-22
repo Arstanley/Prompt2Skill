@@ -1,0 +1,15 @@
+# dev3: SkillOpt's 80/40/280 split — train=evidence, val=gate, test=held out
+run: {name: dev3-gepa, seed: 0, budget_usd: null, max_rollouts: 750}
+benchmark:
+  adapter: spreadsheetbench
+  domains: [spreadsheetbench]
+  split: {source: skillopt, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 3, timeout_s: 1800, max_turns: 40, train_batch: 24}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators: {enabled: []}
+policy: {name: gepa_loop, params: {}}
+allocator:
+  name: halving
+  rung0_tasks: 12
+  rungs:
+    - {tasks: subset, reps: 1}

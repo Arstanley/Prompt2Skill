@@ -17,6 +17,7 @@ class RolloutRequest:
     task: Task
     replicate: int
     traces_dir: Path         # where to persist the trajectory for operators
+    split: str = "val"       # val = scoring; train = operator evidence
 
 
 class RolloutExecutor(Protocol):

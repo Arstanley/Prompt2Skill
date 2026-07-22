@@ -52,10 +52,12 @@ class Engine:
         self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root or T2S_REPO)
         tasks = self.adapter.discover()
         split = freeze_split(self.run_dir, tasks, cfg.benchmark.split.seed,
-                             cfg.benchmark.split.val_tasks, cfg.benchmark.split.test_tasks)
+                             cfg.benchmark.split.val_tasks, cfg.benchmark.split.test_tasks,
+                             source=cfg.benchmark.split.source)
         by_id = {t.task_id: t for t in tasks}
         self.val_tasks = [by_id[t] for t in split["val"]]
         self.test_tasks = [by_id[t] for t in split["test"]]
+        self.train_tasks = [by_id[t] for t in split.get("train", [])]
 
         self.executor = T2SLocalExecutor(
             self.ledger, self.bridge, t2s_repo=T2S_REPO, adapter=self.adapter,
@@ -181,8 +183,38 @@ class Engine:
             step += 1
         return self.report()
 
+    async def _ensure_train_evidence(self, node_id: str) -> None:
+        """SkillOpt-style hygiene: operators reflect over TRAIN rollouts, never
+        the gate set. First expansion of a node rolls out a seeded train batch;
+        later expansions of the same parent reuse the same evidence."""
+        if not self.train_tasks:
+            return  # legacy random-split configs: operators fall back to val traces
+        want = min(self.cfg.rollout.train_batch, len(self.train_tasks))
+        have = self.store.train_cells(node_id)
+        if len(have) >= want:
+            return
+        import random as _random
+        rng = _random.Random(f"{self.cfg.run.seed}:{node_id}")
+        batch = rng.sample(self.train_tasks, want)
+        from .ids import rollout_id as make_rollout_id
+        from .rollout.base import RolloutRequest
+        skill_dir = self.store.skill_dir(node_id)
+        traces_dir = self.store.traces_dir(node_id)
+        reqs = [RolloutRequest(
+            rollout_id=make_rollout_id(node_id, t.task_id, 0),
+            node_id=node_id, skill_dir=skill_dir, task=t, replicate=0,
+            traces_dir=traces_dir, split="train")
+            for t in batch if (t.task_id, 0) not in have]
+        recs = await asyncio.gather(*(self.executor.run(r) for r in reqs))
+        for rec in recs:
+            self.store.append_eval(rec)
+        self._event(event="train_evidence", node=node_id, n=len(recs))
+
     async def _do_expand(self, action: ExpandAction, step: int) -> None:
         op = self.operators[action.op]
+        if action.op not in ("draft", "aggregate"):
+            for pid in action.parent_ids:
+                await self._ensure_train_evidence(pid)
         parents = [self.node_view(pid) for pid in action.parent_ids]
         if action.op in ("draft", "aggregate") or not parents:
             branch_id = f"b{step:04d}"
