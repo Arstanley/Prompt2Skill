@@ -1,0 +1,235 @@
+"""Engine: orchestrates policy -> operator -> store -> allocator until budget exhaustion.
+
+All state durable under run_dir; `run()` is resume-safe (re-invoke on the same
+run_dir and it continues: ledger, graph, evals, and policy state all reload).
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import subprocess
+import traceback
+from pathlib import Path
+
+from .alloc.allocators import Allocator
+from .bench.spreadsheetbench import SpreadsheetBenchAdapter
+from .bench.splits import freeze_split
+from .budget import BudgetLedger
+from .config import Config
+from .graph.store import GraphStore, append_jsonl, now_iso, write_json_atomic
+from .llm_bridge import LLMBridge, LLMConfig
+from .operators.base import NodeView, OperatorContext, validate_artifact
+from .policy.base import EvaluateAction, ExpandAction, PolicyObservation, StopAction
+from .policy.graph_search import GraphSearchPolicy
+from .rollout.t2s_local import T2SLocalExecutor, bootstrap_t2s
+
+T2S_REPO = Path(__file__).resolve().parents[1] / "third_party" / "Trace2Skill"
+
+
+def _git_sha() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+                              text=True, cwd=Path(__file__).parent).stdout.strip()[:12]
+    except Exception:
+        return "unknown"
+
+
+class Engine:
+    def __init__(self, cfg: Config, run_dir: Path, *, llm: LLMConfig | None = None):
+        self.cfg = cfg
+        self.run_dir = Path(run_dir)
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        bootstrap_t2s(T2S_REPO)
+
+        self.ledger = BudgetLedger(self.run_dir / "budget.jsonl",
+                                   budget_usd=cfg.run.budget_usd,
+                                   budget_tokens=getattr(cfg.run, "budget_tokens", None),
+                                   max_rollouts=cfg.run.max_rollouts)
+        self.store = GraphStore(self.run_dir)
+        self.llm_cfg = llm or LLMConfig()
+        self.bridge = LLMBridge(self.llm_cfg, self.ledger)
+
+        self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root or T2S_REPO)
+        tasks = self.adapter.discover()
+        split = freeze_split(self.run_dir, tasks, cfg.benchmark.split.seed,
+                             cfg.benchmark.split.val_tasks, cfg.benchmark.split.test_tasks)
+        by_id = {t.task_id: t for t in tasks}
+        self.val_tasks = [by_id[t] for t in split["val"]]
+        self.test_tasks = [by_id[t] for t in split["test"]]
+
+        self.executor = T2SLocalExecutor(
+            self.ledger, self.bridge, t2s_repo=T2S_REPO, adapter=self.adapter,
+            max_concurrent=cfg.rollout.max_concurrent,
+            max_turns=cfg.rollout.max_turns,
+            rollout_timeout_s=cfg.rollout.timeout_s,
+            work_root=self.run_dir / "scratch")
+        self.allocator = Allocator(
+            self.store, self.executor, self.val_tasks,
+            rungs=cfg.allocator.rungs, rung0_tasks=cfg.allocator.rung0_tasks,
+            subset_seed=cfg.benchmark.split.seed)
+
+        self.operators = self._build_operators()
+        self.policy = self._build_policy()
+        self._load_policy_state()
+        self._write_manifest()
+
+    # ---------- construction ----------
+
+    def _build_operators(self) -> dict:
+        from .operators.aggregate import AggregateOperator
+        from .operators.draft import DraftOperator
+        from .operators.gepa_op import GepaOperator
+        from .operators.skillopt_op import SkillOptOperator
+        from .operators.trace2skill_op import Trace2SkillOperator
+
+        oc = self.cfg.operators
+        examples = [t.instructions for t in self.val_tasks[:3]]
+        return {
+            "draft": DraftOperator(example_instructions=examples),
+            "skillopt": SkillOptOperator(max_edits=oc.skillopt_max_edits),
+            "trace2skill": Trace2SkillOperator(),
+            "gepa": GepaOperator(components=oc.gepa_components),
+            "aggregate": AggregateOperator(),
+        }
+
+    def _build_policy(self):
+        p = self.cfg.policy.params
+        def budget_fraction() -> float:
+            v = self.ledger.view()
+            fracs = []
+            if v.budget_tokens:
+                fracs.append(v.spent_tokens / v.budget_tokens)
+            if v.max_rollouts:
+                fracs.append(v.n_rollouts / v.max_rollouts)
+            return min(1.0, max(fracs, default=0.0))
+        if self.cfg.policy.name == "graph_search":
+            return GraphSearchPolicy(
+                enabled_ops=self.cfg.operators.enabled,
+                n_roots=p.get("n_roots", 2),
+                uct_c0=p.get("uct_c0", 0.5),
+                stagnation_k=p.get("stagnation_k", 3),
+                global_stagnation_k=p.get("global_stagnation_k", 6),
+                aggregate_top_k=self.cfg.operators.aggregate_top_k,
+                t2s_min_failures=self.cfg.operators.trace2skill_min_traces,
+                max_rung=len(self.cfg.allocator.rungs) - 1,
+                budget_fraction=budget_fraction,
+                seed=self.cfg.run.seed)
+        from .baselines.policies import make_baseline_policy
+        return make_baseline_policy(self.cfg, budget_fraction)
+
+    def _write_manifest(self) -> None:
+        path = self.run_dir / "manifest.json"
+        if path.exists():
+            return
+        write_json_atomic(path, {
+            "config": self.cfg.to_dict(), "code_sha": _git_sha(),
+            "llm": vars(self.llm_cfg), "created_at": now_iso(),
+            "n_val": len(self.val_tasks), "n_test": len(self.test_tasks)})
+
+    def _load_policy_state(self) -> None:
+        p = self.run_dir / "policy_state.json"
+        if p.exists():
+            self.policy.load_state_dict(json.loads(p.read_text(encoding="utf-8")))
+
+    def _checkpoint(self) -> None:
+        write_json_atomic(self.run_dir / "policy_state.json", self.policy.state_dict())
+
+    def _event(self, **kw) -> None:
+        append_jsonl(self.run_dir / "events.jsonl", {"ts": now_iso(), **kw})
+
+    # ---------- node views ----------
+
+    def node_view(self, node_id: str) -> NodeView:
+        return NodeView(
+            meta=self.store.node(node_id), skill_dir=self.store.skill_dir(node_id),
+            summary=self.store.summary(node_id),
+            records=self.store.eval_records(node_id),
+            traces_dir=self.store.traces_dir(node_id))
+
+    # ---------- main loop ----------
+
+    async def run(self, max_steps: int = 10**6) -> dict:
+        step = 0
+        while step < max_steps:
+            if self.ledger.exhausted:
+                self._event(event="stop", reason="budget_exhausted", step=step)
+                break
+            action = self.policy.decide(step)
+            self._event(event="decide", step=step, action=repr(action))
+            if isinstance(action, StopAction):
+                break
+            try:
+                if isinstance(action, ExpandAction):
+                    await self._do_expand(action, step)
+                elif isinstance(action, EvaluateAction):
+                    await self._do_evaluate(action)
+            except Exception as e:  # noqa: BLE001 — log and continue searching
+                self._event(event="step_error", step=step,
+                            error=f"{type(e).__name__}: {e}",
+                            tb=traceback.format_exc()[-2000:])
+            self._checkpoint()
+            step += 1
+        return self.report()
+
+    async def _do_expand(self, action: ExpandAction, step: int) -> None:
+        op = self.operators[action.op]
+        parents = [self.node_view(pid) for pid in action.parent_ids]
+        if action.op in ("draft", "aggregate") or not parents:
+            branch_id = f"b{step:04d}"
+        else:
+            branch_id = parents[0].meta.branch_id
+        staging = self.store.begin_node(action.parent_ids, action.op, branch_id)
+        try:
+            ctx = OperatorContext(
+                parents=parents, staging_skill_dir=staging.skill_dir,
+                bridge=self.bridge,
+                capability_description=self.adapter.capability_description(),
+                params={"step": step})
+            child = await asyncio.to_thread(op.propose, ctx)
+            validate_artifact(staging.skill_dir)
+        except Exception as e:
+            self.store.fail_node(staging, f"{type(e).__name__}: {e}")
+            self.policy.observe(PolicyObservation(
+                node_id="", parent_ids=action.parent_ids, op=action.op,
+                summary=None, branch_id=branch_id))
+            self._event(event="expand_failed", op=action.op, error=str(e)[:500])
+            return
+        n_before = len(self.store.nodes())
+        meta = self.store.commit_node(staging, op_impl_version=op.impl_version,
+                                      op_inputs=child.op_inputs)
+        aliased = len(self.store.nodes()) == n_before
+        self._event(event="committed", node=meta.node_id, op=action.op,
+                    aliased=aliased, desc=child.description)
+        summary = await self.allocator.evaluate(meta.node_id, rung=0)
+        from .graph.model import NodeStatus
+        self.store.set_status(meta.node_id, NodeStatus.SCORED)
+        self.policy.observe(PolicyObservation(
+            node_id=meta.node_id, parent_ids=action.parent_ids, op=action.op,
+            summary=summary, branch_id=meta.branch_id, aliased=aliased))
+        self._event(event="scored", node=meta.node_id,
+                    mean=summary.mean, n=summary.n)
+
+    async def _do_evaluate(self, action: EvaluateAction) -> None:
+        summary = await self.allocator.evaluate(action.node_id, action.rung)
+        meta = self.store.node(action.node_id)
+        self.policy.observe(PolicyObservation(
+            node_id=action.node_id, parent_ids=meta.parents, op="evaluate",
+            summary=summary, branch_id=meta.branch_id))
+        self._event(event="promoted", node=action.node_id, rung=action.rung,
+                    mean=summary.mean, n=summary.n)
+
+    # ---------- reporting ----------
+
+    def report(self) -> dict:
+        best = None
+        for meta in self.store.nodes():
+            s = self.store.summary(meta.node_id)
+            if s.n and (best is None or s.mean > best["mean"]):
+                best = {"node": meta.node_id, "mean": s.mean, "n": s.n,
+                        "op": meta.op, "branch": meta.branch_id}
+        v = self.ledger.view()
+        rep = {"best": best, "spent_tokens": v.spent_tokens,
+               "n_rollouts": v.n_rollouts, "n_nodes": len(self.store.nodes())}
+        self._event(event="report", **{k: v for k, v in rep.items() if k != "best"},
+                    best=best)
+        return rep
