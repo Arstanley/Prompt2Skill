@@ -46,6 +46,45 @@ def cmd_analyze(args) -> None:
     print(f"\ntotal tokens: {tok:,}   rollouts: {rolls}")
 
 
+def cmd_eval_node(args) -> None:
+    """Held-out test evaluation — run ONCE per final candidate, reported with CI."""
+    run_dir = Path(args.run_dir)
+    manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    from .config import Config
+    cfg = load_config(args.config) if args.config else Config()
+    if not args.config:  # rebuild from the run's own manifest
+        import yaml as _yaml
+        tmp = run_dir / ".manifest_cfg.yaml"
+        tmp.write_text(_yaml.safe_dump(manifest["config"]), encoding="utf-8")
+        cfg = load_config(tmp)
+    from .engine import Engine
+    engine = Engine(cfg, run_dir, llm=_llm_from_args(args))
+    store = engine.store
+    skill_dir = store.skill_dir(args.node_id)
+    from .rollout.base import RolloutRequest
+    from .ids import rollout_id as make_rollout_id
+
+    async def go():
+        reqs = [RolloutRequest(
+            rollout_id=make_rollout_id(f"test-{args.node_id}", t.task_id, rep),
+            node_id=f"test-{args.node_id}", skill_dir=skill_dir, task=t,
+            replicate=rep, traces_dir=run_dir / "test_eval" / "traces")
+            for t in engine.test_tasks for rep in range(args.reps)]
+        return await asyncio.gather(*(engine.executor.run(r) for r in reqs))
+
+    recs = asyncio.run(go())
+    valid = [r for r in recs if r.passed is not None]
+    passes = sum(r.passed for r in valid)
+    from .graph.values import wilson_interval
+    lo, hi = wilson_interval(passes, len(valid))
+    out = {"node": args.node_id, "test_pass_rate": passes / len(valid) if valid else None,
+           "n": len(valid), "wilson90": [round(lo, 3), round(hi, 3)],
+           "errors": len(recs) - len(valid)}
+    from .graph.store import write_json_atomic
+    write_json_atomic(run_dir / "test_eval" / f"{args.node_id}.json", out)
+    print(json.dumps(out, indent=2))
+
+
 def cmd_report(args) -> None:
     from .analyze.report import render_report
     print(render_report([Path(d) for d in args.run_dirs]))
@@ -70,6 +109,13 @@ def main() -> None:
     p = sub.add_parser("report", help="matched-budget comparison across runs")
     p.add_argument("run_dirs", nargs="+")
     p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("eval-node", help="evaluate one node's skill on the held-out test split")
+    p.add_argument("run_dir")
+    p.add_argument("node_id")
+    p.add_argument("-n", "--reps", type=int, default=3)
+    p.add_argument("-c", "--config", help="config used for the run (defaults to manifest)")
+    p.set_defaults(fn=cmd_eval_node)
 
     args = ap.parse_args()
     args.fn(args)
