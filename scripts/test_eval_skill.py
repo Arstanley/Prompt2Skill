@@ -41,6 +41,9 @@ async def main() -> None:
                            replicate=rep, traces_dir=out_dir / "traces" / label)
             for t in tasks for rep in range(reps)]
     recs = await asyncio.gather(*(ex.run(r) for r in reqs))
+    with open(out_dir / f"{label}-records.jsonl", "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r.to_dict()) + "\n")
     valid = [r for r in recs if r.passed is not None]
     passes = sum(r.passed for r in valid)
     lo, hi = wilson_interval(passes, len(valid))
