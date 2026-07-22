@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Bash(grep -nE \"^class |^\\\\s{0,4}def |^    def \" skill_evolver/parallel_evolving_agent.py)",
+      "Bash(grep -nE \"^class |^\\\\s{0,4}def |self\\\\.model|base_url|api_key|import |dashscope|DASHSCOPE|litellm|anthropic|OPENAI\" src/react_agent/models.py)",
+      "Bash(grep -n \"autoskill \\\\|autoskill$\\\\|autoskill|\" /home/colligo/.claude/plans/see-my-notes-here-unified-neumann.md)"
+    ]
+  }
+}

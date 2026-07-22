@@ -1,0 +1,30 @@
+[project]
+name = "prompt2skill"
+version = "0.1.0"
+description = "Prompt2Skill: graph search over real skill optimizers (SkillOpt, Trace2Skill, GEPA) for Claude Code agent skills"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic==0.117.1",
+    "claude-agent-sdk==0.2.125",
+    "gepa==0.1.4",
+    "skillopt==0.2.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+p2s = "prompt2skill.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["prompt2skill*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
