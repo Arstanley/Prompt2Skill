@@ -80,6 +80,8 @@ class GraphSearchPolicy:
             bests = self._branch_bests()
             if len(bests) >= 2:
                 self.last_aggregate_step = step
+                # one aggregation per stagnation episode, not one per k steps
+                self.steps_since_global_improve = 0
                 return ExpandAction(tuple(bests[:self.aggregate_top_k]), "aggregate")
 
         # buy information when top-2 overlap and rungs remain
@@ -89,7 +91,11 @@ class GraphSearchPolicy:
             if a.lower < b.upper and self.node_rung.get(a.node_id, 0) < self.max_rung:
                 explore_late = self.budget_fraction() > 0.5
                 if explore_late:
-                    return EvaluateAction(a.node_id, self.node_rung.get(a.node_id, 0) + 1)
+                    rung = self.node_rung.get(a.node_id, 0) + 1
+                    # record on issue: allocator rungs don't map back cleanly
+                    # from n, so a no-op promote would otherwise loop forever
+                    self.node_rung[a.node_id] = rung
+                    return EvaluateAction(a.node_id, rung)
 
         parent = self._select_parent(scored)
         op = self._select_op(parent)

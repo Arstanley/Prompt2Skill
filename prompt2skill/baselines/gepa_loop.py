@@ -22,6 +22,9 @@ from ..ids import rollout_id as make_rollout_id
 class P2SGepaAdapter:
     """GEPAAdapter over the local executor (modeled on their TerminusAdapter)."""
 
+    # optional GEPAAdapter protocol member; their engine getattr-probes it
+    propose_new_texts = None
+
     def __init__(self, executor, store_dir: Path, replicate_base: int = 0):
         self.executor = executor
         self.store_dir = Path(store_dir)

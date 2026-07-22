@@ -41,18 +41,22 @@ def run_curve(run_dir: Path) -> RunCurve:
         return last
 
     store = GraphStore(run_dir)
+    # headline number: best mean among nodes evaluated on at least the full val
+    # set once — event-time means mix rungs and overstate lucky small screens
+    val_n = manifest["config"]["benchmark"]["split"]["val_tasks"]
+    best, best_node = 0.0, ""
+    for meta in store.nodes():
+        s = store.summary(meta.node_id)
+        if s.n >= val_n and s.mean > best:
+            best, best_node = s.mean, meta.node_id
     points: list[tuple[int, float, str]] = []
-    best = 0.0
-    best_node = ""
-    scored = []
+    curve_best = 0.0
     for ev in read_jsonl(run_dir / "events.jsonl"):
         if ev.get("event") in ("scored", "promoted"):
-            scored.append(ev)
-    for ev in scored:
-        mean = float(ev.get("mean", 0.0))
-        if mean > best:
-            best, best_node = mean, ev["node"]
-        points.append((tokens_at(ev["ts"]), best, ev["node"]))
+            mean = float(ev.get("mean", 0.0))
+            if mean > curve_best:
+                points.append((tokens_at(ev["ts"]), mean, ev["node"]))
+                curve_best = mean
     v_tokens = spend[-1][1] if spend else 0
     n_roll = sum(1 for e in budget if e.get("kind") == "rollout")
     return RunCurve(name=run_dir.name, policy=policy, points=points,
