@@ -16,13 +16,15 @@ from ..policy.base import Action, EvaluateAction, ExpandAction, PolicyObservatio
 class SkillOptGreedyPolicy:
     name = "skillopt_greedy"
 
-    def __init__(self, max_rung: int = 1):
+    def __init__(self, max_rung: int = 1, max_consecutive_failures: int = 6):
         self.head: str | None = None
         self.head_mean = -1.0
         self.best_mean = -1.0
         self.best_step = 0
         self.step_count = 0
         self.max_rung = max_rung
+        self.max_consecutive_failures = max_consecutive_failures
+        self.consecutive_failures = 0
         self.drafted = False
         self.pending_eval: str | None = None
 
@@ -34,10 +36,16 @@ class SkillOptGreedyPolicy:
             return EvaluateAction(nid, self.max_rung)
         if self.head is None:
             return StopAction("draft failed")
+        if self.consecutive_failures >= self.max_consecutive_failures:
+            return StopAction("operator kept rejecting steps")
         return ExpandAction((self.head,), "skillopt")
 
     def observe(self, obs: PolicyObservation) -> None:
         self.step_count += 1
+        if obs.summary is None:
+            self.consecutive_failures += 1
+        else:
+            self.consecutive_failures = 0
         if obs.op == "draft":
             self.drafted = True
             if obs.summary is not None:
@@ -75,8 +83,8 @@ class SkillOptGreedyPolicy:
 
     def state_dict(self) -> dict:
         return {k: getattr(self, k) for k in
-                ("head", "head_mean", "best_mean", "best_step",
-                 "step_count", "drafted", "pending_eval")}
+                ("head", "head_mean", "best_mean", "best_step", "step_count",
+                 "drafted", "pending_eval", "consecutive_failures")}
 
     def load_state_dict(self, d: dict) -> None:
         for k, v in d.items():

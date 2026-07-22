@@ -123,9 +123,11 @@ class LLMBridge:
     def configure_skillopt_env(self) -> None:
         """Point skillopt's optimizer client at the local endpoint.
 
-        skillopt reads these at import/call time (skillopt/model/azure_openai.py):
-        AUTH_MODE openai_compatible builds a plain OpenAI(base_url=ENDPOINT).
-        The op wrapper bills usage from the (text, usage) tuples skillopt returns.
+        skillopt/model/azure_openai.py snapshots env vars into module globals AT
+        IMPORT TIME, so setting os.environ after import silently does nothing.
+        Their configure_azure_openai() updates globals + env + resets cached
+        clients — the supported runtime seam. Env vars are set too for anything
+        imported later.
         """
         import os
         os.environ["AZURE_OPENAI_ENDPOINT"] = self.cfg.base_url
@@ -133,6 +135,12 @@ class LLMBridge:
         os.environ["AZURE_OPENAI_AUTH_MODE"] = "openai_compatible"
         os.environ["OPTIMIZER_DEPLOYMENT"] = self.cfg.model
         os.environ["TARGET_DEPLOYMENT"] = self.cfg.model
+        from skillopt.model import configure_azure_openai
+        from skillopt.model.azure_openai import set_optimizer_deployment, set_target_deployment
+        configure_azure_openai(endpoint=self.cfg.base_url, api_key=self.cfg.api_key,
+                               auth_mode="openai_compatible")
+        set_optimizer_deployment(self.cfg.model)
+        set_target_deployment(self.cfg.model)
 
     def bill_skillopt_usage(self, usage: dict, ref: str) -> None:
         """Bill a usage dict returned by skillopt's chat_* functions."""

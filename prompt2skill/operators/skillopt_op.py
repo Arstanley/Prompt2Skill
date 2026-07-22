@@ -107,33 +107,53 @@ class SkillOptOperator:
             patches_dir.mkdir(parents=True)
             results = _materialize_for_reflect(traces, pred_dir)
 
-            # their analysts silently return None on JSON-parse flakes (sampling
-            # temperature is the model default), so retry the reflect stage
-            fail: list[dict] = []
-            succ: list[dict] = []
-            for attempt in range(3):
+            # Their analysts silently None out on JSON-parse flakes, and in
+            # patch mode LLM-proposed anchors can miss the skill text verbatim
+            # so apply skips every edit (a rejected step in their trainer's
+            # terms). Try their default patch mode, then fall back to their
+            # documented anchor-free mode (rewrite_from_suggestions).
+            new_skill, ranked, report, used_mode = skill, None, None, None
+            last_reason = "no attempts"
+            for mode, attempt in (("patch", 0), ("patch", 1),
+                                  ("rewrite_from_suggestions", 0),
+                                  ("rewrite_from_suggestions", 1)):
                 raw = run_minibatch_reflect(
                     results, skill, str(pred_dir), str(patches_dir),
                     self.workers, False, minibatch_size=self.minibatch_size,
-                    edit_budget=self.max_edits, random_seed=attempt or None)
+                    edit_budget=self.max_edits, random_seed=attempt or None,
+                    update_mode=mode)
                 raw = [p for p in raw if p]
                 fail = [p for p in raw if p.get("source_type") == "failure"]
                 succ = [p for p in raw if p.get("source_type") == "success"]
-                if fail or succ:
-                    break
                 for f in patches_dir.glob("minibatch_*.json"):
-                    f.unlink()  # their resume cache would replay the empty result
-            if not fail and not succ:
-                raise ValueError("skillopt reflect produced no patches after 3 attempts")
-
-            merged = merge_patches(skill, fail, succ, workers=self.workers, verbose=False)
-            ranked = rank_and_select(skill, merged, self.max_edits)
-            new_skill, report = apply_patch(skill, ranked), None
-            try:
-                from skillopt.optimizer.skill import apply_patch_with_report
-                new_skill, report = apply_patch_with_report(skill, ranked)
-            except Exception:
-                pass
+                    f.unlink()  # their resume cache would replay this attempt
+                if not fail and not succ:
+                    last_reason = f"{mode}: reflect produced no patches"
+                    continue
+                merged = merge_patches(skill, fail, succ, workers=self.workers,
+                                       verbose=False, update_mode=mode)
+                ranked = rank_and_select(skill, merged, self.max_edits,
+                                         update_mode=mode)
+                if mode == "patch":
+                    try:
+                        from skillopt.optimizer.skill import apply_patch_with_report
+                        new_skill, report = apply_patch_with_report(skill, ranked)
+                    except ImportError:
+                        new_skill = apply_patch(skill, ranked)
+                else:
+                    from skillopt.optimizer.rewrite import rewrite_skill_from_suggestions
+                    # reasoning_effort default "high" 400s against vLLM's
+                    # OpenAI-compatible endpoint; None omits the param
+                    res = rewrite_skill_from_suggestions(
+                        skill, ranked, max_completion_tokens=10000,
+                        reasoning_effort=None)
+                    new_skill = (res or {}).get("new_skill") or skill
+                if new_skill.strip() != skill.strip():
+                    used_mode = mode
+                    break
+                last_reason = f"{mode}: no textual change"
+            else:
+                raise ValueError(f"skillopt step rejected after 4 attempts: {last_reason}")
 
         after = tracker.summary().get("_total", {})
         usage = {"prompt_tokens": after.get("prompt_tokens", 0) - before.get("prompt_tokens", 0),
@@ -141,14 +161,11 @@ class SkillOptOperator:
         ctx.bridge.bill_skillopt_usage(
             usage, ref=f"skillopt-op-{parent.meta.node_id}-{ctx.params.get('step', 0)}")
 
-        if new_skill.strip() == skill.strip():
-            raise ValueError("skillopt step produced no textual change")
-
         shutil.copytree(parent.skill_dir, ctx.staging_skill_dir, dirs_exist_ok=True)
         (ctx.staging_skill_dir / "SKILL.md").write_text(new_skill, encoding="utf-8")
         validate_artifact(ctx.staging_skill_dir)
-        edits = (ranked or {}).get("edits", [])
+        edits = (ranked or {}).get("edits", (ranked or {}).get("suggestions", []))
         return ProposedChild(
-            description=f"skillopt bounded edit: {len(edits)} edit(s), lr={self.max_edits}",
-            op_inputs={"n_traces": len(traces), "edits": edits[:8],
-                       "apply_report": report, "usage": usage})
+            description=f"skillopt {used_mode}: {len(edits)} item(s), lr={self.max_edits}",
+            op_inputs={"n_traces": len(traces), "mode": used_mode,
+                       "edits": edits[:8], "apply_report": report, "usage": usage})
