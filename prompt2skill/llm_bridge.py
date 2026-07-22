@@ -1,0 +1,141 @@
+"""Single place where every LLM consumer is pointed at the local vLLM endpoint.
+
+Consumers and their seams:
+- our own operators (draft, aggregate, lesson analyst)  -> LLMBridge.chat()
+- GEPA StatelessReflectionLM                            -> LLMBridge.gepa_lm() callable
+- Trace2Skill ParallelSkillEvolver                      -> LLMBridge.trace2skill_client()
+- SkillOpt module-global chat_optimizer                 -> LLMBridge.configure_skillopt_env()
+
+Every completion is billed to the BudgetLedger (tokens are the budget unit for
+local serving; usd stays 0). SkillOpt manages its own client from env vars, so
+its usage is billed by the skillopt operator from the usage dicts its stage
+functions return, not here.
+"""
+from __future__ import annotations
+
+import itertools
+import threading
+from dataclasses import dataclass
+
+from .budget import BudgetLedger
+
+
+@dataclass(frozen=True)
+class LLMConfig:
+    base_url: str = "http://127.0.0.1:8000/v1"
+    model: str = "Qwen/Qwen3-32B"
+    api_key: str = "EMPTY"
+    max_tokens: int = 8192
+    temperature: float = 0.6
+    timeout_s: int = 600
+    # Qwen3 hybrid-thinking switch; False matches Trace2Skill's instruct presets.
+    enable_thinking: bool = False
+
+
+class LLMBridge:
+    def __init__(self, cfg: LLMConfig, ledger: BudgetLedger, tag: str = "operator"):
+        from openai import OpenAI
+        self.cfg = cfg
+        self.ledger = ledger
+        self.tag = tag
+        self._client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key,
+                              timeout=cfg.timeout_s)
+        self._counter = itertools.count()
+        self._lock = threading.Lock()
+
+    def _next_ref(self, kind: str) -> str:
+        with self._lock:
+            return f"{kind}-{self.tag}-{next(self._counter):06d}"
+
+    def chat(self, messages: list[dict], *, kind: str = "operator_llm",
+             max_tokens: int | None = None, temperature: float | None = None,
+             seed: int | None = None) -> tuple[str, dict]:
+        extra: dict = {"chat_template_kwargs": {"enable_thinking": self.cfg.enable_thinking}}
+        if seed is not None:
+            extra["seed"] = seed
+        resp = self._client.chat.completions.create(
+            model=self.cfg.model, messages=messages,
+            max_tokens=max_tokens or self.cfg.max_tokens,
+            temperature=self.cfg.temperature if temperature is None else temperature,
+            extra_body=extra,
+        )
+        usage = resp.usage
+        u = {"prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+             "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}
+        self.ledger.record(kind, self._next_ref(kind), 0.0,
+                           input_tokens=u["prompt_tokens"],
+                           output_tokens=u["completion_tokens"])
+        return resp.choices[0].message.content or "", u
+
+    def chat_text(self, messages: list[dict], **kw) -> str:
+        return self.chat(messages, **kw)[0]
+
+    # ---------- GEPA ----------
+
+    def gepa_lm(self):
+        """LanguageModel protocol: __call__(prompt: str | list[dict]) -> str."""
+        def lm(prompt):
+            messages = ([{"role": "user", "content": prompt}]
+                        if isinstance(prompt, str) else list(prompt))
+            return self.chat_text(messages, kind="operator_llm")
+        return lm
+
+    # ---------- Trace2Skill (also used as the rollout agent's client) ----------
+
+    def trace2skill_client(self, *, kind: str = "operator_llm",
+                           seed: int | None = None,
+                           temperature: float | None = None):
+        """Their LLMClient ABC implemented over our billed chat().
+
+        Also tracks cumulative usage so the rollout executor can attach exact
+        token counts to each EvalRecord.
+        """
+        from src.react_agent.models import LLMClient  # requires t2s repo on sys.path
+
+        bridge = self
+
+        class BridgeClient(LLMClient):
+            def __init__(self):
+                super().__init__(model=bridge.cfg.model)
+                self.total_prompt_tokens = 0
+                self.total_completion_tokens = 0
+                self.n_calls = 0
+
+            def chat(self, messages, settings=None):
+                msgs = [{"role": m.role, "content": m.content} for m in messages]
+                max_tok = getattr(settings, "max_tokens", None) if settings else None
+                temp = getattr(settings, "temperature", None) if settings else None
+                text, u = bridge.chat(msgs, kind=kind, max_tokens=max_tok,
+                                      temperature=temperature if temp is None else temp,
+                                      seed=seed)
+                self.total_prompt_tokens += u["prompt_tokens"]
+                self.total_completion_tokens += u["completion_tokens"]
+                self.n_calls += 1
+                return text
+
+            async def chat_async(self, messages, settings=None):
+                return self.chat(messages, settings)
+
+        return BridgeClient()
+
+    # ---------- SkillOpt (env-driven module globals) ----------
+
+    def configure_skillopt_env(self) -> None:
+        """Point skillopt's optimizer client at the local endpoint.
+
+        skillopt reads these at import/call time (skillopt/model/azure_openai.py):
+        AUTH_MODE openai_compatible builds a plain OpenAI(base_url=ENDPOINT).
+        The op wrapper bills usage from the (text, usage) tuples skillopt returns.
+        """
+        import os
+        os.environ["AZURE_OPENAI_ENDPOINT"] = self.cfg.base_url
+        os.environ["AZURE_OPENAI_API_KEY"] = self.cfg.api_key
+        os.environ["AZURE_OPENAI_AUTH_MODE"] = "openai_compatible"
+        os.environ["OPTIMIZER_DEPLOYMENT"] = self.cfg.model
+        os.environ["TARGET_DEPLOYMENT"] = self.cfg.model
+
+    def bill_skillopt_usage(self, usage: dict, ref: str) -> None:
+        """Bill a usage dict returned by skillopt's chat_* functions."""
+        self.ledger.record("operator_llm", ref, 0.0,
+                           input_tokens=int(usage.get("prompt_tokens", 0)),
+                           output_tokens=int(usage.get("completion_tokens", 0)))

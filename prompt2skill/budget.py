@@ -15,8 +15,10 @@ from .graph.store import append_jsonl, now_iso, read_jsonl
 @dataclass(frozen=True)
 class BudgetView:
     spent_usd: float
+    spent_tokens: int            # input + output tokens (cache reads excluded)
     n_rollouts: int
     budget_usd: float | None
+    budget_tokens: int | None
     max_rollouts: int | None
 
     @property
@@ -27,6 +29,8 @@ class BudgetView:
     def exhausted(self) -> bool:
         if self.budget_usd is not None and self.spent_usd >= self.budget_usd:
             return True
+        if self.budget_tokens is not None and self.spent_tokens >= self.budget_tokens:
+            return True
         if self.max_rollouts is not None and self.n_rollouts >= self.max_rollouts:
             return True
         return False
@@ -34,12 +38,14 @@ class BudgetView:
 
 class BudgetLedger:
     def __init__(self, path: Path, budget_usd: float | None = None,
-                 max_rollouts: int | None = None):
+                 budget_tokens: int | None = None, max_rollouts: int | None = None):
         self.path = Path(path)
         self.budget_usd = budget_usd
+        self.budget_tokens = budget_tokens
         self.max_rollouts = max_rollouts
         self._lock = threading.Lock()
         self._spent = 0.0
+        self._tokens = 0
         self._rollouts = 0
         self._seen_refs: set[str] = set()
         for ev in read_jsonl(self.path):
@@ -52,6 +58,7 @@ class BudgetLedger:
         if ref is not None:
             self._seen_refs.add(ref)
         self._spent += float(ev.get("usd", 0.0))
+        self._tokens += int(ev.get("in_tok", 0)) + int(ev.get("out_tok", 0))
         if ev.get("kind") == "rollout":
             self._rollouts += 1
 
@@ -72,7 +79,8 @@ class BudgetLedger:
 
     def view(self) -> BudgetView:
         with self._lock:
-            return BudgetView(self._spent, self._rollouts, self.budget_usd, self.max_rollouts)
+            return BudgetView(self._spent, self._tokens, self._rollouts,
+                              self.budget_usd, self.budget_tokens, self.max_rollouts)
 
     @property
     def exhausted(self) -> bool:
