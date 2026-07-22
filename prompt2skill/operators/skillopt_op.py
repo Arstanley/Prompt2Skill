@@ -134,6 +134,22 @@ class SkillOptOperator:
                                        verbose=False, update_mode=mode)
                 ranked = rank_and_select(skill, merged, self.max_edits,
                                          update_mode=mode)
+                # merge/clip LLMs sometimes empty the payload even when the
+                # analysts produced items; fall back down the ladder before
+                # burning an attempt (raw = unmerged analyst output)
+                from skillopt.optimizer.update_modes import (get_payload_items,
+                                                             set_payload_items)
+                if not get_payload_items(ranked, mode):
+                    fallback = get_payload_items(merged, mode)
+                    if not fallback:
+                        fallback = [item for p in (fail + succ)
+                                    for item in get_payload_items(p.get("patch") or {}, mode)]
+                    if fallback:
+                        ranked = set_payload_items(dict(ranked or {}),
+                                                   fallback[:2 * self.max_edits], mode)
+                    else:
+                        last_reason = f"{mode}: pipeline produced empty payload"
+                        continue
                 if mode == "patch":
                     try:
                         from skillopt.optimizer.skill import apply_patch_with_report

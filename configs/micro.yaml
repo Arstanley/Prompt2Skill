@@ -1,0 +1,20 @@
+# Micro engine gate: tiny caps, graph policy, real rollouts
+run: {name: micro, seed: 0, budget_usd: null, max_rollouts: 24}
+benchmark:
+  adapter: spreadsheetbench
+  domains: [spreadsheetbench]
+  split: {val_tasks: 6, test_tasks: 4, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 4, timeout_s: 1800, max_turns: 40}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators:
+  enabled: [draft, skillopt, trace2skill, gepa, aggregate]
+  trace2skill_min_traces: 3
+policy:
+  name: graph_search
+  params: {n_roots: 1, uct_c0: 0.5, stagnation_k: 2, global_stagnation_k: 4}
+allocator:
+  name: halving
+  rung0_tasks: 4
+  rungs:
+    - {tasks: subset, reps: 1}
+    - {tasks: full, reps: 1}
