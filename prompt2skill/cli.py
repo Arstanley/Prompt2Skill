@@ -46,6 +46,11 @@ def cmd_analyze(args) -> None:
     print(f"\ntotal tokens: {tok:,}   rollouts: {rolls}")
 
 
+def cmd_report(args) -> None:
+    from .analyze.report import render_report
+    print(render_report([Path(d) for d in args.run_dirs]))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="p2s")
     ap.add_argument("--llm-base-url", default="http://127.0.0.1:8000/v1")
@@ -61,6 +66,10 @@ def main() -> None:
     p = sub.add_parser("analyze", help="summarize a run directory")
     p.add_argument("run_dir")
     p.set_defaults(fn=cmd_analyze)
+
+    p = sub.add_parser("report", help="matched-budget comparison across runs")
+    p.add_argument("run_dirs", nargs="+")
+    p.set_defaults(fn=cmd_report)
 
     args = ap.parse_args()
     args.fn(args)
