@@ -1,0 +1,19 @@
+# Baseline: SkillOpt-style greedy lineage (their operator + their gate)
+run: {name: dev-skillopt, seed: 0, budget_usd: null, max_rollouts: 160}
+benchmark:
+  adapter: spreadsheetbench
+  domains: [spreadsheetbench]
+  split: {val_tasks: 12, test_tasks: 8, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 4, timeout_s: 1800, max_turns: 40}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators:
+  enabled: [draft, skillopt]
+  skillopt_max_edits: 4
+policy: {name: skillopt_greedy, params: {}}
+allocator:
+  name: halving
+  rung0_tasks: 6
+  rungs:
+    - {tasks: subset, reps: 1}
+    - {tasks: full, reps: 1}
+    - {tasks: full, reps: 3}

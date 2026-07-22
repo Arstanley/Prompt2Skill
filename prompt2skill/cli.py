@@ -19,7 +19,11 @@ def cmd_run(args) -> None:
     run_dir = Path(args.run_dir or f"runs/{cfg.run.name}")
     from .engine import Engine
     engine = Engine(cfg, run_dir, llm=_llm_from_args(args))
-    rep = asyncio.run(engine.run(max_steps=args.max_steps))
+    if cfg.policy.name == "gepa_loop":
+        from .baselines.gepa_loop import run_gepa_baseline
+        rep = run_gepa_baseline(cfg, run_dir, engine)
+    else:
+        rep = asyncio.run(engine.run(max_steps=args.max_steps))
     print(json.dumps(rep, indent=2))
 
 

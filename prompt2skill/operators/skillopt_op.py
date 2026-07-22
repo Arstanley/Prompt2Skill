@@ -28,6 +28,24 @@ def ensure_prompts_installed() -> None:
             shutil.copyfile(f, pkg_dir / f.name)
 
 
+def _truncate_messages(msgs: list[dict], *, per_msg: int = 2400,
+                       total: int = 12000) -> list[dict]:
+    """Fit a trajectory into skillopt's context budget (they hardcode 16384
+    completion tokens against our 32k window). Keep head+tail of long messages,
+    and prefer the task statement plus the trajectory's end when over budget."""
+    out = []
+    for m in msgs:
+        c = m["content"]
+        if len(c) > per_msg:
+            c = c[:per_msg // 2] + "\n...[truncated]...\n" + c[-per_msg // 2:]
+        out.append({"role": m["role"], "content": c})
+    size = sum(len(m["content"]) for m in out)
+    while size > total and len(out) > 3:
+        dropped = out.pop(1)  # keep msg 0 (task) and the tail of the trajectory
+        size -= len(dropped["content"])
+    return out
+
+
 def _materialize_for_reflect(traces: list[TraceDigest], prediction_dir: Path) -> list[dict]:
     """Write traces in skillopt's on-disk layout and build RolloutResult dicts.
 
@@ -42,7 +60,7 @@ def _materialize_for_reflect(traces: list[TraceDigest], prediction_dir: Path) ->
         d.mkdir(parents=True, exist_ok=True)
         # skill text already goes to the reflect prompt as skill_content; the
         # system message would duplicate it inside every trajectory
-        msgs = [m for m in t.messages if m["role"] != "system"]
+        msgs = _truncate_messages([m for m in t.messages if m["role"] != "system"])
         (d / "conversation.json").write_text(
             json.dumps(msgs, ensure_ascii=False), encoding="utf-8")
         results.append({
@@ -57,7 +75,7 @@ def _materialize_for_reflect(traces: list[TraceDigest], prediction_dir: Path) ->
 class SkillOptOperator:
     name = "skillopt"
 
-    def __init__(self, max_edits: int = 4, minibatch_size: int = 8,
+    def __init__(self, max_edits: int = 4, minibatch_size: int = 3,
                  max_traces: int = 12, workers: int = 4):
         self.max_edits = max_edits          # their textual learning rate
         self.minibatch_size = minibatch_size
@@ -89,15 +107,24 @@ class SkillOptOperator:
             patches_dir.mkdir(parents=True)
             results = _materialize_for_reflect(traces, pred_dir)
 
-            raw = run_minibatch_reflect(
-                results, skill, str(pred_dir), str(patches_dir),
-                self.workers, False, minibatch_size=self.minibatch_size,
-                edit_budget=self.max_edits)
-            raw = [p for p in raw if p]
-            fail = [p for p in raw if p.get("source_type") == "failure"]
-            succ = [p for p in raw if p.get("source_type") == "success"]
+            # their analysts silently return None on JSON-parse flakes (sampling
+            # temperature is the model default), so retry the reflect stage
+            fail: list[dict] = []
+            succ: list[dict] = []
+            for attempt in range(3):
+                raw = run_minibatch_reflect(
+                    results, skill, str(pred_dir), str(patches_dir),
+                    self.workers, False, minibatch_size=self.minibatch_size,
+                    edit_budget=self.max_edits, random_seed=attempt or None)
+                raw = [p for p in raw if p]
+                fail = [p for p in raw if p.get("source_type") == "failure"]
+                succ = [p for p in raw if p.get("source_type") == "success"]
+                if fail or succ:
+                    break
+                for f in patches_dir.glob("minibatch_*.json"):
+                    f.unlink()  # their resume cache would replay the empty result
             if not fail and not succ:
-                raise ValueError("skillopt reflect produced no patches")
+                raise ValueError("skillopt reflect produced no patches after 3 attempts")
 
             merged = merge_patches(skill, fail, succ, workers=self.workers, verbose=False)
             ranked = rank_and_select(skill, merged, self.max_edits)

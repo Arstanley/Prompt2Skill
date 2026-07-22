@@ -1,0 +1,22 @@
+# Prompt2Skill dev config — our unbundled graph search
+run: {name: dev-graph, seed: 0, budget_usd: null, max_rollouts: 160}
+benchmark:
+  adapter: spreadsheetbench
+  domains: [spreadsheetbench]
+  split: {val_tasks: 12, test_tasks: 8, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 4, timeout_s: 1800, max_turns: 40}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators:
+  enabled: [draft, skillopt, trace2skill, gepa, aggregate]
+  skillopt_max_edits: 4
+  trace2skill_min_traces: 5
+policy:
+  name: graph_search
+  params: {n_roots: 2, uct_c0: 0.5, stagnation_k: 3, global_stagnation_k: 6}
+allocator:
+  name: halving
+  rung0_tasks: 6
+  rungs:
+    - {tasks: subset, reps: 1}
+    - {tasks: full, reps: 1}
+    - {tasks: full, reps: 3}

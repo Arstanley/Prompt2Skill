@@ -114,6 +114,16 @@ class Engine:
                 max_rung=len(self.cfg.allocator.rungs) - 1,
                 budget_fraction=budget_fraction,
                 seed=self.cfg.run.seed)
+        if self.cfg.policy.name == "gepa_loop":
+            from .policy.base import StopAction
+
+            class _NoopPolicy:  # gepa_loop drives its own optimize(); engine loop unused
+                name = "gepa_loop"
+                def decide(self, step): return StopAction("gepa_loop external")
+                def observe(self, obs): pass
+                def state_dict(self): return {}
+                def load_state_dict(self, d): pass
+            return _NoopPolicy()
         from .baselines.policies import make_baseline_policy
         return make_baseline_policy(self.cfg, budget_fraction)
 

@@ -1,0 +1,126 @@
+"""GEPA baseline: the REAL gepa.optimize() loop over our rollout executor.
+
+Their loop, their Pareto selection, their reflective proposer; our executor
+supplies scores (pass/fail per task) and traces feed make_reflective_dataset.
+Budget comparability: every rollout is billed to the shared ledger; their
+max_metric_calls is set to the same rollout cap the other arms get.
+"""
+from __future__ import annotations
+
+import asyncio
+import shutil
+import tempfile
+from pathlib import Path
+
+from ..bench.adapter import Task
+from ..graph.store import write_json_atomic
+from ..operators.base import ensure_frontmatter
+from ..rollout.base import RolloutRequest
+from ..ids import rollout_id as make_rollout_id
+
+
+class P2SGepaAdapter:
+    """GEPAAdapter over the local executor (modeled on their TerminusAdapter)."""
+
+    def __init__(self, executor, store_dir: Path, replicate_base: int = 0):
+        self.executor = executor
+        self.store_dir = Path(store_dir)
+        self.store_dir.mkdir(parents=True, exist_ok=True)
+        self._eval_count = 0
+
+    def _run_batch(self, batch: list[Task], skill_dir: Path, tag: str):
+        async def go():
+            reqs = [RolloutRequest(
+                rollout_id=make_rollout_id(tag, t.task_id, 0),
+                node_id=tag, skill_dir=skill_dir, task=t, replicate=0,
+                traces_dir=self.store_dir / "traces" / tag)
+                for t in batch]
+            return await asyncio.gather(*(self.executor.run(r) for r in reqs))
+        return asyncio.run(go())
+
+    def evaluate(self, batch, candidate, capture_traces=False):
+        from gepa import EvaluationBatch
+        self._eval_count += 1
+        tag = f"gepa{self._eval_count:04d}"
+        with tempfile.TemporaryDirectory(prefix="gepa-cand-") as tmp:
+            skill_dir = Path(tmp) / "skill"
+            skill_dir.mkdir()
+            text = ensure_frontmatter(candidate["SKILL.md"], "xlsx",
+                                      "Spreadsheet manipulation procedures")
+            (skill_dir / "SKILL.md").write_text(text, encoding="utf-8")
+            recs = self._run_batch(list(batch), skill_dir, tag)
+        scores = [1.0 if r.passed else 0.0 for r in recs]
+        outputs = [{"task_id": r.task_id, "passed": r.passed, "error": r.error}
+                   for r in recs]
+        trajectories = None
+        if capture_traces:
+            trajectories = []
+            for r, t in zip(recs, batch):
+                trajectories.append({
+                    "task": t.task_id, "instruction": t.instructions,
+                    "passed": bool(r.passed),
+                    "verifier": r.verifier_output_tail[:800],
+                    "trace_path": r.trace_path,
+                })
+        return EvaluationBatch(outputs=outputs, scores=scores,
+                               trajectories=trajectories)
+
+    def make_reflective_dataset(self, candidate, eval_batch, components_to_update):
+        import gzip, json
+        out = {}
+        for comp in components_to_update:
+            records = []
+            for traj, score in zip(eval_batch.trajectories or [],
+                                   eval_batch.scores):
+                transcript = ""
+                tp = traj.get("trace_path")
+                if tp and Path(tp).exists():
+                    msgs = []
+                    with gzip.open(tp, "rt", encoding="utf-8", errors="replace") as f:
+                        for line in f:
+                            try:
+                                o = json.loads(line)
+                            except json.JSONDecodeError:
+                                continue
+                            if isinstance(o, dict) and o.get("role") not in (None, "system"):
+                                msgs.append(f"[{o['role']}] {str(o.get('content'))[:1200]}")
+                    transcript = "\n".join(msgs)[-8000:]
+                records.append({
+                    "Inputs": traj.get("instruction", "")[:2000],
+                    "Generated Outputs": transcript,
+                    "Feedback": ("PASSED." if score >= 1.0 else
+                                 f"FAILED. Verifier: {traj.get('verifier') or 'wrong output'}"),
+                })
+            out[comp] = records
+        return out
+
+
+def run_gepa_baseline(cfg, run_dir: Path, engine) -> dict:
+    """engine supplies executor/bridge/val split; gepa.optimize drives the search."""
+    import gepa
+
+    run_dir = Path(run_dir)
+    adapter = P2SGepaAdapter(engine.executor, run_dir / "gepa_artifacts")
+    seed_skill = (Path(__file__).resolve().parents[2] / "third_party" / "Trace2Skill"
+                  / "spreadsheet_agent" / "skills" / "xlsx" / "SKILL.md")
+    seed_text = seed_skill.read_text(encoding="utf-8") if seed_skill.exists() else ""
+    result = gepa.optimize(
+        seed_candidate={"SKILL.md": seed_text},
+        trainset=engine.val_tasks,
+        adapter=adapter,
+        reflection_lm=engine.bridge.gepa_lm(),
+        max_metric_calls=cfg.run.max_rollouts,
+        reflection_minibatch_size=min(4, len(engine.val_tasks)),
+        run_dir=str(run_dir / "gepa_state"),
+        display_progress_bar=False,
+    )
+    best = result.best_candidate
+    best_dir = run_dir / "best_skill"
+    best_dir.mkdir(parents=True, exist_ok=True)
+    (best_dir / "SKILL.md").write_text(
+        ensure_frontmatter(best["SKILL.md"], "xlsx", "GEPA-optimized skill"),
+        encoding="utf-8")
+    summary = {"best_val_score": getattr(result, "val_aggregate_scores", None),
+               "n_candidates": len(getattr(result, "candidates", []) or [])}
+    write_json_atomic(run_dir / "gepa_summary.json", summary)
+    return summary
