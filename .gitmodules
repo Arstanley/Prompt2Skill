@@ -1,3 +1,6 @@
 [submodule "third_party/Trace2Skill"]
 	path = third_party/Trace2Skill
 	url = https://github.com/Qwen-Applications/Trace2Skill
+[submodule "third_party/skillsbench"]
+	path = third_party/skillsbench
+	url = https://github.com/benchflow-ai/skillsbench
