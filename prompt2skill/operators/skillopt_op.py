@@ -17,6 +17,17 @@ import skillopt  # noqa: F401 — pinned dependency
 from .base import NodeView, OperatorContext, ProposedChild, TraceDigest, validate_artifact
 
 
+def ensure_prompts_installed() -> None:
+    """The skillopt 0.2.0 wheel omits its prompt .md files; install our vendored
+    copies (from the same-version GitHub tree, MIT) into the package dir."""
+    import skillopt.prompts as sp
+    pkg_dir = Path(sp.__file__).parent
+    vendored = Path(__file__).resolve().parents[2] / "third_party" / "skillopt_prompts"
+    if not (pkg_dir / "analyst_error.md").exists() and vendored.is_dir():
+        for f in vendored.glob("*.md"):
+            shutil.copyfile(f, pkg_dir / f.name)
+
+
 def _materialize_for_reflect(traces: list[TraceDigest], prediction_dir: Path) -> list[dict]:
     """Write traces in skillopt's on-disk layout and build RolloutResult dicts.
 
@@ -29,8 +40,11 @@ def _materialize_for_reflect(traces: list[TraceDigest], prediction_dir: Path) ->
         rid = f"{t.task_id}-r{t.replicate}-{i}"
         d = prediction_dir / rid
         d.mkdir(parents=True, exist_ok=True)
+        # skill text already goes to the reflect prompt as skill_content; the
+        # system message would duplicate it inside every trajectory
+        msgs = [m for m in t.messages if m["role"] != "system"]
         (d / "conversation.json").write_text(
-            json.dumps(t.messages, ensure_ascii=False), encoding="utf-8")
+            json.dumps(msgs, ensure_ascii=False), encoding="utf-8")
         results.append({
             "id": rid,
             "hard": 1.0 if t.passed else 0.0,
@@ -60,6 +74,7 @@ class SkillOptOperator:
         from skillopt.model.azure_openai import tracker
 
         parent: NodeView = ctx.parents[0]
+        ensure_prompts_installed()
         ctx.bridge.configure_skillopt_env()
         skill = parent.skill_md()
 

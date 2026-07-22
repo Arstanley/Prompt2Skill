@@ -4,17 +4,30 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-from .base import NodeView, OperatorContext, ProposedChild, TraceDigest, validate_artifact
+from .base import (NodeView, OperatorContext, ProposedChild, TraceDigest,
+                   ensure_frontmatter, validate_artifact)
 
 
-def _candidate_from_node(view: NodeView, components: str) -> dict[str, str]:
-    cand = {"SKILL.md": view.skill_md()}
+import re
+
+_FM_RE = re.compile(r"^\s*(---\s*\n.*?\n---\s*\n)", re.DOTALL)
+
+
+def _split_frontmatter(skill_md: str) -> tuple[str, str]:
+    m = _FM_RE.match(skill_md)
+    return (m.group(1), skill_md[m.end():]) if m else ("", skill_md)
+
+
+def _candidate_from_node(view: NodeView, components: str) -> tuple[dict[str, str], str]:
+    """GEPA optimizes the SKILL.md body; frontmatter is reattached verbatim."""
+    fm, body = _split_frontmatter(view.skill_md())
+    cand = {"SKILL.md": body}
     if components == "all":
         for p in sorted(view.skill_dir.rglob("*.md")):
             rel = str(p.relative_to(view.skill_dir))
             if rel != "SKILL.md":
                 cand[rel] = p.read_text(encoding="utf-8")
-    return cand
+    return cand, fm
 
 
 def _feedback_records(traces: list[TraceDigest]) -> list[dict]:
@@ -49,7 +62,7 @@ class GepaOperator:
         if not traces:
             raise ValueError("gepa operator needs traces")
 
-        candidate = _candidate_from_node(parent, self.components)
+        candidate, frontmatter = _candidate_from_node(parent, self.components)
         to_update = list(candidate) if self.components == "all" else ["SKILL.md"]
         reflective = {c: _feedback_records(traces) for c in to_update}
 
@@ -62,6 +75,10 @@ class GepaOperator:
 
         shutil.copytree(parent.skill_dir, ctx.staging_skill_dir, dirs_exist_ok=True)
         for comp, text in new_texts.items():
+            if comp == "SKILL.md":
+                _, body = _split_frontmatter(text)  # in case the LM invented one
+                text = (frontmatter + body) if frontmatter else ensure_frontmatter(
+                    body, "xlsx", "Spreadsheet manipulation procedures")
             dest = ctx.staging_skill_dir / comp
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text, encoding="utf-8")

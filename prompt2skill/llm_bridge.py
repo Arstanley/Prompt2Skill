@@ -96,7 +96,7 @@ class LLMBridge:
 
         class BridgeClient(LLMClient):
             def __init__(self):
-                super().__init__(model=bridge.cfg.model)
+                self.model = bridge.cfg.model
                 self.total_prompt_tokens = 0
                 self.total_completion_tokens = 0
                 self.n_calls = 0
