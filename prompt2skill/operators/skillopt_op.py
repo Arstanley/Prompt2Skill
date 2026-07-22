@@ -1,0 +1,112 @@
+"""SkillOpt operator: their real reflect -> merge -> clip -> apply pipeline as one step.
+
+Wraps the four module-level stage functions of skillopt (pip 0.2.0), exactly as
+their ReflACTTrainer composes them, with loop-context kwargs left at defaults.
+Only SKILL.md is edited (their optimizer works on a single markdown string);
+references/ and scripts/ pass through untouched.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import tempfile
+from pathlib import Path
+
+import skillopt  # noqa: F401 — pinned dependency
+
+from .base import NodeView, OperatorContext, ProposedChild, TraceDigest, validate_artifact
+
+
+def _materialize_for_reflect(traces: list[TraceDigest], prediction_dir: Path) -> list[dict]:
+    """Write traces in skillopt's on-disk layout and build RolloutResult dicts.
+
+    Their reflect stage reads prediction_dir/<id>/conversation.json; the
+    {"role","content"} message lists from the t2s trajectory pass through as-is
+    (fmt_trajectory accepts that shape).
+    """
+    results = []
+    for i, t in enumerate(traces):
+        rid = f"{t.task_id}-r{t.replicate}-{i}"
+        d = prediction_dir / rid
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "conversation.json").write_text(
+            json.dumps(t.messages, ensure_ascii=False), encoding="utf-8")
+        results.append({
+            "id": rid,
+            "hard": 1.0 if t.passed else 0.0,
+            "soft": 1.0 if t.passed else 0.0,
+            "fail_reason": t.verifier_message if not t.passed else "",
+        })
+    return results
+
+
+class SkillOptOperator:
+    name = "skillopt"
+
+    def __init__(self, max_edits: int = 4, minibatch_size: int = 8,
+                 max_traces: int = 12, workers: int = 4):
+        self.max_edits = max_edits          # their textual learning rate
+        self.minibatch_size = minibatch_size
+        self.max_traces = max_traces
+        self.workers = workers
+        import importlib.metadata
+        self.impl_version = f"skillopt=={importlib.metadata.version('skillopt')}"
+
+    def propose(self, ctx: OperatorContext) -> ProposedChild:
+        from skillopt.gradient.reflect import run_minibatch_reflect
+        from skillopt.gradient.aggregate import merge_patches
+        from skillopt.optimizer.clip import rank_and_select
+        from skillopt.optimizer.skill import apply_patch
+        from skillopt.model.azure_openai import tracker
+
+        parent: NodeView = ctx.parents[0]
+        ctx.bridge.configure_skillopt_env()
+        skill = parent.skill_md()
+
+        traces = parent.traces(limit=self.max_traces)
+        if not traces:
+            raise ValueError("skillopt operator needs at least one trace with evidence")
+
+        before = tracker.summary().get("_total", {})
+        with tempfile.TemporaryDirectory(prefix="skillopt-op-") as tmp:
+            pred_dir = Path(tmp) / "pred"
+            patches_dir = Path(tmp) / "patches"
+            patches_dir.mkdir(parents=True)
+            results = _materialize_for_reflect(traces, pred_dir)
+
+            raw = run_minibatch_reflect(
+                results, skill, str(pred_dir), str(patches_dir),
+                self.workers, False, minibatch_size=self.minibatch_size,
+                edit_budget=self.max_edits)
+            raw = [p for p in raw if p]
+            fail = [p for p in raw if p.get("source_type") == "failure"]
+            succ = [p for p in raw if p.get("source_type") == "success"]
+            if not fail and not succ:
+                raise ValueError("skillopt reflect produced no patches")
+
+            merged = merge_patches(skill, fail, succ, workers=self.workers, verbose=False)
+            ranked = rank_and_select(skill, merged, self.max_edits)
+            new_skill, report = apply_patch(skill, ranked), None
+            try:
+                from skillopt.optimizer.skill import apply_patch_with_report
+                new_skill, report = apply_patch_with_report(skill, ranked)
+            except Exception:
+                pass
+
+        after = tracker.summary().get("_total", {})
+        usage = {"prompt_tokens": after.get("prompt_tokens", 0) - before.get("prompt_tokens", 0),
+                 "completion_tokens": after.get("completion_tokens", 0) - before.get("completion_tokens", 0)}
+        ctx.bridge.bill_skillopt_usage(
+            usage, ref=f"skillopt-op-{parent.meta.node_id}-{ctx.params.get('step', 0)}")
+
+        if new_skill.strip() == skill.strip():
+            raise ValueError("skillopt step produced no textual change")
+
+        shutil.copytree(parent.skill_dir, ctx.staging_skill_dir, dirs_exist_ok=True)
+        (ctx.staging_skill_dir / "SKILL.md").write_text(new_skill, encoding="utf-8")
+        validate_artifact(ctx.staging_skill_dir)
+        edits = (ranked or {}).get("edits", [])
+        return ProposedChild(
+            description=f"skillopt bounded edit: {len(edits)} edit(s), lr={self.max_edits}",
+            op_inputs={"n_traces": len(traces), "edits": edits[:8],
+                       "apply_report": report, "usage": usage})
