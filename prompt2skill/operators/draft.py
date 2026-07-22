@@ -49,6 +49,29 @@ class DraftOperator:
         return ProposedChild(description="drafted seed skill from capability description")
 
 
+class SeedImportOperator:
+    """Warm-start root: import a human-written skill verbatim as the seed.
+
+    Registered under the 'draft' operator name when seed_source=human, so every
+    policy's root-creation step works unchanged. The artifact gets frontmatter
+    (their initial.md has none) but the body is untouched.
+    """
+    name = "draft"
+
+    def __init__(self, seed_path):
+        from pathlib import Path
+        self.seed_path = Path(seed_path)
+        self.impl_version = f"human-seed:{self.seed_path.name}"
+
+    def propose(self, ctx: OperatorContext) -> ProposedChild:
+        text = self.seed_path.read_text(encoding="utf-8")
+        text = ensure_frontmatter(text, "xlsx", "Spreadsheet manipulation procedures")
+        (ctx.staging_skill_dir / "SKILL.md").write_text(text, encoding="utf-8")
+        return ProposedChild(
+            description=f"imported human seed skill ({self.seed_path.name})",
+            op_inputs={"seed_path": str(self.seed_path)})
+
+
 def _strip_fences(text: str) -> str:
     t = text.strip()
     if t.startswith("```"):

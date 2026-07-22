@@ -51,6 +51,8 @@ class OperatorLLMConfig:
 @dataclass
 class OperatorsConfig:
     enabled: list[str] = field(default_factory=lambda: ["draft", "skillopt", "trace2skill", "gepa", "aggregate"])
+    seed_source: str = "draft"           # draft (cold start) | human (SkillOpt's initial.md)
+    seed_path: str = "third_party/skillopt_seeds/spreadsheetbench_initial.md"
     skillopt_max_edits: int = 4          # textual learning rate
     trace2skill_min_traces: int = 6      # precondition for consolidation
     gepa_components: str = "skill_md"    # skill_md | all

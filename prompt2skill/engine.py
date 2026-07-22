@@ -87,8 +87,14 @@ class Engine:
         oc = self.cfg.operators
         example_pool = self.train_tasks or self.val_tasks
         examples = [t.instructions for t in example_pool[:3]]
+        if oc.seed_source == "human":
+            from .operators.draft import SeedImportOperator
+            root = Path(__file__).resolve().parents[1]
+            draft_op = SeedImportOperator(root / oc.seed_path)
+        else:
+            draft_op = DraftOperator(example_instructions=examples)
         return {
-            "draft": DraftOperator(example_instructions=examples),
+            "draft": draft_op,
             "skillopt": SkillOptOperator(max_edits=oc.skillopt_max_edits),
             "trace2skill": Trace2SkillOperator(),
             "gepa": GepaOperator(components=oc.gepa_components),
