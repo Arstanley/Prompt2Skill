@@ -43,4 +43,3 @@ allocator:
     reps: 1
   - tasks: full
     reps: 1
-  seed_source: human
