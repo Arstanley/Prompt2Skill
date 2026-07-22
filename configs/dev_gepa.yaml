@@ -4,7 +4,7 @@ benchmark:
   adapter: spreadsheetbench
   domains: [spreadsheetbench]
   split: {val_tasks: 12, test_tasks: 8, seed: 0}
-rollout: {model: Qwen/Qwen3-32B, max_concurrent: 4, timeout_s: 1800, max_turns: 40}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 3, timeout_s: 1800, max_turns: 40}
 operator_llm: {model: Qwen/Qwen3-32B}
 operators: {enabled: []}
 policy: {name: gepa_loop, params: {}}

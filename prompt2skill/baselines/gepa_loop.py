@@ -27,6 +27,9 @@ class P2SGepaAdapter:
         self.store_dir = Path(store_dir)
         self.store_dir.mkdir(parents=True, exist_ok=True)
         self._eval_count = 0
+        # one persistent loop: the executor's semaphore binds to the loop that
+        # first acquires it, so per-call asyncio.run() would break on call 2
+        self._loop = asyncio.new_event_loop()
 
     def _run_batch(self, batch: list[Task], skill_dir: Path, tag: str):
         async def go():
@@ -36,7 +39,7 @@ class P2SGepaAdapter:
                 traces_dir=self.store_dir / "traces" / tag)
                 for t in batch]
             return await asyncio.gather(*(self.executor.run(r) for r in reqs))
-        return asyncio.run(go())
+        return self._loop.run_until_complete(go())
 
     def evaluate(self, batch, candidate, capture_traces=False):
         from gepa import EvaluationBatch
