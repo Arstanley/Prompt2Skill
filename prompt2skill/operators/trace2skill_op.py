@@ -88,20 +88,31 @@ class Trace2SkillOperator:
         if not records:
             raise ValueError("lesson analyst extracted no records")
 
-        # evolver mutates skill_dir in place -> run it on the staging copy
-        shutil.copytree(parent.skill_dir, ctx.staging_skill_dir, dirs_exist_ok=True)
-
         from skill_evolver.parallel_success_evolving_agent import CombinedParallelSkillEvolver
 
-        evolver = CombinedParallelSkillEvolver(
-            client=ctx.bridge.trace2skill_client(kind="operator_llm"),
-            skill_dir=str(ctx.staging_skill_dir),
-            merge_batch_size=self.merge_batch_size,
-            max_workers=self.max_workers,
-            verbose=False,
-        )
-        result = evolver.run(records, input_mode="records")
-        validate_artifact(ctx.staging_skill_dir)
+        # their max_skill_lines is prompt-level guidance only (a status line the
+        # LLM sees), so an oversized rewrite is possible; retry once before
+        # failing the step. Evolver mutates skill_dir in place -> staging copy.
+        result = None
+        for attempt in range(2):
+            if ctx.staging_skill_dir.exists():
+                shutil.rmtree(ctx.staging_skill_dir)
+            shutil.copytree(parent.skill_dir, ctx.staging_skill_dir)
+            evolver = CombinedParallelSkillEvolver(
+                client=ctx.bridge.trace2skill_client(kind="operator_llm"),
+                skill_dir=str(ctx.staging_skill_dir),
+                merge_batch_size=self.merge_batch_size,
+                max_workers=self.max_workers,
+                verbose=False,
+                max_skill_lines=450,
+            )
+            result = evolver.run(records, input_mode="records")
+            try:
+                validate_artifact(ctx.staging_skill_dir)
+                break
+            except ValueError:
+                if attempt == 1:
+                    raise
         return ProposedChild(
             description=f"trace2skill consolidation over {len(records)} lesson records",
             op_inputs={"n_records": len(records),
