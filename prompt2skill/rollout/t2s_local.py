@@ -51,8 +51,9 @@ def stage_skills_root(candidate_skill_dir: Path, dest_root: Path) -> Path:
     """Stage the candidate as <dest_root>/xlsx/ (the slot their agent injects)."""
     slot = dest_root / "xlsx"
     if slot.exists():
-        shutil.rmtree(slot)
-    shutil.copytree(candidate_skill_dir, slot)
+        shutil.rmtree(slot, ignore_errors=True)
+    # dirs_exist_ok guards the residual race if two rollouts ever share a dir
+    shutil.copytree(candidate_skill_dir, slot, dirs_exist_ok=True)
     if not (slot / "SKILL.md").exists():
         raise ValueError(f"candidate skill dir {candidate_skill_dir} has no SKILL.md")
     return dest_root

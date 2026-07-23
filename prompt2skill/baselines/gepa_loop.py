@@ -36,11 +36,13 @@ class P2SGepaAdapter:
 
     def _run_batch(self, batch: list[Task], skill_dir: Path, tag: str):
         async def go():
+            # replicate = batch index: GEPA minibatches can repeat a task, and
+            # duplicate rollout ids race on the staging dir (dev3 crash)
             reqs = [RolloutRequest(
-                rollout_id=make_rollout_id(tag, t.task_id, 0),
-                node_id=tag, skill_dir=skill_dir, task=t, replicate=0,
+                rollout_id=make_rollout_id(tag, t.task_id, i),
+                node_id=tag, skill_dir=skill_dir, task=t, replicate=i,
                 traces_dir=self.store_dir / "traces" / tag)
-                for t in batch]
+                for i, t in enumerate(batch)]
             return await asyncio.gather(*(self.executor.run(r) for r in reqs))
         return self._loop.run_until_complete(go())
 
