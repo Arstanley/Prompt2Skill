@@ -1,0 +1,15 @@
+{
+  "source_manifest_dir": "/tmp/claude-1000/-sensei-fs-3-users-bni-autoskill/10cd437d-f538-4eb0-be5a-426b420e88d5/scratchpad/SkillOpt/data/searchqa_id_split",
+  "source_dataset": "lucadiliello/searchqa",
+  "counts": {
+    "train": 400,
+    "val": 200,
+    "test": 1400
+  },
+  "item_fields": [
+    "id",
+    "question",
+    "context",
+    "answers"
+  ]
+}
