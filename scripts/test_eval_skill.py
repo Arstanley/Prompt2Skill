@@ -32,24 +32,50 @@ async def main() -> None:
     tasks = [t for t in adapter.discover() if t.task_id in split["test"]]
     out_dir = run_dir / "test_eval"
     ledger = BudgetLedger(out_dir / f"{label}-budget.jsonl")
-    bridge = LLMBridge(LLMConfig(), ledger)
+    import os
+    llm_cfg = LLMConfig(base_url=os.environ.get("P2S_LLM_BASE_URL",
+                                                LLMConfig.base_url))
+    concurrency = int(os.environ.get("P2S_EVAL_CONCURRENCY", "3"))
+    bridge = LLMBridge(llm_cfg, ledger)
     ex = T2SLocalExecutor(ledger, bridge, t2s_repo=T2S, adapter=adapter,
-                          max_concurrent=3, max_turns=40,
+                          max_concurrent=concurrency, max_turns=40,
                           work_root=out_dir / "rollouts")
+    records_path = out_dir / f"{label}-records.jsonl"
+    done_ids = set()
+    if records_path.exists():                       # resume: skip completed cells
+        for line in records_path.read_text(encoding="utf-8").splitlines():
+            try:
+                done_ids.add(json.loads(line)["rollout_id"])
+            except (json.JSONDecodeError, KeyError):
+                continue
     reqs = [RolloutRequest(rollout_id=make_rollout_id(f"test-{label}", t.task_id, rep),
                            node_id=f"test-{label}", skill_dir=skill_dir, task=t,
                            replicate=rep, traces_dir=out_dir / "traces" / label)
             for t in tasks for rep in range(reps)]
-    recs = await asyncio.gather(*(ex.run(r) for r in reqs))
-    with open(out_dir / f"{label}-records.jsonl", "w", encoding="utf-8") as f:
-        for r in recs:
-            f.write(json.dumps(r.to_dict()) + "\n")
-    valid = [r for r in recs if r.passed is not None]
-    passes = sum(r.passed for r in valid)
+    reqs = [r for r in reqs if r.rollout_id not in done_ids]
+    print(f"{label}: {len(reqs)} cells to run ({len(done_ids)} already done)")
+    lock = asyncio.Lock()
+
+    async def run_one(req):
+        rec = await ex.run(req)
+        async with lock:
+            with open(records_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec.to_dict()) + "\n")
+        return rec
+
+    await asyncio.gather(*(run_one(r) for r in reqs))
+    rows = []
+    for line in records_path.read_text(encoding="utf-8").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    valid = [r for r in rows if r.get("passed") is not None]
+    passes = sum(bool(r["passed"]) for r in valid)
     lo, hi = wilson_interval(passes, len(valid))
     out = {"label": label, "test_pass_rate": passes / len(valid) if valid else None,
            "n": len(valid), "wilson90": [round(lo, 3), round(hi, 3)],
-           "errors": len(recs) - len(valid)}
+           "errors": len(rows) - len(valid)}
     (out_dir / f"{label}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out))
 
