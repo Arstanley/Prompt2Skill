@@ -41,6 +41,17 @@ async def main() -> None:
                           max_concurrent=concurrency, max_turns=40,
                           work_root=out_dir / "rollouts")
     records_path = out_dir / f"{label}-records.jsonl"
+    # single-writer guard: two concurrent evals with the same label race on
+    # per-rollout workdirs and corrupt each other's outputs (seen on dev3-graph)
+    lock_path = out_dir / f"{label}.lock"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    import fcntl
+    lock_f = open(lock_path, "w", encoding="utf-8")
+    try:
+        fcntl.flock(lock_f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(f"another eval holds {lock_path}; refusing to double-run")
+    lock_f.write(f"pid {__import__('os').getpid()}\n"); lock_f.flush()
     done_ids = set()
     if records_path.exists():                       # resume: skip completed cells
         for line in records_path.read_text(encoding="utf-8").splitlines():
