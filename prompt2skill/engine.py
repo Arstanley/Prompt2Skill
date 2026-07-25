@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import subprocess
 import traceback
 from pathlib import Path
@@ -39,6 +40,18 @@ class Engine:
         self.cfg = cfg
         self.run_dir = Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
+        # single-writer guard: a second engine on the same run dir corrupts the
+        # append-only stores (learned twice: dev3 test evals, dev4 duplicate launch)
+        import fcntl
+        self._lock_f = open(self.run_dir / ".engine.lock", "w")
+        try:
+            fcntl.flock(self._lock_f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError(
+                f"another engine already holds {self.run_dir}/.engine.lock — "
+                "refusing to double-write this run dir") from None
+        self._lock_f.write(f"{os.getpid()}\n")
+        self._lock_f.flush()
         bootstrap_t2s(T2S_REPO)
 
         self.ledger = BudgetLedger(self.run_dir / "budget.jsonl",
