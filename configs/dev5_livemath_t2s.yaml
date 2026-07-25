@@ -1,0 +1,21 @@
+# dev5: LiveMathematicianBench via SkillOpt's real env (35/18/124 published split)
+run: {name: dev5-livemath-t2s, seed: 0, budget_usd: null, max_rollouts: 1500}
+benchmark:
+  adapter: livemath
+  domains: [livemathematicianbench]
+  split: {source: livemath, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 24, timeout_s: 600, max_turns: 1, train_batch: 35}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators:
+  enabled: [draft, skillopt, trace2skill, gepa, aggregate]
+  skillopt_max_edits: 4
+  trace2skill_min_traces: 5
+policy:
+  name: trace2skill_scripted
+  params: {n_consolidations: 2}
+allocator:
+  name: halving
+  rung0_tasks: 9
+  rungs:
+    - {tasks: subset, reps: 1}
+    - {tasks: full, reps: 2}

@@ -50,9 +50,11 @@ class Engine:
         self.bridge = LLMBridge(self.llm_cfg, self.ledger)
 
         preset_split = None
-        if cfg.benchmark.adapter == "searchqa":
-            from .bench.skillopt_envs import SearchQAAdapter
-            self.adapter = SearchQAAdapter(cfg.benchmark.root or None)
+        _SKILLOPT_ENVS = ("searchqa", "livemath")
+        if cfg.benchmark.adapter in _SKILLOPT_ENVS:
+            from .bench.skillopt_envs import LiveMathAdapter, SearchQAAdapter
+            cls = {"searchqa": SearchQAAdapter, "livemath": LiveMathAdapter}[cfg.benchmark.adapter]
+            self.adapter = cls(cfg.benchmark.root or None)
             preset_split = self.adapter.split_ids()
         else:
             self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root or T2S_REPO)
@@ -65,7 +67,7 @@ class Engine:
         self.test_tasks = [by_id[t] for t in split["test"]]
         self.train_tasks = [by_id[t] for t in split.get("train", [])]
 
-        if cfg.benchmark.adapter == "searchqa":
+        if cfg.benchmark.adapter in _SKILLOPT_ENVS:
             from .rollout.skillopt_env import SkillOptEnvExecutor
             self.executor = SkillOptEnvExecutor(
                 self.ledger, self.bridge, adapter=self.adapter,

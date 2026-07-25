@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 from ..bench.adapter import Task
-from ..bench.skillopt_envs import SearchQAAdapter, ensure_env_assets_installed
+from ..bench.skillopt_envs import _SkillOptEnvAdapter, ensure_env_assets_installed
 from ..budget import BudgetLedger
 from ..graph.model import EvalRecord
 from ..ids import rollout_id as make_rollout_id
@@ -70,7 +70,7 @@ class SkillOptEnvExecutor:
     """RolloutExecutor over skillopt's process_one for text envs (searchqa)."""
 
     def __init__(self, ledger: BudgetLedger, bridge: LLMBridge, *,
-                 adapter: SearchQAAdapter, max_concurrent: int = 6,
+                 adapter: _SkillOptEnvAdapter, max_concurrent: int = 6,
                  rollout_timeout_s: int = 300,
                  work_root: Path = Path("scratch/rollouts"),
                  keep_workdirs: bool = False):
@@ -104,7 +104,9 @@ class SkillOptEnvExecutor:
                                   split=req.split)
 
     def _run_sync(self, req: RolloutRequest) -> EvalRecord:
-        from skillopt.envs.searchqa.rollout import process_one
+        import importlib
+        process_one = importlib.import_module(
+            f"skillopt.envs.{self.adapter.env_name}.rollout").process_one
 
         rid = make_rollout_id(req.node_id, req.task.task_id, req.replicate)
         out_root = self.work_root / rid       # unique per (task, replicate)

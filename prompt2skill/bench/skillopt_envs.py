@@ -29,16 +29,17 @@ def ensure_env_assets_installed(env: str) -> None:
             shutil.copytree(src, dst)
 
 
-class SearchQAAdapter:
-    """Their published 400/200/1400 split; task instructions = the question."""
+class _SkillOptEnvAdapter:
+    """Shared shape: materialized {train,val,test}/items.json, their published split."""
 
-    env_name = "searchqa"
+    env_name = ""
+    default_data_dir = ""
 
     def __init__(self, data_dir: str | Path | None = None):
-        self.data_dir = Path(data_dir or ROOT / "third_party" / "skillopt_data" / "searchqa_split")
+        self.data_dir = Path(data_dir or ROOT / "third_party" / "skillopt_data" / self.default_data_dir)
         if not (self.data_dir / "val" / "items.json").exists():
             raise FileNotFoundError(
-                f"materialized searchqa split not found under {self.data_dir}")
+                f"materialized {self.env_name} split not found under {self.data_dir}")
         self._items: dict[str, dict] = {}
         self._splits: dict[str, list[str]] = {}
         for split in ("train", "val", "test"):
@@ -51,7 +52,7 @@ class SearchQAAdapter:
         return {"train": sorted(self._splits["train"]),
                 "val": sorted(self._splits["val"]),
                 "test": sorted(self._splits["test"]),
-                "source": "skillopt_searchqa_split"}
+                "source": f"skillopt_{self.env_name}_split"}
 
     def item(self, task_id: str) -> dict:
         return self._items[task_id]
@@ -65,6 +66,17 @@ class SearchQAAdapter:
                                                if tid in ids), "")})
                 for tid, it in sorted(self._items.items())]
 
+    def initial_skill_text(self) -> str:
+        p = ASSETS / self.env_name / "skills" / "initial.md"
+        return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+class SearchQAAdapter(_SkillOptEnvAdapter):
+    """Their published 400/200/1400 split; task instructions = the question."""
+
+    env_name = "searchqa"
+    default_data_dir = "searchqa_split"
+
     def capability_description(self, domain: str = "searchqa") -> str:
         return (
             "Domain: open-domain question answering over provided web snippets "
@@ -75,6 +87,19 @@ class SearchQAAdapter:
             "span from context matter."
         )
 
-    def initial_skill_text(self) -> str:
-        p = ASSETS / "searchqa" / "skills" / "initial.md"
-        return p.read_text(encoding="utf-8") if p.exists() else ""
+
+class LiveMathAdapter(_SkillOptEnvAdapter):
+    """LiveMathematicianBench: their 35/18/124 split, MCQ over research theorems."""
+
+    env_name = "livemathematicianbench"
+    default_data_dir = "livemath_split"
+
+    def capability_description(self, domain: str = "livemathematicianbench") -> str:
+        return (
+            "Domain: multiple-choice questions about recent research-level "
+            "mathematics (LiveMathematicianBench). The agent reads a question "
+            "about a theorem with lettered answer choices and must reason "
+            "carefully, then output ONLY the letter of the chosen answer inside "
+            "<answer></answer> tags. Scoring is exact match on the choice label, "
+            "so decisive final answers in the required format matter."
+        )
