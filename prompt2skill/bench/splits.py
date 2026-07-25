@@ -45,12 +45,18 @@ def load_skillopt_split(tasks: list[Task]) -> dict:
 
 def freeze_split(run_dir: Path, tasks: list[Task], seed: int,
                  val_tasks: int, test_tasks: int, *,
-                 source: str = "random") -> dict:
-    """Create split.json once; on resume, return the existing one untouched."""
+                 source: str = "random", preset: dict | None = None) -> dict:
+    """Create split.json once; on resume, return the existing one untouched.
+
+    preset: an adapter-supplied published split (e.g. SearchQA's 400/200/1400)
+    used verbatim instead of sampling.
+    """
     path = Path(run_dir) / "split.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    if source == "skillopt":
+    if preset is not None:
+        split = dict(preset)
+    elif source == "skillopt":
         split = load_skillopt_split(tasks)
     else:
         split = make_split(tasks, seed, val_tasks, test_tasks)

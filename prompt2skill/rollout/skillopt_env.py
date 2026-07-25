@@ -111,6 +111,9 @@ class SkillOptEnvExecutor:
         out_root.mkdir(parents=True, exist_ok=True)
         skill_md = req.skill_dir / "SKILL.md"
         skill_content = skill_md.read_text(encoding="utf-8") if skill_md.exists() else ""
+        # their harness injects the raw skill body; our frontmatter is bookkeeping
+        from ..operators.gepa_op import _split_frontmatter
+        _, skill_content = _split_frontmatter(skill_content)
         item = dict(self.adapter.item(req.task.task_id))
 
         t0 = time.monotonic()

@@ -49,22 +49,36 @@ class Engine:
         self.llm_cfg = llm or LLMConfig()
         self.bridge = LLMBridge(self.llm_cfg, self.ledger)
 
-        self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root or T2S_REPO)
+        preset_split = None
+        if cfg.benchmark.adapter == "searchqa":
+            from .bench.skillopt_envs import SearchQAAdapter
+            self.adapter = SearchQAAdapter(cfg.benchmark.root or None)
+            preset_split = self.adapter.split_ids()
+        else:
+            self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root or T2S_REPO)
         tasks = self.adapter.discover()
         split = freeze_split(self.run_dir, tasks, cfg.benchmark.split.seed,
                              cfg.benchmark.split.val_tasks, cfg.benchmark.split.test_tasks,
-                             source=cfg.benchmark.split.source)
+                             source=cfg.benchmark.split.source, preset=preset_split)
         by_id = {t.task_id: t for t in tasks}
         self.val_tasks = [by_id[t] for t in split["val"]]
         self.test_tasks = [by_id[t] for t in split["test"]]
         self.train_tasks = [by_id[t] for t in split.get("train", [])]
 
-        self.executor = T2SLocalExecutor(
-            self.ledger, self.bridge, t2s_repo=T2S_REPO, adapter=self.adapter,
-            max_concurrent=cfg.rollout.max_concurrent,
-            max_turns=cfg.rollout.max_turns,
-            rollout_timeout_s=cfg.rollout.timeout_s,
-            work_root=self.run_dir / "scratch")
+        if cfg.benchmark.adapter == "searchqa":
+            from .rollout.skillopt_env import SkillOptEnvExecutor
+            self.executor = SkillOptEnvExecutor(
+                self.ledger, self.bridge, adapter=self.adapter,
+                max_concurrent=cfg.rollout.max_concurrent,
+                rollout_timeout_s=cfg.rollout.timeout_s,
+                work_root=self.run_dir / "scratch")
+        else:
+            self.executor = T2SLocalExecutor(
+                self.ledger, self.bridge, t2s_repo=T2S_REPO, adapter=self.adapter,
+                max_concurrent=cfg.rollout.max_concurrent,
+                max_turns=cfg.rollout.max_turns,
+                rollout_timeout_s=cfg.rollout.timeout_s,
+                work_root=self.run_dir / "scratch")
         self.allocator = Allocator(
             self.store, self.executor, self.val_tasks,
             rungs=cfg.allocator.rungs, rung0_tasks=cfg.allocator.rung0_tasks,

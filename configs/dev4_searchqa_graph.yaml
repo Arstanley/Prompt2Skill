@@ -1,0 +1,21 @@
+# dev4: SearchQA via SkillOpt's real env (400/200/1400 published split)
+run: {name: dev4-searchqa-graph, seed: 0, budget_usd: null, max_rollouts: 3000}
+benchmark:
+  adapter: searchqa
+  domains: [searchqa]
+  split: {source: searchqa, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 24, timeout_s: 300, max_turns: 1, train_batch: 24}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators:
+  enabled: [draft, skillopt, trace2skill, gepa, aggregate]
+  skillopt_max_edits: 4
+  trace2skill_min_traces: 5
+policy:
+  name: graph_search
+  params: {n_roots: 2, uct_c0: 0.5, stagnation_k: 3, global_stagnation_k: 6}
+allocator:
+  name: halving
+  rung0_tasks: 24
+  rungs:
+    - {tasks: subset, reps: 1}
+    - {tasks: full, reps: 1}
