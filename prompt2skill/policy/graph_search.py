@@ -42,6 +42,7 @@ class GraphSearchPolicy:
                  uct_c0: float = 0.5, stagnation_k: int = 3,
                  global_stagnation_k: int = 6, aggregate_top_k: int = 3,
                  t2s_min_failures: int = 6, max_rung: int = 2,
+                 rung_cell_counts: list[int] | None = None,
                  budget_fraction=None, seed: int = 0):
         self.enabled_ops = enabled_ops
         self.n_roots = n_roots
@@ -51,6 +52,10 @@ class GraphSearchPolicy:
         self.aggregate_top_k = aggregate_top_k
         self.t2s_min_failures = t2s_min_failures
         self.max_rung = max_rung
+        # cumulative valid-cell count per rung, from the allocator's actual
+        # geometry; the old hardcoded thresholds silently blocked promotion on
+        # other rung shapes (dev4-searchqa: rung0=24 read as "already top rung")
+        self.rung_cell_counts = rung_cell_counts or []
         # callable returning fraction of budget spent in [0,1]; drives the schedule
         self.budget_fraction = budget_fraction or (lambda: 0.0)
         self.rng = random.Random(seed)
@@ -177,7 +182,14 @@ class GraphSearchPolicy:
             self.steps_since_global_improve += 1
 
     def _rung_guess(self, n: int) -> int:
-        return 0 if n <= 12 else (1 if n <= 40 else 2)
+        """Highest rung whose full cell count this node has reached."""
+        if not self.rung_cell_counts:
+            return 0  # unknown geometry: never block promotion
+        rung = 0
+        for i, cells in enumerate(self.rung_cell_counts):
+            if n >= cells:
+                rung = i
+        return rung
 
     # ---------- persistence ----------
 

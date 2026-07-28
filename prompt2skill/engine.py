@@ -150,6 +150,8 @@ class Engine:
                 aggregate_top_k=self.cfg.operators.aggregate_top_k,
                 t2s_min_failures=self.cfg.operators.trace2skill_min_traces,
                 max_rung=len(self.cfg.allocator.rungs) - 1,
+                rung_cell_counts=[len(self.allocator.cells_for_rung(r))
+                                  for r in range(self.allocator.n_rungs())],
                 budget_fraction=budget_fraction,
                 seed=self.cfg.run.seed)
         if self.cfg.policy.name == "gepa_loop":
