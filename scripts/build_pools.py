@@ -29,7 +29,7 @@ TASK_PROMPT = (
     "reference text. Each input has (1) a context: one or more web-search "
     "result snippets on encyclopedia-like topics (history, geography, science, "
     "sports, entertainment, arts), concatenated and possibly truncated, "
-    "typically a few hundred to a few thousand words total; and (2) a short "
+    "typically around 600-700 words total; and (2) a short "
     "factual question. The correct answer is a short phrase — usually 1 to 6 "
     "words, a name, date, place, number, or title — that is stated in or "
     "directly supported by the context. The model should read the context, "

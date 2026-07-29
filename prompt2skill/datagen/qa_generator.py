@@ -50,11 +50,18 @@ def synth_passages(bridge, topic_keywords: list[str], n: int, seed: int = 0) -> 
     return out
 
 
-def generate_items(bridge, passages: list[str], per_passage: int = 2) -> list[dict]:
-    """Passage list -> searchqa-schema items: {id, question, context, answers}."""
+def generate_items(bridge, passages: list[str], per_passage: int = 2,
+                   n_distractors: int = 2, seed: int = 0) -> list[dict]:
+    """Passage list -> searchqa-schema items: {id, question, context, answers}.
+
+    Context mimics the real interface: the grounding passage plus distractor
+    passages, [DOC]-joined in shuffled order — extraction among irrelevant
+    snippets, not single-passage reading.
+    """
     from .router import _parse_json
+    rng = random.Random(seed)
     items: list[dict] = []
-    for p in passages:
+    for pi, p in enumerate(passages):
         text = bridge.chat_text(
             [{"role": "system", "content": QA_SYSTEM},
              {"role": "user", "content": QA_TMPL.format(passage=p, k=per_passage)}],
@@ -66,8 +73,13 @@ def generate_items(bridge, passages: list[str], per_passage: int = 2) -> list[di
             if not q or not a:
                 continue
             iid = hashlib.sha1(f"{q}|{a}".encode()).hexdigest()[:16]
+            others = [x for oi, x in enumerate(passages) if oi != pi]
+            docs = [p] + (rng.sample(others, min(n_distractors, len(others)))
+                          if others else [])
+            rng.shuffle(docs)
+            ctx = " ".join(f"[DOC] {d}" for d in docs)
             items.append({"id": iid, "question": q, "answers": [a],
-                          "context": f"[DOC] {p}", "evidence": ev})
+                          "context": ctx, "evidence": ev})
     return items
 
 
