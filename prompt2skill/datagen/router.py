@@ -79,8 +79,8 @@ def plan_acquisition(bridge, task_prompt: str,
         strategy = "generate"
     return AcquisitionPlan(
         strategy=strategy, corpus=corpus,
-        mix_ratio_retrieve=float(obj.get("mix_ratio_retrieve",
-                                         1.0 if strategy == "retrieve" else 0.0)),
+        mix_ratio_retrieve=float(obj.get("mix_ratio_retrieve")
+                                 or (1.0 if strategy == "retrieve" else 0.0)),
         topic_keywords=[str(k) for k in obj.get("topic_keywords", [])][:10],
         reasoning=str(obj.get("reasoning", ""))[:1000])
 

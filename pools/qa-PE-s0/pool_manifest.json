@@ -1,0 +1,29 @@
+{
+ "counts": {
+  "val": 120,
+  "train": 80,
+  "test": 0
+ },
+ "plan": {
+  "strategy": "retrieve",
+  "corpus": "wikipedia",
+  "mix_ratio_retrieve": 0.0,
+  "topic_keywords": [
+   "trivia",
+   "factual questions",
+   "Wikipedia",
+   "general knowledge",
+   "entities"
+  ],
+  "reasoning": "The task involves answering trivia and factual questions, which aligns well with the content of the Wikipedia corpus. Since the available corpus is specifically designed for factual QA and general knowledge, retrieval is the optimal strategy to ensure high-quality, real-world examples that match the intended scope of the model."
+ },
+ "n_passages": 200,
+ "n_retrieved_passages": 200,
+ "audit": {
+  "in": 400,
+  "kept": 337,
+  "ungrounded": 21,
+  "duplicate": 42,
+  "benchmark_overlap": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "strategy": "retrieve",
+ "corpus": "wikipedia",
+ "mix_ratio_retrieve": 0.0,
+ "topic_keywords": [
+  "trivia",
+  "factual questions",
+  "Wikipedia",
+  "general knowledge",
+  "entities"
+ ],
+ "reasoning": "The task involves answering trivia and factual questions, which aligns well with the content of the Wikipedia corpus. Since the available corpus is specifically designed for factual QA and general knowledge, retrieval is the optimal strategy to ensure high-quality, real-world examples that match the intended scope of the model."
+}
