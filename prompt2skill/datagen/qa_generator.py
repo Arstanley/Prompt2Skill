@@ -32,7 +32,14 @@ QA_TMPL = """Passage:
 
 Create {k} diverse question-answer pairs grounded in this passage.
 Questions should be answerable ONLY from the passage; answers must be short
-(1-6 words). Include the exact evidence quote for each."""
+(1-3 words). Include the exact evidence quote for each.{style}"""
+
+STYLE_TMPL = """
+
+Question STYLE requirement: phrase each question as a quiz-show trivia clue —
+a declarative hint or fill-in-the-blank statement describing the answer
+(around 15 words, often no question mark), NOT a plain who/what/when question.
+{examples}"""
 
 
 def synth_passages(bridge, topic_keywords: list[str], n: int, seed: int = 0) -> list[str]:
@@ -50,21 +57,38 @@ def synth_passages(bridge, topic_keywords: list[str], n: int, seed: int = 0) -> 
     return out
 
 
+def _chunks(text: str, words: int = 60) -> list[str]:
+    ws = text.split()
+    return [" ".join(ws[i:i + words]) for i in range(0, len(ws), words)
+            if len(ws[i:i + words]) >= 20]
+
+
 def generate_items(bridge, passages: list[str], per_passage: int = 2,
-                   n_distractors: int = 2, seed: int = 0) -> list[dict]:
+                   n_snippets: int = 10, seed: int = 0,
+                   clue_style: bool = False,
+                   style_examples: list[dict] | None = None) -> list[dict]:
     """Passage list -> searchqa-schema items: {id, question, context, answers}.
 
-    Context mimics the real interface: the grounding passage plus distractor
-    passages, [DOC]-joined in shuffled order — extraction among irrelevant
-    snippets, not single-passage reading.
+    Context mimics the real interface: ~n_snippets short (~60-word) [DOC]
+    chunks — the one grounding the answer plus shuffled distractors from other
+    passages. Optional clue_style + user style_examples shape question phrasing.
     """
     from .router import _parse_json
     rng = random.Random(seed)
+    style = ""
+    if clue_style or style_examples:
+        ex = ""
+        if style_examples:
+            ex = "Match the style of these examples from the user:\n" + "\n".join(
+                f"- {e['question']}" for e in style_examples[:5])
+        style = STYLE_TMPL.format(examples=ex)
+    all_chunks = [c for p in passages for c in _chunks(p)]
     items: list[dict] = []
     for pi, p in enumerate(passages):
         text = bridge.chat_text(
             [{"role": "system", "content": QA_SYSTEM},
-             {"role": "user", "content": QA_TMPL.format(passage=p, k=per_passage)}],
+             {"role": "user", "content": QA_TMPL.format(passage=p, k=per_passage,
+                                                        style=style)}],
             kind="datagen_llm", temperature=0.7)
         for it in _parse_json(text).get("items", [])[:per_passage]:
             q = str(it.get("question", "")).strip()
@@ -73,9 +97,13 @@ def generate_items(bridge, passages: list[str], per_passage: int = 2,
             if not q or not a:
                 continue
             iid = hashlib.sha1(f"{q}|{a}".encode()).hexdigest()[:16]
-            others = [x for oi, x in enumerate(passages) if oi != pi]
-            docs = [p] + (rng.sample(others, min(n_distractors, len(others)))
-                          if others else [])
+            a_norm = a.lower()
+            ground = next((c for c in _chunks(p) if a_norm in c.lower()), None)
+            if ground is None:
+                continue  # answer must live in one ~60-word snippet
+            pool_chunks = [c for c in all_chunks if a_norm not in c.lower()]
+            docs = [ground] + rng.sample(pool_chunks,
+                                         min(n_snippets - 1, len(pool_chunks)))
             rng.shuffle(docs)
             ctx = " ".join(f"[DOC] {d}" for d in docs)
             items.append({"id": iid, "question": q, "answers": [a],

@@ -44,7 +44,10 @@ def build_pool(bridge, task_prompt: str, out_dir: Path, *,
         passages += synth_passages(bridge, plan.topic_keywords,
                                    n_passages - len(passages), seed=seed)
 
-    items = generate_items(bridge, passages, per_passage=per_passage)
+    items = generate_items(
+        bridge, passages, per_passage=per_passage, seed=seed,
+        clue_style="clue" in task_prompt.lower(),   # interface spec drives style
+        style_examples=examples)
     kept, report = audit_pool(items, benchmark_texts=benchmark_texts)
     manifest = write_pool(kept[:n_items], out_dir, seed=seed, meta={
         "plan": plan.to_dict(),
