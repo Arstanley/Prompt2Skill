@@ -60,6 +60,7 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--budget", type=int, default=400)
     ap.add_argument("--skip-tests", action="store_true")
+    ap.add_argument("--tag", default="", help="pool dir tag: pools/qa{tag}-*")
     args = ap.parse_args()
 
     runs = ROOT / "runs"
@@ -67,12 +68,12 @@ def main() -> None:
     arms = []
     for seed in args.seeds:
         for setting in ("P", "PE"):
-            pool = ROOT / "pools" / f"qa-{setting}-s{seed}"
+            pool = ROOT / "pools" / f"qa{args.tag}-{setting}-s{seed}"
             if not (pool / "pool_manifest.json").exists():
                 print(f"SKIP {pool.name}: pool missing")
                 continue
             for policy in ("xgepa", "gepa_loop"):
-                name = f"qa-{setting}-s{seed}-{policy}"
+                name = f"qa{args.tag}-{setting}-s{seed}-{policy}"
                 run_dir = runs / name
                 cfg = runs / f"{name}.yaml"
                 cfg.write_text(XGEPA_CFG.format(

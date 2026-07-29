@@ -1,0 +1,9 @@
+{"ts": "2026-07-29T22:44:16.084468+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000000", "usd": 0.0, "in_tok": 567, "out_tok": 123, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:29.057530+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000001", "usd": 0.0, "in_tok": 1635, "out_tok": 78, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:32.777561+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000002", "usd": 0.0, "in_tok": 1625, "out_tok": 77, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:35.700418+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000003", "usd": 0.0, "in_tok": 1673, "out_tok": 55, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:39.622435+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000004", "usd": 0.0, "in_tok": 1629, "out_tok": 81, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:43.429793+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000005", "usd": 0.0, "in_tok": 1641, "out_tok": 78, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:47.068234+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000006", "usd": 0.0, "in_tok": 1637, "out_tok": 69, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:50.985802+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000007", "usd": 0.0, "in_tok": 1599, "out_tok": 81, "cache_read_tok": 0}
+{"ts": "2026-07-29T22:45:54.872728+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000008", "usd": 0.0, "in_tok": 1719, "out_tok": 78, "cache_read_tok": 0}

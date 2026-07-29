@@ -1,1 +1,2 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qad-P-s0: {'val': 120, 'train': 80, 'test': 0} audit={'in': 384, 'kept': 383, 'ungrounded': 0, 'duplicate': 1, 'benchmark_overlap': 0} strategy=retrieve
