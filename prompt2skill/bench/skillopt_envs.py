@@ -88,6 +88,22 @@ class SearchQAAdapter(_SkillOptEnvAdapter):
         )
 
 
+class SyntheticQAAdapter(_SkillOptEnvAdapter):
+    """A datagen-produced pool in the materialized-split format.
+
+    env_name stays 'searchqa' so SkillOptEnvExecutor runs skillopt's real
+    searchqa rollout + EM/F1 evaluator over the synthetic items unchanged.
+    """
+
+    env_name = "searchqa"
+
+    def __init__(self, pool_dir):
+        super().__init__(data_dir=pool_dir)
+
+    def capability_description(self, domain: str = "searchqa") -> str:
+        return SearchQAAdapter.capability_description(self)  # same task shape
+
+
 class LiveMathAdapter(_SkillOptEnvAdapter):
     """LiveMathematicianBench: their 35/18/124 split, MCQ over research theorems."""
 

@@ -54,6 +54,19 @@ class GepaOperator:
         import importlib.metadata
         self.impl_version = f"gepa=={importlib.metadata.version('gepa')}"
 
+    # P3 (X-GEPA): localized edits — same placeholders as their default template
+    LOCALIZED_TEMPLATE = (
+        "I provided an assistant with the instruction document below to guide it "
+        "on tasks:\n```\n<curr_param>\n```\n\nHere are examples of how it "
+        "performed, with feedback, plus lessons learned from other candidate "
+        "documents in this optimization run:\n<side_info>\n\nWrite an improved "
+        "version of the document. IMPORTANT: the document is long and most of it "
+        "already works — identify the SECTION(S) responsible for the observed "
+        "failures and modify ONLY those; reproduce every other section verbatim. "
+        "Do not shorten, summarize, or drop sections that are unrelated to the "
+        "failures. Provide the complete new document within ``` blocks."
+    )
+
     def propose(self, ctx: OperatorContext) -> ProposedChild:
         from gepa.proposer.reflective_mutation.reflection_lm import StatelessReflectionLM
 
@@ -65,13 +78,30 @@ class GepaOperator:
         candidate, frontmatter = _candidate_from_node(parent, self.components)
         to_update = list(candidate) if self.components == "all" else ["SKILL.md"]
         reflective = {c: _feedback_records(traces) for c in to_update}
+        # P1 (X-GEPA): cross-branch lessons + lineage context ride in as extra
+        # reflective records — their StatelessReflectionLM takes arbitrary dicts
+        extra = list(ctx.params.get("extra_reflective_records", []))
+        if extra:
+            for c in to_update:
+                reflective[c] = list(reflective[c]) + extra
 
-        reflector = StatelessReflectionLM(ctx.bridge.gepa_lm())
+        template = (self.LOCALIZED_TEMPLATE
+                    if ctx.params.get("localized_edits") else None)
+        reflector = StatelessReflectionLM(ctx.bridge.gepa_lm(),
+                                          reflection_prompt_template=template)
         proposal, _ = reflector.reflect(candidate, reflective, to_update)
         new_texts = proposal.new_texts
         if not new_texts or all(new_texts.get(c, candidate[c]) == candidate[c]
                                 for c in to_update):
             raise ValueError("gepa reflection produced no change")
+        # P3 structural guard: a full-rewrite that nukes unrelated sections
+        # (observed: 289 -> 63 lines) is a rejected step, not a candidate
+        if ctx.params.get("localized_edits"):
+            old_n = len(candidate["SKILL.md"].splitlines()) or 1
+            new_n = len(_split_frontmatter(new_texts.get("SKILL.md", ""))[1].splitlines())
+            if new_n < 0.6 * old_n:
+                raise ValueError(
+                    f"rewrite collapsed document ({old_n} -> {new_n} lines)")
 
         shutil.copytree(parent.skill_dir, ctx.staging_skill_dir, dirs_exist_ok=True)
         for comp, text in new_texts.items():

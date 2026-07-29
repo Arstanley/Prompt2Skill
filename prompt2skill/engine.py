@@ -154,6 +154,15 @@ class Engine:
                                   for r in range(self.allocator.n_rungs())],
                 budget_fraction=budget_fraction,
                 seed=self.cfg.run.seed)
+        if self.cfg.policy.name == "xgepa":
+            from .policy.xgepa import ExperiencePool, XGepaPolicy
+            self.experience_pool = ExperiencePool(self.run_dir / "experience_pool.jsonl")
+            return XGepaPolicy(
+                max_rung=len(self.cfg.allocator.rungs) - 1,
+                merge_coverage_gain=p.get("merge_coverage_gain", 2),
+                promote_top_k=p.get("promote_top_k", 2),
+                budget_fraction=budget_fraction,
+                seed=self.cfg.run.seed)
         if self.cfg.policy.name == "gepa_loop":
             from .policy.base import StopAction
 
@@ -260,11 +269,18 @@ class Engine:
             branch_id = parents[0].meta.branch_id
         staging = self.store.begin_node(action.parent_ids, action.op, branch_id)
         try:
+            params: dict = {"step": step}
+            pool = getattr(self, "experience_pool", None)
+            if pool is not None and action.op == "gepa":
+                params["localized_edits"] = True
+                params["extra_reflective_records"] = (
+                    pool.as_reflective_records(k=6)
+                    + self._lineage_records(action.parent_ids[0], k=3))
             ctx = OperatorContext(
                 parents=parents, staging_skill_dir=staging.skill_dir,
                 bridge=self.bridge,
                 capability_description=self.adapter.capability_description(),
-                params={"step": step})
+                params=params)
             child = await asyncio.to_thread(op.propose, ctx)
             validate_artifact(staging.skill_dir)
         except Exception as e:
@@ -288,6 +304,32 @@ class Engine:
             summary=summary, branch_id=meta.branch_id, aliased=aliased))
         self._event(event="scored", node=meta.node_id,
                     mean=summary.mean, n=summary.n)
+        pool = getattr(self, "experience_pool", None)
+        if (pool is not None and action.parent_ids and not aliased
+                and hasattr(self.policy, "paired_delta")):
+            delta, n_shared = self.policy.paired_delta(meta.node_id,
+                                                       action.parent_ids[0])
+            pool.add({"node": meta.node_id, "op": action.op,
+                      "edit_summary": child.description[:400],
+                      "delta": round(delta, 4), "n_shared": n_shared, "why": ""})
+
+    def _lineage_records(self, node_id: str, k: int = 3) -> list[dict]:
+        """Branch accept/reject history as reflective records (P1 lineage)."""
+        out = []
+        try:
+            chain = [node_id] + self.store.lineage(node_id)
+        except KeyError:
+            return out
+        for nid in chain[:k]:
+            meta = self.store.node(nid)
+            s = self.store.summary(nid)
+            desc = str(meta.op_inputs.get("edits", "") or meta.op)[:300]
+            out.append({
+                "Inputs": "(this candidate's own lineage)",
+                "Generated Outputs": f"ancestor {nid} ({meta.op}): {desc}",
+                "Feedback": f"scored {s.mean:.3f} over {s.n} items.",
+            })
+        return out
 
     async def _do_evaluate(self, action: EvaluateAction) -> None:
         summary = await self.allocator.evaluate(action.node_id, action.rung)
