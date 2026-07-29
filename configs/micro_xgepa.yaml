@@ -1,0 +1,17 @@
+# Stage B micro-run gate: X-GEPA on the Stage A pool, real rollouts
+run: {name: micro-xgepa, seed: 0, budget_usd: null, max_rollouts: 400}
+benchmark:
+  adapter: synthetic_qa
+  root: scratch/stageA/pool-qa
+  domains: [searchqa]
+  split: {val_tasks: 24, test_tasks: 0, seed: 0}
+rollout: {model: Qwen/Qwen3-32B, max_concurrent: 8, timeout_s: 300, max_turns: 1, train_batch: 0}
+operator_llm: {model: Qwen/Qwen3-32B}
+operators: {enabled: [draft, gepa, aggregate]}
+policy: {name: xgepa, params: {merge_coverage_gain: 2}}
+allocator:
+  name: halving
+  rung0_tasks: 24
+  rungs:
+    - {tasks: subset, reps: 1}
+    - {tasks: full, reps: 2}
