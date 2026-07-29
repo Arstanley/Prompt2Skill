@@ -1,0 +1,722 @@
+[
+ {
+  "id": "5dcfa11710e25dd2",
+  "question": "Which documentary features an interview with David Gerard about the collapse of QuadrigaCX?",
+  "answers": [
+   "Dead Man's Switch: A Crypto Mystery"
+  ],
+  "context": "[DOC] [David Gerard (author)] In 2018, Gerard was consulted by the Treasury Select Committee in the Parliament of the United Kingdom during its inquiry into crypto-assets, and his evidence was cited in its final report. His works have been cited in various academic papers and journals on cryptocurrencies and related blockchain technologies.\nIn 2022, Gerard was interviewed on both 60 Minutes Australia about the dangers of cryptocurrencies and the bursting of the cryptocurrency bubble and on CNN Business about the dangers of the bubble in non-fungible tokens in the United States. Gerard is interviewed in the 2021 Canadian documentary film Dead Man's Switch: A Crypto Mystery, about the collapse of Canadian cryptocurrency firm, QuadrigaCX, in 2018 and 2019.",
+  "evidence": "Gerard is interviewed in the 2021 Canadian documentary film Dead Man's Switch: A Crypto Mystery, about the collapse of Canadian cryptocurrency firm, QuadrigaCX, in 2018 and 2019."
+ },
+ {
+  "id": "73b5cd03ad2c9db3",
+  "question": "What do financial statements follow in their preparation?",
+  "answers": [
+   "GAAP"
+  ],
+  "context": "[DOC] [Accounting] Accounting has existed in various forms and levels of sophistication throughout human history. The double-entry accounting system in use today was developed in medieval Europe, particularly in Venice, and is usually attributed to the Italian mathematician and Franciscan friar Luca Pacioli.  Today, accounting is facilitated by accounting organizations such as standard-setters, accounting firms and professional bodies. Financial statements are usually audited by accounting firms, and are prepared in accordance with generally accepted accounting principles (GAAP). GAAP is set by various standard-setting organizations such as the Financial Accounting Standards Board (FASB) in the United States and the Financial Reporting Council in the United Kingdom. As of 2012, \"all major economies\" have plans to converge towards or adopt the International Financial Reporting Standards (IFRS).",
+  "evidence": "Financial statements are usually audited by accounting firms, and are prepared in accordance with generally accepted accounting principles (GAAP)."
+ },
+ {
+  "id": "ed529a909ad51a0b",
+  "question": "What is the Eiffel Tower's original purpose?",
+  "answers": [
+   "entrance arch"
+  ],
+  "context": "[DOC] The Eiffel Tower, officially called the Eiffel Tower (French: *La Tour Eiffel*), is a wrought-iron lattice tower located on the Champ de Mars in Paris, France. It was originally constructed as the entrance arch for the 1889 Exposition Universelle (World's Fair), held to celebrate the 100th anniversary of the French Revolution. Designed by the French engineer Gustave Eiffel, the tower stood 330 meters (1,083 feet) tall at the time of its completion, making it the tallest man-made structure in the world until the 1930s, when the Chrysler Building in New York surpassed it. The Eiffel Tower was initially met with criticism from some of France’s leading artists and intellectuals, who regarded it as an eyesore. However, it soon became an iconic symbol of Paris and a global cultural landmark. It is visited by nearly 7 million people annually, making it one of the most visited paid monuments in the world. The tower is divided into three levels open to the public, with elevators and stairs providing access. It is also used for broadcasting radio and television signals. Each year, the tower is illuminated by thousands of lights, with a sparkling light show occurring every hour during the evening in special occasions. The Eiffel Tower is maintained and operated by the Société d’Exploitation de la Tour Eiffel (SETE), and it has become one of the most recognizable and enduring symbols of France.",
+  "evidence": "It was originally constructed as the entrance arch for the 1889 Exposition Universelle (World's Fair)"
+ },
+ {
+  "id": "f9a4a00e455a9824",
+  "question": "Where were the labor banks of the BLE based?",
+  "answers": [
+   "Cleveland, Ohio"
+  ],
+  "context": "[DOC] [List of American railway unions] Brotherhood of Locomotive Engineers (BLE) — The Brotherhood of Locomotive Engineers was founded in 1863 as the \"Brotherhood of the Footboard\" to represent the prestigious and relatively well compensated locomotive engineers. The organization was not part of the American Federation of Labor and was governed by conventions of elected delegates held every three years. The brotherhood was financially prosperous and initiated a network of labor banks based in Cleveland, Ohio to better marshal the assets of itself and its members. The BLE published a monthly magazine for its members, Locomotive Engineers' Journal.",
+  "evidence": "The brotherhood was financially prosperous and initiated a network of labor banks based in Cleveland, Ohio"
+ },
+ {
+  "id": "cd2e7ba3682991c2",
+  "question": "When was the Great Barrier Reef declared a UNESCO World Heritage Site?",
+  "answers": [
+   "1981"
+  ],
+  "context": "[DOC] The Great Barrier Reef, located off the northeastern coast of Australia in the Coral Sea, is the world's largest coral reef system, stretching over 2,300 kilometers and spanning roughly 344,400 square kilometers. Comprising nearly 3,000 individual reefs and 900 islands, it is so vast that it is visible from space. The reef is home to an incredible diversity of marine life, including over 1,500 species of fish, 400 types of coral, 4,000 kinds of mollusks, and six species of sea turtles. It also serves as a critical habitat for endangered species such as the large green turtle and the dugong. Declared a UNESCO World Heritage Site in 1981, the Great Barrier Reef is celebrated for its ecological and biological significance. However, it faces serious threats from climate change, ocean acidification, pollution, and coral bleaching events. In 2016 and 2017, back-to-back mass bleaching events caused extensive coral death due to rising sea temperatures. The Australian government, along with international organizations, has implemented various conservation initiatives to protect and restore the reef, including the Great Barrier Reef Marine Park Authority (GBRMPA), which manages human activity and environmental protection within the reef's boundaries.",
+  "evidence": "Declared a UNESCO World Heritage Site in 1981, the Great Barrier Reef is celebrated for its ecological and biological significance."
+ },
+ {
+  "id": "dbb478000db64eb9",
+  "question": "What does the 1972 Biological Weapons Convention (BWC) ban?",
+  "answers": [
+   "development, production, acquisition, transfer, stockpiling and use of biological weapons"
+  ],
+  "context": "[DOC] [Biological warfare] Offensive biological warfare in international armed conflicts is a war crime under the 1925 Geneva Protocol and several international humanitarian law treaties. In particular, the 1972 Biological Weapons Convention (BWC) bans the development, production, acquisition, transfer, stockpiling and use of biological weapons. In contrast, defensive biological research for prophylactic, protective or other peaceful purposes is not prohibited by the BWC.",
+  "evidence": "In particular, the 1972 Biological Weapons Convention (BWC) bans the development, production, acquisition, transfer, stockpiling and use of biological weapons."
+ },
+ {
+  "id": "846a9bb7d9b81142",
+  "question": "What is the Rosetta Stone made of?",
+  "answers": [
+   "granodiorite slab"
+  ],
+  "context": "[DOC] The Rosetta Stone is a granodiorite slab inscribed with a decree issued in 196 BCE during the reign of King Ptolemy V of Egypt. It is one of the most important archaeological discoveries in the study of ancient languages and civilizations. The stone features the same text in three scripts: Ancient Greek, Demotic, and Egyptian hieroglyphs. The Greek text, which was understood by scholars, provided the key to deciphering the other two scripts, particularly hieroglyphs, which had been a mystery for centuries. The Rosetta Stone was discovered in 1799 by French soldiers during Napoleon’s campaign in Egypt, near the town of Rosetta (now Rashid). It was subsequently taken to France, but following the defeat of Napoleon, it was transferred to the British under the terms of the Treaty of Paris in 1801 and has been housed at the British Museum in London since 1802. The successful decipherment of hieroglyphs in the 1820s by French scholar Jean-François Champollion, using the Rosetta Stone as a foundation, revolutionized Egyptology and allowed for a deeper understanding of ancient Egyptian history, religion, and culture.",
+  "evidence": "The Rosetta Stone is a granodiorite slab inscribed with a decree issued in 196 BCE during the reign of King Ptolemy V of Egypt."
+ },
+ {
+  "id": "761f38f49cee57ea",
+  "question": "What is an example of link prediction in a social network?",
+  "answers": [
+   "Predicting friendship links among users"
+  ],
+  "context": "[DOC] [Link prediction] In network theory, link prediction is the problem of predicting the existence of a link between two entities in a network. Examples of link prediction include predicting friendship links among users in a social network, predicting co-authorship links in a citation network, and predicting interactions between genes and proteins in a biological network. Link prediction can also have a temporal aspect, where, given a snapshot of the set of links at time , the goal is to predict the links at time .",
+  "evidence": "Examples of link prediction include predicting friendship links among users in a social network"
+ },
+ {
+  "id": "ad28f09ec303ee3b",
+  "question": "Which UN resolution expanded financial sanctions to include the Foreign Trade Bank?",
+  "answers": [
+   "Resolution 2371"
+  ],
+  "context": "[DOC] [Foreign Trade Bank of the Democratic People's Republic of Korea] On August 5, 2017 the UN Security Council adopted Resolution 2371 expanding financial sanctions to include the bank.\nAfter UN Security Council Resolution 2094 was adopted in March 2013, several Chinese banks will not deal with the Foreign Trade Bank.\nThe United States Department of the Treasury has designated Dandong Zhongsheng Industry & Trade Co Ltd and Korea Ungum Corporation as FTB front companies, and sanctioned the Moscow-based Agrosoyuz Commercial Bank for facilitating transactions for the FTB.",
+  "evidence": "On August 5, 2017 the UN Security Council adopted Resolution 2371 expanding financial sanctions to include the bank."
+ },
+ {
+  "id": "c8c04d9e13b431c6",
+  "question": "What did the Bank of China announce on May 7, 2013?",
+  "answers": [
+   "Stop all dealings with the Foreign Trade Bank"
+  ],
+  "context": "[DOC] [Foreign Trade Bank of the Democratic People's Republic of Korea] On May 7, 2013, the state-controlled Bank of China announced that they would stop all dealings with the Foreign Trade Bank. China has in the past been reluctant to sanction North Korea, even though China has been very unsatisfied with North Korea's aggressive stance and pursuit of nuclear weapons. Stopping the dealing with the Foreign Trade Bank is seen as a significant signal by China to put pressure on North Korea.",
+  "evidence": "the state-controlled Bank of China announced that they would stop all dealings with the Foreign Trade Bank."
+ },
+ {
+  "id": "41a0d89c5379be31",
+  "question": "What is behavior according to the passage?",
+  "answers": [
+   "range of actions and mannerisms"
+  ],
+  "context": "[DOC] [Behavior] Behavior (American English) or behaviour (British English) is the range of actions and mannerisms made by individuals, organisms, systems or artificial entities in some environment. These systems can include other systems or organisms as well as the inanimate physical environment. It is the computed response of the system or organism to various stimuli or inputs, whether internal or external, conscious or subconscious, overt or covert, and voluntary or involuntary.",
+  "evidence": "Behavior (American English) or behaviour (British English) is the range of actions and mannerisms made by individuals, organisms, systems or artificial entities in some environment."
+ },
+ {
+  "id": "fa612da398b0b1e1",
+  "question": "When was the Ludendorff Bridge captured intact by Allied forces?",
+  "answers": [
+   "March 7, 1945"
+  ],
+  "context": "[DOC] The **Ludendorff Bridge**, also known as the **Railway Bridge of Remagen**, was a critical structure during World War II, connecting the towns of Remagen in Germany and Erpel in the Rhineland-Palatinate region. On **March 7, 1945**, it became the first bridge to be captured intact over the Rhine River by Allied forces, specifically the U.S. 9th Army. The bridge had been a key strategic objective due to its importance in facilitating a rapid Allied advance into Germany. The capture was largely accidental: the Germans had failed to destroy the bridge despite planning to do so with explosives, possibly due to confusion and communication breakdowns during their retreat. This provided a crucial opportunity for the Allies to cross the Rhine without needing to conduct costly amphibious landings. The bridge remained in operation for 14 days before collapsing under the weight of military traffic on **March 21, 1945**. Its capture significantly boosted Allied morale and is considered a turning point in the war’s final months, accelerating the collapse of Nazi Germany's defenses. The bridge has since been preserved as a historical site, and its story is frequently cited in military studies for its impact on the final stages of World War II in Europe.",
+  "evidence": "On March 7, 1945, it became the first bridge to be captured intact over the Rhine River by Allied forces"
+ },
+ {
+  "id": "07a589a3b5c8b1c6",
+  "question": "How did the US lawmakers approve the bill?",
+  "answers": [
+   "by unanimous consent"
+  ],
+  "context": "[DOC] [Hong Kong Autonomy Act] The bill was sponsored by Democratic senator Chris Van Hollen and Republican senator Pat Toomey. It was approved by lawmakers in both houses by unanimous consent.\nThe day following the signing, China promised retaliation if the US implemented the Act. The Chinese foreign ministry referred to the law as \"a mistake\", said that it amounted to \"gross interference in China's internal affairs\" and that the US was violating international law and basic norms of international relations.",
+  "evidence": "It was approved by lawmakers in both houses by unanimous consent."
+ },
+ {
+  "id": "402afd97b5a532ff",
+  "question": "How does the player move in the game?",
+  "answers": [
+   "one tile at a time"
+  ],
+  "context": "[DOC] [Kowa-Oto] is a first-person horror video game developed for the iPhone by Chunsoft, a developer based in Shinjuku, Japan.\nThe game relies on sound feedback to inform the player about two entities on the map; the exit and a cursed doll. The player's goal is to make it to the outside by following the exit's sound, before the cursed doll can catch up with them. The player moves one tile at a time in any of four directions (left, right, forward, or turn backward) and is periodically updated with both sounds to distinguish the location of the goal and the doll. Each time the player moves one tile, the doll also moves one tile. The doll is able to move without depending on the player's movement if the player doesn't move for a long time. If the doll notice the player, the doll will move twice its original speed. The game is over when the doll succeeds in approaching the player. While escaping, players are required to hide at the same time to avoid the doll noticing the player.",
+  "evidence": "The player moves one tile at a time in any of four directions (left, right, forward, or turn backward)"
+ },
+ {
+  "id": "74d24aaee37b24bc",
+  "question": "Which work did John Ozell translate in 1708?",
+  "answers": [
+   "Le Lutrin"
+  ],
+  "context": "[DOC] [John Ozell] He was financially well off, due to his accounting work. He died on 15 October 1743, a lifelong bachelor.\nOzell taught himself several contemporary languages and had a good grounding in Latin and Greek from school. He began to act as a translator in addition to his work in accounting. Ozell's translations were not very strict, but they were of a better quality than those of his contemporaries.\nIn 1705, Jonathan Swift's Battle of the Books had appeared as a preface to A Tale of a Tub.  The Battle of the Books was part of a general quarrel of the ancients and the moderns, where the question was between ancient authors (Homer, Virgil, Horace, and Aristotle) and contemporary ones and whether contemporary philosophy and science had surpassed what could be gathered from the classics.  Swift's version of the Battle has all contemporary authors, and he names several of them, swept away by the ancient authors that they glossed.  The Battle was based on Le Lutrin by Boileau, and Ozell performed his own translation of Le Lutrin in 1708.  In his version, the contemporaries being blasted away were Tory authors, and, in particular, William Wycherley.",
+  "evidence": "Ozell performed his own translation of Le Lutrin in 1708."
+ },
+ {
+  "id": "45353b73a03a675f",
+  "question": "When did IESA rename itself to Atari SA?",
+  "answers": [
+   "2009"
+  ],
+  "context": "[DOC] [Atari] Infogrames Entertainment (IESA) bought Hasbro Interactive in 2001 and renamed it Infogrames Interactive, which intermittently published Atari-branded titles. In 2003, it renamed the division Atari Interactive. Another IESA division, Infogrames Inc., changed its name to Atari, Inc. the same year, licensing the Atari name and logo from its fellow subsidiary. In 2008, IESA completed its acquisition of Atari, Inc.'s outstanding stock, making it a wholly owned subsidiary. IESA renamed itself Atari SA in 2009. It sought bankruptcy protection under French law in January 2013.",
+  "evidence": "IESA renamed itself Atari SA in 2009."
+ },
+ {
+  "id": "87191fac9e5364ba",
+  "question": "What do scholars say about cryptozoologists' attitude toward mainstream science?",
+  "answers": [
+   "hostility"
+  ],
+  "context": "[DOC] [Cryptozoology] Scholars have noted that the subculture rejected mainstream approaches from an early date, and that adherents often express hostility to mainstream science. Scholars have studied cryptozoologists and their influence (including cryptozoology's association with Young Earth creationism), noted parallels in cryptozoology and other pseudosciences such as ghost hunting and ufology, and highlighted uncritical media propagation of cryptozoologist claims.",
+  "evidence": "adherents often express hostility to mainstream science"
+ },
+ {
+  "id": "c64bb6aeba906ac0",
+  "question": "When was the GAT introduced to Year 12 students in Western Australia?",
+  "answers": [
+   "From 2006 to 2007"
+  ],
+  "context": "[DOC] [General Achievement Test] From 2006 to 2007, Year 12 Western Australian students sat the GAT for a short period. This test was introduced into Western Australia as a trial to provide schools with feedback on the standard of assessment used for the new WACE courses. However, the results of the trial were inconclusive due to the test not being taken seriously by a large number of students, and a more sophisticated analysis than the initially suggested regression analysis was found to be required. Also, the renewed primacy of marks in scaling scores for WACE meant the original purpose for the GAT no longer existed. Therefore, in 2007 the Curriculum Council of Western Australia decided to discontinue the test after an independent review.",
+  "evidence": "From 2006 to 2007, Year 12 Western Australian students sat the GAT for a short period."
+ },
+ {
+  "id": "2660dc3e013bbed1",
+  "question": "When did Google announce its Knowledge Graph?",
+  "answers": [
+   "May 16, 2012"
+  ],
+  "context": "[DOC] [Google Knowledge Graph] There is no official documentation of how the Google Knowledge Graph is implemented.\nAccording to Google, its information is retrieved from many sources, including the CIA World Factbook and Wikipedia.\nIt is used to answer direct spoken questions in Google Assistant and Google Home voice queries.\nIt has been criticized for providing answers with neither source attribution nor citations.\nGoogle announced its Knowledge Graph on May 16, 2012, as a way to significantly enhance the value of information returned by Google searches. Initially available only in English, it was expanded in December 2012 to Spanish, French, German, Portuguese, Japanese, Russian and Italian.  Bengali support was added in March 2017.",
+  "evidence": "Google announced its Knowledge Graph on May 16, 2012, as a way to significantly enhance the value of information returned by Google searches."
+ },
+ {
+  "id": "8bf978e4d56bc9c2",
+  "question": "What is the primary purpose of the Farm Credit System (FCS)?",
+  "answers": [
+   "provides credit primarily to farmers and ranchers"
+  ],
+  "context": "[DOC] [Farm Credit Act of 1971] The Farm Credit Act of 1971 () recodified all previous acts governing the Farm Credit System (FCS), a cooperatively owned government-sponsored enterprise (GSE) that provides credit primarily to farmers and ranchers.\nThe legislation was enacted by the United States government to \"further provide for the farmer-owned cooperative system of making credit available to farmers and ranchers and their cooperatives, for rural residences, and to associations and other entities upon which farming operations are dependent, to provide for an adequate and flexible flow of money into rural areas, and to modernize and consolidate existing farm credit law to meet current and future rural credit needs, and for other purposes.\"",
+  "evidence": "a cooperatively owned government-sponsored enterprise (GSE) that provides credit primarily to farmers and ranchers."
+ },
+ {
+  "id": "47fb162c31ff0d84",
+  "question": "What is the French name of the Canadian Geophysical Union?",
+  "answers": [
+   "Union géophysique canadienne"
+  ],
+  "context": "[DOC] [Canadian Geophysical Union] The Canadian Geophysical Union (French: Union géophysique canadienne) (CGU) began as a society dedicated to the scientific study of the solid earth and has evolved into one that is concerned with all aspects of the physical study of Earth and its space environment, including the Sun and solar system. To express this broader vision of the geophysical sciences, the Union has adopted a sectional structure that allows individual sections to function as semi-autonomous entities.",
+  "evidence": "The Canadian Geophysical Union (French: Union géophysique canadienne) (CGU) began as a society dedicated to the scientific study of the solid earth"
+ },
+ {
+  "id": "69fff19e2a0968fa",
+  "question": "What replaced the historical regions of Slovenia?",
+  "answers": [
+   "statistical regions"
+  ],
+  "context": "[DOC] [Statistical regions of Slovenia] The statistical regions of Slovenia are 12 administrative entities created in 2000 for legal and statistical purposes.\nBy a decree in 2000, Slovenia has been divided into 12 statistical regions (NUTS-3 level), which are grouped in two cohesion regions (NUTS-2 level). which replace the historical regions of the country.\nEastern Slovenia (Vzhodna Slovenija – SI01), which groups the Mura, Drava, Carinthia, Savinja, Central Sava, Lower Sava, Southeast Slovenia, and Littoral–Inner Carniola regions.",
+  "evidence": "which replace the historical regions of the country."
+ },
+ {
+  "id": "10feb1171001b5f1",
+  "question": "When was Google's Knowledge Vault project reported by New Scientist?",
+  "answers": [
+   "August 2014"
+  ],
+  "context": "[DOC] [Google Knowledge Graph] In August 2014, New Scientist reported that Google had launched a Knowledge Vault project. After publication, Google reached out to Search Engine Land to explain that Knowledge Vault was a research report, not an active Google service. Search Engine Land expressed indications that Google was experimenting with \"numerous models\" for gathering meaning from text.\nGoogle's Knowledge Vault was meant to deal with facts, automatically gathering and merging information from across the Internet into a knowledge base capable of answering direct questions, such as \"Where was Madonna born?\" In a 2014 report, the Vault was reported to have collected over 1.6 billion facts, 271 million of which were considered \"confident facts\" deemed to be more than 90% true. It was reported to be different from the Knowledge Graph in that it gathered information automatically instead of relying on crowd-sourced facts compiled by humans.",
+  "evidence": "In August 2014, New Scientist reported that Google had launched a Knowledge Vault project."
+ },
+ {
+  "id": "0d3951096e4a3029",
+  "question": "How many crew members are typically on the ISS?",
+  "answers": [
+   "six members"
+  ],
+  "context": "[DOC] The International Space Station (ISS) is a habitable artificial satellite orbiting Earth at an average altitude of approximately 400 kilometers. It serves as a microgravity and space environment research laboratory, where scientific research in biology, physics, astronomy, and other fields is conducted. The ISS is a joint project among five participating space agencies: NASA (United States), Roscosmos (Russia), JAXA (Japan), ESA (Europe), and CSA (Canada). Construction of the station began in 1998 and was completed in 2011, with continuous human presence maintained since November 2000. The station is around 73 meters long and has a mass of approximately 420 tons, making it the largest human-made structure in space. It travels at a speed of about 27,600 kilometers per hour, completing an orbit of Earth roughly every 90 minutes. The ISS is equipped with solar arrays that generate over 120 kilowatts of power to support life support systems, experiments, and communication. Crews typically consist of six members, with rotations occurring approximately every six months. The station is controlled from multiple mission control centers worldwide, with the primary command located at NASA’s Johnson Space Center in Houston, Texas. The ISS is expected to remain in operation until at least 2030, after which it will be deorbited in a controlled manner to avoid becoming space debris.",
+  "evidence": "Crews typically consist of six members, with rotations occurring approximately every six months."
+ },
+ {
+  "id": "9e5f6cf5ca4ef6ea",
+  "question": "Which languages were added in December 2012?",
+  "answers": [
+   "Spanish, French, German, Portuguese, Japanese, Russian and Italian"
+  ],
+  "context": "[DOC] [Google Knowledge Graph] There is no official documentation of how the Google Knowledge Graph is implemented.\nAccording to Google, its information is retrieved from many sources, including the CIA World Factbook and Wikipedia.\nIt is used to answer direct spoken questions in Google Assistant and Google Home voice queries.\nIt has been criticized for providing answers with neither source attribution nor citations.\nGoogle announced its Knowledge Graph on May 16, 2012, as a way to significantly enhance the value of information returned by Google searches. Initially available only in English, it was expanded in December 2012 to Spanish, French, German, Portuguese, Japanese, Russian and Italian.  Bengali support was added in March 2017.",
+  "evidence": "Initially available only in English, it was expanded in December 2012 to Spanish, French, German, Portuguese, Japanese, Russian and Italian."
+ },
+ {
+  "id": "6fd6b80bc77b61ee",
+  "question": "Is defensive biological research allowed under the BWC?",
+  "answers": [
+   "not prohibited"
+  ],
+  "context": "[DOC] [Biological warfare] Offensive biological warfare in international armed conflicts is a war crime under the 1925 Geneva Protocol and several international humanitarian law treaties. In particular, the 1972 Biological Weapons Convention (BWC) bans the development, production, acquisition, transfer, stockpiling and use of biological weapons. In contrast, defensive biological research for prophylactic, protective or other peaceful purposes is not prohibited by the BWC.",
+  "evidence": "In contrast, defensive biological research for prophylactic, protective or other peaceful purposes is not prohibited by the BWC."
+ },
+ {
+  "id": "509c3dfa36361d58",
+  "question": "Who first posed the Monty Hall Problem?",
+  "answers": [
+   "Steve Selvin"
+  ],
+  "context": "[DOC] The \"Monty Hall Problem\" is a probability puzzle based on a game show scenario, first posed in a letter to *American Statistician* by Steve Selvin in 1975 and popularized in 1990 by *Parade* magazine columnist Marilyn vos Savant. In the problem, a contestant is presented with three doors: behind one is a car (the prize), and behind the other two are goats. The contestant picks a door, and the host, who knows what is behind each door, opens a different door to reveal a goat. The contestant is then given the choice to stick with their original pick or switch to the remaining unopened door. The correct solution, counterintuitive to many, is that the contestant should switch doors, as this gives a 2/3 chance of winning the car, while sticking gives only a 1/3 chance. The problem is named after Monty Hall, the original host of the television game show *Let’s Make a Deal*, on which the scenario is loosely based. The puzzle illustrates common human misunderstandings of conditional probability and has been widely discussed in mathematics, statistics, and behavioral science. Its resolution relies on Bayes' theorem, and it has inspired numerous variations and extensions in academic and recreational mathematics.",
+  "evidence": "The problem was first posed in a letter to *American Statistician* by Steve Selvin in 1975"
+ },
+ {
+  "id": "c877bf03ef234cd5",
+  "question": "How much federal financial assistance did the Agricultural Credit Act of 1987 authorize?",
+  "answers": [
+   "up to $4 billion"
+  ],
+  "context": "[DOC] [Farm Credit Act of 1971] The Farm Credit Act of 1933 () was first passed on June 16, 1933, the last day of President Franklin D. Roosevelt's \"Hundred Days\" initiative, an effort by his administration to quickly put in place measures to fight the Great Depression. The Act eliminated earlier provisions relating to government capitalization of the System, and expanded the lending authorities of many System institutions.\nThe Agricultural Credit Act of 1987, a major piece of legislation modifying the 1971 Act, authorized up to $4 billion in federal financial assistance to FCS institutions to assist in their recovery from the agricultural credit crisis of the 1980s.  The Act created a System entity to issue up to $4 billion in federally guaranteed bonds, required the U.S. Treasury to pay a portion of the interest on these bonds, and also required the FCS to ultimately repay the Treasury for this assistance.  The Act also mandated the merger of certain System banks within each farm credit district and expanded other merger authorities, and gave delinquent FCS borrowers certain rights.",
+  "evidence": "authorized up to $4 billion in federal financial assistance to FCS institutions"
+ },
+ {
+  "id": "5422581b454b7b27",
+  "question": "How many statistical regions does Slovenia have?",
+  "answers": [
+   "12"
+  ],
+  "context": "[DOC] [Statistical regions of Slovenia] The statistical regions of Slovenia are 12 administrative entities created in 2000 for legal and statistical purposes.\nBy a decree in 2000, Slovenia has been divided into 12 statistical regions (NUTS-3 level), which are grouped in two cohesion regions (NUTS-2 level). which replace the historical regions of the country.\nEastern Slovenia (Vzhodna Slovenija – SI01), which groups the Mura, Drava, Carinthia, Savinja, Central Sava, Lower Sava, Southeast Slovenia, and Littoral–Inner Carniola regions.",
+  "evidence": "The statistical regions of Slovenia are 12 administrative entities created in 2000 for legal and statistical purposes."
+ },
+ {
+  "id": "66f12910d6773d74",
+  "question": "Where is Inter IKEA Holding currently based?",
+  "answers": [
+   "Netherlands"
+  ],
+  "context": "[DOC] [Inter IKEA Holding] Inter IKEA Holding B.V. (also known as Inter IKEA Group) is a holding company registered in the Netherlands, ultimately owned by Interogo Foundation. It owns the company Inter IKEA Systems and thereby controls the intellectual property of IKEA. It is also in charge of design, manufacturing and supply of IKEA products.\nThe company was incorporated in 1991 as Inter IKEA Holding S.A. in Luxembourg. Between 2011 and 2016, restructuring took place among corporate entities related to IKEA, and since 2016, Inter IKEA Holding has been based in the Netherlands.",
+  "evidence": "since 2016, Inter IKEA Holding has been based in the Netherlands."
+ },
+ {
+  "id": "69532491f661d75e",
+  "question": "Which publication featured David Shankbone's photography?",
+  "answers": [
+   "The New York Times"
+  ],
+  "context": "[DOC] [David Shankbone] David Miller, better known by his pseudonym David Shankbone, is an American photographer, blogger, and former paralegal. He is described by PBS as \"arguably the most influential new media photojournalist in the world\" for his numerous copyleft photographs, uploaded to Wikimedia Commons and seen in Wikipedia, documenting celebrities, political officials, and events, notably the Occupy Wall Street protests. As a Wikinews citizen journalist, he was the first to interview a sitting head of state, Israeli President Shimon Peres. His photography has been featured in magazines and news websites such as The New York Times, the Miami Herald, and Business Insider, and featured in an exhibition at the Museum of the City of New York. In a profile of his Wikinews interviews, the Columbia Journalism Review wrote, \"Miller's work feels like a bit of a throwback to a time when Oriana Fallaci published long transcripts of her interviews in book form and David Frost broadcast a six-hour sit-down with Richard Nixon.\"",
+  "evidence": "His photography has been featured in magazines and news websites such as The New York Times, the Miami Herald, and Business Insider, and featured in an exhibition at the Museum of the City of New York."
+ },
+ {
+  "id": "eaac641f8076278a",
+  "question": "When did Everipedia launch?",
+  "answers": [
+   "January 2015"
+  ],
+  "context": "[DOC] [Everipedia] Everipedia, a portmantaeu of \"Everyone's Encyclopedia\", began in December 2014 as a small project of Sam Kazemian and Theodor Forselius in Kazemian's college dormitory room at University of California, Los Angeles (UCLA).\nThe encyclopedia launched in January 2015 as a fork of Wikipedia. Travis Moore joined the company as a co-founder in the winter of 2015 and Mahbod Moghadam joined as a co-founder in July 2015.",
+  "evidence": "The encyclopedia launched in January 2015 as a fork of Wikipedia."
+ },
+ {
+  "id": "8ec1342088a48dd9",
+  "question": "When was the Eiffel Tower completed?",
+  "answers": [
+   "1889"
+  ],
+  "context": "[DOC] The Eiffel Tower, located in Paris, France, is one of the most iconic landmarks in the world. Officially named the Eiffel Tower (French: *La Tour Eiffel*), it was designed by engineer Gustave Eiffel and completed in 1889 for the Exposition Universelle, a world's fair held to celebrate the 100th anniversary of the French Revolution. The tower stands 330 meters (1,083 feet) tall, including its antenna, and was the tallest man-made structure in the world until the completion of the Chrysler Building in New York in 1930. Constructed primarily from wrought iron, the Eiffel Tower was initially intended to be a temporary structure, scheduled for demolition in 1910. However, its value as a radiotelegraph station and later as a symbol of French cultural identity led to its preservation. The tower has three levels open to the public, with the second and third levels accessible by elevator or staircase; the first level features a glass floor for views downward. Approximately 7 million visitors ascend the Eiffel Tower annually, making it one of the most visited monuments globally. Its design was controversial at the time of its construction, with many prominent artists and intellectuals in Paris protesting its aesthetic. Nevertheless, the Eiffel Tower has since become an enduring symbol of engineering innovation and architectural grandeur.",
+  "evidence": "it was designed by engineer Gustave Eiffel and completed in 1889 for the Exposition Universelle"
+ },
+ {
+  "id": "ed05c69c80d35765",
+  "question": "When was the Farm Credit Act of 1933 first passed?",
+  "answers": [
+   "June 16, 1933"
+  ],
+  "context": "[DOC] [Farm Credit Act of 1971] The Farm Credit Act of 1933 () was first passed on June 16, 1933, the last day of President Franklin D. Roosevelt's \"Hundred Days\" initiative, an effort by his administration to quickly put in place measures to fight the Great Depression. The Act eliminated earlier provisions relating to government capitalization of the System, and expanded the lending authorities of many System institutions.\nThe Agricultural Credit Act of 1987, a major piece of legislation modifying the 1971 Act, authorized up to $4 billion in federal financial assistance to FCS institutions to assist in their recovery from the agricultural credit crisis of the 1980s.  The Act created a System entity to issue up to $4 billion in federally guaranteed bonds, required the U.S. Treasury to pay a portion of the interest on these bonds, and also required the FCS to ultimately repay the Treasury for this assistance.  The Act also mandated the merger of certain System banks within each farm credit district and expanded other merger authorities, and gave delinquent FCS borrowers certain rights.",
+  "evidence": "The Farm Credit Act of 1933 () was first passed on June 16, 1933,"
+ },
+ {
+  "id": "be9d540f5a2c73e2",
+  "question": "When was HYDAC founded?",
+  "answers": [
+   "1963"
+  ],
+  "context": "[DOC] [HYDAC (company)] HYDAC was founded in 1963 by Werner Dieter and Ottmar Schön, when an exclusive license for central Europe for a hydraulic accumulator was taken out. The name HYDAC is an abbreviation for \"hydraulic accumulator\".\nIn 2015, HYDAC had 9,000 employees, 50 subsidiaries, and 500 distribution and service partners. The company group is headquartered in Sulzbach (Saarland). More than 3000 employees are employed in Sulzbach.",
+  "evidence": "HYDAC was founded in 1963 by Werner Dieter and Ottmar Schön"
+ },
+ {
+  "id": "74f663fba87c0c4f",
+  "question": "What is the annual limit for marketing assistance loan gains and loan deficiency payments per person?",
+  "answers": [
+   "$75,000"
+  ],
+  "context": "[DOC] [Payment limitations (agriculture)] The limit on marketing assistance loan gains and loan deficiency payments for loan commodities is $75,000 per person per year (this limit applies separately to wool, mohair, honey and peanuts). Farmers are not subject to any limits on the use of commodity certificates to repay marketing assistance loans. The  Conservation Reserve Program has a limit of $50,000 per person per year, the Environmental Quality Incentive Program (EQIP) limits total payments to $450,000 to any participating producer, and the Conservation Security Program has annual payment limits for each of the three alternative levels of participation. Section 1604 of the Act imposes a prohibition on making commodity payments or conservation payments to individuals or entities that have 3-year average adjusted gross incomes exceeding $2.5 million (unless 75% or more of the income is from farming, ranching, or forestry).",
+  "evidence": "The limit on marketing assistance loan gains and loan deficiency payments for loan commodities is $75,000 per person per year"
+ },
+ {
+  "id": "d475a7429a7c6f62",
+  "question": "What is the time period of the Azerbaijani ruble?",
+  "answers": [
+   "1918-1923"
+  ],
+  "context": "[DOC] [Ruble (disambiguation)] Ruble or rouble is the name of currency units used in Russia and some other eastern European states.\nThis list may not contain all historical rubles, especially rubles issued by sub-national entities.\nAzerbaijani ruble (ruble is the Russian name of the first Azerbaijani manat) (1918-1923)\nSilver ruble (1704–1897), Assignation ruble (1769–1849), Constantine ruble (collectible)\nJoseph Ruble Griffin (1923–1988), Justice of the Mississippi Supreme Court, United States",
+  "evidence": "Azerbaijani ruble (ruble is the Russian name of the first Azerbaijani manat) (1918-1923)"
+ },
+ {
+  "id": "2e0ab051c5bceeb8",
+  "question": "What is the seat of the municipality of Kupres?",
+  "answers": [
+   "Novo Selo"
+  ],
+  "context": "[DOC] [Kupres, Republika Srpska] Kupres (), also known as Kupres Republike Srpske (Купрес Републике Српске) is a municipality in western Republika Srpska, an entity of Bosnia and Herzegovina. It is bordering the region of Bosanska Krajina to the north. It is one of the most undeveloped and poorest municipalities in Bosnia and Herzegovina. The seat of the municipality is the village of Novo Selo.\nThe municipality was formed after the formation of the two entities of  Federation of Bosnia and Herzegovina and Republika Srpska which together comprise the sovereign state of Bosnia and Herzegovina. The creation of the two entities split the original municipality of Kupres in two, one municipality in Federation of Bosnia and Herzegovina and the other in Republika Srpska. During the war the municipality name was changed to Srpski Kupres (Српски Купрес), but since then the Government of Bosnia and Herzegovina has forbidden the use of that name in order to avoid nationalistic sentiment.",
+  "evidence": "The seat of the municipality is the village of Novo Selo."
+ },
+ {
+  "id": "06fdd0fc6d1bffbb",
+  "question": "What is a key task of constitutions?",
+  "answers": [
+   "indicate hierarchies and relationships of power"
+  ],
+  "context": "[DOC] [Constitutional law] Constitutional laws can be considered second order rule making or rules about making rules to exercise power. It governs the relationships between the judiciary, the legislature and the executive with the bodies under its authority. One of the key tasks of constitutions within this context is to indicate hierarchies and relationships of power. For example, in a unitary state, the constitution will vest ultimate authority in one central administration and legislature, and judiciary, though there is often a delegation of power or authority to local or municipal authorities. When a constitution establishes a federal state, it will identify the several levels of government coexisting with exclusive or shared areas of jurisdiction over lawmaking, application and enforcement. Some federal states, most notably the United States, have separate and parallel federal and state judiciaries, with each having its own hierarchy of courts with a supreme court for each state. India, on the other hand, has one judiciary divided into district courts, high courts, and the Supreme Court of India.",
+  "evidence": "One of the key tasks of constitutions within this context is to indicate hierarchies and relationships of power."
+ },
+ {
+  "id": "1371a3bbe19173bf",
+  "question": "What is David Miller's pseudonym?",
+  "answers": [
+   "David Shankbone"
+  ],
+  "context": "[DOC] [David Shankbone] David Miller, better known by his pseudonym David Shankbone, is an American photographer, blogger, and former paralegal. He is described by PBS as \"arguably the most influential new media photojournalist in the world\" for his numerous copyleft photographs, uploaded to Wikimedia Commons and seen in Wikipedia, documenting celebrities, political officials, and events, notably the Occupy Wall Street protests. As a Wikinews citizen journalist, he was the first to interview a sitting head of state, Israeli President Shimon Peres. His photography has been featured in magazines and news websites such as The New York Times, the Miami Herald, and Business Insider, and featured in an exhibition at the Museum of the City of New York. In a profile of his Wikinews interviews, the Columbia Journalism Review wrote, \"Miller's work feels like a bit of a throwback to a time when Oriana Fallaci published long transcripts of her interviews in book form and David Frost broadcast a six-hour sit-down with Richard Nixon.\"",
+  "evidence": "David Miller, better known by his pseudonym David Shankbone, is an American photographer, blogger, and former paralegal."
+ },
+ {
+  "id": "b58be226107f8a20",
+  "question": "What allows dandelion seeds to travel long distances?",
+  "answers": [
+   "a pappus"
+  ],
+  "context": "[DOC] The dandelion (*Taraxacum officinale*) is a flowering plant species of the family Asteraceae, native to Europe and Asia but now found throughout the temperate regions of the world. Known for its bright yellow composite flower head, which turns into a spherical seed head capable of wind dispersal, the dandelion is a common sight in lawns and meadows. Each puffball seed is equipped with a parachute-like structure called a pappus, allowing individual seeds to travel long distances on the wind. The plant is highly resilient, capable of growing in a wide range of soils and light conditions, and it reproduces both sexually and asexually. The dandelion has a long history of use in herbal medicine, with its roots, leaves, and flowers valued for their diuretic, digestive, and anti-inflammatory properties. The leaves are also edible and are commonly used in salads or as a cooked green. In addition to its ecological and medicinal significance, the dandelion has cultural symbolism, often representing wishes, childhood nostalgia, and the passage of time, particularly due to the popular tradition of blowing on the seed head to release the seeds. Despite being regarded as a weed in many regions, the dandelion plays an important role in supporting pollinators such as bees and butterflies, particularly in early spring when few other flowers are in bloom.",
+  "evidence": "Each puffball seed is equipped with a parachute-like structure called a pappus, allowing individual seeds to travel long distances on the wind."
+ },
+ {
+  "id": "ece91bf8caefa6fa",
+  "question": "What was the original planned name for Gubanpo Station?",
+  "answers": [
+   "Seoritgae Station"
+  ],
+  "context": "[DOC] [Gubanpo station] Gubanpo Station was originally planned to be named Seoritgae Station but was named Gubanpo Station because 6,700 residents disagreed naming the station by Seoritgae. (Seoritgae means ‘A stream of water flows round and round”. (Hangul: 개울물이 서리서리 굽이쳐 흐른다.)) There were three reasons why residents did not like the name Seoritgae.\n1.\tThe Gubanpo area was never called ‘Seoritgae’ before and could actually confuse people with Seorae Village nearby.",
+  "evidence": "Gubanpo Station was originally planned to be named Seoritgae Station"
+ },
+ {
+  "id": "7efcfae28770f184",
+  "question": "What replaced the Information Technology Investment Board under the new law?",
+  "answers": [
+   "Information Technology Advisory Council"
+  ],
+  "context": "[DOC] [Virginia Information Technologies Agency] In the 2010 session of the General Assembly, Governor Bob McDonnell proposed legislation (SB 236), which was enacted on March 11, 2010, to have the Virginia Information Technologies Agency report to the Executive Branch instead of an independent board. The law abolished the Information Technology Investment Board (ITIB) and replaced it with a new Information Technology Advisory Council. Under the new arrangement, the Governor appoints the CIO, who reports to the Virginia Secretary of Technology.  Currently, VITA resides under the Secretary of Administration as the Secretary of Technology role has been eliminated.",
+  "evidence": "The law abolished the Information Technology Investment Board (ITIB) and replaced it with a new Information Technology Advisory Council."
+ },
+ {
+  "id": "46c0d1b6e42b5136",
+  "question": "How many public broadcasting entities are there in Indonesia?",
+  "answers": [
+   "three"
+  ],
+  "context": "[DOC] [Public broadcasting in Indonesia] Public broadcasting institutions in Indonesia (, abbreviated as LPP) currently consists of three separate entities: Radio Republik Indonesia (RRI), Televisi Republik Indonesia (TVRI), and local public broadcasting institutions (Lembaga Penyiaran Publik Lokal or LPPL). The classification is based on Act No. 32 of 2002 on Broadcasting (Undang-Undang Nomor 32 Tahun 2002 tentang Penyiaran) and followed by Government Regulation No. 11 of 2005 on Broadcasting Provision of Public Broadcasting Institution (Peraturan Pemerintah Nomor 11 Tahun 2005 tentang Penyelenggaraan Penyiaran Lembaga Penyiaran Publik).",
+  "evidence": "Public broadcasting institutions in Indonesia currently consists of three separate entities"
+ },
+ {
+  "id": "3226ffaae2783376",
+  "question": "What material was the Eiffel Tower primarily constructed from?",
+  "answers": [
+   "wrought iron"
+  ],
+  "context": "[DOC] The Eiffel Tower, located in Paris, France, is one of the most iconic landmarks in the world. Officially named the Eiffel Tower (French: *La Tour Eiffel*), it was designed by engineer Gustave Eiffel and completed in 1889 for the Exposition Universelle, a world's fair held to celebrate the 100th anniversary of the French Revolution. The tower stands 330 meters (1,083 feet) tall, including its antenna, and was the tallest man-made structure in the world until the completion of the Chrysler Building in New York in 1930. Constructed primarily from wrought iron, the Eiffel Tower was initially intended to be a temporary structure, scheduled for demolition in 1910. However, its value as a radiotelegraph station and later as a symbol of French cultural identity led to its preservation. The tower has three levels open to the public, with the second and third levels accessible by elevator or staircase; the first level features a glass floor for views downward. Approximately 7 million visitors ascend the Eiffel Tower annually, making it one of the most visited monuments globally. Its design was controversial at the time of its construction, with many prominent artists and intellectuals in Paris protesting its aesthetic. Nevertheless, the Eiffel Tower has since become an enduring symbol of engineering innovation and architectural grandeur.",
+  "evidence": "Constructed primarily from wrought iron"
+ },
+ {
+  "id": "084834b04e882828",
+  "question": "How much did Everipedia raise from Wefunder in 2015?",
+  "answers": [
+   "close to $130,000"
+  ],
+  "context": "[DOC] [Everipedia] The company raised capital and received funding from angel investors. In July 2015, the company got its first seed funding from Mucker Capital and raised close to $130,000 from 201 investors on Wefunder. In October 2015, George Beall was introduced to Everipedia at a presentation in California State University, San Bernardino. After selling his technology start-up Touch Tiles in January 2016, Beall joined the group of co-founders.",
+  "evidence": "In July 2015, the company got its first seed funding from Mucker Capital and raised close to $130,000 from 201 investors on Wefunder."
+ },
+ {
+  "id": "bbf0eabe9db791bf",
+  "question": "Who proposed the legislation to change the reporting structure of the Virginia Information Technologies Agency in 2010?",
+  "answers": [
+   "Governor Bob McDonnell"
+  ],
+  "context": "[DOC] [Virginia Information Technologies Agency] In the 2010 session of the General Assembly, Governor Bob McDonnell proposed legislation (SB 236), which was enacted on March 11, 2010, to have the Virginia Information Technologies Agency report to the Executive Branch instead of an independent board. The law abolished the Information Technology Investment Board (ITIB) and replaced it with a new Information Technology Advisory Council. Under the new arrangement, the Governor appoints the CIO, who reports to the Virginia Secretary of Technology.  Currently, VITA resides under the Secretary of Administration as the Secretary of Technology role has been eliminated.",
+  "evidence": "Governor Bob McDonnell proposed legislation (SB 236), which was enacted on March 11, 2010, to have the Virginia Information Technologies Agency report to the Executive Branch instead of an independent board."
+ },
+ {
+  "id": "b1d5931545c64e83",
+  "question": "What is the LHC's nominal center-of-mass energy?",
+  "answers": [
+   "14 teraelectronvolts (TeV)"
+  ],
+  "context": "[DOC] The Large Hadron Collider (LHC) is the world's largest and most powerful particle accelerator, located at CERN near Geneva, Switzerland. It was officially inaugurated in 2008 and became operational in 2009. The LHC accelerates two beams of protons in opposite directions through a 27-kilometer (17-mile) ring of superconducting magnets at nearly the speed of light, then collides them at four interaction points. These collisions recreate conditions similar to those just after the Big Bang, allowing scientists to study fundamental particles and forces. The LHC is instrumental in high-energy physics research and has been pivotal in discoveries such as the Higgs boson in 2012, a particle crucial to explaining how other particles acquire mass. The collider operates at a nominal center-of-mass energy of 14 teraelectronvolts (TeV), though its current operational energy is slightly lower. It is composed of thousands of dipole and quadrupole magnets cooled by superfluid helium to near absolute zero (−271.3 °C or 1.9 K) to maintain superconductivity. Experiments at the LHC, including ATLAS, CMS, ALICE, and LHCb, involve thousands of scientists from over 100 countries collaborating to explore physics beyond the Standard Model, dark matter, and the nature of antimatter.",
+  "evidence": "The LHC operates at a nominal center-of-mass energy of 14 teraelectronvolts (TeV), though its current operational energy is slightly lower."
+ },
+ {
+  "id": "6b11f03e7fe2d721",
+  "question": "When was the resolution creating UN Women adopted?",
+  "answers": [
+   "2 July 2010"
+  ],
+  "context": "[DOC] [UN Women] After years of negotiations between UN member states, women's groups, and civil society, on 2 July 2010 the General Assembly unanimously adopted the resolution 64/289, thus creating UN Women by merging the Division for the Advancement of Women (DAW); the International Research and Training Institute for the Advancement of Women (INSTRAW, established in 1976); the Office of the Special Adviser on Gender Issues and Advancement of Women (OSAGI, established in 1997), and the United Nations Development Fund for Women (UNIFEM, established in 1976). Secretary-General Ban Ki-moon announced at the founding of the movement that he is \"grateful to Member States for having taken this major step forward for the world's women and girls. UN Women will significantly boost UN efforts to promote gender equality, expand opportunity, and tackle discrimination around the globe.\"",
+  "evidence": "on 2 July 2010 the General Assembly unanimously adopted the resolution 64/289, thus creating UN Women"
+ },
+ {
+  "id": "fb8b048e52e9b5d8",
+  "question": "What are the funding sources for public broadcasters in Indonesia?",
+  "answers": [
+   "Broadcasting fee, annual state budget, community contribution and advertisement"
+  ],
+  "context": "[DOC] [Public broadcasting in Indonesia] According to Act No. 32 of 2002, a \"public broadcasting institution\" is defined as a \"legal entity established by the state; independent, neutral, not commercial; and function to provide services for the public benefit\".\nFunding for the broadcasters, according to Act No. 32 of 2002, comes from several sources such as broadcasting fee, annual state budget, community contribution and advertisement, as well as other legal efforts related to their broadcasting operation. While annual budget appropriation for RRI and TVRI are approved by national government and parliament (DPR), annual budget for LPPL are approved by the respective local government and local parliament. RRI and TVRI funding sources outside of the annual budget currently are classified as \"non-tax state revenue\" and regulated in government regulations.",
+  "evidence": "Funding for the broadcasters, according to Act No. 32 of 2002, comes from several sources such as broadcasting fee, annual state budget, community contribution and advertisement"
+ },
+ {
+  "id": "386c2987efe776e1",
+  "question": "When was the Treaty of Versailles signed?",
+  "answers": [
+   "June 28, 1919"
+  ],
+  "context": "[DOC] The Treaty of Versailles, signed on June 28, 1919, formally ended World War I and imposed significant penalties on Germany. Drafted primarily by the victorious Allied Powers—Britain, France, Italy, and the United States—it was negotiated at the Palace of Versailles near Paris. The treaty is most famously associated with Article 231, the \"War Guilt Clause,\" which forced Germany to accept full responsibility for the war. This provision justified the heavy reparations imposed on Germany, which had a devastating economic impact, contributing to hyperinflation and social unrest in the 1920s. The treaty also required Germany to cede significant territories, including Alsace-Lorraine to France, parts of Prussia to Poland, and all its overseas colonies to the League of Nations. Military restrictions were another key component: the German Army was limited to 100,000 troops, conscription was banned, and the navy and air force were severely restricted. The treaty was widely viewed as overly punitive in Germany, fostering resentment that would later be exploited by extremist political movements, notably the Nazi Party. Historians often cite the Treaty of Versailles as a major factor in the outbreak of World War II. Despite U.S. President Woodrow Wilson's advocacy for a more lenient peace through his \"Fourteen Points,\" the final treaty largely reflected the more punitive stance of Britain and France.",
+  "evidence": "The Treaty of Versailles, signed on June 28, 1919, formally ended World War I and imposed significant penalties on Germany."
+ },
+ {
+  "id": "02ea45a0d966a379",
+  "question": "What year did Atari Corporation reverse-merge with JT Storage?",
+  "answers": [
+   "1996"
+  ],
+  "context": "[DOC] [Atari] In 1984, as a result of the video game crash of 1983, the home console and computer divisions of the original Atari Inc. were sold off to Jack Tramiel's Tramel Technology Ltd., which then renamed itself to Atari Corporation. Atari, Inc. was renamed Atari Games Inc. Atari Games received the rights to use the logo and brand name with appended text \"Games\" on arcade games. The rights to Atari, Inc.'s game properties were shared between the two companies, with Atari Corporation receiving the trademarks and the home rights. In 1996, Atari Corporation reverse-merged with disk-drive manufacturer JT Storage (JTS), becoming a division within the company. In 1998, Hasbro Interactive acquired all Atari Corporation–related properties from JTS, creating a new subsidiary, Atari Interactive.",
+  "evidence": "In 1996, Atari Corporation reverse-merged with disk-drive manufacturer JT Storage (JTS), becoming a division within the company."
+ },
+ {
+  "id": "fe84cf3c81f646a2",
+  "question": "What company currently owns the Atari brand?",
+  "answers": [
+   "Atari SA"
+  ],
+  "context": "[DOC] [Atari] Atari () is a brand name that has been owned by several entities since its inception in 1972. It is currently owned by French company Atari SA (formerly Infogrames) through a subsidiary named Atari Interactive. The original Atari, Inc., founded in Sunnyvale, California, USA in 1972 by Nolan Bushnell and Ted Dabney, was a pioneer in arcade games, home video game consoles, and home computers. The company's products, such as Pong and the Atari 2600, helped define the electronic entertainment industry from the 1970s to the mid-1980s.",
+  "evidence": "It is currently owned by French company Atari SA (formerly Infogrames) through a subsidiary named Atari Interactive."
+ },
+ {
+  "id": "362fbcac7a1dd115",
+  "question": "How many people visit the Eiffel Tower annually?",
+  "answers": [
+   "nearly 7 million"
+  ],
+  "context": "[DOC] The Eiffel Tower, officially called the Eiffel Tower (French: *La Tour Eiffel*), is a wrought-iron lattice tower located on the Champ de Mars in Paris, France. It was originally constructed as the entrance arch for the 1889 Exposition Universelle (World's Fair), held to celebrate the 100th anniversary of the French Revolution. Designed by the French engineer Gustave Eiffel, the tower stood 330 meters (1,083 feet) tall at the time of its completion, making it the tallest man-made structure in the world until the 1930s, when the Chrysler Building in New York surpassed it. The Eiffel Tower was initially met with criticism from some of France’s leading artists and intellectuals, who regarded it as an eyesore. However, it soon became an iconic symbol of Paris and a global cultural landmark. It is visited by nearly 7 million people annually, making it one of the most visited paid monuments in the world. The tower is divided into three levels open to the public, with elevators and stairs providing access. It is also used for broadcasting radio and television signals. Each year, the tower is illuminated by thousands of lights, with a sparkling light show occurring every hour during the evening in special occasions. The Eiffel Tower is maintained and operated by the Société d’Exploitation de la Tour Eiffel (SETE), and it has become one of the most recognizable and enduring symbols of France.",
+  "evidence": "It is visited by nearly 7 million people annually"
+ },
+ {
+  "id": "d9f83d293f2f8332",
+  "question": "In what year did the Canadian Geophysical Union form a Hydrology Section?",
+  "answers": [
+   "1993"
+  ],
+  "context": "[DOC] [Canadian Geophysical Union] On October 24, 1945, the National Research Council (NRC) of Canada convened the first meeting of an Associate Committee to advise it on the needs of geophysics, with J.T.Wilson as the Chairman of the committee. In 1946, this committee was amalgamated with the Canadian committee for the International Union of Geodesy and Geophysics (IUGG) to form the Associate Committee of Geodesy and Geophysics (ACGG) of the NRC. Activities of geophysicists in Canada were coordinated by ACGG by forming a number of subcommittees. In 1974, the ACGG was replaced by a professional society called \"The Canadian Geophysical Union, a joined Division of the Geological Association of Canada (GAC) and of the Canadian Association of Physicists (CAP)\", and with J.T.Wilson as its first president. The Canadian Geophysical Union became an independent organization in 1988, but today geophysicists still can join CGU by joining CAP or the Geophysics Division of GAC. In 1993, the CGU formed a Hydrology Section. Now with about 500 members, CGU serves as the national focus for geophysical sciences.",
+  "evidence": "In 1993, the CGU formed a Hydrology Section."
+ },
+ {
+  "id": "caaa3fd51d9d2727",
+  "question": "What does Inter IKEA Holding control?",
+  "answers": [
+   "intellectual property of IKEA"
+  ],
+  "context": "[DOC] [Inter IKEA Holding] Inter IKEA Holding B.V. (also known as Inter IKEA Group) is a holding company registered in the Netherlands, ultimately owned by Interogo Foundation. It owns the company Inter IKEA Systems and thereby controls the intellectual property of IKEA. It is also in charge of design, manufacturing and supply of IKEA products.\nThe company was incorporated in 1991 as Inter IKEA Holding S.A. in Luxembourg. Between 2011 and 2016, restructuring took place among corporate entities related to IKEA, and since 2016, Inter IKEA Holding has been based in the Netherlands.",
+  "evidence": "It owns the company Inter IKEA Systems and thereby controls the intellectual property of IKEA."
+ },
+ {
+  "id": "d2993dc544364bfa",
+  "question": "What caused the results of the GAT trial to be inconclusive?",
+  "answers": [
+   "Test not being taken seriously"
+  ],
+  "context": "[DOC] [General Achievement Test] From 2006 to 2007, Year 12 Western Australian students sat the GAT for a short period. This test was introduced into Western Australia as a trial to provide schools with feedback on the standard of assessment used for the new WACE courses. However, the results of the trial were inconclusive due to the test not being taken seriously by a large number of students, and a more sophisticated analysis than the initially suggested regression analysis was found to be required. Also, the renewed primacy of marks in scaling scores for WACE meant the original purpose for the GAT no longer existed. Therefore, in 2007 the Curriculum Council of Western Australia decided to discontinue the test after an independent review.",
+  "evidence": "the results of the trial were inconclusive due to the test not being taken seriously by a large number of students"
+ },
+ {
+  "id": "a71dbb64c6e015cf",
+  "question": "What is the basis of constitutional law in the United States?",
+  "answers": [
+   "text of a document"
+  ],
+  "context": "[DOC] [Constitutional law] In most nations, such as the United States, India, and Singapore, constitutional law is based on the text of a document ratified at the time the nation came into being. Other constitutions, notably that of the United Kingdom, rely heavily on uncodified rules, as several legislative statutes and constitutional conventions, their status within constitutional law varies, and the terms of conventions are in some cases strongly contested.",
+  "evidence": "In most nations, such as the United States, India, and Singapore, constitutional law is based on the text of a document ratified at the time the nation came into being."
+ },
+ {
+  "id": "a74f0fdc05628f17",
+  "question": "What did Mike Burry do to show support for David Gerard's views?",
+  "answers": [
+   "changed his Twitter image to a quote"
+  ],
+  "context": "[DOC] [David Gerard (author)] Gerard's stance against cryptocurrencies has attracted the ire of parts of the cryptocurrency community, where he was labelled \"the most intellectually dishonest man in the crypto universe\".  Gerard has won public support from prominent financial commentators, such as in 2021 when US investor Mike Burry changed his Twitter image to a quote from Attack of the 50-foot Blockchain: \"NFTs exist so that the crypto grifters can have a new kind of magic bean to sell for actual money, and pretend they're not selling magic beans.\"",
+  "evidence": "Gerard has won public support from prominent financial commentators, such as in 2021 when US investor Mike Burry changed his Twitter image to a quote from Attack of the 50-foot Blockchain."
+ },
+ {
+  "id": "f5966d6a76313d0c",
+  "question": "What does the suffix ‘-gae’ in Seoritgae mean?",
+  "answers": [
+   "dog"
+  ],
+  "context": "[DOC] [Gubanpo station] 2.\tSeoritgae ends with ‘-gae’(‘-개’) which stands for ‘dog’ with may make people think of it as a bad word.\n3.\tThe name has a bad connotation because Seori in Korean means ‘to raid on a person's property out of a mischievous motive.\nBecause of these reasons, residents requested to change the name to Gubanpo Station or Banpo-bon Dong Station and the name was changed to Gubanpo after a discussion.\nPeople who agreed with the name ‘Seoritgae’ said that it could be chaotic because there would 3 stations in the area with the name ‘Banpo’, which are Gubanpo, Sinbanpo, and Banpo.",
+  "evidence": "Seoritgae ends with ‘-gae’(‘-개’) which stands for ‘dog’"
+ },
+ {
+  "id": "0a3b9ff2371d743f",
+  "question": "When was the Hubble Space Telescope launched?",
+  "answers": [
+   "1990"
+  ],
+  "context": "[DOC] The Hubble Space Telescope is a space-based observatory launched into low Earth orbit in 1990 by NASA in collaboration with the European Space Agency (ESA). Named after astronomer Edwin Hubble, it has revolutionized the field of astronomy by capturing high-resolution images of celestial objects beyond the distortion of Earth’s atmosphere. Hubble operates at an altitude of approximately 547 kilometers (340 miles), orbiting Earth every 97 minutes. Its primary mirror is 2.4 meters (7.9 feet) in diameter and is equipped with a suite of scientific instruments, including cameras and spectrographs. Hubble's discoveries include the age of the universe (about 13.8 billion years), confirmation of dark energy, and detailed observations of distant galaxies, nebulae, and planetary systems. The telescope has been serviced by five space shuttle missions between 1993 and 2009 to repair and upgrade its systems. One of its most famous images is the \"Hubble Deep Field,\" a long-exposure photograph revealing thousands of galaxies in a seemingly empty patch of sky. Hubble's observations have contributed to over 18,000 scientific papers, making it one of the most productive scientific instruments in history. Despite its age, Hubble continues to operate alongside newer telescopes such as the James Webb Space Telescope, which was launched in 2021 to complement and extend its observations into the infrared spectrum.",
+  "evidence": "The Hubble Space Telescope is a space-based observatory launched into low Earth orbit in 1990 by NASA in collaboration with the European Space Agency (ESA)."
+ },
+ {
+  "id": "0ff2316666472e3e",
+  "question": "What is the full name of UN Women?",
+  "answers": [
+   "United Nations Entity for Gender Equality and the Empowerment of Women"
+  ],
+  "context": "[DOC] [UN Women] The United Nations Entity for Gender Equality and the Empowerment of Women, also known as UN Women, is a United Nations entity working for gender equality and the empowerment of women. UN Women advocates for the rights of women and girls, and focuses on a wide array of issues, including violence against women and violence against LGBTIQ+ people.\nUN Women was established by the merger of the United Nations Development Fund for Women (UNIFEM, established in 1976) and other entities, and became operational in January 2011. Former President of Chile Michelle Bachelet was the inaugural executive director, and Sima Sami Bahous is the current executive director. As with UNIFEM previously, UN Women is a member of the United Nations Development Group.",
+  "evidence": "The United Nations Entity for Gender Equality and the Empowerment of Women, also known as UN Women, is a United Nations entity working for gender equality and the empowerment of women."
+ },
+ {
+  "id": "832c60353f3149d9",
+  "question": "Who was the first Cambodian American woman elected to the Massachusetts state legislature?",
+  "answers": [
+   "Vanna Howard"
+  ],
+  "context": "[DOC] [List of Cambodian Americans] Bhante Dharmawara - Buddhist monk and teacher; helped resettle thousands of Cambodian refugees in the US; founded the first Cambodian Buddhist temple in the US\nMaya Gilliss-Chapman - founder and CEO of Cambodians in Tech, Miss Cambodian American, 2nd Runner Up\nElizabeth Heng - politician, candidate for California's 16th congressional district in 2018\nVanna Howard - politician, first Cambodian American woman elected to the Massachusetts state legislature (17th Middlesex District)",
+  "evidence": "Vanna Howard - politician, first Cambodian American woman elected to the Massachusetts state legislature (17th Middlesex District)"
+ },
+ {
+  "id": "66717f4fce14a313",
+  "question": "What was Gubanpo Station originally planned to be called?",
+  "answers": [
+   "Seoritgae Station"
+  ],
+  "context": "[DOC] [Gubanpo station] Prior to the opening of Line 9, it was planned to be called Seoritgae Station, but the name was changed due to various reasons posed by local residents.\nGubanpo Station is a station located at 1053 Banpo-dong, Seocho-gu, Seoul. It opened on July 24, 2009 with the opening of Phase 1 of Seoul Subway Line 9 (Hangul:수도권 전철 9호선) . It is the 25th station from the starting/ending point, Gaehwa, and is 4 stations from Sinnonhyeon Station, the last station of Phase 1. It is 1.0 km from Dongjak Station, which is a transfer station with Line 4. It is also 1.5 km from Express Bus Terminal Station, where you can transfer to Lines 3 and 7.",
+  "evidence": "Prior to the opening of Line 9, it was planned to be called Seoritgae Station, but the name was changed due to various reasons posed by local residents."
+ },
+ {
+  "id": "0f006c2f1b3aa465",
+  "question": "What is cryptozoology's association according to the passage?",
+  "answers": [
+   "Young Earth creationism"
+  ],
+  "context": "[DOC] [Cryptozoology] Scholars have noted that the subculture rejected mainstream approaches from an early date, and that adherents often express hostility to mainstream science. Scholars have studied cryptozoologists and their influence (including cryptozoology's association with Young Earth creationism), noted parallels in cryptozoology and other pseudosciences such as ghost hunting and ufology, and highlighted uncritical media propagation of cryptozoologist claims.",
+  "evidence": "cryptozoology's association with Young Earth creationism"
+ },
+ {
+  "id": "7bae22ef50c6c2e0",
+  "question": "Which company acquired all Atari Corporation-related properties in 1998?",
+  "answers": [
+   "Hasbro Interactive"
+  ],
+  "context": "[DOC] [Atari] In 1984, as a result of the video game crash of 1983, the home console and computer divisions of the original Atari Inc. were sold off to Jack Tramiel's Tramel Technology Ltd., which then renamed itself to Atari Corporation. Atari, Inc. was renamed Atari Games Inc. Atari Games received the rights to use the logo and brand name with appended text \"Games\" on arcade games. The rights to Atari, Inc.'s game properties were shared between the two companies, with Atari Corporation receiving the trademarks and the home rights. In 1996, Atari Corporation reverse-merged with disk-drive manufacturer JT Storage (JTS), becoming a division within the company. In 1998, Hasbro Interactive acquired all Atari Corporation–related properties from JTS, creating a new subsidiary, Atari Interactive.",
+  "evidence": "In 1998, Hasbro Interactive acquired all Atari Corporation–related properties from JTS, creating a new subsidiary, Atari Interactive."
+ },
+ {
+  "id": "e8c6d2998909874e",
+  "question": "What did Pope write in 1708 about Ozell?",
+  "answers": [
+   "Epigram, Occasion'd by Ozell's Translation of Bioleau's Lutrin"
+  ],
+  "context": "[DOC] [John Ozell] Boileau was a great favorite of the \"ancients\" camp and the Scriblerus Club in particular.  In 1711 through 1713, Ozell published The Works of Monsieur Boileau.  He thus took the French neoclassicist for the Whig side.  This infuriated the Tory defenders of Wycherley, and both Jonathan Swift and Alexander Pope struck back at Ozell.  In 1708, Pope wrote Epigram, Occasion'd by Ozell's Translation of Bioleau's Lutrin and said, \"those were slander'd most whom Ozell praised.\"  Swift satirized Ozell in the Introduction to Polite Conversation, and Pope mentioned Ozell again in The Dunciad.  In that poem, Dulness shows her champion her powers of conception and",
+  "evidence": "In 1708, Pope wrote Epigram, Occasion'd by Ozell's Translation of Bioleau's Lutrin and said, \"those were slander'd most whom Ozell praised.\""
+ },
+ {
+  "id": "2e9f2c8c1e4f17a2",
+  "question": "What does the notation 'x' represent in the network description?",
+  "answers": [
+   "the set of 'true' links"
+  ],
+  "context": "[DOC] [Link prediction] Link prediction is widely applicable. In e-commerce, link prediction is often a subtask for recommending items to users. In the curation of citation databases, it can be used for record deduplication. In bioinformatics, it has been used to predict protein-protein interactions (PPI). It is also used to identify hidden groups of terrorists and criminals in security related applications.\nConsider a network , where  represents the entity nodes in the network and  x  represents the set of \"true\" links across entities in the network.",
+  "evidence": "where  represents the entity nodes in the network and  x  represents the set of 'true' links across entities in the network."
+ },
+ {
+  "id": "55d28ebc4b1096aa",
+  "question": "What does VITA provide?",
+  "answers": [
+   "computing and telecommunication services"
+  ],
+  "context": "[DOC] [Virginia Information Technologies Agency] VITA provides computing and telecommunication services, which it groups as  ‘custom infrastructure services’ and ‘bundled infrastructure services’. The ‘custom’ services are inclusive of the individual computing services required to process customer applications. The ‘bundled’ services are inclusive of hardware, software, maintenance and support. The rates that VITA charges to its clients are posted on its website and are approved by the Joint Legislative Audit and Review Commission (JLARC). In most cases, VITA charges the same rate to executive branch agencies and to other government entities.",
+  "evidence": "VITA provides computing and telecommunication services"
+ },
+ {
+  "id": "8c69c2ce0b4553ce",
+  "question": "What is cryptozoology considered by mainstream science?",
+  "answers": [
+   "a pseudoscience"
+  ],
+  "context": "[DOC] [Cryptozoology] Cryptozoology is a pseudoscience and subculture that searches for and studies unknown, legendary, or extinct animals whose present existence is disputed or unsubstantiated, particularly those popular in folklore, such as Bigfoot, the Loch Ness Monster, Yeti, the chupacabra, the Jersey Devil, or the Mokele-mbembe.  Cryptozoologists refer to these entities as cryptids, a term coined by the subculture. Because it does not follow the scientific method, cryptozoology is considered a pseudoscience by mainstream science: it is neither a branch of zoology nor of folklore studies. It was originally founded in the 1950s by zoologists Bernard Heuvelmans and Ivan T. Sanderson.",
+  "evidence": "Because it does not follow the scientific method, cryptozoology is considered a pseudoscience by mainstream science"
+ },
+ {
+  "id": "b570cd7b2da998f1",
+  "question": "Where is the Great Barrier Reef located?",
+  "answers": [
+   "Coral Sea off the northeastern coast of Australia"
+  ],
+  "context": "[DOC] The Great Barrier Reef, located in the Coral Sea off the northeastern coast of Australia, is the world's largest coral reef system, stretching over 2,300 kilometers and comprising nearly 3,000 individual reefs and 900 islands. It is so vast that it can be seen from outer space. The reef is home to a rich biodiversity, including more than 1,500 species of fish, 400 types of coral, and numerous species of marine mammals, sea turtles, and birds. It also supports six of the world's seven marine turtle species. The Great Barrier Reef was listed as a UNESCO World Heritage Site in 1981 due to its ecological and biological significance. However, it faces significant threats, including climate change-induced coral bleaching, ocean acidification, pollution, and cyclones. The reef has experienced mass bleaching events in recent years, notably in 2016, 2017, and 2020, which have led to widespread damage to its coral ecosystems. Conservation efforts, such as the Great Barrier Reef Marine Park Authority's management strategies and international climate action, are critical in protecting this natural wonder for future generations.",
+  "evidence": "The Great Barrier Reef, located in the Coral Sea off the northeastern coast of Australia, is the world's largest coral reef system,"
+ },
+ {
+  "id": "7841ad7ece3d9bbf",
+  "question": "What was John Ozell's political affiliation?",
+  "answers": [
+   "Whig"
+  ],
+  "context": "[DOC] [John Ozell] John Ozell (died 15 October 1743) was an English translator and accountant who became an adversary to Jonathan Swift and Alexander Pope.\nHe moved to London from the country at around the age of twenty and entered an accounting firm, where he was successful in managing the accounts of several large entities, including the City of London itself.  He was a Whig and probably a dissenter who associated with the prominent figures of the whig establishment in the 18th century.  He was particularly associated with Joseph Addison and the \"little senate\" that met at Button's Coffee House in Covent Garden.",
+  "evidence": "He was a Whig and probably a dissenter who associated with the prominent figures of the whig establishment in the 18th century"
+ },
+ {
+  "id": "febd8a154175a8af",
+  "question": "How many legal entities constitute HYDAC?",
+  "answers": [
+   "15"
+  ],
+  "context": "[DOC] [HYDAC (company)] HYDAC is a German company group that specializes in the production and distribution of components and systems as well as services related to hydraulics and fluidics. Hydac is constituted of 15 legal entities, all of which are GmbHs, companies with limited liabilities. CEOs for these companies are Alexander Dieter, Wolfgang Haering and Hartmut Herzog. Subsidiaries exist in more than 10 countries. In 2011, the company had approximately 5,500 employees.",
+  "evidence": "HYDAC is constituted of 15 legal entities"
+ },
+ {
+  "id": "9e47d303667cdabb",
+  "question": "How many facts did Google report in mid-2016?",
+  "answers": [
+   "70 billion facts"
+  ],
+  "context": "[DOC] [Google Knowledge Graph] The Google Knowledge Graph is a knowledge base from which Google serves relevant information in an infobox beside its search results. This allows the user to see the answer in a glance, as an instant answer. The data is generated automatically from a variety of sources, covering places, people, businesses, and more.\nThe information covered by Google's Knowledge Graph grew quickly after launch, tripling its data size within seven months (covering 570 million entities and 18 billion facts). By mid-2016, Google reported that it held 70 billion facts and answered \"roughly one-third\" of the 100 billion monthly searches they handled. By March 2023, this had grown to 800 billion facts on 8 billion entities.",
+  "evidence": "By mid-2016, Google reported that it held 70 billion facts and answered 'roughly one-third' of the 100 billion monthly searches they handled."
+ },
+ {
+  "id": "ac0eb25dadbe139b",
+  "question": "In which countries does Renta 4 Banco have international offices?",
+  "answers": [
+   "Chile, Colombia and Peru"
+  ],
+  "context": "[DOC] [Renta 4 Banco] Renta 4 Banco is a financial institution specializing in investment products and services and is the only investment services company listed on the Spanish stock exchange (Madrid, Barcelona, Bilbao and Valencia) and a member of the General Investment Guarantee Fund (FOGAIN).\nIts head office is in Madrid, 57 offices are throughout Spain and international offices are in Chile, Colombia and Peru.\nArticle contains translated text from Renta 4 Banco on the Spanish Wikipedia retrieved on 10 March 2017.",
+  "evidence": "international offices are in Chile, Colombia and Peru."
+ },
+ {
+  "id": "9142410f6adf35df",
+  "question": "In which year was David Gerard consulted by the UK Treasury Select Committee?",
+  "answers": [
+   "2018"
+  ],
+  "context": "[DOC] [David Gerard (author)] In 2018, Gerard was consulted by the Treasury Select Committee in the Parliament of the United Kingdom during its inquiry into crypto-assets, and his evidence was cited in its final report. His works have been cited in various academic papers and journals on cryptocurrencies and related blockchain technologies.\nIn 2022, Gerard was interviewed on both 60 Minutes Australia about the dangers of cryptocurrencies and the bursting of the cryptocurrency bubble and on CNN Business about the dangers of the bubble in non-fungible tokens in the United States. Gerard is interviewed in the 2021 Canadian documentary film Dead Man's Switch: A Crypto Mystery, about the collapse of Canadian cryptocurrency firm, QuadrigaCX, in 2018 and 2019.",
+  "evidence": "In 2018, Gerard was consulted by the Treasury Select Committee in the Parliament of the United Kingdom during its inquiry into crypto-assets, and his evidence was cited in its final report."
+ },
+ {
+  "id": "e200f7d056ea3f0c",
+  "question": "What is another name for accounting?",
+  "answers": [
+   "accountancy"
+  ],
+  "context": "[DOC] [Accounting] Accounting, also known as accountancy, is the processing of information about economic entities, such as businesses and corporations. Accounting measures the results of an organization's economic activities and conveys this information to a variety of stakeholders, including investors, creditors, management, and regulators. Practitioners of accounting are known as accountants. The terms \"accounting\" and \"financial reporting\" are often used as synonyms.",
+  "evidence": "Accounting, also known as accountancy, is the processing of information about economic entities, such as businesses and corporations."
+ },
+ {
+  "id": "fd954c7cdb4388ad",
+  "question": "What is the probability of winning if the contestant switches doors?",
+  "answers": [
+   "2/3 chance"
+  ],
+  "context": "[DOC] The \"Monty Hall Problem\" is a probability puzzle based on a game show scenario, first posed in a letter to *American Statistician* by Steve Selvin in 1975 and popularized in 1990 by *Parade* magazine columnist Marilyn vos Savant. In the problem, a contestant is presented with three doors: behind one is a car (the prize), and behind the other two are goats. The contestant picks a door, and the host, who knows what is behind each door, opens a different door to reveal a goat. The contestant is then given the choice to stick with their original pick or switch to the remaining unopened door. The correct solution, counterintuitive to many, is that the contestant should switch doors, as this gives a 2/3 chance of winning the car, while sticking gives only a 1/3 chance. The problem is named after Monty Hall, the original host of the television game show *Let’s Make a Deal*, on which the scenario is loosely based. The puzzle illustrates common human misunderstandings of conditional probability and has been widely discussed in mathematics, statistics, and behavioral science. Its resolution relies on Bayes' theorem, and it has inspired numerous variations and extensions in academic and recreational mathematics.",
+  "evidence": "The correct solution, counterintuitive to many, is that the contestant should switch doors, as this gives a 2/3 chance of winning the car"
+ },
+ {
+  "id": "9d2fb3a81af7fe1d",
+  "question": "Who described Shankbone's photographs as 'incredibly wide ranging in their scope'?",
+  "answers": [
+   "Colleen Asper"
+  ],
+  "context": "[DOC] [David Shankbone] Colleen Asper, writing in the Brooklyn Rail, described Shankbone's photographs as \"incredibly wide ranging in their scope\". Shankbone began contributing to Wikipedia in June 2006, and in 2007, he was noted as a \"leading Wikipedia editor\" in Haaretz.\nIn December 2007, he became the first of Wikinews' citizen journalists to interview a sitting head of state, Israeli President Shimon Peres. Miller was also profiled in the Columbia Journalism Review in January 2009, where his interviews were described as a \"throwback to a time when Oriana Fallaci published long transcripts of her interviews in book form and David Frost broadcast a six-hour sit-down with Richard Nixon.\" Shankbone's interview was described by InformationWeek as a milestone in the development of Wikinews.",
+  "evidence": "Colleen Asper, writing in the Brooklyn Rail, described Shankbone's photographs as 'incredibly wide ranging in their scope'."
+ },
+ {
+  "id": "a35f0e7bffee046b",
+  "question": "What does the term 'bankruptcy' mean in Italian?",
+  "answers": [
+   "broken bank"
+  ],
+  "context": "[DOC] [Bankruptcy] Bankruptcy is a legal process through which people or other entities who cannot repay debts to creditors may seek relief from some or all of their debts. In most jurisdictions, bankruptcy is imposed by a court order, often initiated by the debtor.\nBankrupt is not the only legal status that an insolvent person may have, and the term bankruptcy is therefore not a synonym for insolvency.\nThe word bankruptcy is derived from Italian banca rotta, literally meaning \"broken bank\". The term is often described as having originated in renaissance Italy, where there allegedly existed the tradition of smashing a banker's bench if he defaulted on payment so that the public could see that the banker, the owner of the bench, was no longer in a condition to continue his business, although some dismiss this as a false etymology.",
+  "evidence": "The word bankruptcy is derived from Italian banca rotta, literally meaning 'broken bank'."
+ }
+]

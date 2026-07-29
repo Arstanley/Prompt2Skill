@@ -1,0 +1,722 @@
+[
+ {
+  "id": "da92abff4842e069",
+  "question": "How many gold medals did Norway win?",
+  "answers": [
+   "19 gold medals"
+  ],
+  "context": "[DOC] The 1994 Winter Olympics, officially known as the XVII Olympic Winter Games, were held in Lillehammer, Norway, from February 12 to February 27, 1994. These games were notable for introducing two new sports to the Olympic program: freestyle skiing and ice hockey for women. The freestyle skiing events included aerials, moguls, and ballet (which was later removed from the program after 1994). The women's ice hockey tournament was particularly significant, with the United States defeating Canada 3–2 in the gold medal game—a match often referred to as the \"Miracle on Ice\" for women, mirroring the 1980 U.S. men's ice hockey victory. Norway topped the medal table, winning 19 gold medals, the most by any nation at that time in Winter Olympic history. The games also emphasized sustainability and environmental responsibility, with venues designed to minimize ecological impact. Notably, the 1994 Winter Olympics were the first to be held just two years after the previous Winter Games, a change made by the International Olympic Committee to stagger the Summer and Winter Olympics by two years instead of alternating every four years. This scheduling adjustment was implemented to allow for greater media exposure and logistical efficiency. Over 1,700 athletes from 67 National Olympic Committees participated in the event.",
+  "evidence": "Norway topped the medal table, winning 19 gold medals, the most by any nation at that time in Winter Olympic history."
+ },
+ {
+  "id": "4a19713efbd245a7",
+  "question": "When was the Eurovision Song Contest first held?",
+  "answers": [
+   "1956"
+  ],
+  "context": "[DOC] The Eurovision Song Contest, established in 1956 by the European Broadcasting Union (EBU), is an annual international song competition in which participants from European countries and beyond perform original songs. The contest began as a post-World War II initiative to foster cultural exchange and pan-European cooperation. The first edition was held in Lugano, Switzerland, with seven participating countries. Since then, the number of participants has grown significantly, with over 40 countries taking part regularly. Each country submits a single original song, performed live, which is judged by a combination of juries and public televoting. The voting system has evolved over time, including a televoting-only format from 2009 to 2015, followed by a reintroduction of jury voting in 2016. The contest has produced numerous internationally successful artists, such as ABBA, Celine Dion, and Conchita Wurst. The competition is held annually in a host city and country, typically selected based on the previous year's winner. The United Kingdom, Sweden, and Ireland are among the most successful nations, with each securing the title multiple times. The contest has also faced criticism for political voting patterns and accusations of bias, yet it remains one of the most widely watched non-sporting events in the world, with an estimated audience of over 200 million people.",
+  "evidence": "The Eurovision Song Contest, established in 1956 by the European Broadcasting Union (EBU), is an annual international song competition in which participants from European countries and beyond perform original songs."
+ },
+ {
+  "id": "dea3ec6b007e1fdb",
+  "question": "What was the outcome of the military campaign against emus?",
+  "answers": [
+   "the effort to reduce the emu population was not feasible"
+  ],
+  "context": "[DOC] The Great Emu War was a peculiar and unusual military engagement that occurred in Australia between November 1932 and January 1933. It began when the Australian government, in an effort to control the overpopulation of emus in Western Australia’s wheat-growing regions, deployed soldiers armed with Lewis machine guns to cull the birds. The government had estimated the emu population at around 20,000, but the actual number proved to be far higher. Despite initial success in reducing local numbers, the emus proved highly resilient and evasive. Their large size and speed made them difficult targets, and the campaign was ultimately deemed ineffective. After several weeks of attempts, the military withdrew, concluding that the effort to reduce the emu population was not feasible using armed forces. The event has since become a symbol of the challenges of human-wildlife conflict and is often cited as an example of the futility of using military tactics for wildlife control. While the campaign failed to achieve its goal, it highlighted the importance of ecological management and has since been remembered with a mix of humor and irony in Australian culture.",
+  "evidence": "the military withdrew, concluding that the effort to reduce the emu population was not feasible using armed forces."
+ },
+ {
+  "id": "37e137de9f0f6c07",
+  "question": "What did the hoax claim to discover on the Moon?",
+  "answers": [
+   "fantastical life forms"
+  ],
+  "context": "[DOC] The Great Moon Hoax of 1835 was a famous newspaper sensation that falsely claimed to have discovered fantastical life forms on the Moon. The series of articles, published in *The Sun*, a New York newspaper, between August 25 and September 6, 1835, were attributed to astronomer Sir John Herschel, who supposedly discovered exotic lunar creatures while observing the Moon from Cape Town, South Africa. The fabricated account described bat-like beings with four wings, human-like creatures with feathers and enormous eyes, and a lush, verdant lunar landscape. Despite its implausibility, the hoax gained widespread belief due to the newspaper's reputable tone, detailed descriptions, and the public's fascination with astronomy at the time. The *Sun* had previously cultivated trust by publishing a genuine account of Herschel's astronomical work, which contributed to the hoax's success. The deception is often attributed to the newspaper's editor, Benjamin Day, who may have aimed to boost circulation. The hoax was eventually debunked, but not before it had gone international, with similar reports appearing in European newspapers. It remains a notable example of early journalistic sensationalism and the power of the press to shape public perception.",
+  "evidence": "The Great Moon Hoax of 1835 was a famous newspaper sensation that falsely claimed to have discovered fantastical life forms on the Moon."
+ },
+ {
+  "id": "c4824492b331185c",
+  "question": "Which country retained Brazil according to the treaty?",
+  "answers": [
+   "Portugal"
+  ],
+  "context": "[DOC] The Treaty of Tordesillas, signed on June 7, 1494, between Spain and Portugal, was a pivotal agreement mediated by the Kingdom of Castile that aimed to resolve conflicts over newly discovered lands outside Europe. Under the terms of the treaty, an imaginary demarcation line was drawn about 370 leagues west of the Cape Verde Islands. Lands to the east of the line were assigned to Portugal, while lands to the west were allocated to Spain. This division, approved by Pope Alexander VI in his 1493 bull *Inter Caetera*, was intended to prevent conflict between the two Iberian powers during the Age of Exploration. The treaty had significant geopolitical consequences, shaping the colonial empires of both nations in the Americas and beyond. While Spain gained control over most of South and Central America, Portugal retained Brazil and access to the lucrative Indian Ocean trade routes. The Treaty of Tordesillas was not universally respected by other European powers, and its influence waned over time as more nations entered the race for colonial expansion. Nevertheless, it played a crucial role in defining the territorial divisions that would later influence the modern borders of Latin America.",
+  "evidence": "Portugal retained Brazil and access to the lucrative Indian Ocean trade routes."
+ },
+ {
+  "id": "3235679cd0f206b3",
+  "question": "Who led the German forces during the Battle of Stalingrad?",
+  "answers": [
+   "General Friedrich Paulus"
+  ],
+  "context": "[DOC] The Battle of Stalingrad, fought between July 17, 1942, and February 2, 1943, was a pivotal confrontation on the Eastern Front during World War II. It marked a major turning point in the war, resulting in a decisive victory for the Soviet Union over Nazi Germany. The battle took place in the city of Stalingrad (now Volgograd), which was strategically important due to its location on the Volga River and its industrial infrastructure. German forces, led by General Friedrich Paulus, aimed to capture the city and secure control over southern Russia, including access to oil fields in the Caucasus. However, the Red Army, under the command of General Vasily Chuikov, mounted a fierce defense, and Soviet counteroffensives, particularly Operation Uranus in November 1942, encircled the German Sixth Army. After months of brutal urban combat, starvation, and low supplies, the remaining German forces surrendered in February 1943. The battle resulted in an estimated 2 million casualties, including soldiers and civilians, and was notable for its intense close-quarters fighting, harsh winter conditions, and the psychological toll on both sides. The Soviet victory at Stalingrad significantly boosted morale and marked the beginning of the German retreat on the Eastern Front, shifting the momentum in favor of the Allies.",
+  "evidence": "German forces, led by General Friedrich Paulus, aimed to capture the city and secure control over southern Russia, including access to oil fields in the Caucasus."
+ },
+ {
+  "id": "32d528eb164f640e",
+  "question": "What did Article 231 of the Treaty of Versailles state?",
+  "answers": [
+   "Held Germany solely responsible for the war"
+  ],
+  "context": "[DOC] The Treaty of Versailles, signed on June 28, 1919, officially ended World War I between Germany and the Allied Powers. Negotiated primarily at the Palace of Versailles near Paris, the treaty was imposed on Germany without its participation in the negotiations, leading to widespread resentment in the country. The treaty's most controversial terms included Article 231, the \"War Guilt Clause,\" which held Germany solely responsible for the war and required it to pay reparations to the victorious nations. The total reparations demanded were initially set at 132 billion gold marks (approximately $442 billion in today’s currency), though subsequent agreements reduced this amount. Germany also faced severe military restrictions, including limitations on the size of its army and the complete prohibition of an air force. Additionally, the treaty resulted in territorial losses, with Germany ceding areas such as Alsace-Lorraine to France, the Polish Corridor granting Poland access to the sea, and the Memel Territory to Lithuania. These punitive measures, along with economic hardship and political instability, are often cited as contributing factors to the rise of Adolf Hitler and the outbreak of World War II. The Treaty of Versailles remains one of the most analyzed diplomatic agreements in modern history, exemplifying the consequences of harsh post-war settlements.",
+  "evidence": "The treaty's most controversial terms included Article 231, the 'War Guilt Clause,' which held Germany solely responsible for the war and required it to pay reparations to the victorious nations."
+ },
+ {
+  "id": "21be681b6886db3c",
+  "question": "When was the Hubble Space Telescope launched?",
+  "answers": [
+   "April 24, 1990"
+  ],
+  "context": "[DOC] The Hubble Space Telescope (HST), launched by NASA and the European Space Agency (ESA) on April 24, 1990, is one of the most significant astronomical instruments of the 20th and 21st centuries. Positioned in low Earth orbit approximately 547 kilometers above the planet, Hubble has provided high-resolution images and data without the distortion caused by Earth’s atmosphere. Initially plagued by a flawed primary mirror, the telescope underwent several servicing missions by NASA astronauts, beginning with the first in 1993, which corrected its optical system. Over its operational history, Hubble has made groundbreaking discoveries, including precise measurements of the universe’s expansion rate (Hubble Constant), the confirmation of dark energy’s influence, and detailed observations of distant galaxies, nebulae, and exoplanet atmospheres. One of its most famous images, the Hubble Deep Field (taken in 1995), revealed thousands of galaxies in a seemingly empty patch of sky, transforming our understanding of the scale and age of the universe. Hubble continues to operate alongside newer telescopes like the James Webb Space Telescope, providing critical data for astrophysics and cosmology research.",
+  "evidence": "The Hubble Space Telescope (HST), launched by NASA and the European Space Agency (ESA) on April 24, 1990"
+ },
+ {
+  "id": "09af65aaa66b79cf",
+  "question": "How many Japanese carriers were sunk at Midway?",
+  "answers": [
+   "four"
+  ],
+  "context": "[DOC] The Battle of Midway, fought from June 4 to June 7, 1942, was a pivotal naval battle in the Pacific Theater of World War II and is widely regarded as the turning point of the war in the Pacific. The U.S. Navy, having broken Japanese naval codes, was able to anticipate and ambush the Japanese fleet led by Admiral Isoroku Yamamoto. The Japanese aimed to lure the American carrier fleet into a trap by attacking Midway Atoll, which they believed to be a critical American defensive outpost. The U.S. responded with a decisive counterattack, sinking four of Japan's first-line aircraft carriers—Akagi, Kaga, Soryu, and Hiryu—while losing only one of its own, the USS Yorktown. The battle significantly weakened the Japanese Navy's carrier strength and strategic initiative, shifting the balance of power in favor of the Allies. American forces were also bolstered by the effective use of dive bombers from the carriers USS Enterprise, USS Hornet, and USS Yorktown. The loss of experienced Japanese pilots and carriers during the battle was difficult to replace, marking a strategic decline for the Japanese Empire. The victory at Midway paved the way for the Allied island-hopping campaign and was a decisive factor in the eventual defeat of Japan. The battle is often cited in military history for its demonstration of the importance of intelligence, strategic foresight, and carrier-based naval aviation.",
+  "evidence": "The U.S. responded with a decisive counterattack, sinking four of Japan's first-line aircraft carriers—Akagi, Kaga, Soryu, and Hiryu"
+ },
+ {
+  "id": "3ec1deda570e821e",
+  "question": "How many Axis troops were trapped in the pocket after Operation Uranus?",
+  "answers": [
+   "approximately 250,000"
+  ],
+  "context": "[DOC] The Battle of Stalingrad, fought from July 17, 1942, to February 2, 1943, was a pivotal turning point in World War II and one of the bloodiest battles in human history. It marked the first major Soviet victory against Nazi Germany on the Eastern Front and shifted the momentum of the war in favor of the Allies. The battle took place in the city of Stalingrad (now Volgograd), Russia, and was part of Adolf Hitler's broader campaign to conquer the Soviet Union. German forces, led by General Friedrich Paulus, initially made rapid advances, but they became embroiled in brutal urban combat, which favored the numerically superior and better-equipped Red Army. The Soviet defense, led by General Vasily Chuikov, was fierce, with intense street-to-street fighting and heavy reliance on partisan resistance and artillery. By late November 1942, Soviet forces launched Operation Uranus, a two-pronged attack that encircled the German 6th Army, trapping approximately 250,000 Axis troops in a pocket. After months of starvation, cold, and relentless assault, the remaining German forces surrendered in February 1943. The total estimated military and civilian death toll exceeds 1.1 million, making it one of the deadliest battles of the 20th century. Stalingrad's outcome significantly weakened the German war effort and is often cited as the symbolic beginning of the Eastern Front's collapse.",
+  "evidence": "By late November 1942, Soviet forces launched Operation Uranus, a two-pronged attack that encircled the German 6th Army, trapping approximately 250,000 Axis troops in a pocket."
+ },
+ {
+  "id": "7c6abeb5db8f0fa9",
+  "question": "When was the Battle of the Somme fought?",
+  "answers": [
+   "July 1 to November 18, 1916"
+  ],
+  "context": "[DOC] The Battle of the Somme, fought from July 1 to November 18, 1916, during World War I, was one of the largest and bloodiest battles of the conflict. It was a joint operation between British and French forces, aimed at breaking the stalemate of trench warfare on the Western Front and relieving pressure on the French at Verdun. The battle is particularly remembered for the first day of the offensive, July 1, 1916, on which the British Army suffered over 57,000 casualties, including nearly 20,000 dead, making it the bloodiest day in the history of the British military. The initial phase involved a week-long artillery bombardment intended to destroy German defenses, but many barbed wire entanglements and trenches remained intact. The attack saw limited territorial gains at a heavy cost, with both sides suffering massive casualties. By the end of the battle, the Allies had advanced about 12 kilometers and captured Bapaume, but the high casualty rates—estimates suggest around one million total—underscored the devastating toll of modern warfare. The introduction of tanks by the British during the later stages of the battle marked a significant, though initially limited, technological innovation. The Battle of the Somme remains a symbol of the horrors of the Western Front and is widely commemorated, particularly in the United Kingdom and France.",
+  "evidence": "The Battle of the Somme, fought from July 1 to November 18, 1916, during World War I, was one of the largest and bloodiest battles of the conflict."
+ },
+ {
+  "id": "ddc71f8f6df9aefa",
+  "question": "When was the Battle of Gettysburg fought?",
+  "answers": [
+   "July 1 to July 3, 1863"
+  ],
+  "context": "[DOC] The Battle of Gettysburg, fought from July 1 to July 3, 1863, during the American Civil War, is widely regarded as the war's turning point in the Eastern Theater. Occurring in and around the town of Gettysburg, Pennsylvania, it was the deadliest battle of the conflict, with an estimated 51,000 total casualties (killed, wounded, captured, or missing). Confederate General Robert E. Lee led his Army of Northern Virginia into Pennsylvania in hopes of securing a decisive victory on Northern soil, compelling the Union to negotiate peace. The Union Army of the Potomac, under General George G. Meade, intercepted Lee’s forces at Gettysburg, where three days of intense combat ensued. The battle culminated in Pickett’s Charge on July 3, a failed Confederate assault on the center of the Union lines. The Union ultimately repelled the attack, forcing Lee to retreat back to Virginia. The Union victory at Gettysburg halted Lee’s invasion of the North and significantly weakened the Confederate army. President Abraham Lincoln later honored the site in his Gettysburg Address, delivered during the dedication of the Soldiers' National Cemetery on November 19, 1863. The speech, though brief, redefined the purpose of the war as a struggle for liberty and equality, becoming one of the most influential in American history.",
+  "evidence": "The Battle of Gettysburg, fought from July 1 to July 3, 1863, during the American Civil War"
+ },
+ {
+  "id": "066f66565e8fab00",
+  "question": "Which dynasty carried out the most extensive work on the Great Wall?",
+  "answers": [
+   "Ming Dynasty"
+  ],
+  "context": "[DOC] The Great Wall of China, one of the most iconic historical structures in the world, was built over several centuries, primarily between the 3rd century BCE and the 17th century CE. Its original purpose was to protect Chinese states and empires from invasions and raids by nomadic groups from the north. The wall stretches approximately 21,196 kilometers (13,171 miles) in total, including all its branches and sections. It is often considered one of the Seven Wonders of the Middle Ages and is a UNESCO World Heritage Site, recognized for its historical significance and architectural complexity. The construction involved multiple dynasties, with the most extensive work carried out during the Ming Dynasty (1368–1644). Made from materials such as tamped earth, wood, bricks, and stones, depending on the region and era, the wall featured watchtowers, garrisons, and signal systems. Although some sections have deteriorated over time, the Great Wall remains a symbol of China's enduring strength and ingenuity. It is estimated that over one million workers, including soldiers, peasants, and convicts, were involved in its construction. The Great Wall of China is not a single continuous wall but a series of walls and fortifications connected over time, making it one of the longest man-made structures in history.",
+  "evidence": "The most extensive work was carried out during the Ming Dynasty (1368–1644)."
+ },
+ {
+  "id": "dcbd8ce4f412a6ab",
+  "question": "What is the estimated area covered by the Great Pacific Garbage Patch?",
+  "answers": [
+   "1.6 million square kilometers"
+  ],
+  "context": "[DOC] The Great Pacific Garbage Patch, also known as the Pacific Trash Vortex, is a massive accumulation zone of marine debris located in the central North Pacific Ocean. It is the largest of the five major oceanic garbage patches and is estimated to cover an area of approximately 1.6 million square kilometers, roughly three times the size of France. The garbage patch is primarily composed of plastics, including microplastics and larger debris such as bottles, fishing nets, and plastic bags. These items are drawn together by the North Pacific Subtropical Gyre, a system of ocean currents that circulate debris into a concentrated area. The plastics in the patch can persist in the ocean for hundreds of years, gradually breaking down into smaller particles that can be ingested by marine life, leading to severe ecological consequences. Studies suggest that the Great Pacific Garbage Patch contains over 1.8 trillion pieces of plastic, with concentrations as high as 460,000 pieces per square kilometer in some areas. Efforts to clean up the patch include initiatives by organizations such as The Ocean Cleanup, which aims to use large floating barriers to capture and remove plastic waste. Despite these efforts, the patch continues to grow due to ongoing plastic pollution from coastal populations and inadequate waste management systems in many countries.",
+  "evidence": "It is estimated to cover an area of approximately 1.6 million square kilometers"
+ },
+ {
+  "id": "71f151a064e31e80",
+  "question": "When was the Great Wall of China designated a UNESCO World Heritage Site?",
+  "answers": [
+   "1987"
+  ],
+  "context": "[DOC] The Great Wall of China, one of the most iconic symbols of ancient Chinese civilization, is a series of fortifications built across northern China to protect against invasions and raids. Construction began as early as the 7th century BCE, with the most famous and well-preserved sections built during the Ming Dynasty (1368–1644). The Wall stretches over 13,000 miles (21,000 kilometers), making it one of the longest engineering projects in human history. It was built using locally available materials such as tamped earth, wood, bricks, and stones. The Wall features watchtowers, garrisons, and signal beacons to enable communication and defense. Despite its formidable size, the Wall was not entirely continuous; it often followed natural barriers like mountains and rivers. Contrary to a common myth, the Wall is not visible from space with the naked eye. In 1987, the Great Wall of China was designated a UNESCO World Heritage Site for its historical significance and cultural value. Today, it is one of the most visited tourist attractions in the world, drawing millions of visitors annually. Sections of the Wall have suffered from erosion and human damage, prompting conservation efforts to preserve its legacy.",
+  "evidence": "In 1987, the Great Wall of China was designated a UNESCO World Heritage Site for its historical significance and cultural value."
+ },
+ {
+  "id": "c581ead1c8ebe757",
+  "question": "How did the Persians outflank the Greek position at Thermopylae?",
+  "answers": [
+   "A local Greek traitor named Ephialtes revealed a hidden path"
+  ],
+  "context": "[DOC] The Battle of Thermopylae, fought in 480 BCE during the Second Persian Invasion of Greece, is one of the most famous battles in ancient military history. Led by King Xerxes I of Persia, the Persian army numbered around 200,000 to 300,000 soldiers, while the Greek forces, particularly the 300 Spartan warriors under King Leonidas I, were vastly outnumbered. The Greeks chose to defend the narrow mountain pass at Thermopylae, a strategic chokepoint that nullified the numerical advantage of the Persian forces. For three days, the Greeks held their ground, inflicting heavy casualties on the Persians. On the fourth day, a local Greek traitor named Ephialtes revealed a hidden path that allowed the Persians to outflank the Greek position. Realizing the battle was lost, Leonidas and the remaining 300 Spartans stayed behind to fight to the death, while the rest of the Greek forces retreated. The battle became a symbol of courage and sacrifice, immortalized in literature and film. Although the Persians won the battle, the Greek stand at Thermopylae delayed their advance and bolstered Greek morale, contributing to their eventual naval victory at the Battle of Salamis and the overall Greek defense against Persian conquest.",
+  "evidence": "On the fourth day, a local Greek traitor named Ephialtes revealed a hidden path that allowed the Persians to outflank the Greek position"
+ },
+ {
+  "id": "73d7a42f1dd99b21",
+  "question": "Who is credited with discovering life on the Moon in the hoax?",
+  "answers": [
+   "Sir John Herschel"
+  ],
+  "context": "[DOC] The Great Moon Hoax of 1835 was a series of four articles published in The New York Sun, written under the pseudonym \"Richard Adams Locke.\" The articles, beginning on August 25, 1835, claimed that astronomer Sir John Herschel had discovered fantastical life forms and civilizations on the Moon using a powerful new telescope in South Africa. The supposed discoveries included bat-like creatures with four wings, human-like beings with enormous eyes and two feet-long heads, and forests of glowing plants. The hoax also described lunar water, an atmosphere, and even a \"beast of burden\" used by Moon inhabitants.\n\nDespite the absurdity of the claims, the articles were widely believed due in part to the credibility of the names used (Herschel was a real astronomer), the detailed descriptions, and the sensational nature of the claims. The Sun's circulation reportedly increased dramatically as a result. The hoax was eventually exposed as a fabrication, and it is considered one of the earliest and most successful examples of mass media deception. It demonstrated how the public could be influenced by sensational journalism and highlighted the growing power of newspapers in shaping public opinion during the 19th century.",
+  "evidence": "the articles claimed that astronomer Sir John Herschel had discovered fantastical life forms and civilizations on the Moon"
+ },
+ {
+  "id": "ec1080e244298bc5",
+  "question": "What did the hoax claim Sir John Herschel had discovered?",
+  "answers": [
+   "bizarre life forms on the Moon"
+  ],
+  "context": "[DOC] The Great Moon Hoax of 1835 was a series of four articles published in The New York Sun, a newspaper at the time edited by Richard Adams Locke. The articles, published between August 25 and September 2, 1835, claimed that the English astronomer Sir John Herschel had discovered bizarre life forms on the Moon using a newly completed telescope in South Africa. The reports described fantastical lunar creatures, including bat-like beings with four wings, a species of humanoid creatures with dog-like heads, and lush vegetation in the moon’s valleys. Though the stories were clearly fictional, many readers believed them, in part because of the newspaper’s respected reputation and the detailed scientific jargon used in the reports. The hoax is considered one of the earliest examples of mass media manipulation and the power of journalism to influence public perception. The Sun had previously faced financial difficulties and used the hoax as a strategy to attract readers and increase circulation. Though the public eventually realized the deception, the Great Moon Hoax became a celebrated event in the history of journalism and science communication. It remains a notable case study in media literacy and the public’s susceptibility to sensationalist reporting.",
+  "evidence": "The articles, published between August 25 and September 2, 1835, claimed that the English astronomer Sir John Herschel had discovered bizarre life forms on the Moon using a newly completed telescope in South Africa."
+ },
+ {
+  "id": "bbae92782ae2ba89",
+  "question": "When did the Tunguska Event occur?",
+  "answers": [
+   "June 30, 1908"
+  ],
+  "context": "[DOC] The **Tunguska Event** occurred on June 30, 1908, in a remote part of Siberia, Russia. It is the largest impact event in recorded history and is believed to have been caused by the air burst of a meteoroid or comet fragment at an altitude of about 5 to 10 kilometers above the Earth’s surface. The explosion released energy estimated to be between 10 and 15 megatons of TNT, flattening an estimated 80 million trees over an area of 2,150 square kilometers. Despite its immense power, no crater was formed, leading scientists to conclude that the object disintegrated before reaching the ground. The Tunguska object is thought to have been approximately 50 to 80 meters in diameter. At the time, the region was sparsely populated, so no human fatalities were recorded. The event remained largely unknown to the scientific community until 1921, when Russian mineralogist Leonid Kulik led the first expedition to the site. Ongoing research into the Tunguska Event continues to inform studies on asteroid impact risks and planetary defense strategies. The lack of a crater and the absence of a confirmed meteorite have fueled various hypotheses, including the possibility that the object was a fragment of Comet Encke or a stony asteroid.",
+  "evidence": "The Tunguska Event occurred on June 30, 1908, in a remote part of Siberia, Russia."
+ },
+ {
+  "id": "71390c8d63d5ae77",
+  "question": "How many Spartan warriors were led by King Leonidas I?",
+  "answers": [
+   "300 elite warriors"
+  ],
+  "context": "[DOC] The Battle of Thermopylae, fought in 480 BCE during the second Persian invasion of Greece, is one of the most famous engagements of the Greco-Persian Wars. Led by King Xerxes I, the massive Persian army faced a coalition of Greek city-states at the narrow mountain pass of Thermopylae. Among the Greek defenders was a small force of 300 elite warriors from Sparta, commanded by King Leonidas I. Despite being vastly outnumbered, the Greeks, including contingents from other city-states, held the Persians at bay for three days. The battle is particularly renowned for the Spartans' last stand, in which Leonidas and his men chose to fight to the death rather than retreat. A traitor named Ephialtes revealed a hidden path that allowed the Persians to outflank the Greek position, leading to the fall of the pass. Though the battle was a tactical loss for the Greeks, it became a powerful symbol of bravery, sacrifice, and resistance against overwhelming odds. The story of Thermopylae was later immortalized by the Greek historian Herodotus and has since been celebrated in literature, film, and popular culture as a defining moment of ancient military valor.",
+  "evidence": "Among the Greek defenders was a small force of 300 elite warriors from Sparta, commanded by King Leonidas I."
+ },
+ {
+  "id": "487e5cfee1b886de",
+  "question": "What was discovered in 2012 by the ATLAS and CMS experiments?",
+  "answers": [
+   "Higgs boson"
+  ],
+  "context": "[DOC] The Large Hadron Collider (LHC) is the world's largest and most powerful particle accelerator, located at CERN, the European Organization for Nuclear Research, near Geneva, Switzerland. Operational since 2008, the LHC is a 27-kilometer ring buried 50 to 150 meters underground, straddling the border between Switzerland and France. It accelerates protons to nearly the speed of light before colliding them, recreating conditions similar to those just after the Big Bang. These collisions allow scientists to study fundamental particles and forces, including the Higgs boson, discovered in 2012 by the ATLAS and CMS experiments. The LHC has four main detectors—ATLAS, CMS, ALICE, and LHCb—each designed to observe different aspects of particle interactions. Superconducting magnets, cooled to temperatures colder than outer space using liquid helium, guide the proton beams. The LHC has undergone several upgrades, with the High-Luminosity LHC (HL-LHC), planned for the late 2020s, aiming to increase collision rates and data for more precise measurements. The LHC has contributed to advancements in physics, including testing the Standard Model, searching for dark matter, and exploring extra dimensions. Its research relies on global collaboration, with thousands of scientists from over 100 countries participating in experiments and data analysis.",
+  "evidence": "including the Higgs boson, discovered in 2012 by the ATLAS and CMS experiments"
+ },
+ {
+  "id": "06a18b6a18a2d7f7",
+  "question": "Which countries have made notable advances in the project?",
+  "answers": [
+   "Nigeria, Ethiopia, and Senegal"
+  ],
+  "context": "[DOC] The **Great Green Wall** is an ambitious environmental project launched in 2007 by the African Union to combat desertification in the Sahel region of Africa. Stretching across 11 countries from Senegal in the west to Djibouti in the east, the initiative aims to restore 100 million hectares of degraded land by 2030. The \"wall\" is not a literal barrier but rather a mosaic of restored landscapes, including forests, grasslands, and agricultural zones, designed to act as a buffer against the Sahara Desert’s encroachment. Desertification in the Sahel has led to soil degradation, loss of biodiversity, and threats to food security for millions of people. The Great Green Wall project promotes sustainable land management practices, such as agroforestry, water harvesting, and farmer-managed natural regeneration (FMNR). It also supports community livelihoods through job creation and ecosystem-based adaptation to climate change. While progress has been uneven across participating nations, some countries, including Nigeria, Ethiopia, and Senegal, have made notable advances in tree planting and land restoration. The initiative is supported by various international organizations, including the United Nations and the World Bank. Beyond environmental benefits, the Great Green Wall is also a symbol of African solidarity and resilience in the face of climate challenges.",
+  "evidence": "some countries, including Nigeria, Ethiopia, and Senegal, have made notable advances in tree planting and land restoration."
+ },
+ {
+  "id": "934468f59a6c61fa",
+  "question": "What was one of the notable firsts during the Battle of the Somme?",
+  "answers": [
+   "first use of tanks by the British"
+  ],
+  "context": "[DOC] The Battle of the Somme, which took place from July 1 to November 18, 1916, was one of the largest and bloodiest battles of World War I, fought by British and French forces against the German Empire on the Western Front. The offensive was intended to relieve pressure on the French at the Battle of Verdun and to break through the German lines. The British army suffered over 420,000 casualties during the campaign, with the first day alone—July 1—being the deadliest in British military history, resulting in approximately 20,000 British soldiers killed and over 40,000 casualties. The battle was also notable for the first use of tanks by the British, though these early models were largely mechanical failures and had limited impact. The Somme saw intense artillery bombardments, with over one million shells fired in the first week alone. Despite months of fighting, the offensive resulted in relatively minor territorial gains, with the Allies advancing only about 10 kilometers at its peak. However, the battle weakened the German forces and contributed to the overall attrition that would eventually lead to their defeat in 1918. The Somme remains a symbol of the immense human cost of the war and has been the subject of numerous historical studies, films, and memorials, including the Somme Association and the Thiepval Memorial in France, which honors the missing.",
+  "evidence": "The battle was also notable for the first use of tanks by the British,"
+ },
+ {
+  "id": "7f7ac511610389a9",
+  "question": "What does the list include besides Amtrak train stations?",
+  "answers": [
+   "Thruway Motorcoach stops"
+  ],
+  "context": "[DOC] [List of Amtrak stations] This is a list of train stations and Thruway Motorcoach stops used by Amtrak (the National Railroad Passenger Corporation in the United States). This list is in alphabetical order by station or stop name, which mostly corresponds to the city in which it is located. If an English Wikipedia page exists for the actual station or stop, a link is included. Some Thruway Motorcoach stops include train stations that are not served by Amtrak trains (and occasionally any trains at all).",
+  "evidence": "This is a list of train stations and Thruway Motorcoach stops used by Amtrak"
+ },
+ {
+  "id": "71492b9c730ca3d3",
+  "question": "What corrected the Hubble's primary mirror issues?",
+  "answers": [
+   "1993"
+  ],
+  "context": "[DOC] The Hubble Space Telescope (HST), launched into low Earth orbit in 1990 by NASA, is one of the most significant astronomical instruments in history. Designed to operate above the distorting effects of Earth's atmosphere, Hubble has provided unprecedented clarity and resolution in observing celestial objects. Managed by NASA and the European Space Agency (ESA), the telescope has undergone multiple servicing missions by the Space Shuttle to repair, upgrade, and replace instruments and components. These missions have extended Hubble's operational life and enhanced its capabilities, enabling it to capture images of distant galaxies, nebulae, and exoplanets. Some of its most famous contributions include the Hubble Deep Field images, which revealed thousands of galaxies in a tiny patch of sky, and evidence supporting the accelerating expansion of the universe due to dark energy. Hubble's observations have also helped determine the rate of the universe's expansion (the Hubble constant) and contributed to the discovery of black holes at the centers of galaxies. Despite early issues with its primary mirror, which were corrected in 1993, Hubble has continued to operate for over three decades, revolutionizing our understanding of the cosmos. With the James Webb Space Telescope now in operation, Hubble remains a key tool in modern astronomy, expected to continue operations alongside its successor into the 2030s.",
+  "evidence": "Despite early issues with its primary mirror, which were corrected in 1993"
+ },
+ {
+  "id": "b5adb0e74d4a2003",
+  "question": "What materials were used to build the Great Wall of China?",
+  "answers": [
+   "tamped earth, wood, bricks, and stones"
+  ],
+  "context": "[DOC] The Great Wall of China, one of the most iconic symbols of ancient Chinese civilization, is a series of fortifications built across northern China to protect against invasions and raids. Construction began as early as the 7th century BCE, with the most famous and well-preserved sections built during the Ming Dynasty (1368–1644). The Wall stretches over 13,000 miles (21,000 kilometers), making it one of the longest engineering projects in human history. It was built using locally available materials such as tamped earth, wood, bricks, and stones. The Wall features watchtowers, garrisons, and signal beacons to enable communication and defense. Despite its formidable size, the Wall was not entirely continuous; it often followed natural barriers like mountains and rivers. Contrary to a common myth, the Wall is not visible from space with the naked eye. In 1987, the Great Wall of China was designated a UNESCO World Heritage Site for its historical significance and cultural value. Today, it is one of the most visited tourist attractions in the world, drawing millions of visitors annually. Sections of the Wall have suffered from erosion and human damage, prompting conservation efforts to preserve its legacy.",
+  "evidence": "It was built using locally available materials such as tamped earth, wood, bricks, and stones."
+ },
+ {
+  "id": "a9f724c06b0db962",
+  "question": "How many casualties did the British Army suffer on July 1, 1916?",
+  "answers": [
+   "over 57,000 casualties"
+  ],
+  "context": "[DOC] The Battle of the Somme, fought from July 1 to November 18, 1916, during World War I, was one of the largest and bloodiest battles of the conflict. It was a joint operation between British and French forces, aimed at breaking the stalemate of trench warfare on the Western Front and relieving pressure on the French at Verdun. The battle is particularly remembered for the first day of the offensive, July 1, 1916, on which the British Army suffered over 57,000 casualties, including nearly 20,000 dead, making it the bloodiest day in the history of the British military. The initial phase involved a week-long artillery bombardment intended to destroy German defenses, but many barbed wire entanglements and trenches remained intact. The attack saw limited territorial gains at a heavy cost, with both sides suffering massive casualties. By the end of the battle, the Allies had advanced about 12 kilometers and captured Bapaume, but the high casualty rates—estimates suggest around one million total—underscored the devastating toll of modern warfare. The introduction of tanks by the British during the later stages of the battle marked a significant, though initially limited, technological innovation. The Battle of the Somme remains a symbol of the horrors of the Western Front and is widely commemorated, particularly in the United Kingdom and France.",
+  "evidence": "The battle is particularly remembered for the first day of the offensive, July 1, 1916, on which the British Army suffered over 57,000 casualties, including nearly 20,000 dead, making it the bloodiest day in the history of the British military."
+ },
+ {
+  "id": "8c0d1f45fa12e034",
+  "question": "Which European conflict did the Treaty of Utrecht end?",
+  "answers": [
+   "War of the Spanish Succession"
+  ],
+  "context": "[DOC] The Treaty of Utrecht, signed in 1713, was a series of peace agreements that ended the War of the Spanish Succession (1701–1714), a major European conflict over the succession to the Spanish throne following the death of the childless Charles II of Spain. The treaty was primarily negotiated between the Habsburg Holy Roman Emperor Charles VI, representing Archduke Charles of Austria (who later became Holy Roman Emperor as Charles VI), and the Bourbon claimant, Philip, Duke of Anjou, who would become King Philip V of Spain. The treaty was signed in the Dutch city of Utrecht and consisted of several separate agreements involving multiple European powers, including France, Great Britain, the Dutch Republic, and the Holy Roman Empire. Under the terms, Philip was allowed to retain the Spanish throne but was required to relinquish Spain’s colonial empire and European territories to prevent the unification of French and Spanish crowns. France ceded the Spanish Netherlands (modern-day Belgium), parts of Italy, and territories in the New World to Britain and the Dutch. Britain gained Gibraltar and Minorca, as well as the asiento, a monopoly on supplying slaves to Spanish America. The Treaty of Utrecht marked a turning point in European power dynamics, significantly enhancing British influence while limiting French and Spanish expansion.",
+  "evidence": "The Treaty of Utrecht, signed in 1713, was a series of peace agreements that ended the War of the Spanish Succession (1701–1714)"
+ },
+ {
+  "id": "fc8cf4abcfe16581",
+  "question": "Which country won the most medals at the 1988 Winter Olympics?",
+  "answers": [
+   "The Soviet Union"
+  ],
+  "context": "[DOC] The 1988 Winter Olympics, officially known as the XVth Olympic Winter Games, were held in Calgary, Alberta, Canada, from February 13 to February 28, 1988. These games marked the first time that the Winter Olympics featured six new sports: freestyle skiing, short track speed skating, women's ice hockey demonstration, and the inclusion of the \"Big Air\" event in freestyle. Over 1,400 athletes from 57 countries competed in 46 events across six sports. The Soviet Union won the most medals, totaling 48, including 12 golds, followed closely by East Germany with 42 medals and 11 golds. One of the most iconic moments of the Games was the \"Miracle on Ice\" rematch, where the U.S. men's ice hockey team defeated the Soviet Union, a symbolic Cold War showdown. The games also saw the debut of several future Olympic legends, such as Christin Cooper, who won gold in women's figure skating, and Brian Orser, who earned silver in the same event. The 1988 Winter Olympics were praised for their organization, technological advancements, and the vibrant cultural activities, including the Calgary Olympic Park, which became a permanent sports and recreation facility. Notably, the games contributed to the growing popularity of winter sports and inspired a new generation of athletes across the globe.",
+  "evidence": "The Soviet Union won the most medals, totaling 48, including 12 golds, followed closely by East Germany with 42 medals and 11 golds."
+ },
+ {
+  "id": "dfdf7239913e5e97",
+  "question": "Where was the first passenger elevator installed?",
+  "answers": [
+   "E.V. Haughwout Department Store"
+  ],
+  "context": "[DOC] The invention of the safety elevator was a pivotal moment in urban architecture and engineering. Developed in the 1850s by Elisha Otis, the safety elevator was designed to prevent the elevator cab from falling in the event of a cable failure. Prior to this innovation, elevator systems were largely viewed as unsafe, which limited their use primarily to simple dumbwaiters or industrial settings. Otis introduced a mechanism that automatically engaged a brake if the cable broke, dramatically increasing safety and reliability.\n\nOtis demonstrated his invention at the 1854 World’s Fair in New York, where he dramatically stood on an elevator platform that was hoisted several feet and then had its supporting cable cut—without incident. This demonstration helped to popularize the technology. The first passenger elevator using Otis’s safety mechanism was installed in 1857 at the E.V. Haughwout Department Store in New York City.\n\nThe development of the safety elevator paved the way for the construction of skyscrapers in the late 19th and early 20th centuries, fundamentally transforming city skylines and urban living. Otis’s design was later refined and commercialized by the Otis Elevator Company, which he founded and which remains a leading name in elevator manufacturing today.",
+  "evidence": "The first passenger elevator using Otis’s safety mechanism was installed in 1857 at the E.V. Haughwout Department Store in New York City."
+ },
+ {
+  "id": "4cce5096a73f57d5",
+  "question": "What type of water system does the Great Basin have?",
+  "answers": [
+   "endorheic nature"
+  ],
+  "context": "[DOC] The Great Basin is a large, arid region in the western United States that drains internally, meaning it has no outlet to the ocean. It spans roughly 200,000 square miles across parts of Nevada, Utah, California, Oregon, Idaho, and Wyoming. Hydrologically, the Great Basin is defined by its endorheic nature, where rivers and streams do not reach the sea but instead terminate in inland lakes or sink into the ground. The region is characterized by a series of parallel mountain ranges and valleys formed by tectonic activity, particularly crustal extension during the Cenozoic era. The Basin and Range Province, of which the Great Basin is a central part, features dramatic topographic contrasts, including high peaks such as Wheeler Peak in Nevada and deep valleys such as the Humboldt River Basin. Vegetation varies from desert shrubland and sagebrush steppe in the lowlands to coniferous forests in the higher elevations. The Great Basin was originally inhabited by Indigenous peoples, including the Shoshone, Paiute, and Bannock, who adapted to the harsh environment through hunting, gathering, and seasonal migration. European-American settlement began in the 19th century, particularly after the discovery of the Overland Trail and the expansion of the fur trade. Today, the region faces environmental challenges, including water scarcity and habitat fragmentation, which threaten its unique ecosystems and biodiversity.",
+  "evidence": "Hydrologically, the Great Basin is defined by its endorheic nature, where rivers and streams do not reach the sea but instead terminate in inland lakes or sink into the ground."
+ },
+ {
+  "id": "000a4f5728bf4364",
+  "question": "What can different entities own at a station?",
+  "answers": [
+   "the facility itself, the parking lot, the passenger platform, and the train tracks"
+  ],
+  "context": "[DOC] [List of Amtrak stations] Ridership data and station ownership is from Amtrak's Great American Stations website. The ownership of many stations is shared, with one entity owning one or more of the following: the facility itself, the parking lot, the passenger platform, and the train tracks. In some instances, the owner of the bus station used for a Thruway Motorcoach stop is not the same as the connection service provider.",
+  "evidence": "with one entity owning one or more of the following: the facility itself, the parking lot, the passenger platform, and the train tracks."
+ },
+ {
+  "id": "e238874c8f0b2674",
+  "question": "How many casualties did the British Army suffer on the first day?",
+  "answers": [
+   "over 57,000 casualties"
+  ],
+  "context": "[DOC] The Battle of the Somme, fought from July 1 to November 18, 1916, during World War I, was one of the largest and bloodiest battles of the conflict. It was a joint operation between British and French forces against the German Empire, with the primary objective of relieving pressure on the French at Verdun and breaking the stalemate of trench warfare on the Western Front. The battle is particularly infamous for the first day of fighting, July 1, 1916, on which the British Army suffered over 57,000 casualties, including nearly 20,000 dead—marking it as the bloodiest day in British military history. The British attack was preceded by a seven-day artillery bombardment intended to destroy German defenses, but many barbed wire entanglements and trenches remained intact. The resulting infantry assault faced heavy machine gun and artillery fire. Despite high casualties, the Allies made gradual progress, advancing a total of seven miles by the end of the battle. The Somme had a profound impact on the British and French armies, both in terms of human cost and in terms of evolving tactics, as it led to improvements in artillery coordination and the use of tanks, which made their debut on the battlefield in September 1916.",
+  "evidence": "It is particularly infamous for the first day of fighting, July 1, 1916, on which the British Army suffered over 57,000 casualties, including nearly 20,000 dead—marking it as the bloodiest day in British military history."
+ },
+ {
+  "id": "be5ecc18ee07e919",
+  "question": "Which document provided the legal foundation for the demarcation?",
+  "answers": [
+   "papal bull *Inter Caetera* (1493)"
+  ],
+  "context": "[DOC] The Treaty of Tordesillas, signed on June 7, 1494, between Spain and Portugal, was a pivotal agreement mediated by Pope Alexander VI to resolve conflicts over newly discovered lands during the Age of Exploration. The treaty established a demarcation line in the Atlantic Ocean, 370 leagues west of the Cape Verde Islands, granting Spain the right to colonize lands to the west and Portugal those to the east. This division effectively divided non-European territories between the two Iberian powers, with Spain gaining control over most of the Americas and Portugal securing access to Brazil and maintaining dominance in Africa and Asia. The treaty had significant consequences for indigenous populations, as it enabled widespread European colonization and exploitation. Although the treaty was not formally recognized by other European nations, it was largely upheld for several centuries and played a crucial role in shaping the colonial boundaries of the modern world. The papal bull *Inter Caetera* (1493), issued by Pope Alexander VI, provided the theological and legal foundation for the demarcation, asserting Christian authority over the colonization and evangelization of newly encountered peoples. While the treaty helped reduce immediate conflict between Spain and Portugal, it also set a precedent for European territorial division in the New World, influencing the course of global history.",
+  "evidence": "The papal bull *Inter Caetera* (1493), issued by Pope Alexander VI, provided the theological and legal foundation for the demarcation..."
+ },
+ {
+  "id": "d4d8d2628ad3ecb3",
+  "question": "How high does Hubble orbit above Earth?",
+  "answers": [
+   "547 kilometers"
+  ],
+  "context": "[DOC] The Hubble Space Telescope (HST), launched into low Earth orbit in 1990 by NASA and the European Space Agency (ESA), is one of the most important astronomical instruments in history. Named after astronomer Edwin Hubble, it orbits approximately 547 kilometers above Earth and operates outside the distorting effects of the atmosphere, providing clear, high-resolution images of the universe. Hubble has revolutionized our understanding of cosmology, allowing scientists to measure the rate of the universe's expansion, discover dark energy, and observe some of the earliest galaxies to form after the Big Bang. It has also captured iconic images such as the \"Pillars of Creation\" in the Eagle Nebula and the \"Hubble Deep Field,\" which revealed thousands of galaxies in a seemingly empty patch of sky. Despite initial issues with its primary mirror's flawed shape, a successful servicing mission in 1993 corrected the problem, and several subsequent upgrades have extended Hubble's capabilities and lifespan. The telescope is expected to remain operational until at least the 2030s, after which it will likely be deorbited or replaced by the James Webb Space Telescope, which launched in 2021.",
+  "evidence": "Named after astronomer Edwin Hubble, it orbits approximately 547 kilometers above Earth and operates outside the distorting effects of the atmosphere, providing clear, high-resolution images of the universe."
+ },
+ {
+  "id": "4b908643f6a731d2",
+  "question": "Who directed the opening ceremony of the 2012 Olympics?",
+  "answers": [
+   "British filmmaker Danny Boyle"
+  ],
+  "context": "[DOC] The 2012 Summer Olympics, officially known as the Games of the XXX Olympiad, were held in London, United Kingdom, from July 27 to August 12, 2012. It was the first time London had hosted the Olympic Games since 1948, making it the first city to have hosted the modern Summer Olympics three times (previously in 1908 and 1948). A total of 204 National Olympic Committees participated, sending over 10,500 athletes to compete in 26 sports across 39 disciplines. The opening ceremony, held at the Olympic Stadium, was directed by British filmmaker Danny Boyle and featured themes of British cultural and historical identity, including a segment portraying the Industrial Revolution and a surprise appearance by Queen Elizabeth II. The United States topped the medal table with 46 gold medals, while China secured the most total medals with 88. One of the most celebrated athletes of the Games was Usain Bolt of Jamaica, who won three gold medals in the 100m, 200m, and 4×100m relay, bringing his career Olympic gold medal count to six. The 2012 Olympics also marked the debut of women’s boxing and the return of the women’s football tournament to full competition status. The event was widely praised for its organization, atmosphere, and legacy, including the transformation of the London Olympic Park into a public space known as the Queen Elizabeth Olympic Park.",
+  "evidence": "The opening ceremony, held at the Olympic Stadium, was directed by British filmmaker Danny Boyle and featured themes of British cultural and historical identity."
+ },
+ {
+  "id": "baaeca3c14bcd328",
+  "question": "Why was Kyoto spared from heavy bombing during World War II?",
+  "answers": [
+   "due to its cultural and historical value"
+  ],
+  "context": "[DOC] The city of Kyoto, located in western Japan, was the imperial capital of Japan for over a thousand years, from 794 until 1868. Known for its rich cultural heritage, Kyoto is home to 17 UNESCO World Heritage Sites, including the famous Kinkaku-ji (Golden Pavilion) and the serene Ryoan-ji rock garden. The city played a central role in Japanese history, particularly during the Heian, Kamakura, and Edo periods. Though not Japan’s current capital—Tokyo became the political center after the Meiji Restoration—Kyoto remains a symbol of traditional Japanese culture. It is renowned for its well-preserved temples, shrines, and machiya (traditional townhouses). Kyoto was also a key center for the development of the tea ceremony, Noh theater, and kaiseki cuisine. Despite its historical significance, Kyoto was notably spared from heavy bombing during World War II due to its cultural and historical value, as well as a mistaken belief by U.S. planners that it was a less strategic site. Today, Kyoto is a major tourist destination, attracting millions of visitors annually with its seasonal festivals, such as Gion Matsuri in July, and its natural beauty, including the famous cherry blossoms in spring and vibrant autumn foliage.",
+  "evidence": "Kyoto was also a key center for the development of the tea ceremony, Noh theater, and kaiseki cuisine. Despite its historical significance, Kyoto was notably spared from heavy bombing during World War II due to its cultural and historical value, as well as a mistaken belief by U.S. planners that it was a less strategic site."
+ },
+ {
+  "id": "da8acf5f04e70ea5",
+  "question": "When did Popworld first begin broadcasting?",
+  "answers": [
+   "20 January 2001"
+  ],
+  "context": "[DOC] [Popworld] Popworld is a British television programme that was broadcast on Channel 4 as part of the T4 strand, featuring pop news, trivia, gossip, interviews and music videos, as well as musical performances from contemporary artists.\nThe show began on 20 January 2001 and was initially presented by Miquita Oliver and Simon Amstell. Alex Zane and Alexa Chung took over the hosting role in 2006. Popworld was broadcast every Sunday morning on Channel 4 at 10:30am, and repeated on E4 at 2:00pm the following day.",
+  "evidence": "The show began on 20 January 2001"
+ },
+ {
+  "id": "00ff8e00baa0785e",
+  "question": "When did Amtrak begin using station codes?",
+  "answers": [
+   "1992"
+  ],
+  "context": "[DOC] [List of Amtrak stations] All current (and most former) Amtrak train stops (stations) and Thruway Motorcoach stops have a three-letter station code (sometimes also referred to as a city code). These codes do not necessarily correspond with the list of IATA-indexed train stations or the three-character IATA airport codes, although many are the same. Amtrak began using station codes in 1992,. The station code \"ENP\" is used for \"any stop en route, not otherwise specified\". If a station code was used by more than one train station, each station is listed. However, if a station code was used for a Thruway Motorcoach stop that has changed locations, only information for the current location (or most recent location, if the stop is no longer in service) is included in the notes, unless one of the locations was an actual train station.",
+  "evidence": "Amtrak began using station codes in 1992,"
+ },
+ {
+  "id": "a2d76fbc0e32d27e",
+  "question": "Who commanded Octavian's forces at the Battle of Actium?",
+  "answers": [
+   "Agrippa"
+  ],
+  "context": "[DOC] The Battle of Actium, fought on September 2, 31 BCE, was a decisive naval engagement in the final war of the Roman Republic, marking a turning point in the struggle for control of the Roman world. The battle occurred in the Ionian Sea, near the promontory of Actium in Greece, where Octavian (later Augustus), commanded by Agrippa, faced the combined fleet of Mark Antony and his Egyptian ally, Cleopatra. Antony’s fleet, though larger, was poorly coordinated, and Cleopatra’s retreat during the battle reportedly caused his forces to panic. Octavian's forces, using superior tactics and maneuverability, lured Antony’s ships into a confined space, neutralizing their numerical advantage. The outcome of Actium sealed Octavian’s dominance, leading to the establishment of the Roman Empire and his eventual rise as its first emperor. Cleopatra and Antony fled to Egypt, where they committed suicide in 30 BCE after Octavian’s forces invaded. The battle is remembered for its strategic significance and its portrayal in later historical and literary works, including Shakespeare’s *Antony and Cleopatra*. It also marked the beginning of Augustus’s reign, ushering in the Pax Romana and transforming Rome into an empire.",
+  "evidence": "Octavian (later Augustus), commanded by Agrippa,"
+ },
+ {
+  "id": "5c1c204f48c69964",
+  "question": "What is the estimated date of the Voynich Manuscript?",
+  "answers": [
+   "early 15th century"
+  ],
+  "context": "[DOC] The Voynich Manuscript is an illustrated codex written in an unknown script, believed to date to the early 15th century. Discovered in 1912 by book dealer Wilfrid Voynich in Italy, the manuscript is named after him and is now housed at the Beinecke Rare Book & Manuscript Library at Yale University. The text is written in a cipher or constructed language that has not yet been deciphered, and it is accompanied by numerous illustrations of plants, astronomical diagrams, and human figures engaged in various activities. Despite extensive analysis by cryptographers, linguists, and historians, the manuscript's purpose, origin, and meaning remain a mystery. The script is not known to correspond to any established language or writing system, and some have suggested it may be a hoax. However, carbon dating of the parchment supports a 15th-century date, and the ink and materials are consistent with that period. The manuscript is approximately 240 pages long, with many pages missing or damaged. It is also notable for its unique binding and use of vellum. Theories about the manuscript range from it being an alchemical text or medical compendium to a coded message or linguistic experiment. Despite numerous attempts to decode it, the Voynich Manuscript remains one of the most enigmatic documents in the history of cryptography and manuscript studies.",
+  "evidence": "The Voynich Manuscript is an illustrated codex written in an unknown script, believed to date to the early 15th century."
+ },
+ {
+  "id": "55dc2df3044131f5",
+  "question": "When was contemporary circus developed as a genre of performing arts?",
+  "answers": [
+   "late 20th century"
+  ],
+  "context": "[DOC] [Contemporary circus] Contemporary circus (or cirque contemporain in French-speaking countries) is a contested term in circus studies. In this wikipedia article, it is used in contrast to the term 'traditional circus', combining with the genre elsewhere disambiguated as new circus or nouveau cirque. Many circus scholars prefer to separate these styles, as elaborated in circus. Contemporary circus, by this definition, is a genre of performing arts developed in the late 20th century in which a story, theme, mood or question is conveyed through traditional circus skills.",
+  "evidence": "a genre of performing arts developed in the late 20th century"
+ },
+ {
+  "id": "8900c4e2c792fa34",
+  "question": "What is the Bayeux Tapestry?",
+  "answers": [
+   "a 230-foot-long embroidered cloth"
+  ],
+  "context": "[DOC] The Battle of Hastings, fought on October 14, 1066, was a decisive conflict in English history that marked the beginning of the Norman conquest of England. The battle was between the Norman-French army of William, Duke of Normandy, and the English army led by King Harold II. It took place approximately 8 miles northwest of Hastings, on the southern slopes of Senlac Hill. The Normans, under William’s leadership, employed a strategic combination of cavalry and infantry, while the English forces, primarily composed of Anglo-Saxon infantry, formed a shield wall. The English initially repelled several Norman charges, but after a critical moment—where Harold is believed to have been killed—morale among the English forces collapsed, leading to their defeat. The battle resulted in Harold’s death and William’s victory, culminating in the establishment of Norman rule in England. The conflict is immortalized in the Bayeux Tapestry, a 230-foot-long embroidered cloth that depicts the events leading up to and including the battle. The Domesday Book, a comprehensive land survey commissioned by William the Conqueror in 1086, later documented the extensive changes in land ownership and demographics following the conquest. The Battle of Hastings remains a pivotal event in the shaping of English society, language, and legal systems.",
+  "evidence": "The conflict is immortalized in the Bayeux Tapestry, a 230-foot-long embroidered cloth that depicts the events leading up to and including the battle"
+ },
+ {
+  "id": "5adae4eae1595955",
+  "question": "When was the Eurovision Song Contest established?",
+  "answers": [
+   "1956"
+  ],
+  "context": "[DOC] The Eurovision Song Contest is an annual international song competition organized by the European Broadcasting Union (EBU). Established in 1956, it was initially designed to foster European unity through music after World War II. The first contest was held in Lugano, Switzerland, and featured seven participating countries. Each participating country submits one original song, performed live in two semi-finals and a grand final. Voting is conducted by a combination of a professional jury and public televote, with points awarded based on a scoring system. Over the years, the contest has grown significantly, with over 40 countries regularly participating. The contest is known for its colorful performances, elaborate stage designs, and sometimes controversial political or cultural undertones. The United Kingdom has won the contest five times, while Ireland holds the record for the most victories with seven. The 2024 contest was hosted in Malmö, Sweden, following Loreen's win with the song \"Euphoria\" in 2023, making Sweden the first country to host the event twice in the 21st century.",
+  "evidence": "Established in 1956, it was initially designed to foster European unity through music after World War II."
+ },
+ {
+  "id": "50a5c35b59f36b75",
+  "question": "What website provides ridership data and station ownership?",
+  "answers": [
+   "Amtrak's Great American Stations website"
+  ],
+  "context": "[DOC] [List of Amtrak stations] Ridership data and station ownership is from Amtrak's Great American Stations website. The ownership of many stations is shared, with one entity owning one or more of the following: the facility itself, the parking lot, the passenger platform, and the train tracks. In some instances, the owner of the bus station used for a Thruway Motorcoach stop is not the same as the connection service provider.",
+  "evidence": "Ridership data and station ownership is from Amtrak's Great American Stations website."
+ },
+ {
+  "id": "db92977f96bc7d1a",
+  "question": "How many people attended the Woodstock festival?",
+  "answers": [
+   "approximately 400,000"
+  ],
+  "context": "[DOC] The 1969 Woodstock Music & Art Fair, commonly known as Woodstock, was a pivotal event in the history of rock music and the counterculture movement of the 1960s. Held from August 15 to 18, 1969, on Max Yasgur’s dairy farm in Bethel, New York, approximately 400,000 people attended, far exceeding initial estimates of 50,000. Organized by Michael Lang, John P. Roberts, Joel Rosenman, and Artie Kornfeld, the festival was intended as a \"peace and music\" gathering and became a defining moment of the era. It featured performances by legendary artists such as Jimi Hendrix, who famously closed the festival with a rendition of \"The Star-Spangled Banner\" filled with feedback and distortion; Janis Joplin; The Who; Crosby, Stills, Nash & Young; and Santana, who won a Grammy for their Woodstock performance. Despite logistical challenges—lack of sanitation, limited food and water, and overcrowding—the event was largely peaceful and became a symbol of the idealism of the time. The name \"Woodstock\" was chosen because it was believed the event would take place in the town of Woodstock, though it ultimately was held nearby. The festival was later immortalized in the 1970 documentary *Woodstock*, which won an Academy Award, and in the best-selling soundtrack album.",
+  "evidence": "approximately 400,000 people attended"
+ },
+ {
+  "id": "5a8cfad3a7463557",
+  "question": "How is the list organized?",
+  "answers": [
+   "alphabetical order by station or stop name"
+  ],
+  "context": "[DOC] [List of Amtrak stations] This is a list of train stations and Thruway Motorcoach stops used by Amtrak (the National Railroad Passenger Corporation in the United States). This list is in alphabetical order by station or stop name, which mostly corresponds to the city in which it is located. If an English Wikipedia page exists for the actual station or stop, a link is included. Some Thruway Motorcoach stops include train stations that are not served by Amtrak trains (and occasionally any trains at all).",
+  "evidence": "This list is in alphabetical order by station or stop name"
+ },
+ {
+  "id": "7ce79a49c439a30a",
+  "question": "When did the LHC become operational?",
+  "answers": [
+   "2008"
+  ],
+  "context": "[DOC] The Large Hadron Collider (LHC) is the world's largest and most powerful particle accelerator, located at CERN, the European Organization for Nuclear Research, near Geneva, Switzerland. Operational since 2008, the LHC is a 27-kilometer ring buried 50 to 150 meters underground, straddling the border between Switzerland and France. It accelerates protons to nearly the speed of light before colliding them, recreating conditions similar to those just after the Big Bang. These collisions allow scientists to study fundamental particles and forces, including the Higgs boson, discovered in 2012 by the ATLAS and CMS experiments. The LHC has four main detectors—ATLAS, CMS, ALICE, and LHCb—each designed to observe different aspects of particle interactions. Superconducting magnets, cooled to temperatures colder than outer space using liquid helium, guide the proton beams. The LHC has undergone several upgrades, with the High-Luminosity LHC (HL-LHC), planned for the late 2020s, aiming to increase collision rates and data for more precise measurements. The LHC has contributed to advancements in physics, including testing the Standard Model, searching for dark matter, and exploring extra dimensions. Its research relies on global collaboration, with thousands of scientists from over 100 countries participating in experiments and data analysis.",
+  "evidence": "Operational since 2008"
+ },
+ {
+  "id": "46d96477b33854bd",
+  "question": "Who led the Boston Celtics to the 1986 NBA championship?",
+  "answers": [
+   "Larry Bird and Kevin McHale"
+  ],
+  "context": "[DOC] The 1985–86 NBA season marked a significant milestone in basketball history as it was the first to feature the Sacramento Kings as an expansion team in the league. Founded in Cincinnati in 1947 as part of the then-Basketball Association of America (BAA), the franchise moved to Kansas City in 1957 and later to Sacramento in 1985. The Kings’ inaugural season in the NBA was a rebuilding year; they finished with a 13–69 record, the worst in the league. However, the season was notable for the debut of 7'0\" center Chris Webber, who would later become one of the league’s most recognizable players, though he was drafted by the Kings in 1993. The 1985–86 season also saw the Boston Celtics, led by Larry Bird and Kevin McHale, finish with the best record in the league at 67–15, ultimately winning the NBA championship by defeating the Los Angeles Lakers in a seven-game Finals series. The Celtics’ victory completed a three-peat for the franchise, which had also won the 1984 and 1986 titles, cementing their legacy as one of the most storied teams in NBA history.",
+  "evidence": "The Celtics’ victory completed a three-peat for the franchise, which had also won the 1984 and 1986 titles, cementing their legacy as one of the most storied teams in NBA history."
+ },
+ {
+  "id": "c0b2e993ef8244d5",
+  "question": "Where did the pantoum originate?",
+  "answers": [
+   "Cambodia"
+  ],
+  "context": "[DOC] The term *pantoum* refers to a form of poetry that originated in Cambodia and later became popular in French and English literary traditions. Traditionally, a pantoum is written in quatrains, with each line repeated in the subsequent stanza but with slight variation. The structure follows a pattern of overlapping lines: the second and fourth lines of each stanza are repeated as the first and third lines of the next. This creates a cyclical and cumulative effect, allowing for both musicality and thematic development. The original Cambodian pantoum, known as *pramet*, was composed in Khmer and followed strict metrical and tonal rules, typically performed in a call-and-response style during courtly or ceremonial occasions. When the form was adopted in French poetry during the 19th century, it lost some of its traditional musical structure but retained its characteristic line repetition. In English, the pantoum gained popularity in the 20th century, particularly among modernist and contemporary poets, who appreciated its potential for creating rhythm and emphasis without strict rhyme or meter. Notable English-language poets who have written pantoums include Ernest Dowson, Amy Clampitt, and W.H. Auden. The form is valued for its flexibility and its ability to generate a hypnotic, meditative tone through repetition and subtle alteration.",
+  "evidence": "The term *pantoum* refers to a form of poetry that originated in Cambodia"
+ },
+ {
+  "id": "3039dcff7c249185",
+  "question": "What was the name of the central venue in downtown Atlanta?",
+  "answers": [
+   "centennial Olympic Park"
+  ],
+  "context": "[DOC] The 1996 Summer Olympics, officially known as the Games of the XXVI Olympiad, were held in Atlanta, Georgia, United States, from July 19 to August 4, 1996. This was the first Olympic Games to be held in the United States since Los Angeles in 1984 and the first in the Southeast region. A total of 197 nations participated, a record number at the time, with 6,826 athletes competing in 271 events across 26 sports. The Games featured the introduction of new sports such as mountain biking, softball, and women’s gymnastics team competition. Notably, the centennial Olympic Park in downtown Atlanta became a central venue for the Games and later a popular tourist site. Athletes like Michael Johnson, who won gold in the 200 and 400 meters with world records, and gymnast Kerri Strug, who completed a vault on an injured ankle to secure the U.S. team gold, became iconic figures of the event. The Games were also marked by the controversial bombing of the park by Eric Rudolph, which resulted in two deaths and over 100 injuries. Despite this tragedy, the 1996 Olympics were widely praised for their organization, technological innovation, and vibrant atmosphere. The event generated significant revenue and revitalized parts of Atlanta, setting a high standard for future host cities.",
+  "evidence": "The centennial Olympic Park in downtown Atlanta became a central venue for the Games"
+ },
+ {
+  "id": "386c2987efe776e1",
+  "question": "When was the Treaty of Versailles signed?",
+  "answers": [
+   "June 28, 1919"
+  ],
+  "context": "[DOC] The Treaty of Versailles, signed on June 28, 1919, officially ended World War I between Germany and the Allied Powers. Negotiated primarily at the Palace of Versailles near Paris, the treaty was imposed on Germany without its participation in the negotiations, leading to widespread resentment in the country. The treaty's most controversial terms included Article 231, the \"War Guilt Clause,\" which held Germany solely responsible for the war and required it to pay reparations to the victorious nations. The total reparations demanded were initially set at 132 billion gold marks (approximately $442 billion in today’s currency), though subsequent agreements reduced this amount. Germany also faced severe military restrictions, including limitations on the size of its army and the complete prohibition of an air force. Additionally, the treaty resulted in territorial losses, with Germany ceding areas such as Alsace-Lorraine to France, the Polish Corridor granting Poland access to the sea, and the Memel Territory to Lithuania. These punitive measures, along with economic hardship and political instability, are often cited as contributing factors to the rise of Adolf Hitler and the outbreak of World War II. The Treaty of Versailles remains one of the most analyzed diplomatic agreements in modern history, exemplifying the consequences of harsh post-war settlements.",
+  "evidence": "The Treaty of Versailles, signed on June 28, 1919, officially ended World War I between Germany and the Allied Powers."
+ },
+ {
+  "id": "3dfb8c0a9397232e",
+  "question": "How many nations participated in the 1936 Olympics?",
+  "answers": [
+   "49 nations"
+  ],
+  "context": "[DOC] The 1936 Summer Olympics, officially known as the Games of the XI Olympiad, were held in Berlin, Germany, from August 1 to August 16. The event was used by the Nazi regime as a platform to promote their ideology and showcase the power of the Third Reich. Despite this political backdrop, the Games are best remembered for the achievements of African-American athlete Jesse Owens, who won four gold medals in track and field events—100 meters, long jump, 200 meters, and 4×100 meter relay—defying Nazi claims of Aryan racial superiority. Owens' victories drew international attention and became a powerful symbol of resistance to Nazi racism. In total, 49 nations participated in the Games, with Germany finishing second in the medal table behind the United States. The 1936 Olympics also marked the first time the Games were broadcast on television, with limited coverage reaching an estimated one million viewers. Additionally, the event featured the debut of the torch relay, a tradition that continues to this day, symbolizing the passage of the Olympic flame from its ancient birthplace in Olympia to the host city. The Games were considered a success in terms of organization and spectatorship, although they were overshadowed by the growing tensions in Europe that would soon lead to World War II.",
+  "evidence": "In total, 49 nations participated in the Games, with Germany finishing second in the medal table behind the United States."
+ },
+ {
+  "id": "1ed37c00a26cae66",
+  "question": "When did contemporary circus originate?",
+  "answers": [
+   "late 1960s and 70s"
+  ],
+  "context": "[DOC] [Contemporary circus] For fans of animal performance in circus, this genre could arguably be found more akin to Variety (in American vaudeville) as animals are rarely used, and traditional circus skills are blended with more choreographic, character-driven or mechanical approaches.\nContemporary circus—encompassing the New Circus movement—originated in the late 1960s and 70s, and has spurred the creation of unique schools to teach the format, as well as books for the contemporary circus performer, assisting them with their careers.",
+  "evidence": "Contemporary circus—encompassing the New Circus movement—originated in the late 1960s and 70s"
+ },
+ {
+  "id": "cf858312fb135e9c",
+  "question": "Which section of the Great Wall is a major tourist attraction near Beijing?",
+  "answers": [
+   "Badaling"
+  ],
+  "context": "[DOC] The Great Wall of China is one of the most iconic historical and architectural landmarks in the world. Built over a period of several centuries, the wall was primarily constructed to protect Chinese states and empires from invasions and raids by nomadic groups from the north. Construction began as early as the 7th century BCE, with the most well-known sections built during the Ming Dynasty (1368–1644 CE). Stretching over 13,000 miles (21,000 kilometers) in total, the Great Wall includes walls, trenches, natural barriers such as hills and rivers, and watchtowers. It was maintained, repaired, and rebuilt by various dynasties, including the Qin, Han, and Sui. The most famous section, Badaling, is located near Beijing and is a major tourist attraction. While often depicted as a single continuous wall, it is actually a series of walls and fortifications connected over time. The labor force involved in its construction included soldiers, peasants, and prisoners, many of whom perished during the process. The Great Wall was recognized as a UNESCO World Heritage Site in 1987 for its historical significance and architectural ingenuity.",
+  "evidence": "The most famous section, Badaling, is located near Beijing and is a major tourist attraction"
+ },
+ {
+  "id": "b99609620b88fb8f",
+  "question": "When were the most well-known sections of the Great Wall built?",
+  "answers": [
+   "Ming Dynasty (1368–1644)"
+  ],
+  "context": "[DOC] The Great Wall of China, one of the most iconic architectural feats in human history, was originally constructed over several centuries, beginning as early as the 7th century BCE. However, the most well-known sections were built during the Ming Dynasty (1368–1644), when the wall was reinforced and extended to protect Chinese states from invasions by nomadic groups from the north, particularly the Mongols. Stretching approximately 21,196 kilometers (13,171 miles) in total length, the wall consists of various walls, trenches, and natural barriers linked together. Made primarily of tamped earth, bricks, and stones, the structure varies in height and width depending on the terrain and era of construction. Watchtowers and garrisons were strategically placed along the wall to allow for communication through smoke signals and for defending against attacks. Contrary to popular belief, the Great Wall is not visible from the moon with the naked eye. In 1987, it was designated a UNESCO World Heritage Site, recognizing its cultural and historical significance. Today, the Great Wall is one of China's most visited tourist attractions and serves as a symbol of Chinese perseverance and ingenuity.",
+  "evidence": "However, the most well-known sections were built during the Ming Dynasty (1368–1644)"
+ },
+ {
+  "id": "0bf053279c950b21",
+  "question": "What publication ran the Great Moon Hoax articles?",
+  "answers": [
+   "The New York Sun"
+  ],
+  "context": "[DOC] The Great Moon Hoax of 1835 was a series of four articles published in The New York Sun, written under the pseudonym \"Richard Adams Locke.\" The articles, beginning on August 25, 1835, claimed that astronomer Sir John Herschel had discovered fantastical life forms and civilizations on the Moon using a powerful new telescope in South Africa. The supposed discoveries included bat-like creatures with four wings, human-like beings with enormous eyes and two feet-long heads, and forests of glowing plants. The hoax also described lunar water, an atmosphere, and even a \"beast of burden\" used by Moon inhabitants.\n\nDespite the absurdity of the claims, the articles were widely believed due in part to the credibility of the names used (Herschel was a real astronomer), the detailed descriptions, and the sensational nature of the claims. The Sun's circulation reportedly increased dramatically as a result. The hoax was eventually exposed as a fabrication, and it is considered one of the earliest and most successful examples of mass media deception. It demonstrated how the public could be influenced by sensational journalism and highlighted the growing power of newspapers in shaping public opinion during the 19th century.",
+  "evidence": "The Great Moon Hoax of 1835 was a series of four articles published in The New York Sun"
+ },
+ {
+  "id": "49e944d6af9313b7",
+  "question": "What is the total area of the Great Basin?",
+  "answers": [
+   "200,000 square miles"
+  ],
+  "context": "[DOC] The Great Basin is a large, arid region in the western United States that drains internally, meaning it has no outlet to the ocean. It spans roughly 200,000 square miles across parts of Nevada, Utah, California, Oregon, Idaho, and Wyoming. Hydrologically, the Great Basin is defined by its endorheic nature, where rivers and streams do not reach the sea but instead terminate in inland lakes or sink into the ground. The region is characterized by a series of parallel mountain ranges and valleys formed by tectonic activity, particularly crustal extension during the Cenozoic era. The Basin and Range Province, of which the Great Basin is a central part, features dramatic topographic contrasts, including high peaks such as Wheeler Peak in Nevada and deep valleys such as the Humboldt River Basin. Vegetation varies from desert shrubland and sagebrush steppe in the lowlands to coniferous forests in the higher elevations. The Great Basin was originally inhabited by Indigenous peoples, including the Shoshone, Paiute, and Bannock, who adapted to the harsh environment through hunting, gathering, and seasonal migration. European-American settlement began in the 19th century, particularly after the discovery of the Overland Trail and the expansion of the fur trade. Today, the region faces environmental challenges, including water scarcity and habitat fragmentation, which threaten its unique ecosystems and biodiversity.",
+  "evidence": "It spans roughly 200,000 square miles across parts of Nevada, Utah, California, Oregon, Idaho, and Wyoming."
+ },
+ {
+  "id": "9520ccd934b736c4",
+  "question": "How many U.S. aircraft carriers were deployed at the Battle of Midway?",
+  "answers": [
+   "three"
+  ],
+  "context": "[DOC] The Battle of Midway, fought from June 4 to June 7, 1942, was a pivotal naval battle in the Pacific Theater of World War II. Occurring four months after the Japanese attack on Pearl Harbor and one month after the Battle of the Coral Sea, Midway marked a turning point in the war against the Empire of Japan. The United States Navy, having broken Japanese naval codes, anticipated the attack on Midway Atoll and prepared accordingly. The U.S. deployed three aircraft carriers—*USS Yorktown*, *USS Enterprise*, and *USS Hornet*—against the Japanese fleet, which included four large carriers—*Akagi*, *Kaga*, *Soryu*, and *Hiryu*. Despite being outgunned in some aspects, the Americans achieved a decisive victory by destroying all four Japanese carriers, along with numerous aircraft and experienced pilots. This loss significantly weakened Japan's naval airpower and shifted strategic initiative to the Allies. The U.S. suffered the loss of the *Yorktown* and one destroyer, *USS Hammann*, but retained critical personnel and resources. The battle is often cited as one of the greatest naval engagements in history and is considered the beginning of the Allied island-hopping campaign that would eventually lead to Japan’s surrender in 1945.",
+  "evidence": "The U.S. deployed three aircraft carriers—*USS Yorktown*, *USS Enterprise*, and *USS Hornet*—against the Japanese fleet."
+ },
+ {
+  "id": "a8717de7c4b0f68c",
+  "question": "Who led the German 6th Army during the battle?",
+  "answers": [
+   "General Friedrich Paulus"
+  ],
+  "context": "[DOC] The Battle of Stalingrad, fought between July 17, 1942, and February 2, 1943, was one of the deadliest and most pivotal battles of World War II. It marked the first major Nazi German defeat on the Eastern Front and significantly shifted the momentum in favor of the Soviet Union. The battle was part of Germany's broader Operation Barbarossa, which aimed to conquer the Soviet Union. Adolf Hitler insisted that Stalingrad be captured due to its strategic and symbolic importance, as it was named after Soviet leader Joseph Stalin. \n\nThe German 6th Army, led by General Friedrich Paulus, initially made rapid advances, but became locked in brutal urban combat as Soviet forces, under the command of General Vasily Chuikov, fiercely defended the city. As the winter set in, the German army became encircled in what is known as the Stalingrad Pocket. The Soviet Red Army launched Operation Uranus in November 1942, which encircled the German forces and cut off their supply lines. \n\nBy February 1943, the 6th Army had surrendered or been destroyed. The death toll is estimated to have exceeded 2 million, including soldiers and civilians. The battle is widely regarded as a turning point in the war, leading to the gradual Soviet push westward and the eventual fall of Nazi Germany. It also marked the beginning of the Eastern Front's transformation into a Soviet offensive.",
+  "evidence": "The German 6th Army, led by General Friedrich Paulus, initially made rapid advances, but became locked in brutal urban combat as Soviet forces, under the command of General Vasily Chuikov, fiercely defended the city."
+ },
+ {
+  "id": "01213e7f6c38bbb3",
+  "question": "What year did the Battle of Actium take place?",
+  "answers": [
+   "31 BCE"
+  ],
+  "context": "[DOC] The **Battle of Actium** (31 BCE) was a decisive naval engagement in the final war of the Roman Republic, fought between the forces of the Roman League led by Octavian (later Augustus) and the combined fleet of Mark Antony and Cleopatra of Egypt. The battle occurred off the western coast of Greece, near the promontory of Actium. Octavian’s fleet, commanded by the experienced general Agrippa, employed superior tactics and maneuverability to encircle and defeat the larger but less coordinated forces of Antony and Cleopatra. The battle marked a turning point in Roman history, as Octavian’s victory secured his dominance, leading to the establishment of the Roman Empire. Following their defeat, Antony and Cleopatra fled to Egypt, where both committed suicide in 30 BCE after Octavian's forces captured Alexandria. The outcome of Actium solidified Octavian’s position as the unchallenged ruler of Rome and ended the era of the Roman Republic. Cleopatra’s death marked the end of the Ptolemaic Kingdom of Egypt, which was then annexed into the Roman Empire. The battle is often viewed as a symbol of the transition from republic to empire and remains one of the most famous engagements of the ancient world.",
+  "evidence": "The Battle of Actium (31 BCE) was a decisive naval engagement"
+ },
+ {
+  "id": "9a46b96000992920",
+  "question": "What event was the Palace of Versailles the backdrop for in 1783?",
+  "answers": [
+   "signing of the Treaty of Paris"
+  ],
+  "context": "[DOC] The Palace of Versailles, located in Versailles, France, is one of the most renowned royal residences in the world and a symbol of the absolute monarchy of the Ancien Régime. Originally a hunting lodge built by Louis XIII in 1624, it was transformed into a grand palace by Louis XIV, who began extensive renovations in 1661 to establish it as the seat of political power and a center of French cultural life. The palace complex, which includes the Hall of Mirrors, the Royal Chapel, and the extensive gardens designed by André Le Nôtre, covers over 67,000 square meters and was home to the French court during the 17th and 18th centuries. Versailles became the backdrop for key historical events, including the signing of the Treaty of Paris in 1783, which ended the American Revolutionary War. The palace was abandoned after the French Revolution, and much of it was left in disrepair until the 19th century, when it was restored as a museum. Today, it is one of the most visited monuments in the world, attracting nearly 10 million visitors annually and serving as a UNESCO World Heritage Site since 1979.",
+  "evidence": "Versailles became the backdrop for key historical events, including the signing of the Treaty of Paris in 1783"
+ },
+ {
+  "id": "3616ba621ad5f26a",
+  "question": "Who was crowned king after the death of King Edward the Confessor?",
+  "answers": [
+   "Harold II"
+  ],
+  "context": "[DOC] The Battle of Hastings, fought on October 14, 1066, was a decisive conflict in English history that marked the beginning of the Norman conquest of England. It was the culmination of a series of power struggles following the death of King Edward the Confessor, who left no direct heir. Harold II, an Anglo-Saxon noble, was crowned king, but his claim was contested by William, Duke of Normandy, who asserted that Edward had promised him the throne. William gained papal support and launched an invasion, landing in southern England in September 1066.\n\nThe two armies met near Hastings, in present-day East Sussex. The English, led by King Harold, formed a shield wall on Senlac Hill, while the Normans, under William, employed a more flexible and mobile tactical approach. The battle was marked by heavy casualties on both sides and the eventual collapse of the English line. King Harold was killed—according to some accounts by an arrow to the eye—leading to the Anglo-Saxon army's defeat.\n\nThe Norman victory at Hastings led to the complete transformation of English society, governance, and language. William was crowned King William I of England in December 1066 at Westminster Abbey, and his rule initiated the feudal system and a fusion of Norman and Anglo-Saxon culture that shaped medieval England for centuries.",
+  "evidence": "Harold II, an Anglo-Saxon noble, was crowned king"
+ },
+ {
+  "id": "896f0b0d6a090062",
+  "question": "What major particle was discovered in 2012 with the help of the LHC?",
+  "answers": [
+   "Higgs boson"
+  ],
+  "context": "[DOC] The Large Hadron Collider (LHC) is the world's largest and most powerful particle accelerator, located at CERN near Geneva, straddling the border of Switzerland and France. It was officially commissioned in 2008 and has since been instrumental in advancing high-energy physics research. The LHC consists of a 27-kilometer ring of superconducting magnets with a number of accelerating structures that boost the energy of particle beams. These beams, typically protons, are accelerated to nearly the speed of light before being directed to collide at four main interaction points, where detectors like ATLAS, CMS, ALICE, and LHCb record the results. The LHC gained global attention in 2012 when it played a central role in the discovery of the Higgs boson, a fundamental particle predicted by the Standard Model of particle physics. The collider has also been used to study quark-gluon plasma, search for dark matter candidates, and investigate supersymmetry. After a major upgrade known as the High-Luminosity LHC (HL-LHC), scheduled to begin operations in the late 2020s, the machine will be capable of delivering significantly more collisions per second, enabling deeper insights into the fundamental forces and particles that make up the universe.",
+  "evidence": "The LHC gained global attention in 2012 when it played a central role in the discovery of the Higgs boson"
+ },
+ {
+  "id": "57a05cad0a8ddaa4",
+  "question": "Who are the QI researchers credited in the book?",
+  "answers": [
+   "Anne Miller, Andy Murray and Alex Bell"
+  ],
+  "context": "[DOC] [1,227 QI Facts to Blow Your Socks Off] Lloyd said in an interview with The Daily Telegraph: \"This book is like a set of haiku. I think it's the best thing we've ever done. It has purity and simplicity.\"\nThe book contains lists of facts, normally four per page. All the sources for the facts are listed online on the QI website. Other than Lloyd, Mitchinson and Harkin, credit for authorship is also given to QI researchers (also known as \"Elves\") Anne Miller, Andy Murray and Alex Bell.",
+  "evidence": "credit for authorship is also given to QI researchers (also known as 'Elves') Anne Miller, Andy Murray and Alex Bell."
+ },
+ {
+  "id": "982af6dba6e09564",
+  "question": "Where does the term 'wiki' originate from?",
+  "answers": [
+   "Hawaiian word 'wiki'"
+  ],
+  "context": "[DOC] The term *wiki* originates from the Hawaiian word *wiki*, meaning \"quick,\" and was coined by Ward Cunningham in 1995 for his WikiWikiWeb, the first wiki platform. A wiki is a collaborative website that allows users to add, modify, or delete content in a collective manner, typically using a simplified markup language. The concept gained widespread popularity with the creation of Wikipedia in 2001 by Jimmy Wales and Larry Sanger, which evolved into one of the most comprehensive free online encyclopedias. Wikipedia's model is based on open collaboration and peer review, with an extensive network of volunteer contributors and editors who work to maintain accuracy and neutrality. As of 2024, Wikipedia is available in over 330 languages and contains more than 65 million articles across all editions, making it one of the most widely accessed sources of general knowledge on the internet. The platform employs a set of policies and guidelines, including the Neutral Point of View (NPOV) policy, to ensure content remains impartial and well-sourced. Despite its success, Wikipedia has faced criticism regarding reliability and bias, leading to the development of sister projects such as Wikidata, which serves as a central storage hub for structured data used across Wikimedia projects.",
+  "evidence": "The term *wiki* originates from the Hawaiian word *wiki*, meaning 'quick,'"
+ },
+ {
+  "id": "e0541321cf98e80d",
+  "question": "When did the Great Emu War occur?",
+  "answers": [
+   "November 1932 and January 1933"
+  ],
+  "context": "[DOC] The Great Emu War was a peculiar and unusual military engagement that occurred in Australia between November 1932 and January 1933. It began when the Australian government, in an effort to control the overpopulation of emus in Western Australia’s wheat-growing regions, deployed soldiers armed with Lewis machine guns to cull the birds. The government had estimated the emu population at around 20,000, but the actual number proved to be far higher. Despite initial success in reducing local numbers, the emus proved highly resilient and evasive. Their large size and speed made them difficult targets, and the campaign was ultimately deemed ineffective. After several weeks of attempts, the military withdrew, concluding that the effort to reduce the emu population was not feasible using armed forces. The event has since become a symbol of the challenges of human-wildlife conflict and is often cited as an example of the futility of using military tactics for wildlife control. While the campaign failed to achieve its goal, it highlighted the importance of ecological management and has since been remembered with a mix of humor and irony in Australian culture.",
+  "evidence": "The Great Emu War was a peculiar and unusual military engagement that occurred in Australia between November 1932 and January 1933."
+ },
+ {
+  "id": "1a327d507ccb58cb",
+  "question": "Where did the nouveau cirque movement originate?",
+  "answers": [
+   "Australia, the West Coast of the United States, France and the United Kingdom"
+  ],
+  "context": "[DOC] [Contemporary circus] The new circus, or nouveau cirque movement originated in Australia, the West Coast of the United States, France and the United Kingdom from the early 1970s to the mid-1980s. The impetus came from the \"new wave\" theatre movement and street theatre as well as from traditional circus.\nEarly pioneers of the new circus genre included: The Royal Lichtenstein Quarter-Ring Sidewalk Circus, founded in San Jose, CA in 1969 by Nick Weber, SJ; Circus Oz, forged in Australia in 1977 from SoapBox Circus (1976) and New Circus (1973); the Pickle Family Circus, founded in San Francisco in 1975; Ra-Ra Zoo in 1984 in London; Nofit State Circus in 1984 from Wales; Cirque du Soleil, founded in Quebec in 1984; Cirque Plume and Archaos from France in 1984 and 1986 respectively. More recent examples include: Cirque Éloize (founded in Quebec in 1993); Sweden's Cirkus Cirkör (1995); Teatro ZinZanni (founded in Seattle in 1998); the West African Circus Baobab (late 1990s); and Montreal's Les 7 doigts de la main (founded in 2002). The genre includes other circus troupes such as the Vermont-based Circus Smirkus (founded in 1987 by Rob Mermin) and Le Cirque Imaginaire (later renamed Le Cirque Invisible, both founded and directed by Victoria Chaplin, daughter of Charlie Chaplin).",
+  "evidence": "The new circus, or nouveau cirque movement originated in Australia, the West Coast of the United States, France and the United Kingdom from the early 1970s to the mid-1980s."
+ },
+ {
+  "id": "6f313432771460fd",
+  "question": "What is the current location of the Voynich Manuscript?",
+  "answers": [
+   "Beinecke Rare Book & Manuscript Library at Yale University"
+  ],
+  "context": "[DOC] The Voynich Manuscript is an illustrated codex hand-written in an unknown script, believed to have been written in the early 15th century in Europe, likely between 1404 and 1438. It is named after the Polish book dealer Wilfrid Voynich, who purchased it in 1912 from a Jesuit monastery in Italy. The manuscript consists of approximately 240 pages and is written in a cipher or language that has not yet been deciphered. It features bizarre, elaborate illustrations of botanical drawings, astronomical diagrams, human figures, and undeciphered text. Over the past century, numerous scholars, cryptographers, and linguists have attempted to decode the text, but without success. Some theories suggest it is a hoax, while others believe it to be a lost language or an elaborate cipher. The manuscript has been subjected to extensive scientific analysis, including infrared and X-ray imaging, which revealed no evidence of hidden text or forgery techniques. Its true purpose remains unknown, though some speculate it could be a medieval herbal remedy guide, an alchemical treatise, or a coded manuscript for a secret society. The Voynich Manuscript is currently housed at the Beinecke Rare Book & Manuscript Library at Yale University, where it continues to baffle researchers and captivate the public imagination.",
+  "evidence": "The Voynich Manuscript is currently housed at the Beinecke Rare Book & Manuscript Library at Yale University."
+ },
+ {
+  "id": "fb02738e4a6caa7b",
+  "question": "Who discovered the Voynich Manuscript?",
+  "answers": [
+   "Wilfrid Voynich"
+  ],
+  "context": "[DOC] The Voynich Manuscript is an illustrated codex written in an unknown script and language, dating from the early 15th century. Discovered in 1912 by book dealer Wilfrid Voynich, it is named after him and is currently housed at the Beinecke Rare Book & Manuscript Library at Yale University. The manuscript is notable for its undeciphered writing system, which has defied cryptanalysis and linguistic study for over a century. It contains approximately 240 pages filled with botanical illustrations, astrological diagrams, and human figures, often depicted in unusual settings such as bathtubs or surrounded by unidentifiable plants. Despite numerous attempts by scholars, linguists, and computer scientists, the manuscript's contents remain a mystery, with no known language or cipher key successfully identifying its origins or meaning. Hypotheses range from it being an elaborate hoax to a lost medieval cipher or a language known only to a small group. The text is written in a unique combination of symbols, letters, and numerals that do not correspond to any known language. Carbon dating of the vellum pages places the manuscript's creation between 1404 and 1438. The Voynich Manuscript continues to be a subject of intense scholarly interest and public fascination, symbolizing one of the greatest unsolved mysteries in the history of cryptography and literature.",
+  "evidence": "Discovered in 1912 by book dealer Wilfrid Voynich"
+ },
+ {
+  "id": "6e6508adcce1bc06",
+  "question": "When were the 2012 Summer Olympics held?",
+  "answers": [
+   "July 27 to August 12, 2012"
+  ],
+  "context": "[DOC] The 2012 Summer Olympics, officially known as the Games of the XXX Olympiad, were held in London, United Kingdom, from July 27 to August 12, 2012. It was the first time London had hosted the Olympic Games since 1948, making it the first city to have hosted the modern Summer Olympics three times (previously in 1908 and 1948). A total of 204 National Olympic Committees participated, sending over 10,500 athletes to compete in 26 sports across 39 disciplines. The opening ceremony, held at the Olympic Stadium, was directed by British filmmaker Danny Boyle and featured themes of British cultural and historical identity, including a segment portraying the Industrial Revolution and a surprise appearance by Queen Elizabeth II. The United States topped the medal table with 46 gold medals, while China secured the most total medals with 88. One of the most celebrated athletes of the Games was Usain Bolt of Jamaica, who won three gold medals in the 100m, 200m, and 4×100m relay, bringing his career Olympic gold medal count to six. The 2012 Olympics also marked the debut of women’s boxing and the return of the women’s football tournament to full competition status. The event was widely praised for its organization, atmosphere, and legacy, including the transformation of the London Olympic Park into a public space known as the Queen Elizabeth Olympic Park.",
+  "evidence": "The 2012 Summer Olympics, officially known as the Games of the XXX Olympiad, were held in London, United Kingdom, from July 27 to August 12, 2012."
+ },
+ {
+  "id": "0bb98c67b3e6c6d2",
+  "question": "Who organizes the Eurovision Song Contest?",
+  "answers": [
+   "European Broadcasting Union"
+  ],
+  "context": "[DOC] The Eurovision Song Contest is an annual international television song competition organized by the European Broadcasting Union (EBU). Established in 1956, the contest was created to foster cultural cooperation among European countries in the aftermath of World War II. Originally featuring seven participating nations, it has since expanded to include over 40 countries, with 26 qualifying for the final each year. Each participating broadcaster selects a song and performer to represent their country, with the voting system combining jury votes from professional musicians and public televoting. The contest is held in the country that won the previous year, with the host city and venue chosen by the winning nation. One of the most notable aspects of Eurovision is its blend of pop music and elaborate stage productions, often incorporating elements of satire, politics, and social commentary. The competition has seen several iconic performers and songs over the years, including ABBA’s \"Waterloo,\" which helped launch the Swedish group to global fame. The contest is broadcast in over 150 countries and has a reputation for quirky entries, costume changes, and political symbolism, making it one of the most-watched non-sporting events in the world.",
+  "evidence": "The Eurovision Song Contest is an annual international television song competition organized by the European Broadcasting Union (EBU)."
+ },
+ {
+  "id": "4360d896a34bf28e",
+  "question": "When did the Battle of Stalingrad take place?",
+  "answers": [
+   "July 17, 1942, and February 2, 1943"
+  ],
+  "context": "[DOC] The Battle of Stalingrad, fought between July 17, 1942, and February 2, 1943, was a pivotal conflict on the Eastern Front during World War II. It was one of the bloodiest battles in human history, with estimated total casualties reaching over 2 million people, including soldiers and civilians. The battle pitted the German Wehrmacht, led by General Friedrich Paulus, against the Soviet Red Army, under the command of General Vasily Chuikov. The fighting took place in and around the city of Stalingrad (now Volgograd), a key industrial and strategic location on the Volga River. German forces initially made rapid advances, but the Soviet Union launched a fierce and determined defense, utilizing close-quarters combat and urban warfare tactics. In November 1942, the Soviet Union executed Operation Uranus, a major counteroffensive that encircled the German Sixth Army, cutting off its supply lines and sealing its fate. Despite Hitler’s order for Paulus to fight to the last man, the remaining German forces surrendered in early February 1943. The Soviet victory at Stalingrad marked a turning point in the war, shifting the momentum in favor of the Allies and beginning the long Soviet advance toward Berlin. The battle also had profound psychological and strategic implications, demonstrating the resilience of the Soviet Union and the limits of Nazi expansion.",
+  "evidence": "The Battle of Stalingrad, fought between July 17, 1942, and February 2, 1943, was a pivotal conflict on the Eastern Front during World War II."
+ },
+ {
+  "id": "a2b4f8096bf72578",
+  "question": "Which country won the first Eurovision Song Contest?",
+  "answers": [
+   "Switzerland"
+  ],
+  "context": "[DOC] The Eurovision Song Contest is an annual international song competition among nations represented by professional artists and organized by the European Broadcasting Union (EBU). Established in 1956, the contest was created to foster European unity through music and cultural exchange in the post-World War II era. The inaugural event, held in Lugano, Switzerland, featured seven participating countries and was won by Switzerland with the song \"Refrain\" performed by Lys Assia. Since then, the contest has expanded to include over 50 countries from Europe and beyond, with non-European nations such as Australia occasionally participating. Each participating country broadcasts the contest and selects its entry through national finals, internal selections, or public voting. During the live shows, scores are awarded by both a jury of music professionals and a public televote, with the winner determined by a combined total. The contest is known for its vibrant performances, elaborate costumes, and the iconic \"Grand Final\" held in May. The contest has also faced criticism for political voting blocs and occasional controversial entries, but it remains a beloved event with tens of millions of viewers worldwide. Ukraine holds the record for the most wins by a country in the 21st century, with victories in 2004, 2016, and 2022.",
+  "evidence": "The inaugural event, held in Lugano, Switzerland, featured seven participating countries and was won by Switzerland with the song 'Refrain' performed by Lys Assia."
+ },
+ {
+  "id": "d824875d73b8cd0b",
+  "question": "How long does it take for the ISS to complete one orbit?",
+  "answers": [
+   "90 to 93 minutes"
+  ],
+  "context": "[DOC] The International Space Station (ISS) orbits Earth at an average altitude of approximately 400 kilometers (250 miles) and travels at a speed of about 27,600 kilometers per hour (17,150 miles per hour), completing a full orbit roughly every 90 to 93 minutes. As a result, astronauts aboard the ISS experience a sunrise and sunset approximately every 45 minutes. The station, a collaborative project involving five space agencies—NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada)—has been continuously inhabited since November 2000. It serves as a microgravity and space environment research laboratory, where scientific research is conducted in various fields, including biology, physics, astronomy, and human physiology. The ISS has a mass of over 400 metric tons and measures approximately 73 meters (240 feet) in length. It is the largest artificial object in low Earth orbit and is visible to the naked eye from Earth under the right conditions, appearing as a bright moving star. The station is powered primarily by solar arrays that convert sunlight into electricity, and it relies on regular resupply missions from cargo spacecraft such as the Russian Progress, SpaceX's Dragon, and the Japanese H-II Transfer Vehicle. Crews typically remain on the ISS for six months, living and working in one of the station’s multiple modules, which include the US Destiny laboratory, the Russian Zvezda service module, and the European Columbus laboratory, among others.",
+  "evidence": "completing a full orbit roughly every 90 to 93 minutes."
+ },
+ {
+  "id": "41885e5defe90255",
+  "question": "What does the station code 'ENP' represent?",
+  "answers": [
+   "any stop en route, not otherwise specified"
+  ],
+  "context": "[DOC] [List of Amtrak stations] All current (and most former) Amtrak train stops (stations) and Thruway Motorcoach stops have a three-letter station code (sometimes also referred to as a city code). These codes do not necessarily correspond with the list of IATA-indexed train stations or the three-character IATA airport codes, although many are the same. Amtrak began using station codes in 1992,. The station code \"ENP\" is used for \"any stop en route, not otherwise specified\". If a station code was used by more than one train station, each station is listed. However, if a station code was used for a Thruway Motorcoach stop that has changed locations, only information for the current location (or most recent location, if the stop is no longer in service) is included in the notes, unless one of the locations was an actual train station.",
+  "evidence": "The station code \"ENP\" is used for \"any stop en route, not otherwise specified\"."
+ },
+ {
+  "id": "9dd6cb0646150ddb",
+  "question": "Where were the 1936 Summer Olympics held?",
+  "answers": [
+   "Berlin, Germany"
+  ],
+  "context": "[DOC] The 1936 Summer Olympics, officially known as the Games of the XI Olympiad, were held in Berlin, Germany, from August 1 to August 16. The event was used by the Nazi regime as a platform to promote their ideology and showcase the power of the Third Reich. Despite this political backdrop, the Games are best remembered for the achievements of African-American athlete Jesse Owens, who won four gold medals in track and field events—100 meters, long jump, 200 meters, and 4×100 meter relay—defying Nazi claims of Aryan racial superiority. Owens' victories drew international attention and became a powerful symbol of resistance to Nazi racism. In total, 49 nations participated in the Games, with Germany finishing second in the medal table behind the United States. The 1936 Olympics also marked the first time the Games were broadcast on television, with limited coverage reaching an estimated one million viewers. Additionally, the event featured the debut of the torch relay, a tradition that continues to this day, symbolizing the passage of the Olympic flame from its ancient birthplace in Olympia to the host city. The Games were considered a success in terms of organization and spectatorship, although they were overshadowed by the growing tensions in Europe that would soon lead to World War II.",
+  "evidence": "The 1936 Summer Olympics, officially known as the Games of the XI Olympiad, were held in Berlin, Germany, from August 1 to August 16."
+ },
+ {
+  "id": "b7bfb10519db3f48",
+  "question": "When was the first meeting of Hebrew Wikipedians held?",
+  "answers": [
+   "22 July 2004"
+  ],
+  "context": "[DOC] [Hebrew Wikipedia] Hebrew Wikipedia (, ) is the Hebrew language edition of Wikipedia. This edition was started on 8 July 2003 and contains more than  articles as of  .\n22 July 2004: The first meeting of Hebrew Wikipedians took place in Tel Aviv, Israel.\n20 September 2004: The Hebrew version of the Flag of Kazakhstan article became the one millionth article created in all Wikipedias.\nHebrew Wikipedia features several organized article writing projects, among them Wikitort - an academic project to write original articles about tort law, PhysiWiki - a project to write and improve articles about Physics with the cooperation of Weizmann Institute of Science, and ongoing academic projects. Another major topic is Jewish history and the History of Israel. In 2006, the Elef Millim project () was launched to provide Wikipedia with free images. Groups of Wikipedians meet for field trips around the country to take pictures of Israeli sites.",
+  "evidence": "22 July 2004: The first meeting of Hebrew Wikipedians took place in Tel Aviv, Israel."
+ },
+ {
+  "id": "cef1af377bef53b7",
+  "question": "Who decides on spelling in Hebrew Wikipedia?",
+  "answers": [
+   "Hebrew Wikipedia community"
+  ],
+  "context": "[DOC] [Hebrew Wikipedia] Hebrew spelling is a matter of debate. Since the standards published by the Academy of the Hebrew Language are not always meticulously followed in common usage,  the Hebrew Wikipedia community decides on problematic cases of spelling through discussion and polls to ensure  consistency. When technically possible, spelling decisions are periodically enforced using automatic replacement by a bot.\nHebrew Wikipedia organizes yearly competitions, sometimes with the assistance of the Wikimedia foundation, as well as social gatherings and picnics.",
+  "evidence": "the Hebrew Wikipedia community decides on problematic cases of spelling through discussion and polls"
+ },
+ {
+  "id": "7e0402e53ed260cd",
+  "question": "When did the Dutch Wikipedia see a surge of 2,000 articles per day?",
+  "answers": [
+   "September 2007"
+  ],
+  "context": "[DOC] [Dutch Wikipedia] The Dutch language Wikipedia has the largest ratio of Wikipedia pages per native speaker of all of the top 10 largest Wikipedia editions. Its rate of daily article creations spiked in March 2006, rapidly growing to an average of 1,000 a day in early May 2006. After this number was reached, growth dropped to an average of only about 250 a day, comparable to the averages around December 2005. Since then, there have been more article-creation surges, one of the largest peaking at 2,000 new articles per day in September 2007, but the growth rate has always returned to the lowest average of around 250.",
+  "evidence": "one of the largest peaking at 2,000 new articles per day in September 2007"
+ }
+]

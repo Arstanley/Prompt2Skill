@@ -1,0 +1,722 @@
+[
+ {
+  "id": "e99c197d5ba3cb4f",
+  "question": "What was the original URL of the Italian Wikipedia?",
+  "answers": [
+   "The original URL was"
+  ],
+  "context": "[DOC] [Italian Wikipedia] The Italian Wikipedia () is the Italian-language edition of Wikipedia. This edition was created on May 11, 2001, and first edited on June 11, 2001. As of  , , it has  articles and more than  registered accounts. It is the -largest Wikipedia by the number of articles (after the English, Swedish, German, Dutch, French, Cebuano, Russian, and Spanish editions).\nAs early as March 2001, Jimmy Wales, the creator and co-founder of the original English language Wikipedia, had proposed the creation of parallel Wikipedia projects in other languages. The Italian-language version was among the first ones to be created, in May 2001. The original URL was , while the standardized ISO 639 address  became active a few days later. Afterwards, Wikipedia sites switched their domains from  to . The very first pages (circa five hundred) were simply untranslated copies from the English-language Wikipedia; the first edits were made from June 11, 2001, onwards.",
+  "evidence": "The original URL was , while the standardized ISO 639 address  became active a few days later."
+ },
+ {
+  "id": "77be1035140ef2ed",
+  "question": "When was capital punishment abolished in Slovakia?",
+  "answers": [
+   "1990"
+  ],
+  "context": "[DOC] [Capital punishment in Slovakia] Capital punishment in Slovakia () was abolished in 1990 and the most severe punishment permissible by law is life imprisonment. Before that, capital punishment was common in Czechoslovakia, the Slovak State, Austria-Hungary, the Kingdom of Hungary and probably all previous political entities that existed in the area of today's Slovakia. Since 1989, no one has been executed in Slovakia save for a few controversial political killings by the Slovak Secret Service in the 1990s. Since then, there have been no reports of the government or its agents committing arbitrary or unlawful killings.",
+  "evidence": "Capital punishment in Slovakia () was abolished in 1990"
+ },
+ {
+  "id": "31a5cdc53c4f43eb",
+  "question": "Who reshaped many of the Euler glyphs in the 2009 release?",
+  "answers": [
+   "Hermann Zapf"
+  ],
+  "context": "[DOC] [AMS Euler] In 2009, AMS released version 3.0 of AMS fonts, in which Hermann Zapf reshaped many of the Euler glyphs, with implementation and assistance from Hans Hagen, Taco Hoekwater, and Volker RW Schaa.\nThe updated version 3.0 was presented to Donald Knuth on his birthday, January 10, 2008.\nThese updates were designed to work with the metrics for version 2.2, so no changes to the .tfm files were needed. Since the updates were made directly to the Type 1 files, the (incompatible) Metafont sources have been removed from the distribution.",
+  "evidence": "In 2009, AMS released version 3.0 of AMS fonts, in which Hermann Zapf reshaped many of the Euler glyphs, with implementation and assistance from Hans Hagen, Taco Hoekwater, and Volker RW Schaa."
+ },
+ {
+  "id": "659f08c5c56fd9a1",
+  "question": "What was UCCA's opening exhibition titled?",
+  "answers": [
+   "’85 New Wave: The Birth of Chinese Contemporary Art"
+  ],
+  "context": "[DOC] [UCCA Center for Contemporary Art] In November 2007, out of a commitment to bring Chinese contemporary art into global dialogue, Belgian art collector Guy Ullens and his wife Myriam Ullens invested major resources in the founding of UCCA. UCCA's opening exhibition, curated by Guy and Myriam Ullens, alongside Foundation director and veteran of the Chinese avant-garde Fei Dawei, was entitled \"’85 New Wave: The Birth of Chinese Contemporary Art,\" and was the first museum show to explore this artistic movement of the 1980s. In 2008, French critic and curator Jérôme Sans arrived as UCCA's first director, taking steps to open the center to a larger public with bold, popular exhibitions by key Chinese and international figures including Yan Pei-ming, Mona Hatoum, Qiu Zhijie, Olafur Eliasson, Liu Xiaodong, and Wang Jianwei.",
+  "evidence": "UCCA's opening exhibition, curated by Guy and Myriam Ullens, alongside Foundation director and veteran of the Chinese avant-garde Fei Dawei, was entitled \"’85 New Wave: The Birth of Chinese Contemporary Art,\" and was the first museum show to explore this artistic movement of the 1980s."
+ },
+ {
+  "id": "e9cad7413c56ee93",
+  "question": "What is working capital defined as?",
+  "answers": [
+   "difference between current assets and current liabilities"
+  ],
+  "context": "[DOC] [Working capital] Working capital is the difference between current assets and current liabilities. It is not to be confused with trade working capital (the latter excludes cash).\nThe basic calculation of working capital is based on the entity's gross current assets.\nCurrent assets and current liabilities include four accounts which are of special importance. These accounts represent the areas of the business where managers have the most direct impact:",
+  "evidence": "Working capital is the difference between current assets and current liabilities."
+ },
+ {
+  "id": "96ae0fd8b6daa3e9",
+  "question": "When did Popworld first air?",
+  "answers": [
+   "20 January 2001"
+  ],
+  "context": "[DOC] [Popworld] Popworld is a British television programme that was broadcast on Channel 4 as part of the T4 strand, featuring pop news, trivia, gossip, interviews and music videos, as well as musical performances from contemporary artists.\nThe show began on 20 January 2001 and was initially presented by Miquita Oliver and Simon Amstell. Alex Zane and Alexa Chung took over the hosting role in 2006. Popworld was broadcast every Sunday morning on Channel 4 at 10:30am, and repeated on E4 at 2:00pm the following day.",
+  "evidence": "The show began on 20 January 2001"
+ },
+ {
+  "id": "fe649240715ddec4",
+  "question": "What does the UK constitution rely on heavily?",
+  "answers": [
+   "uncodified rules"
+  ],
+  "context": "[DOC] [Constitutional law] In most nations, such as the United States, India, and Singapore, constitutional law is based on the text of a document ratified at the time the nation came into being. Other constitutions, notably that of the United Kingdom, rely heavily on uncodified rules, as several legislative statutes and constitutional conventions, their status within constitutional law varies, and the terms of conventions are in some cases strongly contested.",
+  "evidence": "Other constitutions, notably that of the United Kingdom, rely heavily on uncodified rules, as several legislative statutes and constitutional conventions, their status within constitutional law varies, and the terms of conventions are in some cases strongly contested."
+ },
+ {
+  "id": "11237c0389296e36",
+  "question": "How many articles did the Dutch Wikipedia have on 30 November 2008?",
+  "answers": [
+   "500,000"
+  ],
+  "context": "[DOC] [Dutch Wikipedia] In Curaçao and Aruba, as well in Caribbean Netherlands, it has a presence, but has fewer pageviews than English.\nThe Dutch Wikipedia was started on 19 June 2001, and reached 100,000 articles on 14 October 2005. It briefly surpassed the Polish Wikipedia as the sixth-largest edition of Wikipedia, but then fell back to the eighth position. On 1 March 2006, it overtook the Swedish and Italian editions in one day to rise back to the sixth position. The edition's 500,000th article was created on 30 November 2008. In a 2006 Multiscope research study, the Dutch Wikipedia was rated the third-best Dutch-language website, after Google and Gmail, with a score of 8.1.",
+  "evidence": "The edition's 500,000th article was created on 30 November 2008"
+ },
+ {
+  "id": "ff8189598728b1be",
+  "question": "What was Lee Kun-hee's estimated net worth at the time of his death?",
+  "answers": [
+   "US$21 billion"
+  ],
+  "context": "[DOC] [Lee Kun-hee] Lee Kun-hee (, ; 9 January 194225 October 2020) was a South Korean business magnate who served as the chairman of Samsung Group from 1987 to 2008, and again from 2010 until his death in 2020. He is also credited with the transformation of Samsung to one of the world's largest business entities that engages in semiconductors, smartphones, electronics, shipbuilding, construction, and other businesses. Since Lee Kun-hee became the chairman of Samsung, the company became the world's largest manufacturer of smartphones, memory chips, and appliances. He was the third son of Samsung founder Lee Byung-chul. With an estimated net worth of US$21 billion at the time of his death, he was the richest person in South Korea, a position that he had held since 2007.",
+  "evidence": "With an estimated net worth of US$21 billion at the time of his death, he was the richest person in South Korea, a position that he had held since 2007."
+ },
+ {
+  "id": "a5f7bca334bbf63a",
+  "question": "How many RACE units were operated?",
+  "answers": [
+   "More than 1,000 units"
+  ],
+  "context": "[DOC] [RACE (container)] Railways of Australia Container Express or RACE was a slightly wider version of the standard ISO shipping container able to take 2 Australia Standard Pallets side by side. More than 1,000 units were operated by the Railways of Australia, an association of the government-owned railways which comprised Australian National, the State Rail Authority of New South Wales, Queensland Railways, the Victorian State Transport Authority and Westrail. These entities operated in Australia prior to privatisation of freight services.",
+  "evidence": "More than 1,000 units were operated by the Railways of Australia."
+ },
+ {
+  "id": "98dbad43e38dfe07",
+  "question": "Which highway borders Yokena to the west?",
+  "answers": [
+   "U.S. Highway 61"
+  ],
+  "context": "[DOC] [Yokena, Mississippi] Yokena is an unincorporated community in southern Warren County, Mississippi, United States. It is bordered to the south by the Big Black River, to the north by Warrenton, to the east by Campbell Swamp, and to the west by U.S. Highway 61.\nYokena was named for the old Hyland Plantation that was originally known as Lucca Yokena, which means 'Black Dirt' in the local Choctaw language. There are no major industrial or commercial entities in Yokena.",
+  "evidence": "It is bordered to the west by U.S. Highway 61."
+ },
+ {
+  "id": "95b930bcb150aeb4",
+  "question": "Which bank did China stop dealing with in 2013?",
+  "answers": [
+   "Foreign Trade Bank"
+  ],
+  "context": "[DOC] [Foreign Trade Bank of the Democratic People's Republic of Korea] On May 7, 2013, the state-controlled Bank of China announced that they would stop all dealings with the Foreign Trade Bank. China has in the past been reluctant to sanction North Korea, even though China has been very unsatisfied with North Korea's aggressive stance and pursuit of nuclear weapons. Stopping the dealing with the Foreign Trade Bank is seen as a significant signal by China to put pressure on North Korea.",
+  "evidence": "the state-controlled Bank of China announced that they would stop all dealings with the Foreign Trade Bank."
+ },
+ {
+  "id": "79f5ce397516a455",
+  "question": "How many articles did the Italian Wikipedia pass on September 9, 2005?",
+  "answers": [
+   "100,000 articles"
+  ],
+  "context": "[DOC] [Italian Wikipedia] In August 2005 the Italian Wikipedia overtook the Spanish and Portuguese language editions, becoming the 8th largest edition by article count. The primary reason for the rapid leap from 56,000 to 64,000 articles was an automated bot which created stub articles on more than 8,000 municipalities of Spain in an operation dubbed \"Comuni spagnoli\".\nOn September 8, 2005, the Italian Wikipedia overtook the Dutch Wikipedia and one day later, on September 9, it passed 100,000 articles. On September 11, it overtook the Swedish Wikipedia, becoming the fifth-largest language edition. Again, automated scripts contributed heavily to the growth. For instance, a bot created more than 35,000 articles on municipalities of France. However, it was overtaken by the Polish edition on September 23, 2005.",
+  "evidence": "one day later, on September 9, it passed 100,000 articles"
+ },
+ {
+  "id": "e09f2763b63a4d09",
+  "question": "Which system was used to implement all the alphabets in AMS Euler?",
+  "answers": [
+   "Metafont"
+  ],
+  "context": "[DOC] [AMS Euler] AMS Euler is an upright cursive typeface, commissioned by the American Mathematical Society (AMS) and designed and created by Hermann Zapf with the assistance of Donald Knuth and his Stanford graduate students. It tries to emulate a mathematician's style of handwriting mathematical entities on a blackboard, which is upright rather than italic. It blends very well with other typefaces made by Hermann Zapf, such as Palatino, Aldus and Melior, but very badly with the default TeX font Computer Modern. All the alphabets were implemented with the computer-assisted design system Metafont developed by Knuth. Zapf designed and drew the Euler alphabets in 1980–81 and provided critique and advice of digital proofs in 1983 and later. The typeface family is copyright by American Mathematical Society, 1983. Euler Metafont development was done by Stanford computer science and/or digital typography students; first Scott Kim, then Carol Twombly and Daniel Mills, and finally David Siegel, all assisted by John Hobby. Siegel finished the Metafont Euler digitization project as his M.S. thesis in 1985.",
+  "evidence": "All the alphabets were implemented with the computer-assisted design system Metafont developed by Knuth."
+ },
+ {
+  "id": "2ee5a1a4b45abd30",
+  "question": "When did Popworld end?",
+  "answers": [
+   "14 July 2007"
+  ],
+  "context": "[DOC] [Popworld] On 27 April 2007, Channel 4 announced they would not be recommissioning the show, and after six years on air, Popworld ended on 14 July 2007.\nPopworld began in 2000 as a website founded by pop mogul Simon Fuller, and the accompanying show (first transmitted daily at teatime on E4) was originally intended for a pre-adolescent audience. The show's original hosts were Nickelodeon presenter Simon Amstell and 16-year-old Miquita Oliver. The original ratings for the programme were dismal, but as Amstell and Oliver gradually warmed to each other (their relationship was strained in the early days) and had greater control of what they could say, the ratings improved. Popworld finally made it on to T4 (Channel 4's youth strand) in the spring of 2001. In the early series, the show featured Leigh Francis as the character Barry Gibson.",
+  "evidence": "Popworld ended on 14 July 2007."
+ },
+ {
+  "id": "0e3a955f4748c4a4",
+  "question": "Which clubs did José Giralt play for?",
+  "answers": [
+   "Madrid FC, Club Español de Madrid and RCD Espanyol"
+  ],
+  "context": "[DOC] [José Giralt] José Giralt Iduate (March 1884 - 24 January 1960), also known as Patache Giralt, was a Cuban-born Spanish footballer who played as a defender and midfielder for Madrid FC, Club Español de Madrid and RCD Espanyol. He was a member of some of the oldest football entities in Spain, such as Sky Football, Madrid Football Club and the Club Deportivo Español, being a founding member of the first two.\nHis brothers, Mario and Armando, also played for Madrid FC, with José and the latter being the most renowned and well-known, in fact, they pretty much followed the same sporting path until their retirement. He reached the final of the Copa del Rey numerous times with three different clubs, becoming over the years one of the footballers who added the most presences in finals, winning two of them.",
+  "evidence": "José Giralt Iduate ... played as a defender and midfielder for Madrid FC, Club Español de Madrid and RCD Espanyol."
+ },
+ {
+  "id": "7bf0d5c0d08a4b47",
+  "question": "When did Lee Kun-hee take over the chairmanship of Samsung Group?",
+  "answers": [
+   "24 December 1987"
+  ],
+  "context": "[DOC] [Lee Kun-hee] Lee joined the Samsung Group in 1966 with the Tongyang Broadcasting Company, and later went on to work for Samsung's construction and trading company.\nHe took over the chairmanship of the conglomerate on 24 December 1987, two weeks after the death of his father, Lee Byung-chul. In 1993, believing that Samsung Group was overly focused on producing large quantities of low-quality goods and was not prepared to compete in quality, Lee famously said, \"Change everything except your wife and kids\". This call was an attempt to drive innovation at the company and to face up to the competition at that time from rivals like Sony Corporation. In a declaration now known as the 'Frankfurt Declaration', he had his executives gather in the German city in 1993 and called for a change in the company's approach to quality, even if it meant lower sales. The company went on to become the largest manufacturer of televisions, outpacing Sony corporation in 2006.",
+  "evidence": "He took over the chairmanship of the conglomerate on 24 December 1987"
+ },
+ {
+  "id": "5aec9fc8f61c8938",
+  "question": "What issue did Wikipedia contributors criticize regarding the government?",
+  "answers": [
+   "lack of government cooperation"
+  ],
+  "context": "[DOC] [Hebrew Wikipedia] On the occasion of the 100,000 articles milestone, the Science and Technology Committee of the Knesset (Israeli parliament) invited Wikipedia contributors and users to the 2 February 2010 morning meeting, to join in a debate about Wikipedia and other open-source resources. Some Wikipedia contributors at the meeting criticized \"the lack of government cooperation with their efforts to compile a free online Hebrew-language encyclopedia,\" as well as sharing complaints from Wikipedia editors abroad that since the Israel Defense Forces does not release photos for free redistribution on the Internet, the sole source of available pictures for entries such as the Gaza War and the 2006 Lebanon War are the Palestinians.",
+  "evidence": "Some Wikipedia contributors at the meeting criticized 'the lack of government cooperation with their efforts to compile a free online Hebrew-language encyclopedia'"
+ },
+ {
+  "id": "36d4f2743c512e93",
+  "question": "When was Lee Kun-hee born?",
+  "answers": [
+   "9 January 1942"
+  ],
+  "context": "[DOC] [Lee Kun-hee] He was convicted twice, once in 1996 and subsequently in 2008, for corruption and tax evasion charges, but was pardoned on both instances. In 2014, Lee was named the world's 35th most powerful person and the most powerful Korean by Forbes's list of the world's most powerful people along with his son, Lee Jae-yong.\nLee Kun-hee was born on 9 January 1942 in Daegu, during the Japanese occupation of Korea. He was the third son of Lee Byung-chul, the founder of the Samsung group, which was set up as an exporter of fruit and dried fish. He went on to get a degree in economics from Waseda University, a private university in Japan. He studied for a masters program in business from the George Washington University in Washington, D.C., but did not get a degree.",
+  "evidence": "Lee Kun-hee was born on 9 January 1942 in Daegu, during the Japanese occupation of Korea."
+ },
+ {
+  "id": "60f85462b64ff221",
+  "question": "How many state bankruptcies did Philip II of Spain declare?",
+  "answers": [
+   "four"
+  ],
+  "context": "[DOC] [Bankruptcy] The Statute of Bankrupts of 1542 was the first statute under English law dealing with bankruptcy or insolvency. Bankruptcy is also documented in East Asia. According to al-Maqrizi, the Yassa of Genghis Khan contained a provision that mandated the death penalty for anyone who became bankrupt three times.\nA failure of a nation to meet bond repayments has been seen on many occasions. In a similar way, Philip II of Spain had to declare four state bankruptcies in 1557, 1560, 1575 and 1596. According to Kenneth S. Rogoff, \"Although the development of international capital markets was quite limited prior to 1800, we nevertheless catalog the various defaults of France, Portugal, Prussia, Spain, and the early Italian city-states. At the edge of Europe, Egypt, Russia, and Turkey have histories of chronic default as well.\"",
+  "evidence": "Philip II of Spain had to declare four state bankruptcies in 1557, 1560, 1575 and 1596."
+ },
+ {
+  "id": "4269cd7b849bb90d",
+  "question": "What is the main task of the Embassy of Ukraine in Belgrade?",
+  "answers": [
+   "Represent the interests of Ukraine"
+  ],
+  "context": "[DOC] [Embassy of Ukraine, Belgrade] The Embassy of Ukraine in the Republic of Serbia is a diplomatic mission of Ukraine in Serbia, located in the capital city Belgrade.\nThe main task of the Embassy of Ukraine in Belgrade is to represent the interests of Ukraine, promote the development of political, economic, cultural, scientific and other ties, as well as protect the rights and interests of citizens and legal entities of Ukraine located in Serbia.",
+  "evidence": "The main task of the Embassy of Ukraine in Belgrade is to represent the interests of Ukraine,"
+ },
+ {
+  "id": "f37530fb86b3073d",
+  "question": "What may the law of the land consist of?",
+  "answers": [
+   "Customary law, conventions, statutory law, judge-made law, or international rules and norms"
+  ],
+  "context": "[DOC] [Constitutional law] Constitutional law is a body of law which defines the role, powers, and structure of different entities within a state, namely, the executive, the parliament or legislature, and the judiciary; as well as the basic rights of citizens and, in federal countries such as the United States and Canada, the relationship between the central government and state, provincial, or territorial governments.\nNot all nation states have codified constitutions, though all such states have a jus commune, or law of the land, that may consist of a variety of imperative and consensual rules. These may include customary law, conventions, statutory law, judge-made law, or international rules and norms. Constitutional law deals with the fundamental principles by which the government exercises its authority. In some instances, these principles grant specific powers to the government, such as the power to tax and spend for the welfare of the population. Other times, constitutional principles act to place limits on what the government can do, such as prohibiting the arrest of an individual without sufficient cause.",
+  "evidence": "These may include customary law, conventions, statutory law, judge-made law, or international rules and norms"
+ },
+ {
+  "id": "981e90f0c2c8edf4",
+  "question": "What can cause a company to lack liquidity despite having assets and profitability?",
+  "answers": [
+   "Assets cannot be readily converted into cash"
+  ],
+  "context": "[DOC] [Working capital] A company can be endowed with assets and profitability but may fall short of liquidity if its assets cannot be readily converted into cash.  Positive working capital is required to ensure that a firm is able to continue its operations and that it has sufficient funds to satisfy both maturing short-term debt and upcoming operational expenses. The management of working capital involves managing inventories, accounts receivable and payable, and cash.",
+  "evidence": "A company can be endowed with assets and profitability but may fall short of liquidity if its assets cannot be readily converted into cash."
+ },
+ {
+  "id": "929358a13d3e93b1",
+  "question": "What technology did the ED series introduce?",
+  "answers": [
+   "CVCC"
+  ],
+  "context": "[DOC] [Honda E engine] The EB2 and EB3 displace  and different diameter valves in the head. A CVCC version was also developed later, called the \"EE\".\nThe ED series introduced the CVCC technology; it is otherwise the same as the contemporary EC engine. It displaced  and used an SOHC 12-valve design. Output with a 3 barrel carburetor was  at 5000 rpm and  at 3000 rpm.\nThe EE series applied the CVCC technology to the  and used an SOHC 12-valve design. It was replaced by the 1.3-liter EJ engine in 1978. The EE engine produces  at 5500 rpm and  at 3500 rpm.",
+  "evidence": "The ED series introduced the CVCC technology;"
+ },
+ {
+  "id": "85edadd0f18c0d82",
+  "question": "When was the updated version 3.0 presented to Donald Knuth?",
+  "answers": [
+   "January 10, 2008"
+  ],
+  "context": "[DOC] [AMS Euler] In 2009, AMS released version 3.0 of AMS fonts, in which Hermann Zapf reshaped many of the Euler glyphs, with implementation and assistance from Hans Hagen, Taco Hoekwater, and Volker RW Schaa.\nThe updated version 3.0 was presented to Donald Knuth on his birthday, January 10, 2008.\nThese updates were designed to work with the metrics for version 2.2, so no changes to the .tfm files were needed. Since the updates were made directly to the Type 1 files, the (incompatible) Metafont sources have been removed from the distribution.",
+  "evidence": "The updated version 3.0 was presented to Donald Knuth on his birthday, January 10, 2008."
+ },
+ {
+  "id": "d9cf3a195984ff2e",
+  "question": "What is the MPT responsible for?",
+  "answers": [
+   "manages the policies of the government regarding relations and cooperation with the Autonomous Communities"
+  ],
+  "context": "[DOC] [Ministry of Territorial Policy] The Ministry of Territorial Policy (MPT), is the department of the Government of Spain which manages the policies of the government regarding relations and cooperation with the Autonomous Communities and with the entities that integrate the Local Administration and those related to the territorial organization of the country and with the Government Delegations and Sub-Delegations in the regions and provinces.",
+  "evidence": "The Ministry of Territorial Policy (MPT), is the department of the Government of Spain which manages the policies of the government regarding relations and cooperation with the Autonomous Communities"
+ },
+ {
+  "id": "b9c56e26c9ae1e1c",
+  "question": "What are the major roadways in Yokena?",
+  "answers": [
+   "U.S. Highway 61, Hankinson Road, Jeff Davis Road, and Campbell Swamp Road"
+  ],
+  "context": "[DOC] [Yokena, Mississippi] The major roadways in Yokena are U.S. Highway 61, Hankinson Road, Jeff Davis Road, and Campbell Swamp Road.\nThere are two noteworthy landmarks in Yokena: The Yokena Presbyterian Church and the Hankinson Road pivot bridge over the Big Black River. Yokena Presbyterian Church was organized on May 11, 1884, and was built on land that was part of a Spanish land grant and given by Mrs. Patty Hyland Gould Hankinson. Dedication was held August 5, 1886. The first pastor, the Reverend Charles Pier Colmery, served from 1888 until his death in 1938.",
+  "evidence": "The major roadways in Yokena are U.S. Highway 61, Hankinson Road, Jeff Davis Road, and Campbell Swamp Road."
+ },
+ {
+  "id": "1dbf4faf4ac3f5b0",
+  "question": "Where did John Ozell move to at twenty?",
+  "answers": [
+   "London"
+  ],
+  "context": "[DOC] [John Ozell] John Ozell (died 15 October 1743) was an English translator and accountant who became an adversary to Jonathan Swift and Alexander Pope.\nHe moved to London from the country at around the age of twenty and entered an accounting firm, where he was successful in managing the accounts of several large entities, including the City of London itself.  He was a Whig and probably a dissenter who associated with the prominent figures of the whig establishment in the 18th century.  He was particularly associated with Joseph Addison and the \"little senate\" that met at Button's Coffee House in Covent Garden.",
+  "evidence": "He moved to London from the country at around the age of twenty and entered an accounting firm, where he was successful in managing the accounts of several large entities, including the City of London itself."
+ },
+ {
+  "id": "87b5de450134a9e4",
+  "question": "What position did Armando Giralt play?",
+  "answers": [
+   "forward"
+  ],
+  "context": "[DOC] [Armando Giralt] Armando Giralt Iduate (23 March 1885 - 21 April 1948) was a Cuban-born Spanish footballer who played as a forward for Madrid FC, Club Español de Madrid and RCD Espanyol. He was a member of some of the oldest football entities in Spain, such as Sky Football, Madrid Football Club and the Club Deportivo Español, being a founding member of the first two together with his older brothers José and Mario, who were also footballers.",
+  "evidence": "Armando Giralt Iduate ... played as a forward for Madrid FC, Club Español de Madrid and RCD Espanyol."
+ },
+ {
+  "id": "ae301eebdd84a705",
+  "question": "Who can register domain names during the landrush period?",
+  "answers": [
+   "entities that do not own a trademark"
+  ],
+  "context": "[DOC] [Landrush period] A landrush period is the time during which domain names are available for registration, usually to a closed group (usually through a premium price), to entities that do not own a trademark in the name they wish to register, for example generic terms like loan or car, and thus would not qualify for registration during the sunrise period.  Orders may or may not be treated on a first-come-first-served basis. This period follows the sunrise period just after the launch of a new top-level domain or second-level domain during which, for example, owners of trademarks may register a domain name containing the owned mark, but a landrush period precedes a period of general availability, when any qualifying entity can register any name on a first come first-served basis.",
+  "evidence": "domain names are available for registration, usually to a closed group ... to entities that do not own a trademark"
+ },
+ {
+  "id": "3566a9e7a8283d75",
+  "question": "How many articles were there on the Italian Wikipedia by 2004?",
+  "answers": [
+   "56,000"
+  ],
+  "context": "[DOC] [Italian Wikipedia] One of the earlier edits was an appeal to help Nupedia; the first entries on the Italian Wikipedia were the pages on Dante Alighieri, Petrarch, Manzoni, and other Italian writers. The edits were not numerous, and the priority was initially given to helping Nupedia; the lemmas were just twenty or thirty, and there were about ten users. With the end of the Nupedia project, the situation began to improve for the Italian Wikipedia: users started to sign in, and the functions of administrators and semi-protection were implemented. This happened by 2004; the number of articles was now 56,000.",
+  "evidence": "the number of articles was now 56,000."
+ },
+ {
+  "id": "696bf2ed495f3c17",
+  "question": "When was contemporary circus developed as a genre?",
+  "answers": [
+   "late 20th century"
+  ],
+  "context": "[DOC] [Contemporary circus] Contemporary circus (or cirque contemporain in French-speaking countries) is a contested term in circus studies. In this wikipedia article, it is used in contrast to the term 'traditional circus', combining with the genre elsewhere disambiguated as new circus or nouveau cirque. Many circus scholars prefer to separate these styles, as elaborated in circus. Contemporary circus, by this definition, is a genre of performing arts developed in the late 20th century in which a story, theme, mood or question is conveyed through traditional circus skills.",
+  "evidence": "Contemporary circus, by this definition, is a genre of performing arts developed in the late 20th century"
+ },
+ {
+  "id": "2d34c698acc43248",
+  "question": "How many facts are typically on each page of the book?",
+  "answers": [
+   "four"
+  ],
+  "context": "[DOC] [1,227 QI Facts to Blow Your Socks Off] Lloyd said in an interview with The Daily Telegraph: \"This book is like a set of haiku. I think it's the best thing we've ever done. It has purity and simplicity.\"\nThe book contains lists of facts, normally four per page. All the sources for the facts are listed online on the QI website. Other than Lloyd, Mitchinson and Harkin, credit for authorship is also given to QI researchers (also known as \"Elves\") Anne Miller, Andy Murray and Alex Bell.",
+  "evidence": "The book contains lists of facts, normally four per page."
+ },
+ {
+  "id": "a862cec2bc5f13e9",
+  "question": "What was RACE designed to carry?",
+  "answers": [
+   "2 Australia Standard Pallets"
+  ],
+  "context": "[DOC] [RACE (container)] Railways of Australia Container Express or RACE was a slightly wider version of the standard ISO shipping container able to take 2 Australia Standard Pallets side by side. More than 1,000 units were operated by the Railways of Australia, an association of the government-owned railways which comprised Australian National, the State Rail Authority of New South Wales, Queensland Railways, the Victorian State Transport Authority and Westrail. These entities operated in Australia prior to privatisation of freight services.",
+  "evidence": "RACE was a slightly wider version of the standard ISO shipping container able to take 2 Australia Standard Pallets side by side."
+ },
+ {
+  "id": "6484b76be23d19ee",
+  "question": "What was the first donor group introduced by UCCA?",
+  "answers": [
+   "the Patrons Council"
+  ],
+  "context": "[DOC] [UCCA Center for Contemporary Art] In 2012, UCCA began its second chapter under the joint leadership of May Xue and Philip Tinari, focused on bringing the institution closer to its public and honing its operational model. Together, they introduced initiatives such as the Patrons Council, the first donor group of its kind in China, and the annual Gala and Benefit Auction, which quickly became a key source of support for UCCA's ongoing development. The exhibition program continued to grow in scale, featuring internationally recognized artists including Gu Dexin, Tino Sehgal, Xu Zhen, Liu Wei, William Kentridge, Robert Rauschenberg, and Zeng Fanzhi, as well as periodic research-based surveys and an ongoing series of project-based solo exhibitions focused on young Chinese artists.",
+  "evidence": "they introduced initiatives such as the Patrons Council, the first donor group of its kind in China"
+ },
+ {
+  "id": "df3039d312e5d993",
+  "question": "What does the MPTFP monitor to improve public management?",
+  "answers": [
+   "development and monitoring of programs"
+  ],
+  "context": "[DOC] [Ministry of Territorial Policy] The MPTFP is also in charge of the proposal and carrying out the government policy in matters of civil service, public employment and training of public employees; of governance and organization of the General State Administration; of procedures and inspection of services; of transparency and open government; of the development and monitoring of programs to improve public management and the quality of services.",
+  "evidence": "of the development and monitoring of programs to improve public management and the quality of services"
+ },
+ {
+  "id": "56822562a0dee07f",
+  "question": "Which team did José Giralt play for in the first-ever Copa del Rey?",
+  "answers": [
+   "Madrid FC"
+  ],
+  "context": "[DOC] [José Giralt] He then become one of the first footballers of the newly formed Madrid FC, playing as a midfielder. Together with Arthur Johnson, Pedro Parages, Federico Revuelto, Antonio Neyra and his two brothers, Mario and Armando, he was part of the historic Madrid team that played in the first-ever Copa del Rey in 1903, playing alongside his two brothers in the final, where they were beaten 2-3 by Athletic Club.",
+  "evidence": "He then become one of the first footballers of the newly formed Madrid FC"
+ },
+ {
+  "id": "aa20987ff67cc36e",
+  "question": "What is another name for biological warfare?",
+  "answers": [
+   "germ warfare"
+  ],
+  "context": "[DOC] [Biological warfare] Biological warfare, also known as germ warfare, is the use of biological toxins or infectious agents such as bacteria, viruses, insects, and fungi with the intent to kill, harm or incapacitate humans, animals or plants as an act of war. Biological weapons (often termed \"bio-weapons\", \"biological threat agents\", or \"bio-agents\") are living organisms or replicating entities (i.e. viruses, which are not universally considered \"alive\"). Entomological (insect) warfare is a subtype of biological warfare.",
+  "evidence": "Biological warfare, also known as germ warfare"
+ },
+ {
+  "id": "5c64a52f373a4052",
+  "question": "What was the compression ratio of the engine when installed in the Honda Today?",
+  "answers": [
+   "9.5:1"
+  ],
+  "context": "[DOC] [Honda E engine] Three barrel Keihin carburettor (1976 & 1977 had manual choke, 1978 and up cars received an automatic choke)\nThe EG displaced  and was an SOHC 8-valve engine with a 2 barrel carburetor.  Output was  @ 5000 rpm and  @ 3000 rpm.\nThe water-cooled SOHC two-cylinder EH was first seen installed in the first generation Honda Acty truck introduced in July 1977, and later in the 1985 Honda Today. It was based on one bank of cylinders from the horizontally opposed four used on the Honda Gold Wing GL1000 motorcycle, with which it shared the  bore. The horsepower rating of the   engine was  at 5,500 rpm, and  at 4,000 rpm. When installed in the Today, max power was raised to  at the same revs, and torque at , with a compression ratio of 9.5:1.",
+  "evidence": "with a compression ratio of 9.5:1"
+ },
+ {
+  "id": "8c69c2ce0b4553ce",
+  "question": "What is cryptozoology considered by mainstream science?",
+  "answers": [
+   "a pseudoscience"
+  ],
+  "context": "[DOC] [Cryptozoology] Cryptozoology is a pseudoscience and subculture that searches for and studies unknown, legendary, or extinct animals whose present existence is disputed or unsubstantiated, particularly those popular in folklore, such as Bigfoot, the Loch Ness Monster, Yeti, the chupacabra, the Jersey Devil, or the Mokele-mbembe.  Cryptozoologists refer to these entities as cryptids, a term coined by the subculture. Because it does not follow the scientific method, cryptozoology is considered a pseudoscience by mainstream science: it is neither a branch of zoology nor of folklore studies. It was originally founded in the 1950s by zoologists Bernard Heuvelmans and Ivan T. Sanderson.",
+  "evidence": "Because it does not follow the scientific method, cryptozoology is considered a pseudoscience by mainstream science"
+ },
+ {
+  "id": "0912d3fdf6ba0562",
+  "question": "How many facts are in the book?",
+  "answers": [
+   "1,227 facts"
+  ],
+  "context": "[DOC] [1,227 QI Facts to Blow Your Socks Off] 1,227 QI Facts To Blow Your Socks Off is the sixth in a series of books based on the intellectual British panel game QI, written by series-creator John Lloyd, director of research John Mitchinson, and chief researcher James Harkin. Published on 1 November 2012 (9 September 2013 in the US), it is a trivia book containing 1,227 facts collected during the making of the series, which had been ten years in the making at the time of publication.",
+  "evidence": "it is a trivia book containing 1,227 facts collected during the making of the series"
+ },
+ {
+  "id": "9339a12f663400ca",
+  "question": "What law requires money transmitters to register for a license?",
+  "answers": [
+   "18 USC § 1960"
+  ],
+  "context": "[DOC] [Money transmitter] In the legal code of the United States, a money transmitter or money transfer service is a business entity that provides money transfer services or payment instruments.  Money transmitters in the US are part of a larger group of entities called money service businesses, or MSBs. Under federal law, 18 USC § 1960, businesses are required to register for a money transmitter license where their activity falls within the state definition of a money transmitter.",
+  "evidence": "Under federal law, 18 USC § 1960, businesses are required to register for a money transmitter license where their activity falls within the state definition of a money transmitter."
+ },
+ {
+  "id": "330630a4cb57be0f",
+  "question": "What is bankruptcy?",
+  "answers": [
+   "A legal process through which people or other entities who cannot repay debts to creditors may seek relief from some or all of their debts."
+  ],
+  "context": "[DOC] [Bankruptcy] Bankruptcy is a legal process through which people or other entities who cannot repay debts to creditors may seek relief from some or all of their debts. In most jurisdictions, bankruptcy is imposed by a court order, often initiated by the debtor.\nBankrupt is not the only legal status that an insolvent person may have, and the term bankruptcy is therefore not a synonym for insolvency.\nThe word bankruptcy is derived from Italian banca rotta, literally meaning \"broken bank\". The term is often described as having originated in renaissance Italy, where there allegedly existed the tradition of smashing a banker's bench if he defaulted on payment so that the public could see that the banker, the owner of the bench, was no longer in a condition to continue his business, although some dismiss this as a false etymology.",
+  "evidence": "Bankruptcy is a legal process through which people or other entities who cannot repay debts to creditors may seek relief from some or all of their debts."
+ },
+ {
+  "id": "a35f0e7bffee046b",
+  "question": "What does the term 'bankruptcy' mean in Italian?",
+  "answers": [
+   "broken bank"
+  ],
+  "context": "[DOC] [Bankruptcy] Bankruptcy is a legal process through which people or other entities who cannot repay debts to creditors may seek relief from some or all of their debts. In most jurisdictions, bankruptcy is imposed by a court order, often initiated by the debtor.\nBankrupt is not the only legal status that an insolvent person may have, and the term bankruptcy is therefore not a synonym for insolvency.\nThe word bankruptcy is derived from Italian banca rotta, literally meaning \"broken bank\". The term is often described as having originated in renaissance Italy, where there allegedly existed the tradition of smashing a banker's bench if he defaulted on payment so that the public could see that the banker, the owner of the bench, was no longer in a condition to continue his business, although some dismiss this as a false etymology.",
+  "evidence": "The word bankruptcy is derived from Italian banca rotta, literally meaning 'broken bank'."
+ },
+ {
+  "id": "b27f49b129ccbc05",
+  "question": "What is the term for contemporary circus in French-speaking countries?",
+  "answers": [
+   "cirque contemporain"
+  ],
+  "context": "[DOC] [Contemporary circus] Contemporary circus (or cirque contemporain in French-speaking countries) is a contested term in circus studies. In this wikipedia article, it is used in contrast to the term 'traditional circus', combining with the genre elsewhere disambiguated as new circus or nouveau cirque. Many circus scholars prefer to separate these styles, as elaborated in circus. Contemporary circus, by this definition, is a genre of performing arts developed in the late 20th century in which a story, theme, mood or question is conveyed through traditional circus skills.",
+  "evidence": "Contemporary circus (or cirque contemporain in French-speaking countries) is a contested term in circus studies."
+ },
+ {
+  "id": "7aab4ade2589da5a",
+  "question": "When was UN Security Council Resolution 2371 adopted?",
+  "answers": [
+   "August 5, 2017"
+  ],
+  "context": "[DOC] [Foreign Trade Bank of the Democratic People's Republic of Korea] On August 5, 2017 the UN Security Council adopted Resolution 2371 expanding financial sanctions to include the bank.\nAfter UN Security Council Resolution 2094 was adopted in March 2013, several Chinese banks will not deal with the Foreign Trade Bank.\nThe United States Department of the Treasury has designated Dandong Zhongsheng Industry & Trade Co Ltd and Korea Ungum Corporation as FTB front companies, and sanctioned the Moscow-based Agrosoyuz Commercial Bank for facilitating transactions for the FTB.",
+  "evidence": "On August 5, 2017 the UN Security Council adopted Resolution 2371 expanding financial sanctions to include the bank."
+ },
+ {
+  "id": "729f96b597900430",
+  "question": "When was the EE engine replaced?",
+  "answers": [
+   "1978"
+  ],
+  "context": "[DOC] [Honda E engine] The EB2 and EB3 displace  and different diameter valves in the head. A CVCC version was also developed later, called the \"EE\".\nThe ED series introduced the CVCC technology; it is otherwise the same as the contemporary EC engine. It displaced  and used an SOHC 12-valve design. Output with a 3 barrel carburetor was  at 5000 rpm and  at 3000 rpm.\nThe EE series applied the CVCC technology to the  and used an SOHC 12-valve design. It was replaced by the 1.3-liter EJ engine in 1978. The EE engine produces  at 5500 rpm and  at 3500 rpm.",
+  "evidence": "It was replaced by the 1.3-liter EJ engine in 1978."
+ },
+ {
+  "id": "1ec71d63158d45af",
+  "question": "Where is the Embassy of Ukraine located in Serbia?",
+  "answers": [
+   "Belgrade"
+  ],
+  "context": "[DOC] [Embassy of Ukraine, Belgrade] The Embassy of Ukraine in the Republic of Serbia is a diplomatic mission of Ukraine in Serbia, located in the capital city Belgrade.\nThe main task of the Embassy of Ukraine in Belgrade is to represent the interests of Ukraine, promote the development of political, economic, cultural, scientific and other ties, as well as protect the rights and interests of citizens and legal entities of Ukraine located in Serbia.",
+  "evidence": "located in the capital city Belgrade."
+ },
+ {
+  "id": "2bef576265c07c92",
+  "question": "How long is the allowance of time for each registered domain name in the sunrise period?",
+  "answers": [
+   "Two years"
+  ],
+  "context": "[DOC] [Landrush period] As launches occur, gTLDs will follow a cycle of different launch phases. All launch phases start with the Sunrise Period, there is flexibility with the other stages.\nThe sunrise period is often a 30-day (or longer) phase during which trademark owners can purchase domain names before they are offered to the general public. This period of time allows for companies to keep the domain name associated with their brand before someone can publicly purchase the domain. Often domains such as  info, mobi, and eu are picked up by companies during the sunrise period that precedes the larger landrush period. In order to participate in the sunrise period, one has to be a registered trademark holder with the Trademark Clearing House. The allowance of time for each registered domain name in the sunrise period is two years. After that, the trademark holder needs to reclaim their domain.",
+  "evidence": "The allowance of time for each registered domain name in the sunrise period is two years."
+ },
+ {
+  "id": "894d636740df1424",
+  "question": "What does the Union study in terms of space?",
+  "answers": [
+   "the Sun and solar system"
+  ],
+  "context": "[DOC] [Canadian Geophysical Union] The Canadian Geophysical Union (French: Union géophysique canadienne) (CGU) began as a society dedicated to the scientific study of the solid earth and has evolved into one that is concerned with all aspects of the physical study of Earth and its space environment, including the Sun and solar system. To express this broader vision of the geophysical sciences, the Union has adopted a sectional structure that allows individual sections to function as semi-autonomous entities.",
+  "evidence": "including the Sun and solar system"
+ },
+ {
+  "id": "2e8396a5c70457b6",
+  "question": "What law established the FHFA?",
+  "answers": [
+   "Federal Housing Finance Regulatory Reform Act of 2008"
+  ],
+  "context": "[DOC] [Federal Housing Finance Agency] The law establishing the FHFA is the Federal Housing Finance Regulatory Reform Act of 2008, which is Division A of the larger Housing and Economic Recovery Act of 2008, Public Law 110-289, signed on July 30, 2008 by President George W. Bush. One year after the law was signed, the OFHEO and the FHFB went out of existence. All existing regulations, orders and decisions of OFHEO and the Finance Board remain in effect until modified or superseded.",
+  "evidence": "The law establishing the FHFA is the Federal Housing Finance Regulatory Reform Act of 2008"
+ },
+ {
+  "id": "f9b3c3d28cb91854",
+  "question": "Which countries have constitutional law based on a ratified document?",
+  "answers": [
+   "United States, India, and Singapore"
+  ],
+  "context": "[DOC] [Constitutional law] In most nations, such as the United States, India, and Singapore, constitutional law is based on the text of a document ratified at the time the nation came into being. Other constitutions, notably that of the United Kingdom, rely heavily on uncodified rules, as several legislative statutes and constitutional conventions, their status within constitutional law varies, and the terms of conventions are in some cases strongly contested.",
+  "evidence": "In most nations, such as the United States, India, and Singapore, constitutional law is based on the text of a document ratified at the time the nation came into being."
+ },
+ {
+  "id": "6232c34536a1cd37",
+  "question": "What is an example of a representative question in the theory of categories?",
+  "answers": [
+   "Are universals prior to particulars?"
+  ],
+  "context": "[DOC] [Theory of categories] In ontology, the theory of categories concerns itself with the categories of being: the highest genera or kinds of entities according to Amie Thomasson. To investigate the categories of being, or simply categories, is to determine the most fundamental and the broadest classes of entities. A distinction between such categories, in making the categories or applying them, is called an ontological distinction. Various systems of categories have been proposed, they often include categories for substances, properties, relations, states of affairs or events. A representative question within the theory of categories might articulate itself, for example, in a query like, \"Are universals prior to particulars?\"",
+  "evidence": "A representative question within the theory of categories might articulate itself, for example, in a query like, 'Are universals prior to particulars?'"
+ },
+ {
+  "id": "a332b9c817d9b9ba",
+  "question": "How many US states regulate money transmitters?",
+  "answers": [
+   "Forty-nine"
+  ],
+  "context": "[DOC] [Money transmitter] Forty-nine US states (sans Montana) regulate (i.e., require licensure for) money transmitters, although the laws vary from one state to the other. Most of the states require a money transmitter surety bond with widely ranging amounts from as little as $25,000 to over $1 million and maintain a minimum capital requirement.  There is an association of state regulators, the Money Transfer Regulators Association (MTRA) that seeks to create uniformity, common practices, and efficient and effective regulation of the money transmission industry in the United States of America. The MTRA membership consists of state regulatory authorities in charge of regulating money transmitters and sellers of traveler’s checks, money orders, drafts, and other money instruments. In the Spring of 2019, the MTRA created the Industry Advisory Council (“IAC”) in order to consult, advise, and assist the MTRA Board of Directors on issues relating to money services business regulation.",
+  "evidence": "Forty-nine US states (sans Montana) regulate (i.e., require licensure for) money transmitters,"
+ },
+ {
+  "id": "44b8ea6c6046ca8a",
+  "question": "What does the list include besides Amtrak train stations?",
+  "answers": [
+   "train stations and Thruway Motorcoach stops used by Amtrak"
+  ],
+  "context": "[DOC] [List of Amtrak stations] This is a list of train stations and Thruway Motorcoach stops used by Amtrak (the National Railroad Passenger Corporation in the United States). This list is in alphabetical order by station or stop name, which mostly corresponds to the city in which it is located. If an English Wikipedia page exists for the actual station or stop, a link is included. Some Thruway Motorcoach stops include train stations that are not served by Amtrak trains (and occasionally any trains at all).",
+  "evidence": ""
+ },
+ {
+  "id": "b7bfb10519db3f48",
+  "question": "When was the first meeting of Hebrew Wikipedians held?",
+  "answers": [
+   "22 July 2004"
+  ],
+  "context": "[DOC] [Hebrew Wikipedia] Hebrew Wikipedia (, ) is the Hebrew language edition of Wikipedia. This edition was started on 8 July 2003 and contains more than  articles as of  .\n22 July 2004: The first meeting of Hebrew Wikipedians took place in Tel Aviv, Israel.\n20 September 2004: The Hebrew version of the Flag of Kazakhstan article became the one millionth article created in all Wikipedias.\nHebrew Wikipedia features several organized article writing projects, among them Wikitort - an academic project to write original articles about tort law, PhysiWiki - a project to write and improve articles about Physics with the cooperation of Weizmann Institute of Science, and ongoing academic projects. Another major topic is Jewish history and the History of Israel. In 2006, the Elef Millim project () was launched to provide Wikipedia with free images. Groups of Wikipedians meet for field trips around the country to take pictures of Israeli sites.",
+  "evidence": "22 July 2004: The first meeting of Hebrew Wikipedians took place in Tel Aviv, Israel."
+ },
+ {
+  "id": "62f3ceea6b34c1ce",
+  "question": "What was the name of Lee Kun-hee's declaration in 1993?",
+  "answers": [
+   "Frankfurt Declaration"
+  ],
+  "context": "[DOC] [Lee Kun-hee] Lee joined the Samsung Group in 1966 with the Tongyang Broadcasting Company, and later went on to work for Samsung's construction and trading company.\nHe took over the chairmanship of the conglomerate on 24 December 1987, two weeks after the death of his father, Lee Byung-chul. In 1993, believing that Samsung Group was overly focused on producing large quantities of low-quality goods and was not prepared to compete in quality, Lee famously said, \"Change everything except your wife and kids\". This call was an attempt to drive innovation at the company and to face up to the competition at that time from rivals like Sony Corporation. In a declaration now known as the 'Frankfurt Declaration', he had his executives gather in the German city in 1993 and called for a change in the company's approach to quality, even if it meant lower sales. The company went on to become the largest manufacturer of televisions, outpacing Sony corporation in 2006.",
+  "evidence": "In a declaration now known as the 'Frankfurt Declaration'"
+ },
+ {
+  "id": "406be112c19a997e",
+  "question": "What were the first entries on the Italian Wikipedia?",
+  "answers": [
+   "Dante Alighieri, Petrarch, Manzoni, and other Italian writers"
+  ],
+  "context": "[DOC] [Italian Wikipedia] One of the earlier edits was an appeal to help Nupedia; the first entries on the Italian Wikipedia were the pages on Dante Alighieri, Petrarch, Manzoni, and other Italian writers. The edits were not numerous, and the priority was initially given to helping Nupedia; the lemmas were just twenty or thirty, and there were about ten users. With the end of the Nupedia project, the situation began to improve for the Italian Wikipedia: users started to sign in, and the functions of administrators and semi-protection were implemented. This happened by 2004; the number of articles was now 56,000.",
+  "evidence": "the first entries on the Italian Wikipedia were the pages on Dante Alighieri, Petrarch, Manzoni, and other Italian writers."
+ },
+ {
+  "id": "c03eac66810213da",
+  "question": "Where is the current Embassy of Ukraine in Belgrade located?",
+  "answers": [
+   "Paje Adamova Street 4"
+  ],
+  "context": "[DOC] [Embassy of Ukraine, Belgrade] In Dec 2020, the embassy inquired into a seized shipment of Bronze Age, Byzantine period, Middle Ages, and artefacts of ancient Slavs and Celts crossing from Ukraine Serbia.\nThe first Ambassador of Ukraine to Yugoslavia in August 1996 was Vadym Prymachenko, who was General Counsel of Ukraine to Yugoslavia from 1993 till 1995 and Charge de Affairs of Ukraine from 1995 till August 1996.\nDiplomatic relations at the embassy level between Ukraine and the Federal Republic of Yugoslavia (FRY) were established on 15 April 1994. In 1995, the first Embassy of Ukraine in the Federal Republic of Yugoslavia was inaugurated. The embassy was located at Belgrade, Josyp Slovenskeho Street. Subsequently, the Embassy moved to new premises at Belgrade, Oslobodjenje Boulevard 87. On 1 December 2009, the Government of Ukraine purchased a new building for the Embassy of Ukraine in Belgrade at Paje Adamova Street 4.",
+  "evidence": "On 1 December 2009, the Government of Ukraine purchased a new building for the Embassy of Ukraine in Belgrade at Paje Adamova Street 4."
+ },
+ {
+  "id": "38ee2408c93285b8",
+  "question": "What determines if a category is primary or secondary according to Gilbert of Poitiers?",
+  "answers": [
+   "whether they inhere in the subject or not"
+  ],
+  "context": "[DOC] [Theory of categories] The process of abstraction required to discover the number and names of the categories of being has been undertaken by many philosophers since Aristotle and involves the careful inspection of each concept to ensure that there is no higher category or categories under which that concept could be subsumed. The scholars of the twelfth and thirteenth centuries developed Aristotle's ideas. For example, Gilbert of Poitiers divides Aristotle's ten categories into two sets, primary and secondary, according to whether they inhere in the subject or not:",
+  "evidence": "according to whether they inhere in the subject or not"
+ },
+ {
+  "id": "45f8d814846bf740",
+  "question": "What type of questions did viewers submit to the show?",
+  "answers": [
+   "general knowledge, but sometimes metaphysical or scientific"
+  ],
+  "context": "[DOC] [Corners (TV series)] Corners is a Children's BBC children's television series of the 1980s. Produced by Alison Stewart, the format of the programme was that viewers would submit questions and queries (usually general knowledge, but sometimes metaphysical or scientific), and the two hosts, Tracy Brabin (later Sophie Aldred and then Diane-Louise Jordan) and Simon Davies, would try to answer the questions, aided by an anthropomorphised animal puppet, Jo Corner, who was performed and puppeteered by Robin Stevens (who later performed as Tom on Ragdoll's Tots TV). Being children's programming, the explanations used humour to convey information and frequently involved demonstrations which degenerated into slapstick humour.  Songs were also used.  A show with a similar format, \"Dear Mr. Barker\", aired on CBBC in the mid-1990s, but did not last long.",
+  "evidence": "viewers would submit questions and queries (usually general knowledge, but sometimes metaphysical or scientific)"
+ },
+ {
+  "id": "76d1288d01d95843",
+  "question": "When did the Canadian Geophysical Union become an independent organization?",
+  "answers": [
+   "1988"
+  ],
+  "context": "[DOC] [Canadian Geophysical Union] On October 24, 1945, the National Research Council (NRC) of Canada convened the first meeting of an Associate Committee to advise it on the needs of geophysics, with J.T.Wilson as the Chairman of the committee. In 1946, this committee was amalgamated with the Canadian committee for the International Union of Geodesy and Geophysics (IUGG) to form the Associate Committee of Geodesy and Geophysics (ACGG) of the NRC. Activities of geophysicists in Canada were coordinated by ACGG by forming a number of subcommittees. In 1974, the ACGG was replaced by a professional society called \"The Canadian Geophysical Union, a joined Division of the Geological Association of Canada (GAC) and of the Canadian Association of Physicists (CAP)\", and with J.T.Wilson as its first president. The Canadian Geophysical Union became an independent organization in 1988, but today geophysicists still can join CGU by joining CAP or the Geophysics Division of GAC. In 1993, the CGU formed a Hydrology Section. Now with about 500 members, CGU serves as the national focus for geophysical sciences.",
+  "evidence": "The Canadian Geophysical Union became an independent organization in 1988, but today geophysicists still can join CGU by joining CAP or the Geophysics Division of GAC."
+ },
+ {
+  "id": "392ff7990590e799",
+  "question": "What do computational models of the nervous system help with?",
+  "answers": [
+   "apply it to real life problem solutions"
+  ],
+  "context": "[DOC] [Nervous system network models] Why does one want to model the brain and neural network? Although highly sophisticated computer systems have been developed and used in all walks of life, they are nowhere close to the human system in hardware and software capabilities. So, scientists have been at work to understand the human operation system and try to simulate its functionalities. In order to accomplish this, one needs to model its components and functions and validate its performance with real life. Computational models of a well simulated nervous system enable learning the nervous system and apply it to real life problem solutions.",
+  "evidence": "Computational models of a well simulated nervous system enable learning the nervous system and apply it to real life problem solutions."
+ },
+ {
+  "id": "1188925c7b2a3405",
+  "question": "Is the landrush period mandatory for registries?",
+  "answers": [
+   "No"
+  ],
+  "context": "[DOC] [Landrush period] The Internet Corporation for Assigned Names and Numbers (ICANN) defines the landrush period as the time between the sunrise period and general availability  during which applications for a domain name may be received from any interested eligible party.\nRegistries often have the option of including a landrush period, but this process is not mandatory. In the landrush period registration is open to everyone, but the registration is sold at a higher price than the regular price. Also some domains during a landrush period could be auctioned or on a \"first come, first served\" basis.",
+  "evidence": "Registries often have the option of including a landrush period, but this process is not mandatory"
+ },
+ {
+  "id": "fd474b6e963294a9",
+  "question": "When was the ED1 engine introduced?",
+  "answers": [
+   "1975"
+  ],
+  "context": "[DOC] [Honda E engine] The E-series was a line of inline four-cylinder automobile engines designed and built by Honda for use in their cars in the 1970s and 1980s. These engines were notable for the use of CVCC technology, introduced in the ED1 engine in the 1975 Civic, which met 1970s emissions standards without using a catalytic converter.\nThe EA-series is a water-cooled  inline two-cylinder engine replacing the N360's air-cooled  engine. An SOHC design with a timing belt (replacing the chain used in the N360 engine), the EA was first seen in the 1971 Honda Life. This engine was derived from the air-cooled engine in the Honda CB450 and was adapted for water-cooled application. The displacement was reduced to be in compliance with Japanese kei car legislation that stipulated maximum engine displacement. Bore and stroke were . A version producing  at 8,000 rpm was installed in the Honda Life, while the Honda Z and the Honda Life Touring (introduced in May 1972) received a twin-carb model with  at a heady 9,000 rpm.",
+  "evidence": "The ED1 engine in the 1975 Civic"
+ },
+ {
+  "id": "2290926d1c2f751d",
+  "question": "Which work by Jonathan Swift is mentioned in the passage?",
+  "answers": [
+   "Battle of the Books"
+  ],
+  "context": "[DOC] [John Ozell] He was financially well off, due to his accounting work. He died on 15 October 1743, a lifelong bachelor.\nOzell taught himself several contemporary languages and had a good grounding in Latin and Greek from school. He began to act as a translator in addition to his work in accounting. Ozell's translations were not very strict, but they were of a better quality than those of his contemporaries.\nIn 1705, Jonathan Swift's Battle of the Books had appeared as a preface to A Tale of a Tub.  The Battle of the Books was part of a general quarrel of the ancients and the moderns, where the question was between ancient authors (Homer, Virgil, Horace, and Aristotle) and contemporary ones and whether contemporary philosophy and science had surpassed what could be gathered from the classics.  Swift's version of the Battle has all contemporary authors, and he names several of them, swept away by the ancient authors that they glossed.  The Battle was based on Le Lutrin by Boileau, and Ozell performed his own translation of Le Lutrin in 1708.  In his version, the contemporaries being blasted away were Tory authors, and, in particular, William Wycherley.",
+  "evidence": "In 1705, Jonathan Swift's Battle of the Books had appeared as a preface to A Tale of a Tub."
+ },
+ {
+  "id": "63b4203f41ca04a3",
+  "question": "Who co-authored the book where AMS Euler was first used?",
+  "answers": [
+   "Knuth"
+  ],
+  "context": "[DOC] [AMS Euler] First implemented in METAFONT, AMS Euler was first used in the book Concrete Mathematics, which was co-authored by Knuth and dedicated to Euler. This volume also saw the debut of Knuth's Concrete Roman font, designed to complement AMS Euler. The Euler Metafont format fonts were converted to PostScript Type 1 font format by the efforts of several people, including Berthold Horn at Y&Y, Barry Smith at Bluesky Research, and Henry Pinkham and Ian Morrison at Projective Solutions. It is now also available in TrueType format.",
+  "evidence": "AMS Euler was first used in the book Concrete Mathematics, which was co-authored by Knuth"
+ },
+ {
+  "id": "e7a3b9ee54d8ed0d",
+  "question": "What is the primary goal of US state regulators through the Vision 2020 program?",
+  "answers": [
+   "fostering innovation"
+  ],
+  "context": "[DOC] [Money transmitter] Through their Vision 2020 program, US state regulators, as the primary regulators of non-bank and fintech firms committed to fostering innovation, are transforming the licensing process, harmonizing supervision, engaging fintech companies, assisting state banking departments, making it easier for banks to provide services to non-banks, and making supervision more efficient for third parties.\nMoney transmitters created an association with other MSBs, the Money Services Business Association (MSBA) which was launched in October 2015 as an industry led organization that supports the non-bank financial services industry in the United States and encourages the continued innovation and development in the payments industry while promoting the education and communication with US federal and state regulators. As of September 5, 2018, the MSBA integrated into its operation the services and capabilities of the National Money Transmitters Association (NMTA).  Together with the MSBA and other industry associations, the International Money Transfer Conferences (IMTC), brings together the global money transfer industry once a year for the IMTC WORLD conference, in Miami, Florida. In 2017, the IMTC brought together more than 450 participants, 67% from the US.",
+  "evidence": "US state regulators, as the primary regulators of non-bank and fintech firms committed to fostering innovation"
+ },
+ {
+  "id": "b96b3b15b277c01d",
+  "question": "Where can ridership data and station ownership information be found?",
+  "answers": [
+   "Amtrak's Great American Stations website"
+  ],
+  "context": "[DOC] [List of Amtrak stations] Ridership data and station ownership is from Amtrak's Great American Stations website. The ownership of many stations is shared, with one entity owning one or more of the following: the facility itself, the parking lot, the passenger platform, and the train tracks. In some instances, the owner of the bus station used for a Thruway Motorcoach stop is not the same as the connection service provider.",
+  "evidence": "Ridership data and station ownership is from Amtrak's Great American Stations website."
+ },
+ {
+  "id": "a2018d4af10a547f",
+  "question": "When was Afilias acquired by Donuts?",
+  "answers": [
+   "November 2020"
+  ],
+  "context": "[DOC] [Identity Digital] Donuts Inc. was a parent company with affiliated entities that operated in the domain name industry, including a domain name registrar and registries that provided paid domain names via its subsidiaries’ registry operator status (for example, managing the .social gTLD) and contracts between its subsidiaries and other registries and registrars.\nAfilias was founded in October 2000 by a group of 19 major domain name registrars. In November 2020, Afilias was acquired by the domain name registry operator Donuts.",
+  "evidence": "In November 2020, Afilias was acquired by the domain name registry operator Donuts."
+ },
+ {
+  "id": "0210ab5bd4b291c7",
+  "question": "What is the MPTFP responsible for proposing and implementing regarding civil service?",
+  "answers": [
+   "government policy"
+  ],
+  "context": "[DOC] [Ministry of Territorial Policy] The MPTFP is also in charge of the proposal and carrying out the government policy in matters of civil service, public employment and training of public employees; of governance and organization of the General State Administration; of procedures and inspection of services; of transparency and open government; of the development and monitoring of programs to improve public management and the quality of services.",
+  "evidence": "The MPTFP is also in charge of the proposal and carrying out the government policy in matters of civil service"
+ },
+ {
+  "id": "325b5cbe38c994b1",
+  "question": "When was the Polish Wikipedia founded?",
+  "answers": [
+   "September 26, 2001"
+  ],
+  "context": "[DOC] [Polish Wikipedia] The Polish Wikipedia () is the Polish-language edition of Wikipedia, a free online encyclopedia. Founded on September 26, 2001, it now has more than  articles, making it the -largest Wikipedia edition overall. It is also the second-largest edition in a Slavic language, after the Russian Wikipedia.\nThe Polish Wikipedia was created in September 2001 under the domain wiki.rozeta.com.pl. It was originally hosted by a server in a shoebox inside the wardrobe of one of its founders, Paweł Jochym. At the suggestion of the founders of the English Wikipedia, the site was incorporated into the international project as http://pl.wikipedia.com on January 12, 2002, and as http://pl.wikipedia.org on November 22 that year. To avoid domain squatting that could frustrate potential users, the Polish Wikipedia also has its own domain, wikipedia.pl, which redirects to pl.wikipedia.org.",
+  "evidence": "Founded on September 26, 2001"
+ },
+ {
+  "id": "3c13a9fee4272268",
+  "question": "What is the FHFA?",
+  "answers": [
+   "independent federal agency in the United States"
+  ],
+  "context": "[DOC] [Federal Housing Finance Agency] The Federal Housing Finance Agency (FHFA) is an independent federal agency in the United States created as the successor regulatory agency of the Federal Housing Finance Board (FHFB), the Office of Federal Housing Enterprise Oversight (OFHEO), and the U.S. Department of Housing and Urban Development government-sponsored enterprise mission team, absorbing the powers and regulatory authority of both entities, with expanded legal and regulatory authority, including the ability to place government-sponsored enterprises (GSEs) into receivership or conservatorship.",
+  "evidence": "The Federal Housing Finance Agency (FHFA) is an independent federal agency in the United States"
+ },
+ {
+  "id": "adeb23094d8f90a6",
+  "question": "When did John Ozell die?",
+  "answers": [
+   "15 October 1743"
+  ],
+  "context": "[DOC] [John Ozell] John Ozell (died 15 October 1743) was an English translator and accountant who became an adversary to Jonathan Swift and Alexander Pope.\nHe moved to London from the country at around the age of twenty and entered an accounting firm, where he was successful in managing the accounts of several large entities, including the City of London itself.  He was a Whig and probably a dissenter who associated with the prominent figures of the whig establishment in the 18th century.  He was particularly associated with Joseph Addison and the \"little senate\" that met at Button's Coffee House in Covent Garden.",
+  "evidence": "[John Ozell] John Ozell (died 15 October 1743) was an English translator and accountant who became an adversary to Jonathan Swift and Alexander Pope."
+ },
+ {
+  "id": "64299d39fd70f7b6",
+  "question": "When did Amtrak start using station codes?",
+  "answers": [
+   "1992"
+  ],
+  "context": "[DOC] [List of Amtrak stations] All current (and most former) Amtrak train stops (stations) and Thruway Motorcoach stops have a three-letter station code (sometimes also referred to as a city code). These codes do not necessarily correspond with the list of IATA-indexed train stations or the three-character IATA airport codes, although many are the same. Amtrak began using station codes in 1992,. The station code \"ENP\" is used for \"any stop en route, not otherwise specified\". If a station code was used by more than one train station, each station is listed. However, if a station code was used for a Thruway Motorcoach stop that has changed locations, only information for the current location (or most recent location, if the stop is no longer in service) is included in the notes, unless one of the locations was an actual train station.",
+  "evidence": "Amtrak began using station codes in 1992."
+ },
+ {
+  "id": "218b57fb2881c0fe",
+  "question": "What type of carburetor did the Honda E engine use in 1976 and 1977?",
+  "answers": [
+   "manual choke"
+  ],
+  "context": "[DOC] [Honda E engine] Three barrel Keihin carburettor (1976 & 1977 had manual choke, 1978 and up cars received an automatic choke)\nThe EG displaced  and was an SOHC 8-valve engine with a 2 barrel carburetor.  Output was  @ 5000 rpm and  @ 3000 rpm.\nThe water-cooled SOHC two-cylinder EH was first seen installed in the first generation Honda Acty truck introduced in July 1977, and later in the 1985 Honda Today. It was based on one bank of cylinders from the horizontally opposed four used on the Honda Gold Wing GL1000 motorcycle, with which it shared the  bore. The horsepower rating of the   engine was  at 5,500 rpm, and  at 4,000 rpm. When installed in the Today, max power was raised to  at the same revs, and torque at , with a compression ratio of 9.5:1.",
+  "evidence": "1976 & 1977 had manual choke"
+ },
+ {
+  "id": "5eb657d75e790134",
+  "question": "What is the focus of the theory of categories in ontology?",
+  "answers": [
+   "the categories of being"
+  ],
+  "context": "[DOC] [Theory of categories] In ontology, the theory of categories concerns itself with the categories of being: the highest genera or kinds of entities according to Amie Thomasson. To investigate the categories of being, or simply categories, is to determine the most fundamental and the broadest classes of entities. A distinction between such categories, in making the categories or applying them, is called an ontological distinction. Various systems of categories have been proposed, they often include categories for substances, properties, relations, states of affairs or events. A representative question within the theory of categories might articulate itself, for example, in a query like, \"Are universals prior to particulars?\"",
+  "evidence": "the theory of categories concerns itself with the categories of being"
+ },
+ {
+  "id": "5b168cf4e6b6657f",
+  "question": "Where is ETA Star Group headquartered?",
+  "answers": [
+   "Dubai, United Arab Emirates"
+  ],
+  "context": "[DOC] [ETA Star Group] ETA Star Group is an investment company headquartered in Dubai, United Arab Emirates. It is a joint-venture between Al Ghurair and Tamil entrepreneur and philanthropist B.S. Abdur Rahman.\nEstablished in 1973, ETA Star Group is a private company headquartered in Dubai employing about 70,000 people in 23 countries with annual sales of US$6.5 billion. The ETA Star Group organization encompasses 140 entities and associate offices, with involvement in a number of verticals including automobiles, manufacturing, assembly, insurance, facility management, consumer electronics, real estate, contracting, engineering, aviation, hospitality, oil, natural gas, information technology, travel, leisure, trading, shipping and transportation.",
+  "evidence": "ETA Star Group is an investment company headquartered in Dubai, United Arab Emirates."
+ },
+ {
+  "id": "22421836b71b1b72",
+  "question": "What is the purpose of 3D modeling in computer graphics?",
+  "answers": [
+   "developing a mathematical coordinate-based representation"
+  ],
+  "context": "[DOC] [3D modeling] In 3D computer graphics, 3D modeling is the process of developing a mathematical coordinate-based representation of any surface of an object (inanimate or living) in three dimensions via specialized software by manipulating edges, vertices, and polygons in a simulated 3D space.\nThree-dimensional (3D) models represent a physical body using a collection of points in 3D space, connected by various geometric entities such as triangles, lines, curved surfaces, etc. Being a collection of data (points and other information), 3D models can be created manually, algorithmically (procedural modeling), or by scanning. Their surfaces may be further defined with texture mapping.",
+  "evidence": "In 3D computer graphics, 3D modeling is the process of developing a mathematical coordinate-based representation of any surface of an object (inanimate or living) in three dimensions via specialized software by manipulating edges, vertices, and polygons in a simulated 3D space."
+ },
+ {
+  "id": "bd4ea2c63995a10c",
+  "question": "What was the ORC's original name?",
+  "answers": [
+   "\"Conductors Union.\""
+  ],
+  "context": "[DOC] [List of American railway unions] Order of Railway Conductors of America (ORC) — The ORC was established in 1868 in Amboy, Illinois as the \"Conductors Union.\" The ORC represented the interests of train conductors, whose job function approximated that of an ocean ship captain and were consequently the most prestigious and highly compensated railway workers of their era. The ORC was governed by conventions held every three years and was not part of the American Federation of Labor. In later years membership in the union was opened up to railway brakemen and the name of the union was changed to the \"Order of Railway Conductors and Brakemen\" (ORC&B). In 1969 the ORC&B merged with the Brotherhood of Locomotive Firemen and Enginemen, the Brotherhood of Railroad Trainmen, and the Switchmen's Union of North America to form the \"United Transportation Union\" (UTU).",
+  "evidence": "The ORC was established in 1868 in Amboy, Illinois as the \"Conductors Union.\""
+ }
+]
