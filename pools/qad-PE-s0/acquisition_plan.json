@@ -10,5 +10,5 @@
   "entertainment",
   "arts"
  ],
- "reasoning": "The task involves answering quiz-show-style trivia clues based on encyclopedia-like topics, which aligns well with the content of the Wikipedia corpus. The corpus provides real-world factual knowledge and entity coverage across the required domains, making retrieval the most suitable strategy for generating high-quality, relevant validation data."
+ "reasoning": "The task involves answering quiz-show-style trivia clues using context from encyclopedia-like topics, which aligns well with the content of the Wikipedia corpus. The corpus provides real-world factual knowledge across the required domains, making retrieval the most suitable strategy for generating realistic and challenging validation data."
 }

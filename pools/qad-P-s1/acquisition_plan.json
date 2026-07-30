@@ -1,0 +1,14 @@
+{
+ "strategy": "retrieve",
+ "corpus": "wikipedia",
+ "mix_ratio_retrieve": 1.0,
+ "topic_keywords": [
+  "history",
+  "geography",
+  "science",
+  "sports",
+  "entertainment",
+  "arts"
+ ],
+ "reasoning": "The task involves answering trivia clues based on encyclopedia-like topics, and the available Wikipedia corpus is well-suited for this domain. It provides real factual content across the required topics, making retrieval the most effective strategy for generating realistic and challenging validation data."
+}

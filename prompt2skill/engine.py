@@ -278,10 +278,13 @@ class Engine:
             params: dict = {"step": step}
             pool = getattr(self, "experience_pool", None)
             if pool is not None and action.op == "gepa":
-                params["localized_edits"] = True
-                params["extra_reflective_records"] = (
-                    pool.as_reflective_records(k=6)
-                    + self._lineage_records(action.parent_ids[0], k=3))
+                pp = self.cfg.policy.params
+                if pp.get("localized_edits", True):
+                    params["localized_edits"] = True
+                if pp.get("cross_branch", True):
+                    params["extra_reflective_records"] = (
+                        pool.as_reflective_records(k=6)
+                        + self._lineage_records(action.parent_ids[0], k=3))
             ctx = OperatorContext(
                 parents=parents, staging_skill_dir=staging.skill_dir,
                 bridge=self.bridge,

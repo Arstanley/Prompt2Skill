@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "val": 120,
+  "train": 80,
+  "test": 0
+ },
+ "plan": {
+  "strategy": "retrieve",
+  "corpus": "wikipedia",
+  "mix_ratio_retrieve": 1.0,
+  "topic_keywords": [
+   "history",
+   "geography",
+   "science",
+   "sports",
+   "entertainment",
+   "arts"
+  ],
+  "reasoning": "The task involves answering quiz-show-style trivia clues using context from encyclopedia-like topics, which aligns well with the content of the Wikipedia corpus. The corpus provides real-world factual knowledge across the required domains, making retrieval the most suitable strategy for generating realistic and challenging validation data."
+ },
+ "n_passages": 200,
+ "n_retrieved_passages": 200,
+ "audit": {
+  "in": 388,
+  "kept": 386,
+  "ungrounded": 0,
+  "duplicate": 2,
+  "benchmark_overlap": 0
+ }
+}
