@@ -1,0 +1,73 @@
+import openpyxl
+from openpyxl import Workbook
+import random
+import string
+
+def random_string(length=10):
+    return ''.join(random.choices(string.ascii_letters + string.digits, k=length))
+
+def random_name():
+    first_names = ['John', 'Jane', 'Mike', 'Sara', 'David', 'Emily', 'James', 'Lily', 'Robert', 'Anna']
+    last_names = ['Smith', 'Doe', 'Brown', 'Taylor', 'Wilson', 'Johnson', 'Lee', 'Miller', 'Davis', 'Harris']
+    return random.choice(first_names) + ' ' + random.choice(last_names)
+
+def random_product():
+    products = ['Laptop', 'Smartphone', 'Tablet', 'Monitor', 'Headphones', 'Keyboard', 'Mouse', 'Printer', 'Speaker', 'Camera']
+    return random.choice(products)
+
+def random_region():
+    regions = ['Northwest', 'Southeast', 'Northeast', 'Southwest', 'Central']
+    return random.choice(regions)
+
+def random_date():
+    year = 2022
+    month = random.randint(1, 12)
+    day = random.randint(1, 28)
+    return f'{year}-{month:02d}-{day:02d}'
+
+# Create init.xlsx with 'SalesData' sheet
+def create_init():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = 'SalesData'
+    
+    # Headers
+    ws.append(['ID', 'Customer ID', 'Region', 'Product', 'Units Sold'])
+
+    # Populate with 60 rows of sample data
+    for _ in range(60):
+        row_id = random.randint(1000, 9999)
+        customer_id = 'C-' + random_string(4)
+        region = random_region()
+        product = random_product()
+        units_sold = random.randint(10, 100)
+        
+        ws.append([row_id, customer_id, region, product, units_sold])
+    
+    # Save the workbook
+    wb.save('init.xlsx')
+
+# Create golden.xlsx with filtered data in 'Summary' sheet
+def create_golden():
+    init_wb = openpyxl.load_workbook('init.xlsx')
+    sales_data_ws = init_wb['SalesData']
+    
+    wb = Workbook()
+    summary_ws = wb.active
+    summary_ws.title = 'Summary'
+    
+    # Copy headers
+    summary_ws.append(['ID', 'Customer ID', 'Region', 'Product', 'Units Sold'])
+
+    # Apply filtering logic
+    for row in sales_data_ws.iter_rows(min_row=2, values_only=True):
+        id_val, customer_id, region, product, units_sold = row
+        
+        if region == 'Northwest' and 'Laptop' in product and units_sold > 50 and customer_id != 'C-1017':
+            summary_ws.append([id_val, customer_id, region, product, units_sold])
+    
+    # Save the golden workbook
+    wb.save('golden.xlsx')
+
+create_init()
+create_golden()

@@ -23,6 +23,14 @@ def build_pool(bridge, task_prompt: str, out_dir: Path, *,
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     plan = plan_acquisition(bridge, task_prompt, examples)
+    # modality dispatch: artifact-edit tasks go to the script-built factory
+    if plan.task_type == "artifact_edit":
+        from .xlsx_generator import generate_xlsx_pool
+        (out_dir / "acquisition_plan.json").write_text(
+            json.dumps(plan.to_dict(), indent=1), encoding="utf-8")
+        return generate_xlsx_pool(
+            bridge, task_prompt, out_dir, n_items=min(n_items, 80), seed=seed,
+            style_examples=[e.get("question", str(e)) for e in (examples or [])])
     if force_strategy:
         plan = AcquisitionPlan(strategy=force_strategy,
                                corpus=plan.corpus if force_strategy != "generate" else None,

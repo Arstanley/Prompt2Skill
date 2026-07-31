@@ -1,0 +1,1 @@
+I need to extract data from Sheet 'Sales_2023' where the product category in column C is 'Electronics' and the sale amount in column E is greater than $1000. The extracted data from columns A to F should be copied into Sheet 'Filtered_Sales' starting at row 1. Additionally, remove any rows where the customer ID in column B is '10456'.

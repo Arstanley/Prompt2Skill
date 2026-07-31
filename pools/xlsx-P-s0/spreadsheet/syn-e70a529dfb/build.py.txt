@@ -1,0 +1,61 @@
+import openpyxl
+import random
+from openpyxl import Workbook
+from datetime import datetime, timedelta
+import string
+
+# Generate 50 rows of messy sample sales data
+def generate_sales_data(num_rows=50):
+    data = []
+    categories = ['Electronics', 'Clothing', 'Furniture', 'Home Appliance', 'Toys']
+    for i in range(num_rows):
+        customer_id = str(random.randint(10000, 99999))
+        if i == 3:
+            customer_id = '10456'  # Noise row to be excluded
+        date = datetime(2023, 1, 1) + timedelta(days=random.randint(0, 364))
+        category = random.choice(categories)
+        amount = round(random.uniform(200, 5000), 2)
+        payment_method = random.choice(['Credit Card', 'Debit Card', 'Cash', 'Bank Transfer'])
+        data.append([
+            i + 1,  # Row number
+            customer_id,
+            date.strftime('%Y-%m-%d'),
+            category,
+            amount,
+            payment_method
+        ])
+    return data
+
+# Create initial workbook (init.xlsx)
+wb_init = Workbook()
+ws_init = wb_init.active
+ws_init.title = 'Sales_2023'
+
+# Add headers
+headers = ['Row Number', 'Customer ID', 'Date', 'Category', 'Amount', 'Payment Method']
+ws_init.append(headers)
+
+# Add generated data
+data = generate_sales_data()
+for row in data:
+    ws_init.append(row)
+
+# Save init.xlsx
+wb_init.save('init.xlsx')
+
+# Create golden.xlsx with filtering applied
+wb_golden = openpyxl.load_workbook('init.xlsx')
+ws_sales = wb_golden['Sales_2023']
+ws_filtered = wb_golden.create_sheet(title='Filtered_Sales')
+
+# Copy headers to filtered sheet
+ws_filtered.append(headers)
+
+# Process and filter data
+for row in ws_sales.iter_rows(min_row=2, values_only=True):
+    row_num, customer_id, date, category, amount, payment_method = row
+    if category == 'Electronics' and amount > 1000 and customer_id != '10456':
+        ws_filtered.append([row_num, customer_id, date, category, amount, payment_method])
+
+# Save golden.xlsx
+wb_golden.save('golden.xlsx')

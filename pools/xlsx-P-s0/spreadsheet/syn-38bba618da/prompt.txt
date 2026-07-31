@@ -1,0 +1,1 @@
+In the sheet 'SalesData', I want to filter rows where the region in column C is 'North' and the sales amount in column D is greater than $5000. These filtered rows should then be copied into a new sheet named 'NorthSalesReport', starting from row 1. Additionally, the new sheet should include a total row at the end with the sum of column D for the filtered rows.

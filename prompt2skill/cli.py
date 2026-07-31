@@ -27,6 +27,76 @@ def cmd_run(args) -> None:
     print(json.dumps(rep, indent=2))
 
 
+def cmd_skill(args) -> None:
+    """THE system command: prompt in -> optimized skill out.
+
+    Pipeline: acquisition router (task modality + data strategy) -> pool ->
+    X-GEPA -> best skill exported to <out>/skill/SKILL.md. Every stage's state
+    lands under <out> and the whole thing is resume-safe.
+    """
+    import yaml
+    from .budget import BudgetLedger
+    from .llm_bridge import LLMBridge
+    from .datagen.pipeline import build_pool
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "task_prompt.txt").write_text(args.prompt, encoding="utf-8")
+    examples = json.loads(Path(args.examples).read_text()) if args.examples else None
+
+    pool_dir = out / "pool"
+    if not (pool_dir / "pool_manifest.json").exists():
+        bridge = LLMBridge(_llm_from_args(args),
+                           BudgetLedger(out / "datagen-budget.jsonl"))
+        manifest = build_pool(bridge, args.prompt, pool_dir, examples=examples,
+                              n_items=args.n_items, seed=args.seed)
+        print("pool:", json.dumps(manifest.get("counts", manifest)))
+    plan = json.loads((pool_dir / "acquisition_plan.json").read_text())
+    adapter = ("synthetic_xlsx" if plan.get("task_type") == "artifact_edit"
+               else "synthetic_qa")
+
+    cfg_path = out / "config.yaml"
+    if not cfg_path.exists():
+        cfg_path.write_text(yaml.safe_dump({
+            "run": {"name": out.name, "seed": args.seed, "budget_usd": None,
+                    "max_rollouts": args.budget},
+            "benchmark": {"adapter": adapter, "root": str(pool_dir),
+                          "domains": ["searchqa" if adapter == "synthetic_qa"
+                                      else "spreadsheetbench"],
+                          "split": {"val_tasks": 0, "test_tasks": 0,
+                                    "seed": args.seed}},
+            "rollout": {"model": args.llm_model, "max_concurrent": 8,
+                        "timeout_s": 600, "max_turns": 40, "train_batch": 0},
+            "operator_llm": {"model": args.llm_model},
+            "operators": {"enabled": ["draft", "gepa", "aggregate"]},
+            "policy": {"name": "xgepa", "params": {}},
+            "allocator": {"name": "halving", "rung0_tasks": 24,
+                          "rungs": [{"tasks": "subset", "reps": 1},
+                                    {"tasks": "full", "reps": 2}]},
+        }))
+    cfg = load_config(str(cfg_path))
+    from .engine import Engine
+    engine = Engine(cfg, out / "opt", llm=_llm_from_args(args))
+    asyncio.run(engine.run(max_steps=args.max_steps))
+
+    from .graph.store import GraphStore
+    import shutil
+    store = GraphStore(out / "opt")
+    best, best_mean = None, -1.0
+    for m in store.nodes():
+        s = store.summary(m.node_id)
+        if s.n >= 24 and s.mean > best_mean:
+            best, best_mean = m.node_id, s.mean
+    if best:
+        dest = out / "skill"
+        dest.mkdir(exist_ok=True)
+        shutil.copy(store.skill_dir(best) / "SKILL.md", dest / "SKILL.md")
+        print(json.dumps({"skill": str(dest / "SKILL.md"),
+                          "node": best, "pool_val_score": round(best_mean, 3)}))
+    else:
+        print(json.dumps({"error": "no scored candidate produced"}))
+
+
 def cmd_analyze(args) -> None:
     from .graph.store import GraphStore, read_jsonl
     run_dir = Path(args.run_dir)
@@ -101,6 +171,16 @@ def main() -> None:
     p.add_argument("--run-dir")
     p.add_argument("--max-steps", type=int, default=10**6)
     p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("skill", help="prompt in -> optimized skill out (the full system)")
+    p.add_argument("--prompt", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--examples", help="json file: [{question/answer or example items}]")
+    p.add_argument("--n-items", type=int, default=200)
+    p.add_argument("--budget", type=int, default=400, help="rollout cap")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--max-steps", type=int, default=40)
+    p.set_defaults(fn=cmd_skill)
 
     p = sub.add_parser("analyze", help="summarize a run directory")
     p.add_argument("run_dir")

@@ -21,13 +21,18 @@ CORPUS_REGISTRY = {
 }
 
 SYSTEM = (
-    "You are the data-acquisition planner of a system that builds a validation "
-    "dataset for optimizing an agent skill, given only a user's task prompt. "
-    "Decide whether to RETRIEVE passages from an available corpus, GENERATE "
-    "synthetic passages with an LLM, or MIX both. Retrieval is preferred when a "
-    "listed corpus matches the task's content domain (real text, harder to game); "
-    "generation when no corpus fits (e.g., procedural/file-manipulation tasks) "
-    "or coverage would be poor. Reply with STRICT JSON only."
+    "You are the planning module of a system that builds a validation dataset "
+    "for optimizing an agent skill, given only a user's task prompt. Decide:\n"
+    "1. task_type — 'answer_qa' if each item is a question whose short answer "
+    "is checked by matching; 'artifact_edit' if each item transforms a file/"
+    "artifact (spreadsheet, document, code) checked by comparing the produced "
+    "artifact to an expected result programmatically.\n"
+    "2. strategy — RETRIEVE passages from an available corpus, GENERATE "
+    "synthetic content with an LLM, or MIX. Retrieval is preferred when a "
+    "listed corpus matches the task's content domain (real text, harder to "
+    "game); generation when no corpus fits (e.g., procedural/file-manipulation "
+    "tasks) or coverage would be poor. artifact_edit tasks are always "
+    "generated. Reply with STRICT JSON only."
 )
 
 USER_TMPL = """Task prompt from the user:
@@ -40,7 +45,8 @@ Available corpora:
 {corpora}
 
 Reply as JSON:
-{{"strategy": "retrieve" | "generate" | "mix",
+{{"task_type": "answer_qa" | "artifact_edit",
+  "strategy": "retrieve" | "generate" | "mix",
   "corpus": "<registry key or null>",
   "mix_ratio_retrieve": <0.0-1.0, only for mix>,
   "topic_keywords": ["...", "..."],
@@ -54,6 +60,7 @@ class AcquisitionPlan:
     mix_ratio_retrieve: float
     topic_keywords: list[str]
     reasoning: str
+    task_type: str = "answer_qa"   # answer_qa | artifact_edit
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -69,9 +76,14 @@ def plan_acquisition(bridge, task_prompt: str,
              prompt=task_prompt, examples=ex_text, corpora=corpora)}],
         kind="datagen_llm", temperature=0.2)
     obj = _parse_json(text)
+    task_type = str(obj.get("task_type", "answer_qa")).lower()
+    if task_type not in ("answer_qa", "artifact_edit"):
+        task_type = "answer_qa"
     strategy = str(obj.get("strategy", "generate")).lower()
     if strategy not in ("retrieve", "generate", "mix"):
         strategy = "generate"
+    if task_type == "artifact_edit":
+        strategy = "generate"   # artifacts are always script-built
     corpus = obj.get("corpus")
     if corpus not in CORPUS_REGISTRY:
         corpus = "wikipedia" if strategy in ("retrieve", "mix") else None
@@ -82,7 +94,8 @@ def plan_acquisition(bridge, task_prompt: str,
         mix_ratio_retrieve=float(obj.get("mix_ratio_retrieve")
                                  or (1.0 if strategy == "retrieve" else 0.0)),
         topic_keywords=[str(k) for k in obj.get("topic_keywords", [])][:10],
-        reasoning=str(obj.get("reasoning", ""))[:1000])
+        reasoning=str(obj.get("reasoning", ""))[:1000],
+        task_type=task_type)
 
 
 def _parse_json(text: str) -> dict:
