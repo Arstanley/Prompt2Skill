@@ -1,0 +1,1 @@
+I have a sheet named 'Orders' with order details. I want to filter rows where the 'Customer Type' column (column C) is 'Premium' AND the 'Total Amount' column (column E) is greater than 500. Then, copy the filtered rows (columns A to F) and paste them into a new sheet named 'HighValueOrders'. Also, sort the pasted rows by 'Order Date' (column D) in ascending order.

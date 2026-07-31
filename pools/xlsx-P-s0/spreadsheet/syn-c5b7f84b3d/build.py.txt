@@ -1,0 +1,59 @@
+import openpyxl
+import random
+from string import ascii_uppercase
+
+# Generate realistic product names
+def generate_product_name():
+    prefix = random.choice(['Alpha', 'Beta', 'Gamma', 'Delta', 'Omega'])
+    suffix = ''.join(random.choices(ascii_uppercase, k=2))
+    return f'{prefix} {suffix}'
+
+def generate_sales_data():
+    products = [generate_product_name() for _ in range(10)]
+    return [(p, round(random.uniform(50, 1500), 2)) for p in products for _ in range(random.randint(2, 5))]
+
+# Build initial workbook
+wb = openpyxl.Workbook()
+sheet_init = wb.active
+sheet_init.title = 'SalesData'
+sheet_init.append(['Product', 'Sales Amount'])
+
+# Populate SalesData sheet
+sales_data = generate_sales_data()
+for item in sales_data:
+    sheet_init.append(list(item))
+
+# Save initial workbook
+wb.save('init.xlsx')
+
+# Build golden workbook (filtered and summarized)
+wb_golden = openpyxl.Workbook()
+wb_golden.remove(wb_golden.active)
+
+# Recreate SalesData sheet with original data
+sheet_golden_sales = wb_golden.create_sheet(title='SalesData')
+sheet_golden_sales.append(['Product', 'Sales Amount'])
+for row in sheet_init.iter_rows(min_row=2, values_only=True):
+    sheet_golden_sales.append(list(row))
+
+# Create summary sheet
+sheet_summary = wb_golden.create_sheet(title='ProductSummary')
+sheet_summary.append(['Product Name', 'Total Sales'])
+
+# Summarize and filter data
+total_sales = {} 
+for row in sheet_golden_sales.iter_rows(min_row=2, values_only=True):
+    product = row[0]
+    amount = row[1]
+    if product in total_sales:
+        total_sales[product] += amount
+    else:
+        total_sales[product] = amount
+
+# Filter and populate summary sheet
+for product, total in total_sales.items():
+    if total > 1000:
+        sheet_summary.append([product, round(total, 2)])
+
+# Save golden workbook
+wb_golden.save('golden.xlsx')

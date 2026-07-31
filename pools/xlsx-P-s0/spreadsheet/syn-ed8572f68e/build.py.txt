@@ -1,0 +1,50 @@
+from openpyxl import Workbook
+import random
+import string
+
+def generate_random_string(length=8):
+    return ''.join(random.choices(string.ascii_letters, k=length))
+
+def generate_random_sales_data(num_rows=40):
+    regions = ['Northwest', 'Southeast', 'Midwest', 'Northeast', 'Southwest']
+    categories = ['Electronics', 'Clothing', 'Home & Garden', 'Toys', 'Beauty']
+    data = []
+    for _ in range(num_rows):
+        order_id = generate_random_string()
+        region = random.choice(regions)
+        sales_value = round(random.uniform(200, 2000), 2)
+        category = random.choice(categories)
+        data.append([order_id, region, sales_value, category])
+    return data
+
+def write_workbook(filename, data):
+    wb = Workbook()
+    ws = wb.active
+    ws.append(['Order ID', 'Region', 'Sales Value', 'Product Category'])
+    for row in data:
+        ws.append(row)
+    wb.save(filename)
+
+# Generate initial workbook data
+init_data = generate_random_sales_data()
+write_workbook('init.xlsx', init_data)
+
+# Filter and write to golden.xlsx
+golden_data = [['Order ID', 'Region', 'Sales Value', 'Product Category']]  # header
+for row in init_data:
+    order_id, region, sales_value, category = row
+    if region == 'Northwest' and category == 'Electronics' and sales_value >= 500:
+        golden_data.append(row)
+
+wb_golden = Workbook()
+ws_golden = wb_golden.active
+ws_golden.title = 'Northwest_Electronics'
+for row in golden_data:
+    ws_golden.append(row)
+
+ws_sales2023 = wb_golden.create_sheet(title='Sales2023')
+ws_sales2023.append(['Order ID', 'Region', 'Sales Value', 'Product Category'])
+for row in init_data:
+    ws_sales2023.append(row)
+
+wb_golden.save('golden.xlsx')

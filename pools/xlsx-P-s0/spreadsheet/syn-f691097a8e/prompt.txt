@@ -1,0 +1,1 @@
+I need help to filter rows in the 'SalesData' sheet where the 'Region' column (column C) is 'North' and the 'Profit' column (column E) is greater than $1000. Once filtered, I would like to copy columns A (ID), C (Region), D (Product), and E (Profit) into the 'NorthHighProfit' sheet, starting from cell A1. Additionally, sort the copied rows by 'Profit' in descending order.

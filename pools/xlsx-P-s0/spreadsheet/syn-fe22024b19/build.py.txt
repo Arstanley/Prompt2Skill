@@ -1,0 +1,53 @@
+from openpyxl import Workbook
+import random
+from datetime import datetime, timedelta
+import string
+
+# Generate realistic data
+wb = Workbook()
+ws = wb.active
+ws.title = 'Orders'
+
+# Headers
+headers = ['Order ID', 'Customer Name', 'Product Category', 'Order Date', 'Order Status', 'Amount']
+ws.append(headers)
+
+# Generate 50 rows of realistic data
+customer_names = ['Alice Smith', 'Bob Johnson', 'Charlie Davis', 'Diana White', 'Ethan Lee', 'Fiona Wilson', 'George Taylor']
+product_categories = ['Electronics', 'Books', 'Clothing', 'Furniture', 'Toys', 'Groceries']
+order_statuses = ['Completed', 'Pending', 'Cancelled', 'Processing']
+
+current_date = datetime.now()
+for i in range(1, 51):
+    order_id = f'ORD-{random.randint(1000, 9999)}'
+    customer_name = random.choice(customer_names)
+    product_category = random.choice(product_categories)
+    order_date = (current_date - timedelta(days=random.randint(1, 30))).strftime('%Y-%m-%d')
+    order_status = random.choice(order_statuses)
+    amount = round(random.uniform(50.0, 500.0), 2)
+    
+    ws.append([order_id, customer_name, product_category, order_date, order_status, amount])
+
+# Save initial workbook
+wb.save('init.xlsx')
+
+# Now build the golden.xlsx
+wb_golden = Workbook()
+ws_orders = wb_golden.create_sheet(title='Orders')
+for row in wb['Orders'].iter_rows(values_only=True):
+    ws_orders.append(row)
+
+# Filter and sort
+data_rows = [list(row) for row in wb['Orders'].iter_rows(min_row=2, values_only=True)]
+filtered_rows = [row for row in data_rows if row[2] == 'Electronics' and row[4] == 'Completed']
+
+# Sort by Order Date (column D) in descending order
+filtered_rows.sort(key=lambda x: datetime.strptime(x[3], '%Y-%m-%d'), reverse=True)
+
+# Create a new sheet for the result
+ws_result = wb_golden.create_sheet(title='Completed Electronics Orders')
+ws_result.append(headers)
+for row in filtered_rows:
+    ws_result.append(row)
+
+wb_golden.save('golden.xlsx')

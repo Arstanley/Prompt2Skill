@@ -1,0 +1,1 @@
+I have a workbook with two sheets: 'Sales 2023' and 'Top Products'. I want to copy rows from 'Sales 2023' where the value in column C is 'Electronics' and the amount in column D is greater than 5000, and paste them into 'Top Products' starting from row 2. Please exclude rows where the customer name in column B starts with 'Test'.

@@ -1,0 +1,89 @@
+from openpyxl import Workbook
+from openpyxl.styles import Font, Alignment
+from datetime import datetime, timedelta
+import random
+import string
+
+# Utility to generate realistic product IDs
+
+def generate_product_id():
+    return ''.join(random.choices(string.ascii_uppercase + string.digits, k=6))
+
+def generate_random_date(start_date, end_date):
+    delta = end_date - start_date
+    return start_date + timedelta(days=random.randint(0, delta.days))
+
+def generate_realistic_name():
+    first_names = ['John', 'Alice', 'Robert', 'Emily', 'Michael', 'Sandra', 'David', 'Linda']
+    last_names = ['Smith', 'Brown', 'Johnson', 'Williams', 'Miller', 'Jones', 'Taylor', 'Davis']
+    return f'{random.choice(first_names)} {random.choice(last_names)}'
+
+# Create initial workbook with 'SalesData' and 'Products'
+wb = Workbook()
+wb.remove(wb.active)  # Remove default sheet
+
+# Create 'SalesData' sheet
+sales_data = wb.create_sheet('SalesData')
+sales_data.append(['Product ID', 'Date', 'Quantity', 'Revenue'])
+
+# Create 70 random sales
+random.seed(42)
+product_ids = [generate_product_id() for _ in range(50)]  # For filtering logic
+date_range = (datetime(2023, 1, 1), datetime(2024, 8, 15))
+for _ in range(70):
+    product_id = random.choice(product_ids)
+    date = generate_random_date(date_range[0], date_range[1]).strftime('%m/%d/%Y')
+    quantity = random.randint(1, 100)
+    revenue = round(quantity * random.uniform(10.0, 1000.0), 2)
+    sales_data.append([product_id, date, quantity, revenue])
+
+# Create 'Products' sheet
+products = wb.create_sheet('Products')
+products.append(['Product ID', 'Category'])
+
+# Add 30 product IDs (50 total), 10 will match the 50 in SalesData
+match_count = 10
+product_ids_to_match = random.sample(product_ids, match_count)
+for pid in product_ids_to_match:
+    products.append([pid, 'Electronics'])
+
+# Add 20 additional products (not in SalesData)
+additional_product_ids = [generate_product_id() for _ in range(20)]
+for pid in additional_product_ids:
+    products.append([pid, 'Furniture'])
+
+# Save initial workbook to 'init.xlsx'
+wb.save('init.xlsx')
+
+# Create 'golden.xlsx'
+wb_golden = Workbook()
+wb_golden.remove(wb_golden.active)
+
+# Copy structure for 'SalesData' and 'Products' (unchanged)
+sales_data_golden = wb_golden.create_sheet('SalesData')
+for row in sales_data.iter_rows(values_only=True):
+    sales_data_golden.append(row)
+
+products_golden = wb_golden.create_sheet('Products')
+for row in products.iter_rows(values_only=True):
+    products_golden.append(row)
+
+# Create 'FilteredSales' sheet and apply filtering logic
+filtered_sales = wb_golden.create_sheet('FilteredSales')
+filtered_sales.append(['Product ID', 'Date', 'Quantity', 'Revenue'])
+
+product_ids_to_match_set = set(row[0] for row in products_golden.iter_rows(min_row=2, values_only=True))
+
+for row in sales_data.iter_rows(min_row=2, values_only=True):
+    pid, date_str, qty, revenue = row
+    try:
+        date = datetime.strptime(date_str, '%m/%d/%Y')
+    except ValueError:
+        continue
+    
+    # Apply filters
+    if pid in product_ids_to_match_set and date <= datetime(2024, 6, 30):
+        filtered_sales.append([pid, date_str, qty, revenue])
+
+# Save to 'golden.xlsx'
+wb_golden.save('golden.xlsx')

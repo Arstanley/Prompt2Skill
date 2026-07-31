@@ -1,0 +1,62 @@
+from openpyxl import Workbook
+import random
+import string
+
+# Create initial workbook and sheets
+wb = Workbook()
+ws_init = wb.active
+ws_init.title = 'SalesData'
+wb.create_sheet(title='NorthHighProfit')
+
+# Generate realistic data (50 rows)
+headers = ['ID', 'Date', 'Region', 'Product', 'Profit']
+for col_idx, header in enumerate(headers):
+    ws_init.cell(row=1, column=col_idx + 1, value=header)
+
+regions = ['North', 'South', 'East', 'West']
+products = ['Widget', 'Gadget', 'Doodad', 'Thingamajig']
+
+for row in range(2, 52):
+    id_val = f'ID{row - 1}'
+    date_val = f'2023-01-{random.randint(1, 30)}'
+    region_val = random.choice(regions)
+    product_val = random.choice(products)
+    profit_val = round(random.uniform(0, 3000), 2)
+
+    for col_idx, val in enumerate([id_val, date_val, region_val, product_val, profit_val]):
+        ws_init.cell(row=row, column=col_idx + 1, value=val)
+
+# Filter and sort data in memory for golden.xlsx
+golden_wb = Workbook()
+ws_golden = golden_wb.active
+ws_golden.title = 'NorthHighProfit'
+
+# Write header to golden sheet
+for col_idx, header in enumerate(['ID', 'Region', 'Product', 'Profit']):
+    ws_golden.cell(row=1, column=col_idx + 1, value=header)
+
+target_row = 2
+filtered_rows = []
+
+for row in range(2, ws_init.max_row + 1):
+    region = ws_init.cell(row=row, column=3).value
+    profit = ws_init.cell(row=row, column=5).value
+    if region == 'North' and profit > 1000:
+        filtered_rows.append([
+            ws_init.cell(row=row, column=1).value,  # ID
+            region,  # Region
+            ws_init.cell(row=row, column=4).value,  # Product
+            profit  # Profit
+        ])
+
+# Sort filtered data by Profit descending
+filtered_rows.sort(key=lambda x: x[3], reverse=True)
+
+# Write filtered and sorted data to golden sheet
+for idx, row_data in enumerate(filtered_rows, start=target_row):
+    for col_idx, val in enumerate(row_data):
+        ws_golden.cell(row=idx, column=col_idx + 1, value=val)
+
+# Save workbooks
+wb.save('init.xlsx')
+golden_wb.save('golden.xlsx')

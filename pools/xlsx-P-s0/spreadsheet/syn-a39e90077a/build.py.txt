@@ -1,0 +1,78 @@
+from openpyxl import Workbook
+import random
+import string
+
+# Generate realistic product names
+realistic_names = [
+    'Widget A', 'Gadget B', 'Tool C', 'Appliance X', 'Machine Y', 'Part Z',
+    'Lever M', 'Gear N', 'Switch P', 'Cable Q', 'Plug R', 'Circuit S'
+]
+
+# Generate realistic regions
+regions = ['North', 'South', 'East', 'West', 'Central', 'Northeast', 'Southeast', 'Midwest']
+
+# Create initial workbook
+wb = Workbook()
+ws = wb.active
+ws.title = 'SalesData'
+
+# Add header row
+ws.append(['Product ID', 'Product Name', 'Sales Quantity', 'Region'])
+
+# Generate 60 rows of realistic data
+for _ in range(60):
+    # Product ID (some start with 'OUT-')
+    if random.random() < 0.2:  # 20% outdated items
+        product_id = 'OUT-' + ''.join(random.choices(string.digits, k=5))
+    else:
+        product_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=6))
+
+    # Product Name (realistic names + some noise names)
+    product_name = random.choice(realistic_names)
+    if random.random() < 0.1:
+        product_name += ' (discontinued)'
+
+    # Sales Quantity
+    sales_quantity = random.randint(1, 500)
+
+    # Region
+    region = random.choice(regions)
+
+    ws.append([product_id, product_name, sales_quantity, region])
+
+# Save initial workbook
+wb.save('init.xlsx')
+
+# Process data for the summary
+data = {}
+
+for row in ws.iter_rows(min_row=2, values_only=True):
+    product_id, product_name, sales_quantity, region = row
+
+    # Skip outdated items
+    if product_id.startswith('OUT-'):
+        continue
+
+    # Sum quantities per region
+    if region in data:
+        data[region] += sales_quantity
+    else:
+        data[region] = sales_quantity
+
+# Sort regions
+sorted_regions = sorted(data.items(), key=lambda x: x[0])
+
+# Create golden workbook with summary
+wb_golden = Workbook()
+ws_golden = wb_golden.active
+ws_golden.title = 'RegionalSummary'
+
+# Add header row
+ws_golden.append(['Region', 'Total Sales Quantity'])
+
+# Add summary data
+for region, total in sorted_regions:
+    ws_golden.append([region, total])
+
+# Save golden workbook
+wb_golden.save('golden.xlsx')

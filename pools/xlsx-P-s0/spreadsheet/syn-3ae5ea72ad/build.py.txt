@@ -1,0 +1,72 @@
+import openpyxl
+import random
+from string import ascii_uppercase
+import datetime
+
+# Generate realistic data
+init_wb = openpyxl.Workbook()
+init_sheet = init_wb.active
+init_sheet.title = 'Inventory'
+problem_sheet = init_wb.create_sheet(title='ProblemStock')
+
+# Headers
+init_sheet.append(['Item ID', 'Supplier', 'Description', 'Quantity', 'Date Added'])
+
+# Generate sample inventory data
+random_names = ['ABC Corp', 'XZY Ltd', 'Global Parts', 'Local Suppliers', 'Tech Suppliers']
+item_descriptions = [
+    'Damaged Fan',
+    'Defective Keyboard',
+    'New Mouse',
+    'Old Monitor',
+    'Used Laptop - Damaged Screen',
+    'New Headphones',
+    'Used Speaker - Defective',
+    'New Router',
+    'Broken USB',
+    'New Cable',
+    'Damaged Printer',
+    'Good Condition Tablet',
+]
+
+for _ in range(50):
+    item_id = ''.join(random.choices(ascii_uppercase + '0123456789', k=5))
+    supplier = random.choice(random_names)
+    description = random.choice(item_descriptions)
+    quantity = random.randint(1, 20)
+    date_added = datetime.date(2022, random.randint(1, 12), random.randint(1, 28))
+    init_sheet.append([item_id, supplier, description, quantity, date_added])
+
+# Add two rows with excluded Item IDs
+init_sheet.append(['7845', 'ABC Corp', 'Damaged Item', 10, datetime.date(2023, 4, 10)])
+init_sheet.append(['9210', 'XZY Ltd', 'Defective Product', 15, datetime.date(2023, 3, 15)])
+
+# Save initial workbook
+golden_wb = openpyxl.Workbook()
+golden_sheet = golden_wb.active
+golden_sheet.title = 'Inventory'
+problem_golden_sheet = golden_wb.create_sheet(title='ProblemStock')
+
+golden_sheet.append(['Item ID', 'Supplier', 'Description', 'Quantity', 'Date Added'])
+problem_golden_sheet.append(['Item ID', 'Supplier', 'Description', 'Quantity', 'Date Added'])
+
+# Copy data into golden workbook (same as init except for problem sheet)
+for row in init_sheet.iter_rows(min_row=1, values_only=True):
+    golden_sheet.append(list(row))
+
+# Extract and filter rows to go to 'ProblemStock'
+for row in init_sheet.iter_rows(min_row=2, values_only=True):
+    item_id, supplier, description, quantity, date_added = row
+    
+    # Check exclusion list
+    if item_id in ['7845', '9210']:
+        continue
+    
+    # Check if 'Damaged' or 'Defective' in description
+    if 'Damaged' in description or 'Defective' in description:
+        if quantity > 5:
+            problem_golden_sheet.append([item_id, supplier, description, quantity, date_added])
+
+# Save files
+init_wb.save('init.xlsx')
+golden_wb.save('golden.xlsx')
