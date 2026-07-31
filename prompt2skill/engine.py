@@ -75,6 +75,11 @@ class Engine:
                        "livemath": LiveMathAdapter}[cfg.benchmark.adapter]
                 self.adapter = cls(cfg.benchmark.root or None)
             preset_split = self.adapter.split_ids()
+        elif cfg.benchmark.adapter == "synthetic_xlsx":
+            # cfg.benchmark.root = xlsx pool dir (dataset.json + split.json)
+            self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root)
+            preset_split = json.loads(
+                (Path(cfg.benchmark.root) / "split.json").read_text(encoding="utf-8"))
         else:
             self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root or T2S_REPO)
         tasks = self.adapter.discover()

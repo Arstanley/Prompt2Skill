@@ -18,7 +18,10 @@ class SpreadsheetBenchAdapter:
     def __init__(self, root: str | Path):
         """root = the Trace2Skill repo; data expected under data/spreadsheetbench_verified."""
         self.repo = Path(root)
-        self.data_dir = self.repo / "data" / "spreadsheetbench_verified" / "spreadsheetbench_verified_400"
+        if (self.repo / "dataset.json").exists():   # synthetic pool dir
+            self.data_dir = self.repo
+        else:
+            self.data_dir = self.repo / "data" / "spreadsheetbench_verified" / "spreadsheetbench_verified_400"
         self.dataset_json = self.data_dir / "dataset.json"
         if not self.dataset_json.exists():
             raise FileNotFoundError(f"dataset.json not found at {self.dataset_json}")
