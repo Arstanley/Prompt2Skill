@@ -1,4 +1,4 @@
-"""Agentic data agent (user design, 2026-07-31).
+"""Agentic data agent — canonical implementation (v2 design, renamed data_agent1).
 
 Stage 1 — SPEC: NL task description -> structured task spec JSON
           {input, output, verification, data_strategy, details}.
@@ -30,7 +30,7 @@ SPEC_SYSTEM = (
     ' "details": ["<distributional notes, style constraints, edge cases>", ...]}'
 )
 
-AGENT_INSTRUCTIONS = """You are the DATA AGENT of a skill-optimization system. Your job: build a
+AGENT_INSTRUCTIONS = r"""You are the DATA AGENT of a skill-optimization system. Your job: build a
 high-quality evaluation dataset for the task specified below, in the workspace
 directory given. You have tools to search Wikipedia, fetch articles, search and
 peek HuggingFace datasets, and search the web — plus full Python.

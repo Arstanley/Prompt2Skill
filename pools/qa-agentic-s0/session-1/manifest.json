@@ -1,0 +1,14 @@
+{
+ "mode": "text",
+ "analysis": "{\"task_name\": \"quiz_trivia_answer_from_snippets\", \"input\": {\"context\": \"A list of 10 short web search snippets (strings of 50-150 characters each), most of which are irrelevant to the clue.\", \"clue\": \"A declarative trivia clue (a statement, not a question), describing the answer.\"}, \"output\": \"A single short phrase (1-3 words) that is the correct answer to the clue and appears verbatim in one of the provided snippets.\", \"verification\": \"Check that the output phrase is present in at least one of the input snippets and that it is the correct answer to the clue based on factual knowledge or external validation.\", \"data_strategy\": \"Synthesis using trivia databases (e.g., Jeopardy! clues, trivia websites) and real web snippets scraped from search engines for context.\", \"mode\": \"text\", \"details\": [\"Ensure the trivia clues cover obscure facts that are not widely known and require the snippets to answer.\", \"Avoid clues where the answer is trivial or can be guessed without the snippets.\", \"Ensure the correct answer phrase is unambiguous and appears in at least one of the 10 snippets.\", \"Balance the distribution of answer lengths (1, 2, or 3 words).\", \"Ensure most snippets are irrelevant to the clue to simulate realistic search results.\"]}",
+ "counts": {
+  "total": 15,
+  "val": 9,
+  "train": 6
+ },
+ "calibration": {
+  "n": 10,
+  "ref_accepted": 10,
+  "corrupt_rejected": 10
+ }
+}

@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/"third_party/Trace2Skill"), str(ROOT/"third_party/Trace2Skill/src")]
 from prompt2skill.budget import BudgetLedger
 from prompt2skill.llm_bridge import LLMBridge, LLMConfig
-from prompt2skill.agents.data_agent2 import build_package_agentic, finalize_package
+from prompt2skill.agents.data_agent1 import build_package_agentic, finalize_package
 
 prompt = ("Create a model that answers quiz-show-style trivia clues from provided "
           "search results. Each input has a context of about 10 short web-search "
@@ -22,7 +22,7 @@ DIVERSITY = ["world history and geography",
              "film, television, and music",
              "literature, visual arts, and mythology",
              "politics, economics, and organizations"]
-from prompt2skill.agents.data_agent2 import _load_items
+from prompt2skill.agents.data_agent1 import _load_items
 all_items, seen = [], set()
 for s in range(sessions):
     sess_dir = dest / f"session-{s}"

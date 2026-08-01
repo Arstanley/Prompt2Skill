@@ -1,0 +1,3 @@
+{"id": "eu_membership_1", "input": "This country left the European Union in 2020 after a referendum in 2016.\n\nSnippets:\nM\ne\nm\nb\ne\nr\n \ns\nt\na", "reference_output": "United Kingdom"}
+{"id": "gdp_definition_1", "input": "This economic indicator measures the total market value of all final goods and services produced in a country in a given period.\n\nSnippets:\nG\nr\no\ns\ns\n \nd\no\nm\ne", "reference_output": "Gross domestic product"}
+{"id": "united_nations_history_1", "input": "This international organization was established in 1945 with the mission of maintaining international peace and security.\n\nSnippets:\nU\nn\ni\nt\ne\nd\n \nN\na\nt", "reference_output": "United Nations"}

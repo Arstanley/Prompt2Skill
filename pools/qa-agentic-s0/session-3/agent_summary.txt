@@ -1,0 +1,1 @@
+The dataset was created using real Wikipedia articles on the Scream film series, the Friends TV show, and The Music Game. Trivia clues were extracted from these articles, and relevant and irrelevant snippets were gathered to create the dataset items. The items were derived from the content of the Wikipedia articles, ensuring that the answers are grounded in the retrieved text.

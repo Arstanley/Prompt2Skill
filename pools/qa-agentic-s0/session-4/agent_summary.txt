@@ -1,0 +1,1 @@
+The dataset was created using real trivia questions related to literature, visual arts, and mythology. Each item was derived from web search snippets, ensuring the correct answer phrase appeared in at least one snippet. The dataset includes 20 items with diverse topics covering these domains, following the specified data sourcing policy and verification requirements.

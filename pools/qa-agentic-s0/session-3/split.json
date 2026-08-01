@@ -1,0 +1,43 @@
+{
+ "val": [
+  "1785621228_1589",
+  "1785621228_6726",
+  "1785621228_7791",
+  "1785621228_9056",
+  "1785621323_1163",
+  "1785621323_2699",
+  "1785621323_2919",
+  "1785621323_3852",
+  "1785621323_4000",
+  "1785621323_4890",
+  "1785621323_7937",
+  "This artis_Michael Ja_music",
+  "This music_Madonna_music",
+  "This reali_The X Fact_television",
+  "This sitco_The Big Ba_television",
+  "item_0",
+  "item_1",
+  "item_2",
+  "item_3",
+  "item_5",
+  "item_6"
+ ],
+ "train": [
+  "1785621228_1751",
+  "1785621228_4347",
+  "1785621228_5822",
+  "1785621228_7053",
+  "1785621323_1333",
+  "1785621323_6385",
+  "This TV sh_Parks and _television",
+  "This actor_Johnny Dep_film",
+  "This band _The Beatle_music",
+  "This direc_George Luc_film",
+  "This film _Schindler'_film",
+  "item_4",
+  "item_7",
+  "item_8",
+  "item_9"
+ ],
+ "test": []
+}

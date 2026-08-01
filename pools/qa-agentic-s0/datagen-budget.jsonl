@@ -4,3 +4,10 @@
 {"ts": "2026-08-01T03:31:44.513652+00:00", "kind": "datagen_llm", "ref": "dagent-session-1", "usd": 0.0, "in_tok": 70798, "out_tok": 4259, "cache_read_tok": 0}
 {"ts": "2026-08-01T03:40:17.253850+00:00", "kind": "datagen_llm", "ref": "dagent-session-2", "usd": 0.0, "in_tok": 377113, "out_tok": 5316, "cache_read_tok": 0}
 {"ts": "2026-08-01T03:49:21.841022+00:00", "kind": "datagen_llm", "ref": "dagent-session-3", "usd": 0.0, "in_tok": 48721, "out_tok": 4218, "cache_read_tok": 0}
+{"ts": "2026-08-01T21:44:55.549579+00:00", "kind": "datagen_llm", "ref": "dagent-session-1-main", "usd": 0.0, "in_tok": 66075, "out_tok": 2481, "cache_read_tok": 0}
+{"ts": "2026-08-01T21:55:23.848904+00:00", "kind": "datagen_llm", "ref": "dagent-session-3-main", "usd": 0.0, "in_tok": 135963, "out_tok": 11410, "cache_read_tok": 0}
+{"ts": "2026-08-01T21:57:32.796864+00:00", "kind": "datagen_llm", "ref": "dagent-session-3-repair0", "usd": 0.0, "in_tok": 23323, "out_tok": 1795, "cache_read_tok": 0}
+{"ts": "2026-08-01T21:57:53.542255+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000002", "usd": 0.0, "in_tok": 1166, "out_tok": 474, "cache_read_tok": 0}
+{"ts": "2026-08-01T21:59:59.521509+00:00", "kind": "datagen_llm", "ref": "dagent-session-3-repair1", "usd": 0.0, "in_tok": 23778, "out_tok": 2228, "cache_read_tok": 0}
+{"ts": "2026-08-01T22:00:18.358117+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000003", "usd": 0.0, "in_tok": 1689, "out_tok": 421, "cache_read_tok": 0}
+{"ts": "2026-08-01T22:03:05.985810+00:00", "kind": "datagen_llm", "ref": "dagent-session-4-main", "usd": 0.0, "in_tok": 43067, "out_tok": 2245, "cache_read_tok": 0}

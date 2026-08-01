@@ -1,0 +1,77 @@
+[
+ {
+  "id": "001",
+  "input": "The first successful kidney transplant between identical twins was performed in 1954. Context: ['The first successful kidney transplant was performed on December 23, 1954, at Brigham Hospital in Boston. The patient, Richard Herrick, received a kidney from his identical twin brother, Ronald Herrick. This groundbreaking procedure was led by Dr. Joseph Murray.']",
+  "reference_output": "identical twins"
+ },
+ {
+  "id": "002",
+  "input": "A substance known as 'liquid gold' is used in the production of semiconductors. Context: ['Silicon, often referred to as 'liquid gold,' is a key element in the production of semiconductors. Its unique properties allow it to control the flow of electricity, making it essential for electronic devices such as computers and smartphones.']",
+  "reference_output": "silicon"
+ },
+ {
+  "id": "003",
+  "input": "The largest species of sea turtle is the leatherback. Context: ['The leatherback sea turtle is the largest of all sea turtles, growing up to 7 feet in length and weighing over 2,000 pounds. Unlike other sea turtles, it has a leathery, rather than scaly, shell, which allows it to dive to great depths in search of jellyfish.']",
+  "reference_output": "leatherback"
+ },
+ {
+  "id": "004",
+  "input": "The first person to walk in space was Alexei Leonov. Context: ['On March 18, 1965, Soviet cosmonaut Alexei Leonov became the first person to walk in space. His spacewalk lasted approximately 12 minutes and was part of the Voskhod 2 mission. This historic event marked a significant milestone in the Space Race.']",
+  "reference_output": "Alexei Leonov"
+ },
+ {
+  "id": "005",
+  "input": "The human body contains approximately 60% water. Context: ['Water is essential for the human body, making up about 60% of an adult's body weight. It plays a crucial role in maintaining body temperature, transporting nutrients, and removing waste products. Staying hydrated is vital for overall health.']",
+  "reference_output": "60%"
+ },
+ {
+  "id": "006",
+  "input": "The first vaccine was developed by Edward Jenner in 1796. Context: ['Edward Jenner, an English physician, developed the first successful vaccine in 1796. He used cowpox to immunize against smallpox, a deadly disease that had plagued humanity for centuries. Jenner's work laid the foundation for modern immunology.']",
+  "reference_output": "Edward Jenner"
+ },
+ {
+  "id": "007",
+  "input": "The fastest land animal is the cheetah. Context: ['The cheetah is the fastest land animal, capable of reaching speeds up to 70 miles per hour. This remarkable speed allows it to catch prey in the vast savannas of Africa. However, cheetahs can only maintain their top speed for short bursts.']",
+  "reference_output": "cheetah"
+ },
+ {
+  "id": "008",
+  "input": "The first artificial satellite was launched by the Soviet Union in 1957. Context: ['On October 4, 1957, the Soviet Union launched Sputnik 1, the first artificial satellite to orbit the Earth. This event marked the beginning of the Space Age and the Space Race between the United States and the Soviet Union.']",
+  "reference_output": "Soviet Union"
+ },
+ {
+  "id": "009",
+  "input": "The largest organ in the human body is the skin. Context: ['The skin is the largest organ in the human body, covering an average surface area of about 22 square feet. It serves as a protective barrier against pathogens, regulates body temperature, and is involved in sensory perception.']",
+  "reference_output": "skin"
+ },
+ {
+  "id": "010",
+  "input": "The first computer programmer was Ada Lovelace. Context: ['Ada Lovelace, an English mathematician, is credited as the world's first computer programmer. In the 1840s, she wrote the first algorithm intended to be processed by Charles Babbage's Analytical Engine, a mechanical general-purpose computer.']",
+  "reference_output": "Ada Lovelace"
+ },
+ {
+  "id": "011",
+  "input": "The first antibiotic was discovered by Alexander Fleming in 1928. Context: ['Alexander Fleming, a Scottish bacteriologist, discovered the first antibiotic, penicillin, in 1928. This discovery revolutionized medicine and led to the development of numerous other antibiotics, saving countless lives.']",
+  "reference_output": "penicillin"
+ },
+ {
+  "id": "012",
+  "input": "The first successful heart transplant was performed in 1967. Context: ['On December 3, 1967, Dr. Christiaan Barnard performed the first successful heart transplant at Groote Schuur Hospital in Cape Town, South Africa. The patient, Louis Washkansky, received a heart from a brain-dead donor and survived for 18 days.']",
+  "reference_output": "heart transplant"
+ },
+ {
+  "id": "013",
+  "input": "The first person to orbit the Earth was Yuri Gagarin. Context: ['On April 12, 1961, Soviet cosmonaut Yuri Gagarin became the first person to orbit the Earth. His flight aboard Vostok 1 lasted 108 minutes and marked a significant milestone in the Space Race.']",
+  "reference_output": "Yuri Gagarin"
+ },
+ {
+  "id": "014",
+  "input": "The first computer was the ENIAC. Context: ['The ENIAC (Electronic Numerical Integrator and Computer) was the first general-purpose electronic computer. It was developed during World War II and became operational in 1946 at the University of Pennsylvania.']",
+  "reference_output": "ENIAC"
+ },
+ {
+  "id": "015",
+  "input": "The first successful blood transfusion was performed in 1818. Context: ['In 1818, Dr. James Blundell performed the first successful blood transfusion. He transfused blood from a human donor to a patient suffering from hemophilia, marking a significant advancement in medical science.']",
+  "reference_output": "blood transfusion"
+ }
+]
