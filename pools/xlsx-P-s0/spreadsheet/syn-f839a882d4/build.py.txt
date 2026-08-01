@@ -1,0 +1,46 @@
+import openpyxl
+from openpyxl import Workbook
+from random import choice, randint
+
+# Function to generate realistic dummy data
+first_names = ['Alice', 'Bob', 'Charlie', 'David', 'Eve', 'Frank', 'Grace', 'Heidi', 'Ivan', 'Judy']
+last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez']
+categories = ['Electronics', 'Books', 'Clothing', 'Furniture', 'Toys']
+
+# Create the initial workbook
+wb = Workbook()
+
+# Create sheet 'Sales 2023'
+sheet_sales = wb.active
+sheet_sales.title = 'Sales 2023'
+sheet_sales.append(['ID', 'Customer', 'Category', 'Date', 'Amount'])
+
+for _ in range(50):
+    customer = f"{choice(first_names)} {choice(last_names)}"
+    if randint(0, 4) == 0:
+        customer = 'Big ' + customer
+    category = choice(categories)
+    date = f'2023-0{randint(1, 9)}-{randint(1, 28)}'
+    amount = randint(200, 5000)
+    sheet_sales.append([randint(1000, 9999), customer, category, date, amount])
+
+# Save initial workbook as 'init.xlsx'
+wb.save('init.xlsx')
+
+# Create 'Filtered Sales' sheet in a new workbook
+wb_golden = openpyxl.Workbook()
+sheet_golden = wb_golden.active
+sheet_golden.title = 'Filtered Sales'
+sheet_golden.append(['ID', 'Customer', 'Category', 'Date', 'Amount'])
+
+# Extract the data from 'Sales 2023'
+data = sheet_sales.iter_rows(min_row=2, values_only=True)
+
+for row in data:
+    id_, customer, category, date, amount = row
+    # Filter by category 'Electronics' and amount > 1000, and exclude customers starting with 'Big '
+    if category == 'Electronics' and amount > 1000 and not customer.startswith('Big '):
+        sheet_golden.append([id_, customer, category, date, amount])
+
+# Save the golden workbook
+wb_golden.save('golden.xlsx')

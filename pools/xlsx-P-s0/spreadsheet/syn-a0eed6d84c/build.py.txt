@@ -1,0 +1,57 @@
+import openpyxl
+from openpyxl import Workbook
+import random
+import string
+
+def generate_random_string(length=10):
+    return ''.join(random.choices(string.ascii_uppercase + string.digits, k=length))
+
+def generate_random_date():
+    year = 2024
+    month = random.randint(1, 12)
+    day = random.randint(1, 28)
+    return f'{year}-{month:02d}-{day:02d}'
+
+def create_init_workbook():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = 'Sales 2024'
+    # Add headers
+    ws.append(['Order ID', 'Product Category', 'Sales Amount', 'Customer Name'])
+    
+    # Generate 50 rows of sample data
+    for _ in range(50):
+        order_id = generate_random_string(8)
+        category = random.choice(['Electronics', 'Furniture', 'Clothing', 'Home Appliances'])
+        sales_amount = random.randint(200, 2500)
+        customer_name = generate_random_string(10)
+        
+        ws.append([order_id, category, sales_amount, customer_name])
+    
+    wb.save('init.xlsx')
+
+def create_golden_workbook():
+    wb_init = openpyxl.load_workbook('init.xlsx')
+    ws_init = wb_init['Sales 2024']
+    
+    # Create new workbook and sheet for filtered data
+    wb_golden = Workbook()
+    ws_golden = wb_golden.active
+    ws_golden.title = 'Big Electronics Sales'
+    
+    # Add headers
+    ws_golden.append(['Order ID', 'Product Category', 'Sales Amount', 'Customer Name'])
+    
+    # Filter rows with 'Electronics' in column B and Sales Amount > 1000
+    for row in ws_init.iter_rows(min_row=2, values_only=True):
+        if row[1] == 'Electronics' and row[2] > 1000:
+            ws_golden.append(list(row))
+    
+    # Save filtered workbook
+    wb_golden.save('golden.xlsx')
+
+# Create the initial workbook with sample data
+create_init_workbook()
+
+# Create the golden workbook with filtered data and copy it
+create_golden_workbook()

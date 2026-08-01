@@ -1,0 +1,55 @@
+import openpyxl
+from openpyxl.utils.dataframe import dataframe_to_rows
+import random
+import string
+
+# Generate dummy data for init.xlsx
+wb_init = openpyxl.Workbook()
+ws_init = wb_init.active
+ws_init.title = 'SalesData'
+
+# Header row
+ws_init.append(['ID', 'Product', 'Region', 'Sales', 'Manager'])
+
+# Generate messy data with noise
+regions = ['North', 'South', 'East', 'West', 'Central']
+managers = ['John', 'Emily', 'David', 'Lara', 'Kevin']
+products = ['Widget A', 'Widget B', 'Widget C', 'Gadget X', 'Gadget Y', 'Tool Z', 'Dummy Item']
+
+for _ in range(30):
+    id_val = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
+    product = random.choice(products)
+    region = random.choice(regions)
+    sales = random.randint(500, 5000)
+    manager = random.choice(managers)
+    ws_init.append([id_val, product, region, sales, manager])
+
+wb_init.save('init.xlsx')
+
+# Generate golden.xlsx
+wb_golden = openpyxl.Workbook()
+ws_golden = wb_golden.active
+ws_golden.title = 'FilteredSales'
+
+# Copy header row
+ws_golden.append(['ID', 'Product', 'Region', 'Sales', 'Manager'])
+
+# Filter rows from init.xlsx: Region in ['North', 'South'] and Sales > 2000
+wb_init_read = openpyxl.load_workbook('init.xlsx')
+ws_init_read = wb_init_read['SalesData']
+
+filtered_rows = []
+for row in ws_init_read.iter_rows(min_row=2, values_only=True):
+    region = row[2]
+    sales = row[3]
+    if region in ['North', 'South'] and sales > 2000:
+        filtered_rows.append(row)
+
+# Sort by Sales in descending order
+filtered_rows.sort(key=lambda x: x[3], reverse=True)
+
+# Append the sorted data to 'FilteredSales' worksheet
+for row in filtered_rows:
+    ws_golden.append(row)
+
+wb_golden.save('golden.xlsx')

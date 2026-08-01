@@ -1,0 +1,73 @@
+from openpyxl import Workbook
+import random
+import string
+
+# Helper function to generate realistic company names
+def generate_company_name():
+    first_part = random.choice(['Alpha', 'Beta', 'Gamma', 'Delta', 'Omega', 'Techno', 'Inno', 'Futura', 'Prime', 'Elite'])
+    second_part = random.choice(['Corp', 'Inc', 'LTD', 'Solutions', 'Industries', 'Systems', 'Enterprises'])
+    return f"{first_part} {second_part}"
+
+# Generate data
+regions = ['North America', 'Europe', 'Asia', 'South America', 'Australia']
+products = ['Widget A', 'Widget B', 'Gadget X', 'Tool Y', 'Machine Z']
+random_regions = [random.choice(regions) for _ in range(50)]
+random_product_ids = [random.randint(100000, 999999) for _ in range(50)]
+sales = [random.randint(5000, 50000) for _ in range(50)]
+profits = [round(random.uniform(-2000, 20000), 2) for _ in range(50)]
+companies = [generate_company_name() for _ in range(50)]
+
+def create_init():
+    wb = Workbook()
+    ws1 = wb.active
+    ws1.title = "SalesData"
+    
+    # Headers
+    ws1.append(["Company", "Region", "Product ID", "Product", "Sales", "Profit"])
+
+    # Populate rows with realistic data
+    for i in range(50):
+        company = companies[i]
+        region = random_regions[i]
+        product_id = random_product_ids[i]
+        product = products[i % len(products)]
+        sale = sales[i]
+        profit = profits[i]
+        
+        ws1.append([company, region, product_id, product, sale, profit])
+
+    # Save the initial workbook
+    wb.save("init.xlsx")
+
+def create_golden():
+    wb_init = Workbook()
+    wb_init.remove(wb_init.active)  # Remove default sheet
+    ws_init = wb_init.create_sheet(title="SalesData")
+    
+    # Populate 'SalesData' with the same data as init.xlsx
+    ws_init.append(["Company", "Region", "Product ID", "Product", "Sales", "Profit"])
+    
+    for i in range(50):
+        company = companies[i]
+        region = random_regions[i]
+        product_id = random_product_ids[i]
+        product = products[i % len(products)]
+        sale = sales[i]
+        profit = profits[i]
+        
+        ws_init.append([company, region, product_id, product, sale, profit])
+
+    # Filter and copy data to 'TopPerformers'
+    ws_golden = wb_init.create_sheet(title="TopPerformers")
+    ws_golden.append(["Company", "Region", "Product ID", "Product", "Sales", "Status"])
+
+    for row in ws_init.iter_rows(min_row=2, values_only=True):
+        company, region, product_id, product, sale, profit = row
+        if region == 'North America' and profit > 10000:
+            ws_golden.append([company, region, product_id, product, sale, 'High Profit'])
+
+    # Save the golden workbook
+    wb_init.save("golden.xlsx")
+
+create_init()
+create_golden()

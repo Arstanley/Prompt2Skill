@@ -1,0 +1,87 @@
+from openpyxl import Workbook
+import random
+from datetime import datetime, timedelta
+
+# Helper to generate realistic fake data
+def generate_realistic_name():
+    first_names = ['John', 'Alice', 'Robert', 'Sophia', 'Michael', 'Olivia', 'William', 'Emma', 'James', 'Ava']
+    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez']
+    return f"{random.choice(first_names)} {random.choice(last_names)}"
+
+def generate_product_category():
+    return random.choice(['Electronics', 'Home Appliances', 'Clothing', 'Furniture', 'Toys'])
+
+def generate_random_date(start, end):
+    delta = end - start
+    random_days = random.randint(0, delta.days)
+    return start + timedelta(days=random_days)
+
+def generate_random_amount():
+    return round(random.uniform(100, 10000), 2)
+
+def format_currency(value):
+    return f'$${value:.2f}'
+
+def build_workbook():
+    # Create initial workbook 'init.xlsx'
+    init_wb = Workbook()
+    init_ws = init_wb.active
+    init_ws.title = 'Sales Records'
+
+    # Write headers
+    headers = ['Customer Name', 'Product Category', 'Sale Amount', 'Sale Date', 'Product ID']
+    init_ws.append(headers)
+
+    # Generate 50 rows of data
+    start_date = datetime(2024, 1, 1)
+    end_date = datetime(2024, 12, 31)
+    for _ in range(50):
+        customer = generate_realistic_name()
+        category = generate_product_category()
+        amount = generate_random_amount()
+        date = generate_random_date(start_date, end_date).strftime('%m/%d/%Y')
+        product_id = random.randint(10000, 99999)
+        init_ws.append([customer, category, amount, date, product_id])
+
+    # Save initial workbook
+    init_wb.save('init.xlsx')
+
+    # Create the golden workbook 'golden.xlsx'
+    golden_wb = Workbook()
+    golden_ws = golden_wb.active
+    golden_ws.title = 'High Value Sales'
+
+    # Write headers in the new sheet
+    golden_ws.append(headers)
+
+    # Read data from 'init.xlsx' and apply filter and formatting
+    from openpyxl import load_workbook
+    init_data = load_workbook('init.xlsx')['Sales Records']
+
+    for row in init_data.iter_rows(min_row=2):
+        customer = row[0].value
+        category = row[1].value
+        amount = row[2].value
+        date = row[3].value
+        product_id = row[4].value
+
+        if category in ['Electronics', 'Home Appliances'] and amount > 5000:
+            formatted_amount = format_currency(amount)
+            golden_ws.append([customer, category, formatted_amount, date, product_id])
+
+    # Sort by 'Sale Date' in ascending order
+    data = [row for row in golden_ws.iter_rows(min_row=2, values_only=True)]
+    data.sort(key=lambda x: datetime.strptime(x[3], '%m/%d/%Y'))
+
+    # Clear and rewrite sorted data
+    for row in golden_ws.iter_rows(min_row=2):
+        for cell in row:
+            cell.value = None
+
+    for i, row in enumerate(data, start=2):
+        golden_ws.append(row)
+
+    # Save golden workbook
+    golden_wb.save('golden.xlsx')
+
+build_workbook()

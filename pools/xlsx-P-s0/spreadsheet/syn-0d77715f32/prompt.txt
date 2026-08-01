@@ -1,0 +1,1 @@
+I need help creating a script to filter rows from sheet 'Inventory' where column C contains dates in the last 7 days, and column D has values greater than 500. These filtered rows should be copied from columns A to E and appended to sheet 'RecentStock', preserving the order. Additionally, remove any rows in 'RecentStock' that already exist (based on the values in columns A to E).

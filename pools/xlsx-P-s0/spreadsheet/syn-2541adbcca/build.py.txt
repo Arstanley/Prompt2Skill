@@ -1,0 +1,79 @@
+import openpyxl
+from datetime import datetime
+import random
+import string
+
+def generate_random_name():
+    return ''.join(random.choices(string.ascii_uppercase, k=5)) + ' ' + ''.join(random.choices(string.ascii_uppercase, k=3))
+
+def generate_random_date(start_year=2020, end_year=2023):
+    year = random.randint(start_year, end_year)
+    month = random.randint(1, 12)
+    day = random.randint(1, 28)
+    return datetime(year, month, day).date()
+
+def generate_random_product():
+    prefixes = ['Laptop', 'Mouse', 'Keyboard', 'Monitor', 'Speaker', 'Tech', 'Home', 'Office', 'Gaming']
+    return random.choice(prefixes) + ' ' + ''.join(random.choices(string.ascii_uppercase, k=2))
+
+wb = openpyxl.Workbook()
+ws1 = wb.active
+ws1.title = 'SalesData'
+
+# Create headers
+ws1.append(['Order ID', 'Customer Name', 'Product Name', 'Order Date', 'Order Amount'])
+
+# Generate realistic data (messy rows included)
+for _ in range(40):
+    order_id = ''.join(random.choices(string.digits, k=4))
+    customer_name = generate_random_name()
+    if random.random() < 0.2:
+        customer_name = customer_name + ' Tech Solutions'
+    product_name = generate_random_product()
+    order_date = generate_random_date()
+    order_amount = round(random.uniform(100, 1000), 2)
+    
+    if customer_name.endswith('Tech Solutions') and order_amount > 500:
+        ws1.append([order_id, customer_name, product_name, order_date, order_amount])
+
+    # Add noise rows (random names that don't match pattern)
+    if random.random() < 0.3:
+        noise_name = generate_random_name()
+        ws1.append([order_id, noise_name, generate_random_product(), order_date, random.uniform(50, 500)])
+
+# Create golden.xlsx
+wb_golden = openpyxl.Workbook()
+ws_golden = wb_golden.active
+ws_golden.title = 'SalesData'
+
+# Copy all data for the golden init.xlsx
+for row in wb['SalesData'].iter_rows(values_only=True):
+    ws_golden.append(row)
+
+wb_golden.save('init.xlsx')
+
+# Create the golden.xlsx with the requested changes
+# Extract filtered rows
+filtered_rows = []
+for row in ws_golden.iter_rows(min_row=2, values_only=True):
+    customer_name = row[1]
+    order_amount = row[4]
+    if 'Tech' in customer_name and order_amount > 500:
+        filtered_rows.append(row)
+
+# Sort filtered rows by date in descending order
+filtered_rows.sort(key=lambda x: x[3], reverse=True)
+
+# Create 'HighValueTechOrders' sheet in golden.xlsx and populate
+if 'HighValueTechOrders' in wb_golden.sheetnames:
+    del wb_golden['HighValueTechOrders']
+ws_high_value = wb_golden.create_sheet('HighValueTechOrders')
+
+# Add headers
+ws_high_value.append(['Order ID', 'Customer Name', 'Product Name', 'Order Date', 'Order Amount'])
+
+# Add filtered and sorted rows to the sheet
+for row in filtered_rows:
+    ws_high_value.append(row)
+
+wb_golden.save('golden.xlsx')

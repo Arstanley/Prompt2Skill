@@ -1,0 +1,52 @@
+from openpyxl import Workbook
+import random
+import string
+
+# Function to generate random names
+def generate_random_name():
+    return ''.join(random.choice(string.ascii_uppercase) for _ in range(6))
+
+# Create initial workbook (init.xlsx)
+init_wb = Workbook()
+init_wb.remove(init_wb.active)
+
+# Create sheet 'SalesData'
+sales_data = init_wb.create_sheet(title='SalesData')
+sales_data.append(['ID', 'Category', 'Units Sold', 'Price'])
+
+# Populate SalesData with 50 rows of data
+for _ in range(50):
+    category = random.choice(['Electronics', 'Clothing', 'Furniture', 'Toys'])
+    units_sold = random.randint(50, 200)
+    price = round(random.uniform(10.0, 1000.0), 2)
+    sales_data.append([generate_random_name(), category, units_sold, price])
+
+# Create sheet 'Summary'
+summary = init_wb.create_sheet(title='Summary')
+summary.append(['Average Price for Electronics (Units > 100)'])
+
+# Save init.xlsx
+init_wb.save('init.xlsx')
+
+# Create golden workbook (golden.xlsx)
+golden_wb = Workbook()
+golden_wb.remove(golden_wb.active)
+
+golden_sales_data = golden_wb.create_sheet(title='SalesData')
+golden_sales_data.append(['ID', 'Category', 'Units Sold', 'Price'])
+
+# Copy all data from init
+for row in sales_data.iter_rows(values_only=True):
+    golden_sales_data.append(list(row))
+
+# Calculate the average
+electronics_rows = [row[3] for row in sales_data.iter_rows(min_row=2, values_only=True) 
+                   if row[1] == 'Electronics' and row[2] > 100]
+
+average_price = round(sum(electronics_rows) / len(electronics_rows), 2) if electronics_rows else 0
+
+golden_summary = golden_wb.create_sheet(title='Summary')
+golden_summary.append(['Average Price for Electronics (Units > 100)'])
+golden_summary.append([average_price])
+
+golden_wb.save('golden.xlsx')

@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "val": 36,
+  "train": 24,
+  "test": 0
+ },
+ "attempts": 93,
+ "dropped": {
+  "parse": 2,
+  "script": 30,
+  "verify": 1,
+  "dup": 0
+ }
+}

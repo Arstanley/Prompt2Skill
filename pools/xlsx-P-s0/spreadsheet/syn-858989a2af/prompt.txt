@@ -1,0 +1,1 @@
+I have a sheet named 'SalesData' that contains sales transactions. I want to extract all rows where the amount in column C is greater than 5000 and the customer name in column B does not contain the word 'Corp'. Then, paste these rows into a new sheet called 'HighValueSales', starting at row 1. Keep the same order and formatting.

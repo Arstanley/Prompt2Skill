@@ -1,0 +1,1 @@
+I need to filter rows from sheet 'SalesData' where the value in column C (Region) is either 'North' or 'South', and the amount in column D (Sales) is greater than 2000. These filtered rows (columns A to E) should be copied to a new sheet named 'FilteredSales' starting at row 1. After copying, sort the rows in 'FilteredSales' by column D in descending order.

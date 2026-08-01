@@ -75,6 +75,11 @@ class Engine:
                        "livemath": LiveMathAdapter}[cfg.benchmark.adapter]
                 self.adapter = cls(cfg.benchmark.root or None)
             preset_split = self.adapter.split_ids()
+        elif cfg.benchmark.adapter == "taskpkg":
+            # cfg.benchmark.root = data-agent task package dir
+            from .rollout.generic import TaskPkgAdapter
+            self.adapter = TaskPkgAdapter(cfg.benchmark.root)
+            preset_split = self.adapter.split_ids()
         elif cfg.benchmark.adapter == "synthetic_xlsx":
             # cfg.benchmark.root = xlsx pool dir (dataset.json + split.json)
             self.adapter = SpreadsheetBenchAdapter(cfg.benchmark.root)
@@ -91,7 +96,13 @@ class Engine:
         self.test_tasks = [by_id[t] for t in split["test"]]
         self.train_tasks = [by_id[t] for t in split.get("train", [])]
 
-        if cfg.benchmark.adapter in _SKILLOPT_ENVS:
+        if cfg.benchmark.adapter == "taskpkg":
+            from .rollout.generic import TaskPkgExecutor
+            self.executor = TaskPkgExecutor(
+                self.ledger, self.bridge, package=self.adapter.pkg,
+                max_concurrent=cfg.rollout.max_concurrent,
+                rollout_timeout_s=cfg.rollout.timeout_s)
+        elif cfg.benchmark.adapter in _SKILLOPT_ENVS:
             from .rollout.skillopt_env import SkillOptEnvExecutor
             self.executor = SkillOptEnvExecutor(
                 self.ledger, self.bridge, adapter=self.adapter,

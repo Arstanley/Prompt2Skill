@@ -1,0 +1,62 @@
+from openpyxl import Workbook
+import random
+import string
+
+def generate_random_product():
+    return 'Product ' + ''.join(random.choices(string.ascii_uppercase, k=2))
+
+def generate_random_region():
+    return random.choice(['North', 'South', 'East', 'West'])
+
+def generate_random_status():
+    return random.choice(['Pending', 'Completed', 'Cancelled'])
+
+def generate_data_rows(num_rows):
+    rows = []
+    for i in range(num_rows):
+        product = generate_random_product()
+        region = generate_random_region()
+        amount = random.randint(500, 2000)
+        status = generate_random_status()
+        rows.append((i + 1, product, region, amount, status))
+    return rows
+
+def generate_init_workbook():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = 'SalesData'
+    
+    # Add headers
+    ws.append(['ID', 'Product', 'Region', 'Amount', 'Status'])
+    
+    # Add data rows
+    for row in generate_data_rows(30):
+        ws.append(row)
+    wb.save('init.xlsx')
+
+def generate_golden_workbook():
+    init_wb = Workbook()
+    init_ws = init_wb.active
+    init_ws.title = 'SalesData'
+    init_ws.append(['ID', 'Product', 'Region', 'Amount', 'Status'])
+    for row in generate_data_rows(30):
+        init_ws.append(row)
+
+    golden_wb = Workbook()
+    golden_ws = golden_wb.active
+    golden_ws.title = 'SalesData'
+    golden_ws.append(['ID', 'Product', 'Region', 'Amount', 'Status'])
+    for row in init_ws.iter_rows(min_row=2, values_only=True):
+        if row[2] == 'North' and row[3] > 1000 and row[4] == 'Pending' and row[1] != 'Product X':
+            golden_ws.append(row)
+
+    # Create 'PendingSales' sheet and copy filtered data to it
+    pending_sales_ws = golden_wb.create_sheet(title='PendingSales')
+    pending_sales_ws.append(['ID', 'Product', 'Region', 'Amount', 'Status'])
+    for row in golden_ws.iter_rows(min_row=2, values_only=True):
+        pending_sales_ws.append(row)
+
+    golden_wb.save('golden.xlsx')
+
+generate_init_workbook()
+generate_golden_workbook()

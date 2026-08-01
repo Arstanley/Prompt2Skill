@@ -1,0 +1,1 @@
+How can I move all orders in sheet 'SalesData' where the customer name contains 'Tech' and the order amount is greater than 500 to sheet 'HighValueTechOrders'? Copy columns A to E to the new sheet and start from row 1. Additionally, ensure the order dates are in descending order in the new sheet.

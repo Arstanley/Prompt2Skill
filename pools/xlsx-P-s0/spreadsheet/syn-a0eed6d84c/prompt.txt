@@ -1,0 +1,1 @@
+I have a workbook with a sheet named 'Sales 2024' containing sales data. I want to filter all rows where the product category (column B) is 'Electronics' and the sales amount (column C) is greater than 1000. Then I want to copy these rows to a new sheet named 'Big Electronics Sales'. Keep the same column order (A to D).

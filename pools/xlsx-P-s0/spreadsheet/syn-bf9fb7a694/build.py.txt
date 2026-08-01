@@ -1,0 +1,72 @@
+from openpyxl import Workbook, load_workbook
+import random
+import string
+
+# Function to generate random product names
+def generate_product_name():
+    return ''.join(random.choices(string.ascii_uppercase + string.ascii_lowercase, k=5))
+
+# Function to generate random customer names
+def generate_customer_name():
+    first_names = ['Alice', 'Bob', 'Charlie', 'David', 'Eva', 'Frank', 'Grace', 'Helen']
+    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Taylor', 'Wilson']
+    return f'{random.choice(first_names)} {random.choice(last_names)}'
+
+# Create and save initial workbook (init.xlsx)
+wbook = Workbook()
+
+# Add 'Sales Log' sheet
+def create_sales_log_data():
+    sheet = wbook.create_sheet(title='Sales Log')
+    headers = ['Order ID', 'Product Category', 'Customer Name', 'Quantity', 'Total Price']
+    sheet.append(headers)
+
+    # Generate 50 rows of realistic sales data
+    for _ in range(50):
+        product_category = random.choice(['Electronics', 'Home', 'Clothing', 'Electronics', 'Books'])
+        quantity = random.randint(1, 20)
+        total_price = round(random.uniform(10, 500), 2)
+        sheet.append([
+            random.randint(1000, 9999),
+            product_category,
+            generate_customer_name(),
+            quantity,
+            total_price
+        ])
+
+# Add 'High Volume Sales' sheet
+create_sales_log_data()
+
+# Save the workbook as init.xlsx
+wbook.save('init.xlsx')
+
+# Load init.xlsx to modify and create golden.xlsx
+wb = load_workbook('init.xlsx')
+source_sheet = wb['Sales Log']
+
+# Create 'High Volume Sales' sheet if not exists
+if 'High Volume Sales' in wb.sheetnames:
+    wb.remove(wb['High Volume Sales'])
+target_sheet = wb.create_sheet(title='High Volume Sales')
+
+# Add header row in target sheet
+headers = ['Order ID', 'Product Category', 'Customer Name', 'Quantity', 'Total Price']
+target_sheet.append(headers)
+
+# Filter rows: 'Electronics' in column B and Quantity > 5
+filtered_rows = []
+for row in source_sheet.iter_rows(min_row=2, values_only=True):
+    product_category = row[1]
+    quantity = row[3]
+    if product_category == 'Electronics' and quantity > 5:
+        filtered_rows.append(list(row))
+
+# Sort filtered rows by Total Price in descending order
+filtered_rows.sort(key=lambda x: x[4], reverse=True)
+
+# Write the sorted rows into the target sheet
+for row_data in filtered_rows:
+    target_sheet.append(row_data)
+
+# Save the modified workbook as golden.xlsx
+wb.save('golden.xlsx')

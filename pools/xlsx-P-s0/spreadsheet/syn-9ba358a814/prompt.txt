@@ -1,0 +1,1 @@
+How can I filter rows in sheet 'Orders' where the product in column C is 'Premium Soap' and the quantity in column D is greater than 50, then copy columns A, C, D, and F from those rows into sheet 'HighValueProducts' starting from row 1? Also, sort the resulting rows in 'HighValueProducts' based on column D in descending order.

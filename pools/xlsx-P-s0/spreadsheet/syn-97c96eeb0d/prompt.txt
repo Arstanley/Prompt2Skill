@@ -1,0 +1,1 @@
+How can I copy rows from sheet 'Inventory' where column D ('Category') is 'Electronics' and column E ('Price') is greater than 500 into sheet 'HighValueItems'? Paste only the values from columns A to F into sheet 'HighValueItems', starting at row 1. Remove any rows where the word 'Demo' appears in column B ('Product Name').
