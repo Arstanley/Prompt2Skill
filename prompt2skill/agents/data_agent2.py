@@ -42,9 +42,17 @@ DATA SOURCING POLICY (critical):
 - Example: for a "answer questions from search snippets" task, do NOT invent
   passages — retrieve real articles, chunk them into snippets, and write
   questions whose answers are spans in the retrieved text.
+- Derive means: the item's content AND its answer come FROM retrieved text
+  (the answer is a span in a retrieved article). Do NOT write questions from
+  your own knowledge and then decorate them with retrieved snippets — that is
+  synthesis with extra steps.
 - Synthesis is acceptable only for procedural/artifact tasks where no real
   corpus applies (e.g. constructing spreadsheet files), and must then be
   programmatic and deterministic.
+- If a retrieval tool errors or returns nothing, DO NOT fall back to
+  synthesis — try the other retrieval tools first (search_wikipedia /
+  get_wikipedia_page / search_hf_datasets / peek_hf_dataset). Wikipedia
+  retrieval alone can ground most knowledge tasks.
 
 DELIVERABLE CONTRACT — you must create in the workspace:
 1. items.json — a JSON list of {n_items} items:
@@ -67,7 +75,11 @@ before committing to it. Your dataset will be rejected if calibration fails
 TASK SPEC:
 {spec}
 
-Workspace (write items.json and verify.py here): {workspace}
+Workspace: {workspace}
+Use the write_file tool to persist items.json and verify.py (relative paths) —
+plain Python open() is sandboxed and will NOT reliably write files. BEFORE
+calling final_answer you MUST call list_workspace and confirm items.json and
+verify.py exist; finishing without them on disk is an automatic failure.
 When done, call final_answer with a one-paragraph summary of data sources used
 and how items were derived."""
 
@@ -112,9 +124,17 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
             "json", "os", "re", "random", "pathlib", "hashlib", "math",
             "string", "unicodedata", "collections", "itertools", "textwrap",
             "datasets", "wikipedia", "openpyxl", "csv"])
+    import os
+    os.environ["P2S_WORKSPACE"] = str(pkg_dir)
     task = AGENT_INSTRUCTIONS.format(spec=json.dumps(spec, indent=1),
                                      n_items=n_items, workspace=str(pkg_dir))
     summary = agent.run(task)
+    if not (pkg_dir / "items.json").exists():
+        summary = agent.run(
+            "Your previous run ended WITHOUT items.json on disk in the "
+            "workspace — nothing was persisted. Use the write_file tool now to "
+            "write items.json and verify.py per the original contract, then "
+            "confirm with list_workspace.", reset=False)
     # bill the agent's tokens to our ledger (smolagents tracks them)
     try:
         tm = agent.monitor.total_input_token_count, agent.monitor.total_output_token_count
@@ -124,13 +144,56 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
         pass
     (pkg_dir / "agent_summary.txt").write_text(str(summary), encoding="utf-8")
 
-    return finalize_package(pkg_dir, mode=str(spec.get("mode", "text")),
-                            analysis=json.dumps(spec)[:1500], seed=seed,
-                            val_fraction=val_fraction)
+    for attempt in range(3):
+        try:
+            return finalize_package(pkg_dir, mode=str(spec.get("mode", "text")),
+                                    analysis=json.dumps(spec)[:1500], seed=seed,
+                                    val_fraction=val_fraction, bridge=bridge)
+        except Exception as e:
+            if attempt == 2:
+                raise
+            agent.run(
+                f"Your delivered package was REJECTED by the harness: {e}\n"
+                "Inspect your items with read_file('items.json'), find the "
+                "root cause, fix the items (and verify.py if needed), and "
+                "rewrite the files with write_file. Quality bar: inputs must "
+                "match the task spec exactly and read as coherent text.",
+                reset=False)
+    raise RuntimeError("unreachable")
+
+
+AUDIT_SYSTEM = (
+    "You audit dataset items against a task spec. For each item judge: does "
+    "item['input'] match the spec's input format (structure, approximate "
+    "length, style) and is it coherent human-readable text (not mangled, not "
+    "truncated, not character-split)? Reply STRICT JSON: "
+    '{"verdicts": [{"id": "...", "ok": true/false, "why": "..."}]}'
+)
+
+
+def audit_items_against_spec(bridge, pkg_dir: Path, sample: int = 5) -> list[str]:
+    """Returns a list of failure descriptions (empty = pass)."""
+    import random as _r
+    from ..datagen.router import _parse_json
+    spec_p = pkg_dir / "task_spec.json"
+    if bridge is None or not spec_p.exists():
+        return []
+    spec = spec_p.read_text(encoding="utf-8")
+    items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"))
+    picked = _r.Random(0).sample(items, min(sample, len(items)))
+    listing = "\n\n".join(
+        f"id={i['id']}\nINPUT: {str(i['input'])[:1200]}" for i in picked)
+    text = bridge.chat_text(
+        [{"role": "system", "content": AUDIT_SYSTEM},
+         {"role": "user", "content": f"TASK SPEC:\n{spec}\n\nITEMS:\n{listing}"}],
+        kind="datagen_llm", temperature=0.0, max_tokens=1500)
+    verdicts = _parse_json(text).get("verdicts", [])
+    return [f"item {v.get('id')}: {v.get('why')}" for v in verdicts
+            if not v.get("ok", True)]
 
 
 def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
-                     val_fraction: float = 0.6) -> dict:
+                     val_fraction: float = 0.6, bridge=None) -> dict:
     """Split + manifest + calibration — run by the harness, never the agent."""
     pkg_dir = Path(pkg_dir)
     items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"))
@@ -149,6 +212,10 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
         {"mode": mode, "analysis": analysis,
          "counts": {"total": len(ids), "val": n_val, "train": len(ids) - n_val}},
         indent=1), encoding="utf-8")
+    quality_failures = audit_items_against_spec(bridge, pkg_dir)
+    if quality_failures:
+        raise RuntimeError("item quality audit failed: "
+                           + " | ".join(quality_failures[:4]))
     pkg = TaskPackage(pkg_dir)
     ok, cal = pkg.calibrate()
     manifest = json.loads((pkg_dir / "manifest.json").read_text())

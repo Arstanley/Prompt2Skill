@@ -83,13 +83,67 @@ def web_search(query: str) -> str:
         query: search terms
     """
     try:
-        from duckduckgo_search import DDGS
+        from ddgs import DDGS
         with DDGS() as d:
             rows = list(d.text(query, max_results=8))
-        return "\n".join(f"{r['title']}: {r['body'][:200]}" for r in rows)
+        if not rows:
+            return "no results — try search_wikipedia or search_hf_datasets instead"
+        return "\n".join(f"{r.get('title','')}: {str(r.get('body',''))[:200]}" for r in rows)
+    except Exception as e:
+        return f"error: {e} — try search_wikipedia or search_hf_datasets instead"
+
+
+def _workspace():
+    import os
+    from pathlib import Path
+    ws = os.environ.get("P2S_WORKSPACE")
+    if not ws:
+        raise RuntimeError("P2S_WORKSPACE not set")
+    return Path(ws)
+
+
+def _safe(relpath: str):
+    ws = _workspace().resolve()
+    p = (ws / relpath).resolve()
+    if not str(p).startswith(str(ws)):
+        raise ValueError(f"path escapes workspace: {relpath}")
+    return p
+
+
+@tool
+def write_file(relpath: str, content: str) -> str:
+    """Write a text file into the dataset workspace (relative path only).
+
+    Args:
+        relpath: path relative to the workspace, e.g. 'items.json' or 'verify.py'
+        content: full file content to write
+    """
+    p = _safe(relpath)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+    return f"wrote {relpath} ({len(content)} chars)"
+
+
+@tool
+def read_file(relpath: str) -> str:
+    """Read a text file from the dataset workspace (truncated to 4000 chars).
+
+    Args:
+        relpath: path relative to the workspace
+    """
+    try:
+        return _safe(relpath).read_text(encoding="utf-8")[:4000]
     except Exception as e:
         return f"error: {e}"
 
 
+@tool
+def list_workspace() -> str:
+    """List all files currently in the dataset workspace."""
+    ws = _workspace()
+    return "\n".join(str(f.relative_to(ws)) for f in sorted(ws.rglob("*"))
+                     if f.is_file()) or "(empty)"
+
+
 ALL_TOOLS = [search_wikipedia, get_wikipedia_page, search_hf_datasets,
-             peek_hf_dataset, web_search]
+             peek_hf_dataset, web_search, write_file, read_file, list_workspace]
