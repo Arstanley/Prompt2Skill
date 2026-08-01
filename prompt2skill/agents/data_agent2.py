@@ -61,10 +61,14 @@ DATA SOURCING POLICY (critical):
   in what you read; distractor content = excerpts from OTHER retrieved
   articles.
 
-DELIVERABLE CONTRACT — you must create in the workspace:
-1. items.json — a JSON list of {n_items} items:
-   {{"id": "<str>", "input": "<the exact text shown to the model, a STRING>",
-     "reference_output": "<a correct output, a STRING>"}}
+DELIVERABLE CONTRACT — you must deliver in the workspace:
+1. Items — delivered ONLY through the add_items tool, in small batches (3-8)
+   AS YOU BUILD THEM (never save them up for the end). Each item:
+   {{"id": "<str>", "input": "<the exact text shown to the model, ONE FLAT
+     STRING>", "reference_output": "<a correct output, a STRING>"}}
+   add_items validates instantly and tells you what was rejected and why —
+   fix rejects immediately. It also reports your running TOTAL; keep building
+   until TOTAL >= {n_items}, then stop.
    (for mode=files also stage per-item files under files/<id>/ and list their
    relative paths in item["files"]; reference_output describes the correct
    artifact state and verify checks the artifact.)
@@ -93,14 +97,13 @@ before committing to it. Your dataset will be rejected if calibration fails
 
 TASK SPEC:
 {spec}
-
+{diversity}
 Workspace: {workspace}
-Use the write_file tool to persist items.json and verify.py (relative paths) —
-plain Python open() is sandboxed and will NOT reliably write files. BEFORE
-calling final_answer you MUST call list_workspace and confirm items.json and
-verify.py exist; finishing without them on disk is an automatic failure.
-When done, call final_answer with a one-paragraph summary of data sources used
-and how items were derived."""
+Use the write_file tool for verify.py (plain Python open() is sandboxed and
+will NOT reliably persist files); items go ONLY through add_items. BEFORE
+calling final_answer: confirm add_items reported TOTAL >= {n_items} and
+list_workspace shows verify.py. When done, call final_answer with a
+one-paragraph summary of data sources used and how items were derived."""
 
 
 def derive_task_spec(bridge, task_prompt: str,
@@ -123,7 +126,7 @@ def derive_task_spec(bridge, task_prompt: str,
 def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
                           examples: list | None = None, n_items: int = 40,
                           seed: int = 0, max_steps: int = 25,
-                          val_fraction: float = 0.6,
+                          val_fraction: float = 0.6, diversity_hint: str = "",
                           llm_base_url: str = "http://127.0.0.1:8000/v1",
                           llm_model: str = "Qwen/Qwen3-32B") -> dict:
     from smolagents import CodeAgent, OpenAIServerModel
@@ -137,32 +140,39 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
 
     model = OpenAIServerModel(model_id=llm_model, api_base=llm_base_url,
                               api_key="dummy")
-    agent = CodeAgent(
-        tools=ALL_TOOLS, model=model, max_steps=max_steps, verbosity_level=1,
-        additional_authorized_imports=[
-            "json", "os", "re", "random", "pathlib", "hashlib", "math",
-            "string", "unicodedata", "collections", "itertools", "textwrap",
-            "datasets", "wikipedia", "openpyxl", "csv"])
+
+    def fresh_agent():
+        return CodeAgent(
+            tools=ALL_TOOLS, model=model, max_steps=max_steps, verbosity_level=1,
+            additional_authorized_imports=[
+                "json", "os", "re", "random", "pathlib", "hashlib", "math",
+                "string", "unicodedata", "collections", "itertools", "textwrap",
+                "datasets", "wikipedia", "openpyxl", "csv"])
+
     import os
     os.environ["P2S_WORKSPACE"] = str(pkg_dir)
+    div = (f"\nDIVERSITY ASSIGNMENT for this session: focus your topics on "
+           f"{diversity_hint}.\n") if diversity_hint else "\n"
     task = AGENT_INSTRUCTIONS.format(spec=json.dumps(spec, indent=1),
-                                     n_items=n_items, workspace=str(pkg_dir))
+                                     n_items=n_items, workspace=str(pkg_dir),
+                                     diversity=div)
+
+    def bill(agent, tag):
+        try:
+            bridge.ledger.record(
+                "datagen_llm", f"dagent-{pkg_dir.name}-{tag}", 0.0,
+                input_tokens=int(agent.monitor.total_input_token_count),
+                output_tokens=int(agent.monitor.total_output_token_count))
+        except Exception:
+            pass
+
+    agent = fresh_agent()
     summary = agent.run(task)
-    if not (pkg_dir / "items.json").exists():
-        summary = agent.run(
-            "Your previous run ended WITHOUT items.json on disk in the "
-            "workspace — nothing was persisted. Use the write_file tool now to "
-            "write items.json and verify.py per the original contract, then "
-            "confirm with list_workspace.", reset=False)
-    # bill the agent's tokens to our ledger (smolagents tracks them)
-    try:
-        tm = agent.monitor.total_input_token_count, agent.monitor.total_output_token_count
-        bridge.ledger.record("datagen_llm", f"dagent-{pkg_dir.name}", 0.0,
-                             input_tokens=int(tm[0]), output_tokens=int(tm[1]))
-    except Exception:
-        pass
+    bill(agent, "main")
     (pkg_dir / "agent_summary.txt").write_text(str(summary), encoding="utf-8")
 
+    # top-up loop: fresh context each time (a blown window mid-session must not
+    # doom the repair), durable progress via items.jsonl
     for attempt in range(3):
         try:
             return finalize_package(pkg_dir, mode=str(spec.get("mode", "text")),
@@ -171,13 +181,14 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
         except Exception as e:
             if attempt == 2:
                 raise
-            agent.run(
-                f"Your delivered package was REJECTED by the harness: {e}\n"
-                "Inspect your items with read_file('items.json'), find the "
-                "root cause, fix the items (and verify.py if needed), and "
-                "rewrite the files with write_file. Quality bar: inputs must "
-                "match the task spec exactly and read as coherent text.",
-                reset=False)
+            repair = fresh_agent()
+            repair.run(task + f"\n\nNOTE: a previous session already delivered "
+                       f"items (add_items reports the running TOTAL) but the "
+                       f"package was REJECTED by the harness:\n  {e}\n"
+                       "Fix exactly that: deliver additional/better items via "
+                       "add_items and/or rewrite verify.py with write_file, "
+                       "then finish.")
+            bill(repair, f"repair{attempt}")
     raise RuntimeError("unreachable")
 
 
@@ -215,11 +226,28 @@ def audit_items_against_spec(bridge, pkg_dir: Path, sample: int = 5) -> list[str
             if not v.get("ok", True)]
 
 
+def _load_items(pkg_dir: Path) -> list[dict]:
+    """items.jsonl (add_items tool, authoritative) with items.json fallback."""
+    jl = pkg_dir / "items.jsonl"
+    if jl.exists():
+        items = []
+        for line in jl.read_text(encoding="utf-8").splitlines():
+            try:
+                items.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+        return items
+    return json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"),
+                      strict=False)
+
+
 def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
                      val_fraction: float = 0.6, bridge=None) -> dict:
     """Split + manifest + calibration — run by the harness, never the agent."""
     pkg_dir = Path(pkg_dir)
-    items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"), strict=False)
+    items = _load_items(pkg_dir)
+    (pkg_dir / "items.json").write_text(
+        json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     bad = [i for i in items if not (isinstance(i.get("input"), str)
                                     and isinstance(i.get("reference_output"), str)
                                     and i.get("id"))]

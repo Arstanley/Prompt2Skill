@@ -145,5 +145,78 @@ def list_workspace() -> str:
                      if f.is_file()) or "(empty)"
 
 
+def _norm_words(text: str) -> frozenset:
+    import re
+    return frozenset(re.sub(r"[^a-z0-9 ]", "", str(text).lower()).split())
+
+
+@tool
+def add_items(items_json: str) -> str:
+    """Deliver dataset items incrementally (the ONLY way items are accepted).
+    Each item is validated on the spot and appended durably; malformed or
+    near-duplicate items are rejected with a reason so you can fix and retry.
+    Deliver in small batches (3-8 items) as you build them.
+
+    Args:
+        items_json: a JSON LIST of items, each exactly
+            {"id": "<unique string>", "input": "<full input text as ONE flat
+            string, exactly what the model will see>", "reference_output":
+            "<correct output as a string>"}. No nested objects.
+    """
+    import json
+    ws = _workspace()
+    path = ws / "items.jsonl"
+    existing: list[dict] = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                existing.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    seen_ids = {i["id"] for i in existing}
+    seen_words = [_norm_words(i.get("reference_output", "")) |
+                  _norm_words(i.get("input", "")[-300:]) for i in existing]
+    try:
+        batch = json.loads(items_json, strict=False)
+    except json.JSONDecodeError as e:
+        return f"REJECTED ALL: items_json is not valid JSON ({e})"
+    if isinstance(batch, dict):
+        batch = [batch]
+    accepted, rejected = 0, []
+    with open(path, "a", encoding="utf-8") as f:
+        for k, it in enumerate(batch):
+            if not isinstance(it, dict):
+                rejected.append(f"#{k}: not an object"); continue
+            iid = it.get("id")
+            inp, ref = it.get("input"), it.get("reference_output")
+            if not (isinstance(iid, str) and iid.strip()):
+                rejected.append(f"#{k}: missing/invalid id"); continue
+            if not isinstance(inp, str):
+                rejected.append(f"{iid}: input must be a FLAT STRING, got "
+                                f"{type(inp).__name__} — flatten it"); continue
+            if not (isinstance(ref, str) and ref.strip()):
+                rejected.append(f"{iid}: reference_output must be a non-empty "
+                                "string"); continue
+            if len(inp) < 80:
+                rejected.append(f"{iid}: input too short ({len(inp)} chars) — "
+                                "must contain the full context per spec"); continue
+            if iid in seen_ids:
+                rejected.append(f"{iid}: duplicate id"); continue
+            words = _norm_words(ref) | _norm_words(inp[-300:])
+            if any(len(words & s) / max(1, len(words | s)) > 0.7 for s in seen_words):
+                rejected.append(f"{iid}: near-duplicate of an accepted item — "
+                                "cover a different fact/topic"); continue
+            f.write(json.dumps({"id": iid.strip(), "input": inp,
+                                "reference_output": ref.strip()},
+                               ensure_ascii=False) + "\n")
+            seen_ids.add(iid); seen_words.append(words); accepted += 1
+    total = len(existing) + accepted
+    msg = f"accepted {accepted}; TOTAL items now {total}"
+    if rejected:
+        msg += "; rejected " + str(len(rejected)) + ": " + " | ".join(rejected[:5])
+    return msg
+
+
 ALL_TOOLS = [search_wikipedia, get_wikipedia_page, search_hf_datasets,
-             peek_hf_dataset, web_search, write_file, read_file, list_workspace]
+             peek_hf_dataset, web_search, write_file, read_file, list_workspace,
+             add_items]

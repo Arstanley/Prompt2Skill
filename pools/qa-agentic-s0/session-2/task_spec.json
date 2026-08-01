@@ -1,0 +1,16 @@
+{
+ "task_name": "quiz-show-trivia-answer",
+ "input": "A declarative trivia clue (a statement describing the answer) and 10 short web search snippets (most irrelevant to the clue).",
+ "output": "A short phrase (1-3 words) that is the correct answer to the clue and appears in one of the snippets.",
+ "verification": "Check that the output phrase appears in at least one of the provided snippets and that it is the correct answer to the clue based on the context of the snippets.",
+ "data_strategy": "Synthesis using real-world trivia facts and web snippets scraped from public sources (e.g., news articles, Wikipedia, general web search results).",
+ "mode": "text",
+ "details": [
+  "Trivia clues should be phrased as declarative statements, not questions.",
+  "Most of the 10 snippets should be irrelevant to the clue to simulate real search results.",
+  "The correct answer phrase must appear in at least one of the snippets.",
+  "Answers should cover obscure facts, not just famous ones \u2014 the snippets are necessary for the average person to answer.",
+  "Avoid clues that can be answered without referring to the snippets.",
+  "Ensure the answer is concise (1-3 words) and unambiguous."
+ ]
+}

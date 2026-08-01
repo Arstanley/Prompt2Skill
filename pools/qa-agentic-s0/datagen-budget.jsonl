@@ -1,0 +1,6 @@
+{"ts": "2026-08-01T03:02:12.318676+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000000", "usd": 0.0, "in_tok": 282, "out_tok": 318, "cache_read_tok": 0}
+{"ts": "2026-08-01T03:05:54.633827+00:00", "kind": "datagen_llm", "ref": "dagent-session-0", "usd": 0.0, "in_tok": 45383, "out_tok": 2988, "cache_read_tok": 0}
+{"ts": "2026-08-01T03:06:15.407539+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000001", "usd": 0.0, "in_tok": 1956, "out_tok": 477, "cache_read_tok": 0}
+{"ts": "2026-08-01T03:31:44.513652+00:00", "kind": "datagen_llm", "ref": "dagent-session-1", "usd": 0.0, "in_tok": 70798, "out_tok": 4259, "cache_read_tok": 0}
+{"ts": "2026-08-01T03:40:17.253850+00:00", "kind": "datagen_llm", "ref": "dagent-session-2", "usd": 0.0, "in_tok": 377113, "out_tok": 5316, "cache_read_tok": 0}
+{"ts": "2026-08-01T03:49:21.841022+00:00", "kind": "datagen_llm", "ref": "dagent-session-3", "usd": 0.0, "in_tok": 48721, "out_tok": 4218, "cache_read_tok": 0}

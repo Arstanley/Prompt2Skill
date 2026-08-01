@@ -15,22 +15,31 @@ prompt = ("Create a model that answers quiz-show-style trivia clues from provide
           "outputs only that short answer phrase. Cover obscure facts, not just "
           "famous ones — items an average person would need the snippets to answer.")
 dest = ROOT / "pools" / "qa-agentic-s0"
-sessions = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+sessions = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+DIVERSITY = ["world history and geography",
+             "natural sciences, medicine, and technology",
+             "sports, games, and competitions",
+             "film, television, and music",
+             "literature, visual arts, and mythology",
+             "politics, economics, and organizations"]
+from prompt2skill.agents.data_agent2 import _load_items
 all_items, seen = [], set()
 for s in range(sessions):
     sess_dir = dest / f"session-{s}"
-    if not (sess_dir / "items.json").exists():
+    if not ((sess_dir / "items.jsonl").exists() or (sess_dir / "items.json").exists()):
         bridge = LLMBridge(LLMConfig(), BudgetLedger(dest / "datagen-budget.jsonl"))
         try:
-            build_package_agentic(bridge, prompt, sess_dir, n_items=15, seed=s)
+            build_package_agentic(bridge, prompt, sess_dir, n_items=15, seed=s,
+                                  diversity_hint=DIVERSITY[s % len(DIVERSITY)])
         except Exception as e:
             print(f"session {s} failed: {e}", flush=True)
-            continue
     try:
-        items = json.loads((sess_dir / "items.json").read_text(), strict=False)
+        items = _load_items(sess_dir)
     except Exception:
         continue
     for it in items:
+        if not isinstance(it, dict):
+            continue
         key = str(it.get("input", ""))[:80]
         if key not in seen and isinstance(it.get("input"), str):
             seen.add(key)
