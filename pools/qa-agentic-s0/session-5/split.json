@@ -1,0 +1,28 @@
+{
+ "val": [
+  "economic_brazil_currency_1",
+  "economic_highest_gdp_2023_1",
+  "eu_enlargement_criteria_1",
+  "gdp_definition_1",
+  "hdi_definition_1",
+  "nicaragua-president-1",
+  "nonprofit-organization-1",
+  "organization_eu_members_2023_1",
+  "organization_un_founding_year_1",
+  "political_g20_president_1",
+  "united_nations_history_1",
+  "world_bank_history_1"
+ ],
+ "train": [
+  "behavioral-economics-1",
+  "economic_first_central_bank_1",
+  "egypt-president-1",
+  "eu_membership_1",
+  "gini_coefficient_definition_1",
+  "keynesian-economics-1",
+  "organization_first_female_un_1",
+  "political_first_black_president_1",
+  "political_light_bulb_1"
+ ],
+ "test": []
+}

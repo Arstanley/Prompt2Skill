@@ -1,0 +1,107 @@
+[
+ {
+  "id": "eu_membership_1",
+  "input": "This country left the European Union in 2020 after a referendum in 2016.\n\nSnippets:\nM\ne\nm\nb\ne\nr\n \ns\nt\na",
+  "reference_output": "United Kingdom"
+ },
+ {
+  "id": "gdp_definition_1",
+  "input": "This economic indicator measures the total market value of all final goods and services produced in a country in a given period.\n\nSnippets:\nG\nr\no\ns\ns\n \nd\no\nm\ne",
+  "reference_output": "Gross domestic product"
+ },
+ {
+  "id": "united_nations_history_1",
+  "input": "This international organization was established in 1945 with the mission of maintaining international peace and security.\n\nSnippets:\nU\nn\ni\nt\ne\nd\n \nN\na\nt",
+  "reference_output": "United Nations"
+ },
+ {
+  "id": "gini_coefficient_definition_1",
+  "input": "This economic measure ranges from 0 to 1 and quantifies income or wealth inequality within a nation or social group.\n\nSnippets:\nG\ni\nn\ni\n \nc\no\ne\nf\nf",
+  "reference_output": "Gini coefficient"
+ },
+ {
+  "id": "eu_enlargement_criteria_1",
+  "input": "This process involves adding new member states to the European Union and requires fulfilling economic and political conditions.\n\nSnippets:\nE\nn\nl\na\nr\ng\ne\nm\ne\nn",
+  "reference_output": "Enlargement"
+ },
+ {
+  "id": "hdi_definition_1",
+  "input": "This index combines life expectancy, education, and income indicators to rank countries by human development.\n\nSnippets:\nT\nh\ne\n \nH\nu\nm\na\nn\n ",
+  "reference_output": "Human Development Index"
+ },
+ {
+  "id": "world_bank_history_1",
+  "input": "This international financial organization was established in 1944 along with the IMF to provide loans to developing countries.\n\nSnippets:\nW\no\nr\nl\nd\n \nB\na\nn\nk",
+  "reference_output": "World Bank"
+ },
+ {
+  "id": "nicaragua-president-1",
+  "input": "This Nicaraguan president, known for his authoritarian methods, returned to power in 2006 and has remained in office despite democratic backsliding.\n\nPolitics of Nicaragua - Wikipedia: Nicaragua operates nominally as a presidential republic in which the executive serves as both head of state and head of government, but since 2025 it has functioned as a formal co-presidency shared by\n2025 in Nicaragua - Wikipedia: Here's a look at the issue\". AP News. 5 May 2025. Retrieved 5 May 2025. \"Outspoken Nicaraguan opposition figure shot to death at his home in Costa Rica\". AP News. 20 June 2025. Retrieved 20 June 2025.\nList of heads of state of Nicaragua - Wikipedia: In 1838, Nicaragua became a separate nation and, under the Constitution of 1839, the office of Supreme Director was created, amended in 1854 to the title of President of Nicaragua.\nThe End of Democracy in Nicaragua: How the Ortega-Murillo ...: Feb 10, 2025 · Introduction In an unprecedented move, Nicaragua has amended its constitution to establish Daniel Ortega and his wife, Rosario Murillo, as co-presidents, marking a significant consolida\nNicaragua’s deepening repression: UN experts call for urgent ...: Feb 26, 2025 · GENEVA/PANAMA – Nicaragua’s Government has dismantled the last remaining checks on its power, systematically executing a strategy to cement total control of the country through severe h\nThe Consequences of Nicaragua’s Radicalization and Options ...: Oct 30, 2025 · This memo offers insight into the current situation in Nicaragua in 2025, its political and economic activities, and their effects on U.S. foreign policy.\nNicaragua Reforms Create Revolutionary Socialist State Under ...: Jan 31, 2025 · Nicaragua's 2025 constitutional reform establishes co-presidency, extends term limits, and redefines state powers under Ortega-Murillo leadership\nNicaragua: UN Experts warn of escalating repression reaching ...: Sep 23, 2025 · GENEVA/PANAMA – Nicaragua’s Government is expanding its repression of perceived opponents far beyond its own borders, targeting Nicaraguan citizens abroad as part of an intensifying cam",
+  "reference_output": "Daniel Ortega"
+ },
+ {
+  "id": "keynesian-economics-1",
+  "input": "This economic theory, developed by British economist John Maynard Keynes, emphasizes the role of aggregate demand in influencing economic output and inflation.\n\nKeynesian economics - Wikipedia: Keynesian economics (/ ˈkeɪnziən / KAYN-zee-ən; sometimes Keynesianism, named after British economist John Maynard Keynes) are the various macroeconomic theories and models of how aggregate demand (to\nTrump’s 2025 “Big, Beautiful Bill”: Keynesian Economics or ...: Jul 3, 2025 · In mid-2025, President Donald J. Trump introduced what he triumphantly called a “big, beautiful bill”—a sweeping package of fiscal measures intended to stimulate the US economy amid risi\nReview of Keynesian Economics Volume 13 Issue 1 (2025): Between Scylla and Charybdis: long-term drivers of EU structural vulnerability Book Reviews Book review: Ashwani Saith, Cambridge Economics in the Post-Keynesian Era: The Eclipse of Heterodox Traditio\nKeynesian Economics: Theory and Applications - Investopedia: Jul 2, 2026 · Keynesian economics, as developed by economist John Maynard Keynes, comprise a theory of total spending in the economy and its effects on output and inflation.\nNew Keynesian Economics with Household and Firm Heterogeneity: The Heterogeneous-Agent New Keynesian literature has revisited the transmission of monetary and fiscal policy to consumption using models where heterogeneous households face idiosyncratic income risk \nWe're still Keynesians now.... - by Julien: Mar 9, 2025 · Keynesian and Post-Keynesian theories demand adaptive, expectation-aware policies rather than rigid models. Recognizing uncertainty can lead to better safeguards— stronger financial regu\nKeynesian economics | History | Research Starters - EBSCO: Keynesian economics, often called Keynesianism, is an economic theory named after British economist John Maynard Keynes. It emerged as a response to the ...\nJournal of Post Keynesian Economics: Vol 49, No 1 (Current issue): Research Articles ; Helder Lara Ferreira-Filho & José Luis da Costa Oreiro. Pages: 1-26 · 17 Nov 2025 ; Satya Prasad Padhi. Pages: 27-57 · 11 Aug 2025 ; Valeria ...",
+  "reference_output": "Keynesian economics"
+ },
+ {
+  "id": "nonprofit-organization-1",
+  "input": "This type of organization operates for a collective, public, or social benefit rather than to generate profit for private owners, and is subject to a non-distribution constraint.\n\nSearch for tax exempt organizations - Internal Revenue Service: Search for tax exempt organizations The Tax Exempt Organization Search Tool You can check an organization's: Eligibility to receive tax-deductible charitable contributions Review information about the\nState of Nonprofits 2025: INTRODUCTION Nonprofit organizations play an important role in addressing many of society’s most urgent challenges — from delivering essential services to advancing long-term systems change. Yet this \nNonprofit Explorer - ProPublica: Browse millions of annual returns filed by tax-exempt organizations with ProPublica’s Nonprofit Explorer. See details like executive compensation, revenue, expenses and more. Search for an organizatio\nAbout the Nonprofit Sector - councilofnonprofits.org: About the Nonprofit Sector June 2025 Charitable nonprofits — 501(c)(3) organizations — are America’s backbone, delivering critical services effectively, driving economic growth, and strengthening comm\nU.S. Nonprofit Outlook 2025: Sector Trends & Strategies: Explore 2025 nonprofit trends, sector challenges, and strategies leaders need to build resilience and sustain impact.\n12 Revealing Nonprofit Stats From 2025: Key nonprofit stats from 2025 reveal trends in fundraising, donor behavior, staffing and technology shaping the sector’s year ahead.\nThe Seventh Edition of the Nonprofit Trends Report - Salesforce: Smaller organizations show less concern, likely due to lower adoption. Government support seems to be a strong predictor of nonprofit confidence, innovation, and digital adoption. Where the government\nNonprofit data for donors, grantmakers, and businesses | GuideStar | Candid: Providing you with the nonprofit information you need Use Candid to look up a nonprofit and access the most complete data available. Premier destination for nonprofits and nonprofit research Attract d",
+  "reference_output": "Nonprofit organization"
+ },
+ {
+  "id": "behavioral-economics-1",
+  "input": "This economic field studies the psychological factors that influence individual or institutional decisions, often deviating from traditional economic theory's assumptions of rationality.\n\nThe Behavioral Economics Guide 2025: Stay ahead of the latest behavioral insights with the new Behavioral Economics Guide, the go-to resource for academics and practitioners alike, featuring cutting-edge thinking and real-world applicati\nBehavioral Economics Guide 2025 - assets.voya.com: As a behavioral scientist and research leader, she leverages behavioral science to design digital experiences and communications that help people make better deci-sions and improve their wealth and he\nThe Behavioral Economics Guide: The annual Behavioral Economics Guide bridges theory and application. Read about the latest ideas and research from leading scholars and practitioners. Free download.\nBehavioral Economics Guide 2025 - landing.dnabehavior.com: Download the 2025 Behavioral Economics Guide to uncover how decisions around food, finances, wealth, and health shape our lives.\nBEAM 2025 - Behavioral Economics - UC Berkeley Haas: The Behavioral Economics Annual Meeting (BEAM 2025) is scheduled to be held at UC Berkeley on Wednesday-Thursday, May 28-29, 2025.\nBehavioral Economics - Recent articles and discoveries ...: 5 days ago · Behavioral Economics Uncover the latest and most impactful research in Behavioral Economics. Explore pioneering discoveries, insightful ideas and new methods from leading researchers in t\n7 New Behavioral Economics Books Defining 2025 - BookAuthority: Jun 27, 2025 · Explore 7 new Behavioral Economics Books by Theodore Koutsobinas, Sanjit Dhami, and other experts shaping 2025 insights.\n2025 SBEERS Conference - Google Sites: The conference brought together a global community of researchers to highlight cutting-edge work in behavioral economics and featured research that blends ...",
+  "reference_output": "Behavioral economics"
+ },
+ {
+  "id": "egypt-president-1",
+  "input": "This Egyptian president, who assumed office in 2014, has been described by some scholars and human rights organizations as authoritarian due to restrictions on political freedoms and opposition activity.\n\nPolitics of Egypt - Wikipedia: Formally, Egyptian politics take place within the framework of a republican semi-presidential system of government. The current political system was established ...\nEgypt: more than a decade in power and increasingly authoritarian ...: Oct 28, 2025 ... Since coming to power in 2013, Egyptian President al-Sisi has established a political regime based on intense authoritarianism.\nEgypt: Background and U.S. Relations - Congress.gov: Dec 19, 2025 ... In October 2025, Egypt hosted the Sharm el Sheikh Peace Summit ... outlawed in Egypt and its members banned from participation in politics.\nThe Second Republic: Remaking Egypt Under Abdel-Fattah el-Sisi: May 12, 2025 ... The Egyptian regime is strong and cohesive at the top, but rests on weak political and ideological foundations, compelling it to extend ...\nCountry policy and information note: opposition to the state, Egypt ...: Mar 9, 2026 ... 5 The FH 2025 report stated that political parties are legally allowed to form and operate, however parties formed based on religion are ...\nEgypt - United States Department of State: You are viewing ARCHIVED CONTENT released online from January 20, 2021 to January 20, 2025. ... Promoting a stable, prosperous Egypt, where the government ...\nEgypt: Internal Politics and Economic Woes - IEMed: The World Bank projects growth of 3.8% for the 2025 fiscal year, which is anticipated to climb to 4.2% in 2026, lending credence to economists' optimistic ...\nEgypt: Freedom in the World 2025 Country Report: The House of Representatives is comprised of 568 members, half of which are elected through closed party lists and half in individual seats. The president has ...",
+  "reference_output": "Abdel Fattah el-Sisi"
+ },
+ {
+  "id": "political_light_bulb_1",
+  "input": "This inventor of the first practical light bulb was born in 1847 in Ohio. He is widely known for his work on the incandescent light bulb and the phonograph, and held over 1,000 patents for his inventions.",
+  "reference_output": "Thomas Edison"
+ },
+ {
+  "id": "political_g20_president_1",
+  "input": "This woman made history in 2025 as the first female president of a G20 country. She was elected as the president of Tanzania, a country in East Africa.",
+  "reference_output": "Samia Suluhu Hassan"
+ },
+ {
+  "id": "political_first_black_president_1",
+  "input": "This African-American was elected as the 44th president of the United States in 2008, becoming the first Black person to hold the office. He served two terms from 2009 to 2017.",
+  "reference_output": "Barack Obama"
+ },
+ {
+  "id": "economic_brazil_currency_1",
+  "input": "Before the Brazilian Real was introduced, this currency was used in Brazil. It was replaced in the 1990s as part of economic reforms to stabilize the country's economy.",
+  "reference_output": "Cruzeiro"
+ },
+ {
+  "id": "economic_first_central_bank_1",
+  "input": "Established in 1791, this was the first central bank in the United States. It was created to manage Revolutionary War debt and to unify the country's currency.",
+  "reference_output": "First Bank of the United States"
+ },
+ {
+  "id": "economic_highest_gdp_2023_1",
+  "input": "In 2023, this country had the highest GDP per capita in the world. It is a small European nation known for its high standard of living and strong economy.",
+  "reference_output": "Luxembourg"
+ },
+ {
+  "id": "organization_un_founding_year_1",
+  "input": "This year marks the founding of the United Nations, an international organization established after World War II to promote peace and cooperation among nations.",
+  "reference_output": "1945"
+ },
+ {
+  "id": "organization_first_female_un_1",
+  "input": "This woman was appointed as the first female secretary-general of the United Nations World Tourism Organization. She is from the United Arab Emirates and has made significant contributions to the field of tourism.",
+  "reference_output": "Shaikha Nasser Al Nowais"
+ },
+ {
+  "id": "organization_eu_members_2023_1",
+  "input": "In 2023, this number represents the number of member states in the European Union, a political and economic union of 27 European countries.",
+  "reference_output": "27"
+ }
+]

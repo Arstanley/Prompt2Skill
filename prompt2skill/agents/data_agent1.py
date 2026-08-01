@@ -205,8 +205,12 @@ AUDIT_SYSTEM = (
 )
 
 
-def audit_items_against_spec(bridge, pkg_dir: Path, sample: int = 5) -> list[str]:
-    """Returns a list of failure descriptions (empty = pass)."""
+def audit_items_against_spec(bridge, pkg_dir: Path, sample: int | None = 5
+                             ) -> list[tuple[str, str]]:
+    """LLM spec-conformance audit. sample=None audits EVERY item (chunked).
+
+    Returns [(item_id, why)] for failing items.
+    """
     import random as _r
     from ..datagen.router import _parse_json
     spec_p = pkg_dir / "task_spec.json"
@@ -214,16 +218,21 @@ def audit_items_against_spec(bridge, pkg_dir: Path, sample: int = 5) -> list[str
         return []
     spec = spec_p.read_text(encoding="utf-8")
     items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"), strict=False)
-    picked = _r.Random(0).sample(items, min(sample, len(items)))
-    listing = "\n\n".join(
-        f"id={i['id']}\nINPUT: {str(i['input'])[:1200]}" for i in picked)
-    text = bridge.chat_text(
-        [{"role": "system", "content": AUDIT_SYSTEM},
-         {"role": "user", "content": f"TASK SPEC:\n{spec}\n\nITEMS:\n{listing}"}],
-        kind="datagen_llm", temperature=0.0, max_tokens=1500)
-    verdicts = _parse_json(text).get("verdicts", [])
-    return [f"item {v.get('id')}: {v.get('why')}" for v in verdicts
-            if not v.get("ok", True)]
+    picked = (items if sample is None
+              else _r.Random(0).sample(items, min(sample, len(items))))
+    failures: list[tuple[str, str]] = []
+    for i0 in range(0, len(picked), 10):
+        chunk = picked[i0:i0 + 10]
+        listing = "\n\n".join(
+            f"id={i['id']}\nINPUT: {str(i['input'])[:1200]}" for i in chunk)
+        text = bridge.chat_text(
+            [{"role": "system", "content": AUDIT_SYSTEM},
+             {"role": "user", "content": f"TASK SPEC:\n{spec}\n\nITEMS:\n{listing}"}],
+            kind="datagen_llm", temperature=0.0, max_tokens=2500)
+        for v in _parse_json(text).get("verdicts", []):
+            if not v.get("ok", True):
+                failures.append((str(v.get("id")), str(v.get("why", ""))[:200]))
+    return failures
 
 
 def _load_items(pkg_dir: Path) -> list[dict]:
@@ -246,6 +255,31 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
     """Split + manifest + calibration — run by the harness, never the agent."""
     pkg_dir = Path(pkg_dir)
     items = _load_items(pkg_dir)
+    # programmatic spec-safety filters (the sampled LLM audit misses rare
+    # pathologies; these are cheap and run on every item):
+    # 1) grounding: the reference answer must appear in the input (normalized)
+    # 2) text sanity: no character-split content (agent iterating a string)
+    import re
+    def _n(s): return re.sub(r"[^a-z0-9 ]", " ", str(s).lower())
+    def _char_split(s):
+        lines = [l for l in str(s).splitlines() if l.strip()]
+        shorts = sum(1 for l in lines if len(l.strip()) <= 2)
+        return len(lines) >= 10 and shorts / len(lines) > 0.5
+    kept, dropped = [], {"ungrounded": 0, "char_split": 0}
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        if _char_split(it.get("input", "")):
+            dropped["char_split"] += 1
+            continue
+        if mode == "text" and " ".join(_n(it.get("reference_output", "")).split()) \
+                not in " ".join(_n(it.get("input", "")).split()):
+            dropped["ungrounded"] += 1
+            continue
+        kept.append(it)
+    if dropped["ungrounded"] or dropped["char_split"]:
+        print(f"finalize filters dropped {dropped} of {len(items)}", flush=True)
+    items = kept
     (pkg_dir / "items.json").write_text(
         json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     bad = [i for i in items if not (isinstance(i.get("input"), str)
@@ -253,6 +287,22 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
                                     and i.get("id"))]
     if bad or len(items) < 8:
         raise ValueError(f"package invalid: {len(bad)} malformed of {len(items)} items")
+    # full LLM spec-conformance audit: DROP failing items (a merged pool should
+    # lose its bad apples, not be rejected wholesale); reject only if the
+    # casualty rate says the whole pool is rotten
+    quality_failures = audit_items_against_spec(bridge, pkg_dir, sample=None)
+    if quality_failures:
+        flagged = {fid for fid, _ in quality_failures}
+        if len(flagged) > 0.4 * len(items):
+            raise RuntimeError("item quality audit failed wholesale: "
+                               + " | ".join(f"{a}: {b}" for a, b in quality_failures[:4]))
+        print(f"quality audit dropped {len(flagged)}: "
+              + " | ".join(f"{a}: {b[:80]}" for a, b in quality_failures[:4]), flush=True)
+        items = [i for i in items if str(i["id"]) not in flagged]
+        (pkg_dir / "items.json").write_text(
+            json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    if len(items) < 8:
+        raise ValueError(f"package invalid: only {len(items)} items after audit")
     ids = [str(i["id"]) for i in items]
     random.Random(seed).shuffle(ids)
     n_val = int(len(ids) * val_fraction)
@@ -260,13 +310,9 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
         {"val": sorted(ids[:n_val]), "train": sorted(ids[n_val:]), "test": []},
         indent=1), encoding="utf-8")
     (pkg_dir / "manifest.json").write_text(json.dumps(
-        {"mode": mode, "analysis": analysis,
+        {"mode": mode, "analysis": analysis, "audit_dropped": len(quality_failures),
          "counts": {"total": len(ids), "val": n_val, "train": len(ids) - n_val}},
         indent=1), encoding="utf-8")
-    quality_failures = audit_items_against_spec(bridge, pkg_dir)
-    if quality_failures:
-        raise RuntimeError("item quality audit failed: "
-                           + " | ".join(quality_failures[:4]))
     pkg = TaskPackage(pkg_dir)
     ok, cal = pkg.calibrate()
     manifest = json.loads((pkg_dir / "manifest.json").read_text())
