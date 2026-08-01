@@ -38,7 +38,7 @@ class TaskPackage:
         self.dir = Path(pkg_dir)
         self.manifest = json.loads((self.dir / "manifest.json").read_text(encoding="utf-8"))
         self.items = {str(i["id"]): i for i in
-                      json.loads((self.dir / "items.json").read_text(encoding="utf-8"))}
+                      json.loads((self.dir / "items.json").read_text(encoding="utf-8"), strict=False)}
         self.mode = self.manifest.get("mode", "text")
         if not (self.dir / "verify.py").exists():
             raise FileNotFoundError(f"{self.dir}/verify.py missing")

@@ -53,6 +53,13 @@ DATA SOURCING POLICY (critical):
   synthesis — try the other retrieval tools first (search_wikipedia /
   get_wikipedia_page / search_hf_datasets / peek_hf_dataset). Wikipedia
   retrieval alone can ground most knowledge tasks.
+- Do NOT write a script that fabricates content text (no placeholder filler
+  like "This is an irrelevant snippet", no restating the question as its own
+  evidence). Every piece of content in an item must be a verbatim (possibly
+  trimmed) excerpt of text you actually retrieved with your tools in this
+  session. Fetch articles, READ them, and write each item yourself, grounded
+  in what you read; distractor content = excerpts from OTHER retrieved
+  articles.
 
 DELIVERABLE CONTRACT — you must create in the workspace:
 1. items.json — a JSON list of {n_items} items:
@@ -62,9 +69,21 @@ DELIVERABLE CONTRACT — you must create in the workspace:
    relative paths in item["files"]; reference_output describes the correct
    artifact state and verify checks the artifact.)
 2. verify.py — defines verify(item: dict, response: str, workdir: str) ->
-   (bool, str). Deterministic, no network, no LLM calls. Use normalized
-   matching (case/punctuation/articles) for text answers, not raw equality.
-   It MUST accept item["reference_output"] and reject wrong answers.
+   (bool, str). Deterministic, no network, no LLM calls. The comparison target
+   is item["reference_output"] — NEVER the input/clue text. For text tasks
+   this DEFAULT is known-good; use it verbatim unless the spec demands more:
+   ```python
+   import re, string
+   def _norm(s):
+       s = str(s).lower().strip()
+       s = re.sub(r"\b(a|an|the)\b", " ", s)
+       s = s.translate(str.maketrans("", "", string.punctuation))
+       return re.sub(r"\s+", " ", s).strip()
+   def verify(item, response, workdir):
+       ref, got = _norm(item["reference_output"]), _norm(response)
+       ok = bool(ref) and (ref == got or ref in got)
+       return ok, "" if ok else f"expected {{item['reference_output']!r}}"
+   ```
 
 QUALITY BAR: diverse items (varied topics/operations, no template repetition);
 non-trivial difficulty (include distractor content per the spec); inputs match
@@ -163,11 +182,15 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
 
 
 AUDIT_SYSTEM = (
-    "You audit dataset items against a task spec. For each item judge: does "
-    "item['input'] match the spec's input format (structure, approximate "
-    "length, style) and is it coherent human-readable text (not mangled, not "
-    "truncated, not character-split)? Reply STRICT JSON: "
-    '{"verdicts": [{"id": "...", "ok": true/false, "why": "..."}]}'
+    "You audit dataset items against a task spec. For each item judge ALL of: "
+    "(1) item['input'] matches the spec's input format (structure, counts, "
+    "approximate length, style); (2) coherent human-readable text (not "
+    "mangled/truncated/character-split); (3) NO placeholder or filler content "
+    "(e.g. 'This is an irrelevant snippet', 'Lorem ipsum', numbered stubs) — "
+    "all content must read like real retrieved text; (4) no circularity — "
+    "supporting content must not merely restate the question/clue as its own "
+    "evidence. Be strict: filler or circular items are ok=false. Reply STRICT "
+    'JSON: {"verdicts": [{"id": "...", "ok": true/false, "why": "..."}]}'
 )
 
 
@@ -179,7 +202,7 @@ def audit_items_against_spec(bridge, pkg_dir: Path, sample: int = 5) -> list[str
     if bridge is None or not spec_p.exists():
         return []
     spec = spec_p.read_text(encoding="utf-8")
-    items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"))
+    items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"), strict=False)
     picked = _r.Random(0).sample(items, min(sample, len(items)))
     listing = "\n\n".join(
         f"id={i['id']}\nINPUT: {str(i['input'])[:1200]}" for i in picked)
@@ -196,7 +219,7 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
                      val_fraction: float = 0.6, bridge=None) -> dict:
     """Split + manifest + calibration — run by the harness, never the agent."""
     pkg_dir = Path(pkg_dir)
-    items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"))
+    items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"), strict=False)
     bad = [i for i in items if not (isinstance(i.get("input"), str)
                                     and isinstance(i.get("reference_output"), str)
                                     and i.get("id"))]
