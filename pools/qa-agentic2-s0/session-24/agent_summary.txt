@@ -1,0 +1,36 @@
+Thought: I will create a trivia clue and 10 web search snippets based on the article about "The Outline of History." The correct answer will be "H. G. Wells," who is mentioned in the article as the author of the work.
+<code>
+import json
+
+# Create the trivia clue and snippets
+clue = "This British author wrote 'The Outline of History,' a comprehensive work chronicling the history of the world from the origin of the Earth to the First World War, published in 1920."
+
+snippets = [
+    "[DOC] The Outline of History, subtitled either 'The Whole Story of Man' or 'Being a Plain History of Life and Mankind,' is a work by H. G. Wells chronicling the history of the world from the origin of the Earth to the First World War.",
+    "[SNIPPET] It appeared in an illustrated version of 24 fortnightly installments beginning on 22 November 1919 and was published as a single volume in 1920.",
+    "[SNIPPET] It sold more than two million copies, was translated into many languages, and had a considerable impact on the teaching of history in institutions of higher education.",
+    "[SNIPPET] Wells modelled the Outline on the Encyclopédie of Denis Diderot.",
+    "[SNIPPET] Many revised versions were published during Wells's lifetime, and the author kept notes on factual corrections which he received from around the world.",
+    "[SNIPPET] The last revision which was published during his lifetime was published in 1937.",
+    "[SNIPPET] In 1949, an expanded version was produced by Raymond Postgate, who extended the narrative so it could include the Second World War.",
+    "[SNIPPET] The final edition appeared in 1971, but earlier editions are still in print.",
+    "[SNIPPET] Some of the later editions appeared in two volumes rather than the single volume of the first edition.",
+    "[SNIPPET] Wells was increasingly preoccupied by history, as many works testify."
+]
+
+# Format the input as a flat string
+input_text = f"Clue: {clue}\n\n" + "\n".join(snippets)
+
+# Create the item
+item = {
+    "id": "7",
+    "input": input_text,
+    "reference_output": "H. G. Wells"
+}
+
+# Convert the item to a JSON-formatted string
+items_json = json.dumps([item])
+
+# Add the item to the dataset
+add_items(items_json)
+</code>

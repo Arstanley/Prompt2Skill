@@ -1,0 +1,19 @@
+{
+ "val": [
+  "1",
+  "2",
+  "5",
+  "6",
+  "indus_valley_1",
+  "indus_valley_3",
+  "mycenaean_6"
+ ],
+ "train": [
+  "3",
+  "4",
+  "indus_valley_2",
+  "indus_valley_5",
+  "mycenaean_1"
+ ],
+ "test": []
+}

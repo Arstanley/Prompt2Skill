@@ -2,39 +2,21 @@
  "mode": "text",
  "analysis": "agentic + difficulty-calibrated refill",
  "counts": {
-  "total": 59,
-  "val": 35,
-  "train": 24
+  "total": 104,
+  "val": 62,
+  "train": 42
  },
  "difficulty": {
-  "screened": 108,
-  "frontier_total": 27,
-  "frontier_in_pool": 4,
-  "probe_pass_rate": 0.778
+  "screened": 104,
+  "frontier_total": 14,
+  "frontier_in_pool": 14,
+  "probe_pass_rate": 0.88
  },
- "sessions": 18,
+ "sessions": 28,
  "calibration": {
   "n": 10,
   "ref_accepted": 10,
   "corrupt_rejected": 10
  },
- "audit_failures": [
-  [
-   "s2-cheese_rolling_1",
-   "The input is a valid trivia clue, but the snippets are mangled and split into individual characters, making them unreadable and unusable for verification. This violates the requirement for coherent hu"
-  ],
-  [
-   "s12-item_8",
-   "The input is a trivia question about the Colosseum, but the snippets are not provided in the required format of 10 short web search snippets. Instead, the input includes a list of statements that dire"
-  ],
-  [
-   "s14-item1",
-   "The input is a trivia clue about an obscure sport in Australia, but the snippets are not short web search snippets. Instead, they are URLs and brief descriptions that do not provide the necessary cont"
-  ],
-  [
-   "s14-fifa-most-own-goals-2",
-   "The input is a trivia clue about a team with the most own goals in FIFA World Cup history, but the snippets are not short web search snippets. Instead, they are brief statements that do not provide th"
-  ]
- ],
- "full_audit_dropped": 49
+ "audit_failures": []
 }

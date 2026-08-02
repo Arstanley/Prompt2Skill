@@ -1,0 +1,1 @@
+{"min_input_chars": 600, "required_regex": "\\[DOC\\]|\\[SNIPPET|Snippet \\d|\\n\\n", "min_matches": 5}

@@ -20,7 +20,8 @@ class Allocator:
     """rungs: list of {"tasks": "subset"|"full", "reps": int} — cumulative."""
 
     def __init__(self, store: GraphStore, executor, val_tasks: list[Task], *,
-                 rungs: list[dict], rung0_tasks: int, subset_seed: int = 0):
+                 rungs: list[dict], rung0_tasks: int, subset_seed: int = 0,
+                 priority_ids: set[str] | None = None):
         self.store = store
         self.executor = executor
         self.val_tasks = sorted(val_tasks, key=lambda t: t.task_id)
@@ -28,6 +29,12 @@ class Allocator:
         rng = random.Random(subset_seed)
         ids = [t.task_id for t in self.val_tasks]
         rng.shuffle(ids)
+        # difficulty-aware screening: known-discriminating items (e.g. the
+        # pool's probe-failed frontier) go into the rung-0 subset first — a
+        # random subset of a mostly-easy pool separates nothing (all
+        # candidates tie at ~the subset's easy-item ceiling)
+        if priority_ids:
+            ids.sort(key=lambda i: 0 if i in priority_ids else 1)
         self._subset_ids = set(sorted(ids[:min(rung0_tasks, len(ids))]))
         self._by_id = {t.task_id: t for t in self.val_tasks}
 

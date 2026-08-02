@@ -1,0 +1,1 @@
+The dataset was built using real trivia clues and search snippets from public trivia databases and web search results. The items were derived from the search results by creating trivia clues and answers that are explicitly present in one of the 10 snippets. The dataset covers topics in film, television, and music and includes 15 items in total.

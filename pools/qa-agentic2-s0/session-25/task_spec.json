@@ -1,0 +1,15 @@
+{
+ "task_name": "quiz-trivia-answer",
+ "input": "A declarative trivia clue (a statement) and 10 short web search snippets (most irrelevant to the clue). The clue is a concise description of the answer, not a question. The snippets are formatted as a list of short text excerpts.",
+ "output": "A single short phrase (1-3 words) that is the correct answer to the trivia clue and appears in one of the provided snippets.",
+ "verification": "The output phrase must appear verbatim in at least one of the 10 provided snippets and must be the unique correct answer to the clue as determined by the context of the snippets.",
+ "data_strategy": "synthesis",
+ "mode": "text",
+ "details": [
+  "The trivia clues should cover obscure facts that are not commonly known and require the model to refer to the snippets to infer the correct answer.",
+  "The 10 snippets should be a mix of relevant and irrelevant content to simulate real-world search results.",
+  "The correct answer must be unambiguous and directly supported by the text in the snippets.",
+  "Avoid clues that can be answered without referring to the snippets.",
+  "Ensure the answer phrase is concise (1-3 words) and does not include unnecessary context or explanation."
+ ]
+}

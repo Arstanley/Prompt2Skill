@@ -116,10 +116,19 @@ class Engine:
                 max_turns=cfg.rollout.max_turns,
                 rollout_timeout_s=cfg.rollout.timeout_s,
                 work_root=self.run_dir / "scratch")
+        priority_ids: set[str] | None = None
+        if cfg.benchmark.root:   # pool ships probe difficulty scores?
+            diff_p = Path(cfg.benchmark.root) / "difficulty.json"
+            if diff_p.exists():
+                try:
+                    scores = json.loads(diff_p.read_text(encoding="utf-8"))
+                    priority_ids = {i for i, p in scores.items() if p < 2}
+                except (json.JSONDecodeError, OSError):
+                    priority_ids = None
         self.allocator = Allocator(
             self.store, self.executor, self.val_tasks,
             rungs=cfg.allocator.rungs, rung0_tasks=cfg.allocator.rung0_tasks,
-            subset_seed=cfg.benchmark.split.seed)
+            subset_seed=cfg.benchmark.split.seed, priority_ids=priority_ids)
 
         self.operators = self._build_operators()
         self.policy = self._build_policy()
