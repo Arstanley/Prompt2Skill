@@ -1,0 +1,6 @@
+quality audit dropped 14: s2-001: The input includes a declarative trivia clue and 5 short snippets, not 10 as req | s2-003: The input includes a declarative trivia clue and 5 short snippets, not 10 as req | s2-004: The input includes a declarative trivia clue and 5 short snippets, not 10 as req | s2-005: The input includes a declarative trivia clue and 5 short snippets, not 10 as req
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/sensei-fs-3/users/bni/autoskill/prompt2skill/agents/data_agent1.py", line 354, in finalize_package
+    raise ValueError(
+ValueError: package too easy: only 3 items survive the difficulty screen ({'screened': 59, 'stub_solved_dropped': 56})

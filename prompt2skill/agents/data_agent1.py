@@ -250,8 +250,37 @@ def _load_items(pkg_dir: Path) -> list[dict]:
                       strict=False)
 
 
+def difficulty_screen(pkg, bridge, items: list[dict], *,
+                      reps: int = 1) -> tuple[list[dict], dict]:
+    """Drop items the UNSKILLED model already solves (no optimization headroom).
+
+    The dev2 lesson applied as an acceptance gate: correctness checks say the
+    item is valid; this says the item is worth training on. Stub condition =
+    direct prompting, no skill. Item kept iff the stub fails at least one rep.
+    """
+    kept, solved = [], 0
+    for it in items:
+        iid = str(it["id"])
+        failed_once = False
+        for r in range(reps):
+            resp = bridge.chat_text(
+                [{"role": "user", "content": str(it["input"])}],
+                kind="datagen_llm", temperature=0.7, seed=1000 + r,
+                max_tokens=400)
+            ok, _ = pkg.verify(iid, resp)
+            if not ok:
+                failed_once = True
+                break
+        if failed_once:
+            kept.append(it)
+        else:
+            solved += 1
+    return kept, {"screened": len(items), "stub_solved_dropped": solved}
+
+
 def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
-                     val_fraction: float = 0.6, bridge=None) -> dict:
+                     val_fraction: float = 0.6, bridge=None,
+                     difficulty: bool = True) -> dict:
     """Split + manifest + calibration — run by the harness, never the agent."""
     pkg_dir = Path(pkg_dir)
     items = _load_items(pkg_dir)
@@ -315,10 +344,32 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
         indent=1), encoding="utf-8")
     pkg = TaskPackage(pkg_dir)
     ok, cal = pkg.calibrate()
-    manifest = json.loads((pkg_dir / "manifest.json").read_text())
-    manifest["calibration"] = cal
-    (pkg_dir / "manifest.json").write_text(json.dumps(manifest, indent=1),
-                                           encoding="utf-8")
     if not ok:
         raise RuntimeError(f"verifier calibration failed: {cal}")
+
+    screen_info = {}
+    if difficulty and bridge is not None and mode == "text":
+        items, screen_info = difficulty_screen(pkg, bridge, items)
+        if len(items) < 8:
+            raise ValueError(
+                f"package too easy: only {len(items)} items survive the "
+                f"difficulty screen ({screen_info})")
+        (pkg_dir / "items.json").write_text(
+            json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+        ids = [str(i["id"]) for i in items]
+        random.Random(seed).shuffle(ids)
+        n_val = int(len(ids) * val_fraction)
+        (pkg_dir / "split.json").write_text(json.dumps(
+            {"val": sorted(ids[:n_val]), "train": sorted(ids[n_val:]),
+             "test": []}, indent=1), encoding="utf-8")
+
+    manifest = json.loads((pkg_dir / "manifest.json").read_text())
+    manifest["calibration"] = cal
+    if screen_info:
+        manifest["difficulty_screen"] = screen_info
+        manifest["counts"] = {"total": len(items),
+                              "val": int(len(items) * val_fraction),
+                              "train": len(items) - int(len(items) * val_fraction)}
+    (pkg_dir / "manifest.json").write_text(json.dumps(manifest, indent=1),
+                                           encoding="utf-8")
     return manifest

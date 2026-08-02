@@ -1,15 +1,10 @@
 {
  "mode": "text",
- "analysis": "agentic multi-session v2",
- "audit_dropped": 24,
+ "analysis": "agentic v2 + difficulty screen",
+ "audit_dropped": 14,
  "counts": {
-  "total": 73,
-  "val": 43,
-  "train": 30
- },
- "calibration": {
-  "n": 10,
-  "ref_accepted": 10,
-  "corrupt_rejected": 10
+  "total": 59,
+  "val": 35,
+  "train": 24
  }
 }
