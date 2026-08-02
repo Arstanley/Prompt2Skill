@@ -77,6 +77,12 @@ class GepaOperator:
 
         candidate, frontmatter = _candidate_from_node(parent, self.components)
         to_update = list(candidate) if self.components == "all" else ["SKILL.md"]
+        # vary evidence across retry attempts: identical prompts get cache-served
+        # identical (possibly no-change) reflections -- a deterministic dead loop
+        import random as _rnd
+        rng = _rnd.Random(ctx.params.get("step", 0))
+        traces = list(traces)
+        rng.shuffle(traces)
         reflective = {c: _feedback_records(traces) for c in to_update}
         # P1 (X-GEPA): cross-branch lessons + lineage context ride in as extra
         # reflective records — their StatelessReflectionLM takes arbitrary dicts
@@ -85,8 +91,12 @@ class GepaOperator:
             for c in to_update:
                 reflective[c] = list(reflective[c]) + extra
 
+        # localized edits presume a long document; on a near-empty seed the
+        # "reproduce other sections verbatim" instruction collapses to no-op
+        doc_lines = len(candidate.get("SKILL.md", "").splitlines())
         template = (self.LOCALIZED_TEMPLATE
-                    if ctx.params.get("localized_edits") else None)
+                    if ctx.params.get("localized_edits") and doc_lines >= 15
+                    else None)
         reflector = StatelessReflectionLM(ctx.bridge.gepa_lm(),
                                           reflection_prompt_template=template)
         proposal, _ = reflector.reflect(candidate, reflective, to_update)
