@@ -147,7 +147,7 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
             additional_authorized_imports=[
                 "json", "os", "re", "random", "pathlib", "hashlib", "math",
                 "string", "unicodedata", "collections", "itertools", "textwrap",
-                "datasets", "wikipedia", "openpyxl", "csv"])
+                "datasets", "wikipedia", "openpyxl", "csv", "uuid", "time"])
 
     import os
     os.environ["P2S_WORKSPACE"] = str(pkg_dir)

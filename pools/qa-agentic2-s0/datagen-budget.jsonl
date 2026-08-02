@@ -1387,3 +1387,5 @@
 {"ts": "2026-08-02T12:26:55.828975+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_9/r1"}
 {"ts": "2026-08-02T12:26:56.007239+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_9/r0"}
 {"ts": "2026-08-02T12:27:27.754777+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000228", "usd": 0.0, "in_tok": 3296, "out_tok": 695, "cache_read_tok": 0}
+{"ts": "2026-08-02T13:27:37.874594+00:00", "kind": "datagen_llm", "ref": "dagent-session-20-main", "usd": 0.0, "in_tok": 191416, "out_tok": 4363, "cache_read_tok": 0}
+{"ts": "2026-08-02T13:35:21.389826+00:00", "kind": "datagen_llm", "ref": "dagent-session-20-repair0", "usd": 0.0, "in_tok": 289834, "out_tok": 7494, "cache_read_tok": 0}

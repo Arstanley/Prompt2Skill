@@ -186,10 +186,13 @@ def add_items(items_json: str) -> str:
     seen_ids = {i["id"] for i in existing}
     seen_words = [_norm_words(i.get("reference_output", "")) |
                   _norm_words(i.get("input", "")[-300:]) for i in existing]
-    try:
-        batch = json.loads(items_json, strict=False)
-    except json.JSONDecodeError as e:
-        return f"REJECTED ALL: items_json is not valid JSON ({e})"
+    if isinstance(items_json, (list, dict)):   # tolerate direct objects
+        batch = items_json
+    else:
+        try:
+            batch = json.loads(items_json, strict=False)
+        except json.JSONDecodeError as e:
+            return f"REJECTED ALL: items_json is not valid JSON ({e})"
     if isinstance(batch, dict):
         batch = [batch]
     accepted, rejected = 0, []

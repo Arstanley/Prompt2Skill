@@ -1,0 +1,13 @@
+
+Data sources used:
+- Wikipedia article on "Olympic sports" to extract trivia facts about sports introduced at different Olympic Games.
+- Web search snippets for each trivia fact to find relevant and irrelevant content for the dataset.
+
+Items were derived by:
+1. Extracting specific trivia facts from the Wikipedia article on "Olympic sports."
+2. Performing web searches to collect 10 short web search snippets for each trivia fact.
+3. Ensuring that only one snippet contains the answer phrase, while the others are irrelevant to the clue.
+4. Formatting the input text according to the required structure with [SNIPPET X] tags.
+5. Creating dataset items with unique IDs, the formatted input text, and the correct answer phrase.
+
+The final dataset contains 10 items, each with a trivia fact, 10 web search snippets, and the correct answer phrase.
