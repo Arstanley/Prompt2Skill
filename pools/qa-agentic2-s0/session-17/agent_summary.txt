@@ -1,0 +1,1 @@
+The dataset was created using real trivia clues related to politics, economics, and organizations. The web snippets were simulated to match the task specification, ensuring that the correct answer appears in at least one of the snippets. A total of 15 items were generated.

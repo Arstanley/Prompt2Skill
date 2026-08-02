@@ -1137,3 +1137,253 @@
 {"ts": "2026-08-02T10:02:33.179704+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000614", "usd": 0.0, "in_tok": 975, "out_tok": 116, "cache_read_tok": 0}
 {"ts": "2026-08-02T10:02:33.255449+00:00", "kind": "rollout", "ref": "ro-probe-s9-item4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item4/r0"}
 {"ts": "2026-08-02T10:03:02.180197+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000615", "usd": 0.0, "in_tok": 2040, "out_tok": 645, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:29:58.479209+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-1/r1"}
+{"ts": "2026-08-02T10:29:58.481773+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-4/r0"}
+{"ts": "2026-08-02T10:29:58.485553+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-2/r0"}
+{"ts": "2026-08-02T10:29:58.489618+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-1/r0"}
+{"ts": "2026-08-02T10:29:58.492595+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-3/r1"}
+{"ts": "2026-08-02T10:29:58.516554+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-3/r0"}
+{"ts": "2026-08-02T10:29:58.524584+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-2/r1"}
+{"ts": "2026-08-02T10:29:58.656044+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-6/r0"}
+{"ts": "2026-08-02T10:29:58.659551+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-4/r1"}
+{"ts": "2026-08-02T10:29:58.663560+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-6/r1"}
+{"ts": "2026-08-02T10:29:59.208575+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-7/r0"}
+{"ts": "2026-08-02T10:29:59.286643+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-7/r1"}
+{"ts": "2026-08-02T10:29:59.304236+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-8/r0"}
+{"ts": "2026-08-02T10:29:59.307425+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-9/r0"}
+{"ts": "2026-08-02T10:29:59.311398+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-9/r1"}
+{"ts": "2026-08-02T10:29:59.314752+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-8/r1"}
+{"ts": "2026-08-02T10:30:03.434125+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-5/r1"}
+{"ts": "2026-08-02T10:30:03.524446+00:00", "kind": "rollout", "ref": "ro-probe-s10-trivia-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s10-trivia-5/r0"}
+{"ts": "2026-08-02T10:41:26.210289+00:00", "kind": "rollout", "ref": "ro-probe-s11-economics-theory-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-economics-theory-1/r1"}
+{"ts": "2026-08-02T10:41:26.216803+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-9/r1"}
+{"ts": "2026-08-02T10:41:26.222237+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-9/r0"}
+{"ts": "2026-08-02T10:41:26.238194+00:00", "kind": "rollout", "ref": "ro-probe-s11-economics-theory-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-economics-theory-1/r0"}
+{"ts": "2026-08-02T10:41:26.242958+00:00", "kind": "rollout", "ref": "ro-probe-s11-economics-theory-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-economics-theory-2/r0"}
+{"ts": "2026-08-02T10:41:26.248499+00:00", "kind": "rollout", "ref": "ro-probe-s11-economics-theory-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-economics-theory-2/r1"}
+{"ts": "2026-08-02T10:41:26.454613+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-1/r0"}
+{"ts": "2026-08-02T10:41:26.458660+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-3/r0"}
+{"ts": "2026-08-02T10:41:26.462760+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-1/r1"}
+{"ts": "2026-08-02T10:41:26.607558+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-6/r0"}
+{"ts": "2026-08-02T10:41:26.611721+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-3/r1"}
+{"ts": "2026-08-02T10:41:26.616526+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-international-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-international-6/r1"}
+{"ts": "2026-08-02T10:41:26.761521+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-politics-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-politics-1/r0"}
+{"ts": "2026-08-02T10:41:26.784935+00:00", "kind": "rollout", "ref": "ro-probe-s11-organizations-politics-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-organizations-politics-1/r1"}
+{"ts": "2026-08-02T10:41:26.841054+00:00", "kind": "rollout", "ref": "ro-probe-s11-politics-organization-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-politics-organization-1/r0"}
+{"ts": "2026-08-02T10:41:26.845690+00:00", "kind": "rollout", "ref": "ro-probe-s11-politics-organization-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s11-politics-organization-1/r1"}
+{"ts": "2026-08-02T10:51:04.472459+00:00", "kind": "datagen_llm", "ref": "dagent-session-12-main", "usd": 0.0, "in_tok": 331113, "out_tok": 10302, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:58:22.750216+00:00", "kind": "datagen_llm", "ref": "dagent-session-12-repair0", "usd": 0.0, "in_tok": 86543, "out_tok": 4339, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:01.178138+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000059", "usd": 0.0, "in_tok": 232, "out_tok": 201, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:15.616666+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000060", "usd": 0.0, "in_tok": 250, "out_tok": 328, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:26.839167+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000061", "usd": 0.0, "in_tok": 206, "out_tok": 254, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:40.179502+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000062", "usd": 0.0, "in_tok": 243, "out_tok": 307, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:43.754918+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000063", "usd": 0.0, "in_tok": 224, "out_tok": 76, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:45.020590+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000064", "usd": 0.0, "in_tok": 264, "out_tok": 23, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:51.796814+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000065", "usd": 0.0, "in_tok": 279, "out_tok": 150, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:01:52.860194+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000066", "usd": 0.0, "in_tok": 235, "out_tok": 22, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:15:59.725599+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item-4/r0"}
+{"ts": "2026-08-02T11:15:59.730661+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item-4/r1"}
+{"ts": "2026-08-02T11:15:59.732261+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_1/r1"}
+{"ts": "2026-08-02T11:15:59.735687+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_1/r0"}
+{"ts": "2026-08-02T11:15:59.813121+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item-6/r0"}
+{"ts": "2026-08-02T11:15:59.839515+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item-5/r1"}
+{"ts": "2026-08-02T11:15:59.843034+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item-5/r0"}
+{"ts": "2026-08-02T11:15:59.847091+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item-6/r1"}
+{"ts": "2026-08-02T11:15:59.905336+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_10/r1"}
+{"ts": "2026-08-02T11:15:59.935327+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_10/r0"}
+{"ts": "2026-08-02T11:16:00.371639+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_11/r1"}
+{"ts": "2026-08-02T11:16:00.374001+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_11/r0"}
+{"ts": "2026-08-02T11:16:00.422031+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000081", "usd": 0.0, "in_tok": 1120, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:16:00.479233+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_13/r1"}
+{"ts": "2026-08-02T11:16:00.512893+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_13/r0"}
+{"ts": "2026-08-02T11:16:00.643566+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_2/r0"}
+{"ts": "2026-08-02T11:16:00.771712+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_2/r1"}
+{"ts": "2026-08-02T11:16:00.917515+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_3/r0"}
+{"ts": "2026-08-02T11:16:00.921500+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_3/r1"}
+{"ts": "2026-08-02T11:16:01.241233+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_7/r0"}
+{"ts": "2026-08-02T11:16:01.397931+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000092", "usd": 0.0, "in_tok": 1142, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:16:01.788668+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_9/r0"}
+{"ts": "2026-08-02T11:16:01.792244+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_8/r1"}
+{"ts": "2026-08-02T11:16:01.800559+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_8/r0"}
+{"ts": "2026-08-02T11:16:01.898426+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_12/r0"}
+{"ts": "2026-08-02T11:16:01.927560+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_12/r1"}
+{"ts": "2026-08-02T11:16:01.933520+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_9/r1"}
+{"ts": "2026-08-02T11:16:02.315421+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-14-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_14/r0"}
+{"ts": "2026-08-02T11:16:02.319649+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-14-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_14/r1"}
+{"ts": "2026-08-02T11:16:03.267914+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-1785668950-0-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_1785668950_0/r0"}
+{"ts": "2026-08-02T11:16:03.312452+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-1785668950-0-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_1785668950_0/r1"}
+{"ts": "2026-08-02T11:16:03.452438+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-0-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_0/r0"}
+{"ts": "2026-08-02T11:16:03.652118+00:00", "kind": "rollout", "ref": "ro-probe-s12-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-item_7/r1"}
+{"ts": "2026-08-02T11:16:03.927785+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-0-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_0/r1"}
+{"ts": "2026-08-02T11:16:04.005957+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-1785669167-0-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_1785669167_0/r0"}
+{"ts": "2026-08-02T11:16:05.195843+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-0-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_0/r0"}
+{"ts": "2026-08-02T11:16:05.200465+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-1785669105-0-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_1785669105_0/r0"}
+{"ts": "2026-08-02T11:16:05.203834+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-0-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_0/r1"}
+{"ts": "2026-08-02T11:16:05.220339+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-1785669105-0-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_1785669105_0/r1"}
+{"ts": "2026-08-02T11:16:05.813861+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_2/r1"}
+{"ts": "2026-08-02T11:16:05.819504+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_2/r0"}
+{"ts": "2026-08-02T11:16:06.137567+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_1/r0"}
+{"ts": "2026-08-02T11:16:06.141888+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-1785668950-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_1785668950_1/r0"}
+{"ts": "2026-08-02T11:16:06.145412+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_1/r1"}
+{"ts": "2026-08-02T11:16:06.149158+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-1785668950-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_1785668950_1/r1"}
+{"ts": "2026-08-02T11:16:06.622413+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-1785669167-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_1785669167_1/r0"}
+{"ts": "2026-08-02T11:16:06.838799+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-history-1785669167-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_history_1785669167_1/r1"}
+{"ts": "2026-08-02T11:16:14.244206+00:00", "kind": "rollout", "ref": "ro-probe-s12-world-geography-1785669167-0-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s12-world_geography_1785669167_0/r1"}
+{"ts": "2026-08-02T11:16:27.737771+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000121", "usd": 0.0, "in_tok": 282, "out_tok": 307, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:56.693554+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_1/r1"}
+{"ts": "2026-08-02T11:26:56.697923+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_1/r0"}
+{"ts": "2026-08-02T11:26:56.701388+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_10/r1"}
+{"ts": "2026-08-02T11:26:56.705008+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_10/r0"}
+{"ts": "2026-08-02T11:26:56.721074+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000131", "usd": 0.0, "in_tok": 1353, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:56.721407+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000132", "usd": 0.0, "in_tok": 1309, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:56.760370+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000133", "usd": 0.0, "in_tok": 1355, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:56.875360+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-16-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_16/r0"}
+{"ts": "2026-08-02T11:26:56.878637+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_11/r0"}
+{"ts": "2026-08-02T11:26:56.881896+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-14-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_14/r1"}
+{"ts": "2026-08-02T11:26:56.905837+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_12/r0"}
+{"ts": "2026-08-02T11:26:56.908736+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-16-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_16/r1"}
+{"ts": "2026-08-02T11:26:56.931417+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_12/r1"}
+{"ts": "2026-08-02T11:26:56.938431+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-14-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_14/r0"}
+{"ts": "2026-08-02T11:26:56.962693+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_11/r1"}
+{"ts": "2026-08-02T11:26:57.048184+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000134", "usd": 0.0, "in_tok": 1506, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:57.264177+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_2/r0"}
+{"ts": "2026-08-02T11:26:57.381022+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000135", "usd": 0.0, "in_tok": 1506, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:57.468984+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_2/r1"}
+{"ts": "2026-08-02T11:26:58.086804+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000136", "usd": 0.0, "in_tok": 1498, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.087580+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000137", "usd": 0.0, "in_tok": 1498, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.088376+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000138", "usd": 0.0, "in_tok": 1470, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.131775+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000139", "usd": 0.0, "in_tok": 1470, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.170638+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_3/r1"}
+{"ts": "2026-08-02T11:26:58.195644+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_3/r0"}
+{"ts": "2026-08-02T11:26:58.223847+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000140", "usd": 0.0, "in_tok": 1353, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.224597+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000141", "usd": 0.0, "in_tok": 1353, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.227150+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_4/r0"}
+{"ts": "2026-08-02T11:26:58.259238+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_4/r1"}
+{"ts": "2026-08-02T11:26:58.269999+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000142", "usd": 0.0, "in_tok": 1309, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.270695+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000143", "usd": 0.0, "in_tok": 1309, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.314582+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000144", "usd": 0.0, "in_tok": 1325, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.348878+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_6/r1"}
+{"ts": "2026-08-02T11:26:58.375433+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_6/r0"}
+{"ts": "2026-08-02T11:26:58.467614+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-20-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_20/r0"}
+{"ts": "2026-08-02T11:26:58.476729+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000145", "usd": 0.0, "in_tok": 1510, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.477420+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000146", "usd": 0.0, "in_tok": 1510, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.477750+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000147", "usd": 0.0, "in_tok": 1325, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.493152+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-20-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_20/r1"}
+{"ts": "2026-08-02T11:26:58.526320+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_7/r0"}
+{"ts": "2026-08-02T11:26:58.694835+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_5/r1"}
+{"ts": "2026-08-02T11:26:58.697450+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_5/r0"}
+{"ts": "2026-08-02T11:26:58.727825+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000148", "usd": 0.0, "in_tok": 1383, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.747841+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_7/r1"}
+{"ts": "2026-08-02T11:26:58.772125+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000149", "usd": 0.0, "in_tok": 1383, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.819180+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000150", "usd": 0.0, "in_tok": 1336, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.819717+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000151", "usd": 0.0, "in_tok": 1336, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:26:58.896002+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_8/r0"}
+{"ts": "2026-08-02T11:26:58.959159+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_8/r1"}
+{"ts": "2026-08-02T11:26:58.986719+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_9/r1"}
+{"ts": "2026-08-02T11:26:59.015363+00:00", "kind": "rollout", "ref": "ro-probe-s13-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s13-item_9/r0"}
+{"ts": "2026-08-02T11:35:54.465275+00:00", "kind": "datagen_llm", "ref": "dagent-session-14-main", "usd": 0.0, "in_tok": 368926, "out_tok": 10063, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:38:09.444551+00:00", "kind": "datagen_llm", "ref": "dagent-session-14-repair0", "usd": 0.0, "in_tok": 4221, "out_tok": 2885, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:25.624614+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000153", "usd": 0.0, "in_tok": 1165, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:25.625305+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000154", "usd": 0.0, "in_tok": 1149, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:25.625881+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000155", "usd": 0.0, "in_tok": 1149, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:25.771718+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-goals-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-goals-2/r0"}
+{"ts": "2026-08-02T11:49:25.774376+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-goals-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-goals-2/r1"}
+{"ts": "2026-08-02T11:49:25.777744+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-penalty-wins-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-penalty-wins-2/r0"}
+{"ts": "2026-08-02T11:49:26.445232+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000156", "usd": 0.0, "in_tok": 1160, "out_tok": 18, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:26.538726+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-longest-clean-sheet-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-longest-clean-sheet-2/r0"}
+{"ts": "2026-08-02T11:49:28.098513+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000157", "usd": 0.0, "in_tok": 1147, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:28.209918+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-own-goals-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-own-goals-2/r0"}
+{"ts": "2026-08-02T11:49:28.644878+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000158", "usd": 0.0, "in_tok": 1258, "out_tok": 58, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:28.737951+00:00", "kind": "rollout", "ref": "ro-probe-s14-item1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-item1/r0"}
+{"ts": "2026-08-02T11:49:28.925655+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000159", "usd": 0.0, "in_tok": 1258, "out_tok": 64, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:29.011619+00:00", "kind": "rollout", "ref": "ro-probe-s14-item1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-item1/r1"}
+{"ts": "2026-08-02T11:49:29.337599+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000160", "usd": 0.0, "in_tok": 1160, "out_tok": 82, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:29.439144+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-longest-clean-sheet-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-longest-clean-sheet-2/r1"}
+{"ts": "2026-08-02T11:49:29.474504+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000161", "usd": 0.0, "in_tok": 1143, "out_tok": 84, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:29.549310+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-appearances-players-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-appearances-players-2/r0"}
+{"ts": "2026-08-02T11:49:29.701740+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000162", "usd": 0.0, "in_tok": 1143, "out_tok": 89, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:29.775647+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-appearances-players-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-appearances-players-2/r1"}
+{"ts": "2026-08-02T11:49:33.991796+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000163", "usd": 0.0, "in_tok": 1165, "out_tok": 185, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:34.078951+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-penalty-wins-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-penalty-wins-2/r1"}
+{"ts": "2026-08-02T11:49:34.666932+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000164", "usd": 0.0, "in_tok": 1155, "out_tok": 200, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:34.747131+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-red-cards-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-red-cards-2/r0"}
+{"ts": "2026-08-02T11:49:37.866886+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000165", "usd": 0.0, "in_tok": 1147, "out_tok": 271, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:37.962808+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-own-goals-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-own-goals-2/r1"}
+{"ts": "2026-08-02T11:49:39.601412+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000166", "usd": 0.0, "in_tok": 1155, "out_tok": 311, "cache_read_tok": 0}
+{"ts": "2026-08-02T11:49:39.678811+00:00", "kind": "rollout", "ref": "ro-probe-s14-fifa-most-red-cards-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s14-fifa-most-red-cards-2/r1"}
+{"ts": "2026-08-02T11:57:34.393168+00:00", "kind": "datagen_llm", "ref": "dagent-session-15-main", "usd": 0.0, "in_tok": 133377, "out_tok": 9038, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:36.566527+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000168", "usd": 0.0, "in_tok": 1329, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:36.567164+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000169", "usd": 0.0, "in_tok": 1329, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:36.659934+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000170", "usd": 0.0, "in_tok": 1335, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:36.660602+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000171", "usd": 0.0, "in_tok": 1335, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:36.696902+00:00", "kind": "rollout", "ref": "ro-probe-s15-item15-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item15/r0"}
+{"ts": "2026-08-02T12:08:36.699457+00:00", "kind": "rollout", "ref": "ro-probe-s15-item15-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item15/r1"}
+{"ts": "2026-08-02T12:08:36.739812+00:00", "kind": "rollout", "ref": "ro-probe-s15-item11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item11/r0"}
+{"ts": "2026-08-02T12:08:36.767924+00:00", "kind": "rollout", "ref": "ro-probe-s15-item11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item11/r1"}
+{"ts": "2026-08-02T12:08:37.003024+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000172", "usd": 0.0, "in_tok": 1256, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.004460+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000173", "usd": 0.0, "in_tok": 1306, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.005071+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000174", "usd": 0.0, "in_tok": 1306, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.005376+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000175", "usd": 0.0, "in_tok": 1306, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.005673+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000176", "usd": 0.0, "in_tok": 1256, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.083864+00:00", "kind": "rollout", "ref": "ro-probe-s15-item2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item2/r1"}
+{"ts": "2026-08-02T12:08:37.113186+00:00", "kind": "rollout", "ref": "ro-probe-s15-item1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item1/r0"}
+{"ts": "2026-08-02T12:08:37.142009+00:00", "kind": "rollout", "ref": "ro-probe-s15-item10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item10/r0"}
+{"ts": "2026-08-02T12:08:37.173993+00:00", "kind": "rollout", "ref": "ro-probe-s15-item10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item10/r1"}
+{"ts": "2026-08-02T12:08:37.206982+00:00", "kind": "rollout", "ref": "ro-probe-s15-item2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item2/r0"}
+{"ts": "2026-08-02T12:08:37.218218+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000177", "usd": 0.0, "in_tok": 1275, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.218674+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000178", "usd": 0.0, "in_tok": 1306, "out_tok": 13, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:08:37.379465+00:00", "kind": "rollout", "ref": "ro-probe-s15-item3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item3/r0"}
+{"ts": "2026-08-02T12:08:37.412423+00:00", "kind": "rollout", "ref": "ro-probe-s15-item3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item3/r1"}
+{"ts": "2026-08-02T12:08:37.414441+00:00", "kind": "rollout", "ref": "ro-probe-s15-item1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item1/r1"}
+{"ts": "2026-08-02T12:08:37.417443+00:00", "kind": "rollout", "ref": "ro-probe-s15-item17-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item17/r1"}
+{"ts": "2026-08-02T12:08:37.421350+00:00", "kind": "rollout", "ref": "ro-probe-s15-item17-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item17/r0"}
+{"ts": "2026-08-02T12:08:37.519251+00:00", "kind": "rollout", "ref": "ro-probe-s15-item4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item4/r0"}
+{"ts": "2026-08-02T12:08:37.629929+00:00", "kind": "rollout", "ref": "ro-probe-s15-item4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item4/r1"}
+{"ts": "2026-08-02T12:08:37.777000+00:00", "kind": "rollout", "ref": "ro-probe-s15-item5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item5/r0"}
+{"ts": "2026-08-02T12:08:37.859846+00:00", "kind": "rollout", "ref": "ro-probe-s15-item5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item5/r1"}
+{"ts": "2026-08-02T12:08:37.863380+00:00", "kind": "rollout", "ref": "ro-probe-s15-item6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item6/r0"}
+{"ts": "2026-08-02T12:08:37.872354+00:00", "kind": "rollout", "ref": "ro-probe-s15-item6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item6/r1"}
+{"ts": "2026-08-02T12:08:37.876535+00:00", "kind": "rollout", "ref": "ro-probe-s15-item7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item7/r0"}
+{"ts": "2026-08-02T12:08:37.971452+00:00", "kind": "rollout", "ref": "ro-probe-s15-item7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s15-item7/r1"}
+{"ts": "2026-08-02T12:08:49.859411+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000190", "usd": 0.0, "in_tok": 282, "out_tok": 270, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:16:04.573046+00:00", "kind": "rollout", "ref": "ro-probe-s16-diana-triple-goddess-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-diana_triple_goddess/r0"}
+{"ts": "2026-08-02T12:16:04.576730+00:00", "kind": "rollout", "ref": "ro-probe-s16-diana-triple-goddess-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-diana_triple_goddess/r1"}
+{"ts": "2026-08-02T12:16:04.698112+00:00", "kind": "rollout", "ref": "ro-probe-s16-x-files-mythology-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-x_files_mythology/r1"}
+{"ts": "2026-08-02T12:16:04.701285+00:00", "kind": "rollout", "ref": "ro-probe-s16-hamlet-mill-book-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-hamlet_mill_book/r1"}
+{"ts": "2026-08-02T12:16:04.705311+00:00", "kind": "rollout", "ref": "ro-probe-s16-thorn-birds-novel-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-thorn_birds_novel/r0"}
+{"ts": "2026-08-02T12:16:04.708723+00:00", "kind": "rollout", "ref": "ro-probe-s16-thorn-birds-novel-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-thorn_birds_novel/r1"}
+{"ts": "2026-08-02T12:16:04.712965+00:00", "kind": "rollout", "ref": "ro-probe-s16-harryhausen-contributions-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-harryhausen_contributions/r0"}
+{"ts": "2026-08-02T12:16:04.717004+00:00", "kind": "rollout", "ref": "ro-probe-s16-harryhausen-contributions-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-harryhausen_contributions/r1"}
+{"ts": "2026-08-02T12:16:04.721042+00:00", "kind": "rollout", "ref": "ro-probe-s16-hamlet-mill-book-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-hamlet_mill_book/r0"}
+{"ts": "2026-08-02T12:16:04.767991+00:00", "kind": "rollout", "ref": "ro-probe-s16-x-files-mythology-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s16-x_files_mythology/r0"}
+{"ts": "2026-08-02T12:16:17.352508+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000201", "usd": 0.0, "in_tok": 282, "out_tok": 285, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:17:52.051581+00:00", "kind": "datagen_llm", "ref": "dagent-session-17-main", "usd": 0.0, "in_tok": 37556, "out_tok": 2050, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:22:26.885365+00:00", "kind": "datagen_llm", "ref": "dagent-session-17-repair0", "usd": 0.0, "in_tok": 89236, "out_tok": 5670, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:26:50.976935+00:00", "kind": "datagen_llm", "ref": "dagent-session-17-repair1", "usd": 0.0, "in_tok": 35064, "out_tok": 2790, "cache_read_tok": 0}
+{"ts": "2026-08-02T12:26:52.114556+00:00", "kind": "rollout", "ref": "ro-probe-s17-currency-manipulation-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-currency-manipulation-001/r1"}
+{"ts": "2026-08-02T12:26:52.116081+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_3/r1"}
+{"ts": "2026-08-02T12:26:52.120757+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_3/r0"}
+{"ts": "2026-08-02T12:26:52.125293+00:00", "kind": "rollout", "ref": "ro-probe-s17-currency-manipulation-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-currency-manipulation-001/r0"}
+{"ts": "2026-08-02T12:26:52.162888+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_2/r1"}
+{"ts": "2026-08-02T12:26:52.167556+00:00", "kind": "rollout", "ref": "ro-probe-s17-benazir-bhutto-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-benazir-bhutto-001/r1"}
+{"ts": "2026-08-02T12:26:52.171910+00:00", "kind": "rollout", "ref": "ro-probe-s17-benazir-bhutto-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-benazir-bhutto-001/r0"}
+{"ts": "2026-08-02T12:26:52.176093+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_2/r0"}
+{"ts": "2026-08-02T12:26:52.294126+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_1/r1"}
+{"ts": "2026-08-02T12:26:52.298262+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_1/r0"}
+{"ts": "2026-08-02T12:26:52.865356+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_5/r0"}
+{"ts": "2026-08-02T12:26:52.910438+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_4/r1"}
+{"ts": "2026-08-02T12:26:52.913702+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_5/r1"}
+{"ts": "2026-08-02T12:26:52.918256+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_4/r0"}
+{"ts": "2026-08-02T12:26:52.954373+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_7/r0"}
+{"ts": "2026-08-02T12:26:53.102385+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_7/r1"}
+{"ts": "2026-08-02T12:26:53.396466+00:00", "kind": "rollout", "ref": "ro-probe-s17-united-nations-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-united-nations-001/r0"}
+{"ts": "2026-08-02T12:26:53.400956+00:00", "kind": "rollout", "ref": "ro-probe-s17-united-nations-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-united-nations-001/r1"}
+{"ts": "2026-08-02T12:26:53.503467+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_6/r0"}
+{"ts": "2026-08-02T12:26:53.507510+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_6/r1"}
+{"ts": "2026-08-02T12:26:53.623823+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_8/r0"}
+{"ts": "2026-08-02T12:26:53.627792+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_8/r1"}
+{"ts": "2026-08-02T12:26:53.937181+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_10/r1"}
+{"ts": "2026-08-02T12:26:54.253817+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_10/r0"}
+{"ts": "2026-08-02T12:26:55.828975+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_9/r1"}
+{"ts": "2026-08-02T12:26:56.007239+00:00", "kind": "rollout", "ref": "ro-probe-s17-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s17-item_9/r0"}
+{"ts": "2026-08-02T12:27:27.754777+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000228", "usd": 0.0, "in_tok": 3296, "out_tok": 695, "cache_read_tok": 0}

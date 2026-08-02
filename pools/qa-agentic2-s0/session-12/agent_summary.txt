@@ -1,0 +1,11 @@
+
+The dataset was created using real-world history and geography trivia questions. The items were derived from:
+1. Web search results for obscure world history and geography trivia questions.
+2. Wikipedia articles on historical and geographical topics.
+3. Real web snippets retrieved for relevant keywords.
+
+Each item was created by:
+1. Finding a trivia clue from public trivia databases.
+2. Retrieving 10 web search snippets, most of which were irrelevant to the clue.
+3. Ensuring the correct answer was explicitly present in at least one of the snippets.
+4. Creating a diverse set of items covering different facts and topics in world history and geography.

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "benazir-bhutto-001",
+  "input": "This political figure was the first female prime minister of a country that gained independence from the British Empire in 1947.\n\n[SNIPPET] Benazir Bhutto became the first female Prime Minister of Pakistan in 1988.\n[SNIPPET] Pakistan gained independence from British rule in 1947.\n[SNIPPET] The British Empire dissolved many of its colonies after World War II.\n[SNIPPET] Bhutto was a member of the Pakistan People's Party.\n[SNIPPET] She faced multiple political challenges during her tenure.\n[SNIPPET] The 1999 impeachment proceedings led to her removal from office.\n[SNIPPET] She was born in Larkana, a town in northern Pakistan.\n[SNIPPET] Her government implemented significant economic reforms.\n[SNIPPET] She was succeeded by Nawaz Sharif from a different political party.\n[SNIPPET] Allegations of corruption were frequently made against her administration.",
+  "reference_output": "Benazir Bhutto"
+ },
+ {
+  "id": "currency-manipulation-001",
+  "input": "This economic concept describes a situation where a country's currency is undervalued to make its exports more competitive.\n\n[SNIPPET] Currency manipulation is often associated with trade imbalances.\n[SNIPPET] It involves government intervention in foreign exchange markets.\n[SNIPPET] East Asian countries used this strategy during their economic growth.\n[SNIPPET] The U.S. has accused China of currency manipulation.\n[SNIPPET] It can lead to trade disputes between countries.\n[SNIPPET] International economic organizations study this practice.\n[SNIPPET] It can be controversial among trading partners.\n[SNIPPET] It may be intentional or unintentional.\n[SNIPPET] This concept is debated in international economic forums.\n[SNIPPET] It can affect the competitiveness of a country's exports.",
+  "reference_output": "currency manipulation"
+ },
+ {
+  "id": "united-nations-001",
+  "input": "This international organization was created in the aftermath of World War II to promote international cooperation and prevent future conflicts.\n\n[SNIPPET] The United Nations has its headquarters in New York City.\n[SNIPPET] It was established in 1945 after World War II.\n[SNIPPET] The Security Council has five permanent members.\n[SNIPPET] The General Assembly includes all member states.\n[SNIPPET] The organization has faced criticism for being dominated by certain countries.\n[SNIPPET] It has been involved in numerous peacekeeping missions.\n[SNIPPET] The Secretary-General is the head of the organization.\n[SNIPPET] It has a budget funded by member states.\n[SNIPPET] The UN has been involved in humanitarian aid efforts.\n[SNIPPET] The organization has faced challenges in reforming its structure.",
+  "reference_output": "United Nations"
+ }
+]

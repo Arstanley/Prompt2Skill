@@ -1,0 +1,2 @@
+
+The dataset was built using real-world trivia questions and web snippets related to film, television, and music. The items were derived from retrieved information about specific movies, TV shows, and music bands. Each item's answer is a short phrase that appears verbatim in one of the provided snippets. The data sources included Wikipedia, IMDb, and trivia websites. The items were created by phrasing the trivia clues as declarative statements and ensuring that the answers are obscure enough to require the snippets for identification.

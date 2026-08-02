@@ -205,9 +205,11 @@ AUDIT_SYSTEM = (
 )
 
 
-def audit_items_against_spec(bridge, pkg_dir: Path, sample: int | None = 5
+def audit_items_against_spec(bridge, pkg_dir: Path, sample: int | None = 5,
+                             only_ids: list[str] | None = None
                              ) -> list[tuple[str, str]]:
-    """LLM spec-conformance audit. sample=None audits EVERY item (chunked).
+    """LLM spec-conformance audit. sample=None audits EVERY item (chunked);
+    only_ids restricts the audit to those items (incremental in-loop use).
 
     Returns [(item_id, why)] for failing items.
     """
@@ -218,8 +220,12 @@ def audit_items_against_spec(bridge, pkg_dir: Path, sample: int | None = 5
         return []
     spec = spec_p.read_text(encoding="utf-8")
     items = json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"), strict=False)
-    picked = (items if sample is None
-              else _r.Random(0).sample(items, min(sample, len(items))))
+    if only_ids is not None:
+        idset = set(only_ids)
+        picked = [i for i in items if i.get("id") in idset]
+    else:
+        picked = (items if sample is None
+                  else _r.Random(0).sample(items, min(sample, len(items))))
     failures: list[tuple[str, str]] = []
     for i0 in range(0, len(picked), 10):
         chunk = picked[i0:i0 + 10]

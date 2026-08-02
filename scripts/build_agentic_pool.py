@@ -118,18 +118,45 @@ def main() -> None:
             except Exception as e:
                 print(f"session {s} failed: {e}", flush=True)
         n = merge_sessions(dest, s + 1)
+        # in-loop quality audit on not-yet-audited items: hard-but-malformed
+        # items must be dropped BEFORE they count as frontier, and their
+        # rejection reasons must reach the next session's feedback
+        audited_p = dest / "audited.json"
+        audited = (json.loads(audited_p.read_text()) if audited_p.exists()
+                   else {"ok": [], "dropped": {}})
+        items_now = json.loads((dest / "items.json").read_text(encoding="utf-8"))
+        new_items = [i for i in items_now
+                     if i["id"] not in set(audited["ok"]) | set(audited["dropped"])]
+        if new_items:
+            fails = audit_items_against_spec(bridge, dest, sample=len(items_now),
+                                             only_ids=[i["id"] for i in new_items])
+            bad = {f[0]: f[1] for f in fails}
+            audited["dropped"].update(bad)
+            audited["ok"] += [i["id"] for i in new_items if i["id"] not in bad]
+            audited_p.write_text(json.dumps(audited, indent=0), encoding="utf-8")
+        keep = [i for i in items_now if i["id"] not in audited["dropped"]]
+        (dest / "items.json").write_text(
+            json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
         probe = write_probe_draft(bridge, dest, dest / "probe_skill")
         scores = screen_difficulty(bridge, ledger, dest, probe, reps=REPS)
-        valid_ids = {i["id"] for i in
-                     json.loads((dest / "items.json").read_text(encoding="utf-8"))}
+        valid_ids = {i["id"] for i in keep}
         scores = {i: p for i, p in scores.items() if i in valid_ids}
         front = frontier_ids(scores, REPS)
-        print(f"[round {s}] pool={n} screened={len(scores)} frontier={len(front)}"
-              f" (quota {args.quota})", flush=True)
+        print(f"[round {s}] pool={len(keep)} (audit-dropped {len(audited['dropped'])}) "
+              f"screened={len(scores)} frontier={len(front)} (quota {args.quota})",
+              flush=True)
         s += 1
         if len(front) >= args.quota:
             break
         feedback = difficulty_feedback(dest, scores, reps=REPS)
+        if audited["dropped"]:
+            reasons = list(audited["dropped"].values())[-4:]
+            feedback += ("\nQUALITY AUDIT feedback: some delivered items were "
+                         "REJECTED for format violations — hard items must STILL "
+                         "follow the input format exactly (10 coherent ~60-word "
+                         "web-search-style snippets, then the clue). Recent "
+                         "rejection reasons:\n- " + "\n- ".join(r[:200] for r in reasons)
+                         + "\n")
 
     # final stratified pool: frontier + easy canaries (valid items only)
     scores = json.loads((dest / "difficulty.json").read_text(encoding="utf-8"))
