@@ -1,0 +1,34 @@
+{
+ "val": [
+  "item_1",
+  "item_11",
+  "item_14",
+  "item_3",
+  "item_5",
+  "item_6",
+  "item_8",
+  "item_9",
+  "world_history_10",
+  "world_history_12",
+  "world_history_13",
+  "world_history_21",
+  "world_history_3",
+  "world_history_6",
+  "world_history_7",
+  "world_history_8"
+ ],
+ "train": [
+  "item_12",
+  "item_13",
+  "item_15",
+  "item_2",
+  "world_history_1",
+  "world_history_2",
+  "world_history_20",
+  "world_history_22",
+  "world_history_4",
+  "world_history_5",
+  "world_history_9"
+ ],
+ "test": []
+}

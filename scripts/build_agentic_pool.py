@@ -69,6 +69,9 @@ def merge_sessions(dest: Path, n_sessions: int) -> int:
                 shutil.copy(sess / aux, dest / aux)
     (dest / "items.json").write_text(
         json.dumps(all_items, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not (dest / "manifest.json").exists():   # TaskPackage requires one
+        (dest / "manifest.json").write_text(json.dumps(
+            {"mode": "text", "analysis": "building", "counts": {}}), encoding="utf-8")
     return len(all_items)
 
 
