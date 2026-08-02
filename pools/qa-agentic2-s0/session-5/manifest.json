@@ -1,0 +1,10 @@
+{
+ "mode": "text",
+ "analysis": "{\"task_name\": \"trivia_answer_from_snippets\", \"input\": \"A declarative trivia clue (a statement) and 10 short web search snippets (text fragments, 1-3 sentences each), most of which are irrelevant to the clue.\", \"output\": \"A short phrase (1-3 words) that answers the trivia clue and appears verbatim in at least one of the provided snippets.\", \"verification\": \"Check that the output phrase appears in at least one of the input snippets and that it is the correct answer to the clue based on factual knowledge or by matching a known correct answer from a reliable source.\", \"data_strategy\": \"Synthesis using trivia databases (e.g., Jeopardy! clues, trivia websites) and real web snippets scraped from search results for the relevant answer terms.\", \"mode\": \"text\", \"details\": [\"Clues should cover obscure or niche facts, not general knowledge.\", \"Snippets should be diverse and mostly irrelevant to the clue to simulate real search results.\", \"The correct answer must be unambiguous and directly present in one of the snippets.\", \"Avoid clues where the answer is a proper name or common term that might appear in multiple irrelevant snippets.\", \"Ensure the model is not incentivized to guess or infer the answer from the clue alone without the snippets.\"]}",
+ "audit_dropped": 0,
+ "counts": {
+  "total": 10,
+  "val": 6,
+  "train": 4
+ }
+}

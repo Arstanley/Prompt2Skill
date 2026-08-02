@@ -1,0 +1,31 @@
+{
+ "val": [
+  "film_caligari_director",
+  "item_1",
+  "item_11",
+  "item_13",
+  "item_15",
+  "item_2",
+  "item_4",
+  "item_5",
+  "item_6",
+  "item_8",
+  "music_electric_guitar_inventor",
+  "tv_first_color_broadcast",
+  "tv_tonight_show_host",
+  "tv_university_challenge_host"
+ ],
+ "train": [
+  "film_400_blows_director",
+  "film_stop-motion_inventor",
+  "item_10",
+  "item_12",
+  "item_14",
+  "item_3",
+  "item_7",
+  "item_9",
+  "music_synthesizer_inventor",
+  "music_tape_recorder_inventor"
+ ],
+ "test": []
+}

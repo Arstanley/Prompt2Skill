@@ -1,0 +1,1 @@
+The evaluation dataset was derived from real trivia facts and web snippets about the Byzantine Empire and the Amazon rainforest, sourced from Wikipedia and web searches. Each item was crafted to ensure the answer phrase is unambiguous and appears verbatim in the input text, with distractor content from other retrieved articles.

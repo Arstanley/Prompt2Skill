@@ -1,0 +1,43 @@
+{
+ "mode": "text",
+ "analysis": "agentic + difficulty-calibrated refill",
+ "counts": {
+  "total": 120,
+  "val": 72,
+  "train": 48
+ },
+ "difficulty": {
+  "screened": 221,
+  "frontier_total": 58,
+  "frontier_in_pool": 58,
+  "probe_pass_rate": 0.756
+ },
+ "sessions": 10,
+ "calibration": {
+  "n": 10,
+  "ref_accepted": 10,
+  "corrupt_rejected": 10
+ },
+ "audit_failures": [
+  [
+   "s4-9",
+   "The input is not properly formatted as per the task spec. It lacks a JSON structure and the 10 snippets are not clearly separated. Additionally, the input is incomplete (truncated at the end of snippe"
+  ],
+  [
+   "s7-genetic-mutations",
+   "The input is not properly formatted as per the task spec. The clue is in JSON format, but the snippets are not in a list of 10 items. The input is also missing the final snippet and is incomplete."
+  ],
+  [
+   "s4-mythology-004",
+   "The input is missing the 10 web snippets required by the task spec. It only contains the trivia clue and no supporting content, making it incomplete and non-compliant with the format."
+  ],
+  [
+   "s0-history_004",
+   "The input is missing the 10 web snippets required by the task spec. It only contains the trivia clue and no supporting content, making it incomplete and non-compliant with the format."
+  ],
+  [
+   "s5-item_7",
+   "The input is missing the 10 web snippets required by the task spec. It only contains the trivia clue and no supporting content, making it incomplete and non-compliant with the format."
+  ]
+ ]
+}

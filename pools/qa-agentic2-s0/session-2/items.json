@@ -1,0 +1,22 @@
+[
+ {
+  "id": "table-tennis-consecutive-strokes",
+  "input": "In 2008, twin brothers Ettore and Angelo Rossetti hit 25,944 consecutive strokes in table tennis, setting a record for the most consecutive strokes in a single session. What is the name of this record-breaking achievement?",
+  "reference_output": "Most consecutive strokes"
+ },
+ {
+  "id": "darts-longest-space-between-shots",
+  "input": "This darts record involves the longest space between two shots, with the first dart landing in the triple 20 and the second dart landing in the triple 1. What is the name of this record-breaking achievement?",
+  "reference_output": "Longest space between two shots"
+ },
+ {
+  "id": "cricket-most-consecutive-games",
+  "input": "This cricket record involves the most consecutive games played by a player, with the record holder appearing in 1,000 consecutive games. What is the name of this record-breaking achievement?",
+  "reference_output": "Most consecutive games played"
+ },
+ {
+  "id": "football-longest-time-to-score",
+  "input": "This football record involves the longest time to score a goal in a single game, with the record holder taking 120 minutes to score. What is the name of this record-breaking achievement?",
+  "reference_output": "Longest time to score a goal"
+ }
+]

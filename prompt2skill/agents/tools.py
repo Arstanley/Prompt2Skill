@@ -164,7 +164,17 @@ def add_items(items_json: str) -> str:
             "<correct output as a string>"}. No nested objects.
     """
     import json
+    import re as _re
     ws = _workspace()
+    # optional harness-written structural contract (checked BEFORE difficulty
+    # screening ever sees an item — malformed must not masquerade as hard)
+    contract = {}
+    cpath = ws / "item_contract.json"
+    if cpath.exists():
+        try:
+            contract = json.loads(cpath.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            contract = {}
     path = ws / "items.jsonl"
     existing: list[dict] = []
     if path.exists():
@@ -197,9 +207,19 @@ def add_items(items_json: str) -> str:
             if not (isinstance(ref, str) and ref.strip()):
                 rejected.append(f"{iid}: reference_output must be a non-empty "
                                 "string"); continue
-            if len(inp) < 80:
-                rejected.append(f"{iid}: input too short ({len(inp)} chars) — "
-                                "must contain the full context per spec"); continue
+            min_chars = int(contract.get("min_input_chars", 80))
+            if len(inp) < min_chars:
+                rejected.append(f"{iid}: input too short ({len(inp)} < {min_chars} "
+                                "chars) — must contain the FULL context per spec, "
+                                "not just the clue/question"); continue
+            rx = contract.get("required_regex")
+            if rx:
+                n_req = int(contract.get("min_matches", 1))
+                if len(_re.findall(rx, inp)) < n_req:
+                    rejected.append(
+                        f"{iid}: input structure invalid — needs >= {n_req} "
+                        f"segments matching /{rx}/ (e.g. the ~10 snippets the "
+                        "spec requires)"); continue
             if iid in seen_ids:
                 rejected.append(f"{iid}: duplicate id"); continue
             words = _norm_words(ref) | _norm_words(inp[-300:])

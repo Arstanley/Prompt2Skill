@@ -1,0 +1,42 @@
+Thought: Based on the "Iru!" article, I will create a trivia item about the game's setting and inspiration. The clue will describe the game's unique setting and the answer will be the name of the location. I will include the relevant snippet and add 10 other irrelevant snippets to simulate real search results.
+
+<code>
+import json
+
+# Create the trivia item
+clue = "This 1998 horror-themed adventure game is set on a remote island off the coast of Japan, where students are trapped in a high school experiencing supernatural occurrences tied to Cthulhu Mythos. What is the name of the location?"
+relevant_snippet = "Iru! is set on a small island off the coast of Japan on the evening before a cultural festival. At Kirigaoka High School, the protagonist Tatsuya, his love interest Yuma, and some of their classmates are staying late to finish preparations."
+irrelevant_snippets = [
+    "Iru! is a 1998 adventure game for the PlayStation. It was developed by Soft Machine and published by Takara.",
+    "The game has a horror theme, and is set on an island off the coast of Japan, where students find themselves trapped in a high school where one by one, students are discovered dead.",
+    "The game was an anomaly from Soft Machine as they were predominantly known for assisting with trivia and sports video games before Iru!.",
+    "It was also a rare Japanese horror game that drew from Cthulhu Mythos.",
+    "On its release, it received middling scores from Dengeki PlayStation who found the game appropriately scary, but found its controls and pacing to be weak.",
+    "Retrospective reviews Hardcore Gaming 101 and The A.V. Club similarly found the pacing poor and the gameplay frustrating, but said it may appeal to audiences who enjoyed the lo-fi aesthetics of indie horror video games that grew more popular later in 2020.",
+    "The initial trend originated from a school teacher named Toru Tsunemitsu, who began to share ghost stories with his young students, with many being set in schools.",
+    "These stories were published by Kodansha in 1990 under the title Gakkō no Kaidan, and became very popular.",
+    "By the mid-1990s, horror games featuring school-set ghost stories and students became particularly prevalent on PlayStation.",
+    "This led to Jones describing Iru! an anomaly in Soft Machine's catalogue."
+]
+
+# Combine all snippets
+all_snippets = [relevant_snippet] + irrelevant_snippets
+
+# Create the item
+item_6 = {
+    "id": "iru_trivia_001",
+    "input": json.dumps({
+        "clue": clue,
+        "snippets": all_snippets
+    }),
+    "reference_output": "Kirigaoka High School"
+}
+
+# Convert the item to a JSON-formatted string
+items_json = json.dumps([item_6])
+
+# Add the item to the dataset
+add_items(items_json)
+</code>
+Calling tools:
+[{'id': 'call_26', 'type': 'function', 'function': {'name': 'python_interpreter', 'arguments': 'import json\n\n# Create the trivia item\nclue = "This 1998 horror-themed adventure game is set on a remote island off the coast of Japan, where students are trapped in a high school experiencing supernatural occurrences tied to Cthulhu Mythos. What is the name of the location?"\nrelevant_snippet = "Iru! is set on a small island off the coast of Japan on the evening before a cultural festival. At Kirigaoka High School, the protagonist Tatsuya, his love interest Yuma, and some of their classmates are staying late to finish preparations."\nirrelevant_snippets = [\n    "Iru! is a 1998 adventure game for the PlayStation. It was developed by Soft Machine and published by Takara.",\n    "The game has a horror theme, and is set on an island off the coast of Japan, where students find themselves trapped in a high school where one by one, students are discovered dead.",\n    "The game was an anomaly from Soft Machine as they were predominantly known for assisting with trivia and sports video games before Iru!.",\n    "It was also a rare Japanese horror game that drew from Cthulhu Mythos.",\n    "On its release, it received middling scores from Dengeki PlayStation who found the game appropriately scary, but found its controls and pacing to be weak.",\n    "Retrospective reviews Hardcore Gaming 101 and The A.V. Club similarly found the pacing poor and the gameplay frustrating, but said it may appeal to audiences who enjoyed the lo-fi aesthetics of indie horror video games that grew more popular later in 2020.",\n    "The initial trend originated from a school teacher named Toru Tsunemitsu, who began to share ghost stories with his young students, with many being set in schools.",\n    "These stories were published by Kodansha in 1990 under the title Gakkō no Kaidan, and became very popular.",\n    "By the mid-1990s, horror games featuring school-set ghost stories and students became particularly prevalent on PlayStation.",\n    "This led to Jones describing Iru! an anomaly in Soft Machine\'s catalogue."\n]\n\n# Combine all snippets\nall_snippets = [relevant_snippet] + irrelevant_snippets\n\n# Create the item\nitem_6 = {\n    "id": "iru_trivia_001",\n    "input": json.dumps({\n        "clue": clue,\n        "snippets": all_snippets\n    }),\n    "reference_output": "Kirigaoka High School"\n}\n\n# Convert the item to a JSON-formatted string\nitems_json = json.dumps([item_6])\n\n# Add the item to the dataset\nadd_items(items_json)'}}]

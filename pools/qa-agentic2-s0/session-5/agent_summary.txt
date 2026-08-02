@@ -1,0 +1,12 @@
+
+The data sources used for creating the evaluation dataset include:
+1. Wikipedia articles on political ideologies (Traditionalism, Federalism, One-party system, Authoritarian democracy, Libertarianism).
+2. Wikipedia articles on economic theories (Laissez-faire, GDP, Keynesian economics, Comparative advantage).
+3. Web search snippets from sources like OECD's official website and general economic policy discussions.
+
+The items were derived by:
+1. Identifying obscure trivia questions related to politics, economics, and organizations.
+2. Searching for answers to these questions using reliable sources like Wikipedia and official websites.
+3. Gathering web snippets that are relevant to the trivia questions but mostly irrelevant to simulate real search results.
+4. Creating inputs by combining the trivia clues with 10 web snippets, ensuring the correct answer appears verbatim in at least one snippet.
+5. Ensuring the difficulty requirements are met by including distractor content and making the answers unambiguous and directly present in the snippets.

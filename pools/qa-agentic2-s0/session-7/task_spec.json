@@ -1,0 +1,15 @@
+{
+ "task_name": "quiz-trivia-from-snippets",
+ "input": "A declarative trivia clue (a statement) followed by 10 short web search snippets (most irrelevant), formatted as a JSON object with keys 'clue' and 'snippets'.",
+ "output": "A single short phrase (1-3 words) that answers the clue and appears in one of the snippets.",
+ "verification": "Check that the output phrase appears in at least one of the provided snippets and that it is the correct answer to the clue based on the context of the snippets.",
+ "data_strategy": "Synthesis using real trivia clues and web snippets scraped from public sources (e.g., trivia databases, Google search results).",
+ "mode": "text",
+ "details": [
+  "Clues should be phrased as declarative statements, not questions.",
+  "Most snippets should be irrelevant to the clue to simulate real search results.",
+  "Answers must be concise (1-3 words) and must appear verbatim in at least one of the snippets.",
+  "Include obscure facts to ensure the model relies on the snippets rather than prior knowledge.",
+  "Ensure a diverse distribution of trivia topics (e.g., history, science, pop culture)."
+ ]
+}

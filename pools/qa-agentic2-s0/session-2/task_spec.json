@@ -1,0 +1,15 @@
+{
+ "task_name": "trivia_snippet_solver",
+ "input": "A declarative trivia clue (a statement) followed by 10 short web search snippets (approximately 1-2 sentences each), most of which are irrelevant to the clue. The snippets are concatenated and separated by line breaks.",
+ "output": "A single short phrase (1-3 words) that answers the trivia clue and appears verbatim in one of the provided snippets.",
+ "verification": "The output must appear exactly as a substring in at least one of the 10 provided snippets. The answer must also logically satisfy the declarative clue.",
+ "data_strategy": "synthesis",
+ "mode": "text",
+ "details": [
+  "Trivia clues should cover obscure facts that are not commonly known, requiring the model to rely on the snippets to infer the correct answer.",
+  "Ensure that the correct answer is present in one of the 10 snippets, but that the other 9 are mostly irrelevant or misleading.",
+  "Avoid trivia clues that are too vague or ambiguous, and ensure that the correct answer is unambiguous within the context of the snippets.",
+  "Snippets should be drawn from a variety of sources (e.g., news articles, Wikipedia, blogs) to simulate real-world search results.",
+  "The model should not be trained on the specific trivia clues or snippets used for evaluation."
+ ]
+}

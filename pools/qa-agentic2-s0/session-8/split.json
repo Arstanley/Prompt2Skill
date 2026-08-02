@@ -1,0 +1,21 @@
+{
+ "val": [
+  "knowledge_is_power_trivia_001",
+  "obscure_competitions_fact_1",
+  "obscure_competitions_fact_3",
+  "obscure_sports_fact_1",
+  "obscure_sports_fact_3",
+  "obscure_sports_fact_4",
+  "stump_the_schwab_trivia_001",
+  "weird_competition"
+ ],
+ "train": [
+  "competitions3",
+  "crazygames_trivia_001",
+  "obscure_board_game",
+  "oldest_olympian",
+  "the_guy_game_trivia_001",
+  "two_minute_drill_trivia_001"
+ ],
+ "test": []
+}

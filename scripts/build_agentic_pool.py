@@ -44,9 +44,23 @@ DIVERSITY = ["world history and geography",
 
 REPS = 2
 
+# structural contract for this task spec: input must carry the ~10 snippets,
+# not just the clue. Enforced by add_items at delivery AND at merge (legacy).
+CONTRACT = {"min_input_chars": 600,
+            "required_regex": r"\[DOC\]|\[SNIPPET|Snippet \d|\n\n",
+            "min_matches": 5}
+
+
+def valid_input(it: dict) -> bool:
+    import re
+    inp = it.get("input")
+    if not isinstance(inp, str) or len(inp) < CONTRACT["min_input_chars"]:
+        return False
+    return len(re.findall(CONTRACT["required_regex"], inp)) >= CONTRACT["min_matches"]
+
 
 def merge_sessions(dest: Path, n_sessions: int) -> int:
-    """Union all sessions' items into the pool root; returns total unique."""
+    """Union all sessions' structurally valid items; returns total unique."""
     all_items, seen = [], set()
     for s in range(n_sessions):
         try:
@@ -54,7 +68,7 @@ def merge_sessions(dest: Path, n_sessions: int) -> int:
         except Exception:
             continue
         for it in items:
-            if not isinstance(it, dict) or not isinstance(it.get("input"), str):
+            if not isinstance(it, dict) or not valid_input(it):
                 continue
             key = str(it["input"])[:80]
             if key in seen:
@@ -92,6 +106,9 @@ def main() -> None:
     s = 0
     while s < args.max_sessions:
         sess_dir = dest / f"session-{s}"
+        sess_dir.mkdir(parents=True, exist_ok=True)
+        (sess_dir / "item_contract.json").write_text(json.dumps(CONTRACT),
+                                                     encoding="utf-8")
         if not ((sess_dir / "items.jsonl").exists() or (sess_dir / "items.json").exists()):
             hint = DIVERSITY[s % len(DIVERSITY)] + feedback
             try:
@@ -103,6 +120,9 @@ def main() -> None:
         n = merge_sessions(dest, s + 1)
         probe = write_probe_draft(bridge, dest, dest / "probe_skill")
         scores = screen_difficulty(bridge, ledger, dest, probe, reps=REPS)
+        valid_ids = {i["id"] for i in
+                     json.loads((dest / "items.json").read_text(encoding="utf-8"))}
+        scores = {i: p for i, p in scores.items() if i in valid_ids}
         front = frontier_ids(scores, REPS)
         print(f"[round {s}] pool={n} screened={len(scores)} frontier={len(front)}"
               f" (quota {args.quota})", flush=True)
@@ -111,8 +131,10 @@ def main() -> None:
             break
         feedback = difficulty_feedback(dest, scores, reps=REPS)
 
-    # final stratified pool: frontier + easy canaries
+    # final stratified pool: frontier + easy canaries (valid items only)
     scores = json.loads((dest / "difficulty.json").read_text(encoding="utf-8"))
+    valid_now = {i["id"] for i in json.loads((dest / "items.json").read_text(encoding="utf-8"))}
+    scores = {i: p for i, p in scores.items() if i in valid_now}
     picked = stratified_select(scores, reps=REPS, target=args.target,
                                easy_frac=0.3, seed=args.seed)
     items = {i["id"]: i for i in json.loads((dest / "items.json").read_text(encoding="utf-8"))}

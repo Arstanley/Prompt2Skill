@@ -60,3 +60,1080 @@
 {"ts": "2026-08-02T07:13:44.583315+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000056", "usd": 0.0, "in_tok": 172, "out_tok": 290, "cache_read_tok": 0}
 {"ts": "2026-08-02T07:14:02.028492+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000057", "usd": 0.0, "in_tok": 193, "out_tok": 400, "cache_read_tok": 0}
 {"ts": "2026-08-02T07:14:18.628855+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000058", "usd": 0.0, "in_tok": 180, "out_tok": 379, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:35.976610+00:00", "kind": "operator_llm", "ref": "operator_llm-operator-000000", "usd": 0.0, "in_tok": 354, "out_tok": 910, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.492047+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000001", "usd": 0.0, "in_tok": 940, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.537902+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000002", "usd": 0.0, "in_tok": 940, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.598170+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-002-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_002/r0"}
+{"ts": "2026-08-02T07:18:36.610929+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-002-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_002/r1"}
+{"ts": "2026-08-02T07:18:36.631772+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000003", "usd": 0.0, "in_tok": 935, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.632727+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000004", "usd": 0.0, "in_tok": 935, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.633538+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000005", "usd": 0.0, "in_tok": 940, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.634723+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000006", "usd": 0.0, "in_tok": 942, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.635312+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000007", "usd": 0.0, "in_tok": 940, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.675936+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000008", "usd": 0.0, "in_tok": 944, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.677160+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000009", "usd": 0.0, "in_tok": 933, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.678015+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000010", "usd": 0.0, "in_tok": 944, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.678396+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000011", "usd": 0.0, "in_tok": 933, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.729150+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_001/r1"}
+{"ts": "2026-08-02T07:18:36.765687+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_001/r0"}
+{"ts": "2026-08-02T07:18:36.785694+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-008-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_008/r0"}
+{"ts": "2026-08-02T07:18:36.811179+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000012", "usd": 0.0, "in_tok": 942, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:36.816065+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-004-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_004/r0"}
+{"ts": "2026-08-02T07:18:36.843047+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-008-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_008/r1"}
+{"ts": "2026-08-02T07:18:36.870771+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-006-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_006/r1"}
+{"ts": "2026-08-02T07:18:36.896428+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-003-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_003/r1"}
+{"ts": "2026-08-02T07:18:36.930017+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-006-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_006/r0"}
+{"ts": "2026-08-02T07:18:36.957771+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-003-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_003/r0"}
+{"ts": "2026-08-02T07:18:37.067995+00:00", "kind": "rollout", "ref": "ro-probe-s0-geography-004-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-geography_004/r1"}
+{"ts": "2026-08-02T07:18:37.232181+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000013", "usd": 0.0, "in_tok": 935, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.232848+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000014", "usd": 0.0, "in_tok": 935, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.310398+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-002-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_002/r0"}
+{"ts": "2026-08-02T07:18:37.336942+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-002-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_002/r1"}
+{"ts": "2026-08-02T07:18:37.374594+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000015", "usd": 0.0, "in_tok": 942, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.375267+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000016", "usd": 0.0, "in_tok": 942, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.424025+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000017", "usd": 0.0, "in_tok": 951, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.424662+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000018", "usd": 0.0, "in_tok": 1018, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.458869+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-004-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_004/r1"}
+{"ts": "2026-08-02T07:18:37.481268+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000019", "usd": 0.0, "in_tok": 1018, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.482122+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000020", "usd": 0.0, "in_tok": 1016, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.482810+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-004-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_004/r0"}
+{"ts": "2026-08-02T07:18:37.511358+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-003-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_003/r0"}
+{"ts": "2026-08-02T07:18:37.531304+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000021", "usd": 0.0, "in_tok": 1016, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.540267+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_10/r0"}
+{"ts": "2026-08-02T07:18:37.602180+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_10/r1"}
+{"ts": "2026-08-02T07:18:37.635251+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_1/r0"}
+{"ts": "2026-08-02T07:18:37.721842+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000022", "usd": 0.0, "in_tok": 1011, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.722351+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_1/r1"}
+{"ts": "2026-08-02T07:18:37.805339+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000023", "usd": 0.0, "in_tok": 951, "out_tok": 12, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.829431+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_12/r0"}
+{"ts": "2026-08-02T07:18:37.848906+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000024", "usd": 0.0, "in_tok": 1011, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:37.884201+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-003-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_003/r1"}
+{"ts": "2026-08-02T07:18:37.942871+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_12/r1"}
+{"ts": "2026-08-02T07:18:38.041784+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000025", "usd": 0.0, "in_tok": 1010, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.042453+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000026", "usd": 0.0, "in_tok": 1017, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.043025+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000027", "usd": 0.0, "in_tok": 1017, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.103415+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000028", "usd": 0.0, "in_tok": 1004, "out_tok": 12, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.104359+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000029", "usd": 0.0, "in_tok": 1010, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.104656+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000030", "usd": 0.0, "in_tok": 1025, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.115711+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-15-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_15/r0"}
+{"ts": "2026-08-02T07:18:38.142480+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-14-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_14/r0"}
+{"ts": "2026-08-02T07:18:38.148454+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000031", "usd": 0.0, "in_tok": 1000, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.149359+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000032", "usd": 0.0, "in_tok": 1025, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.149681+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000033", "usd": 0.0, "in_tok": 1000, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.149984+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000034", "usd": 0.0, "in_tok": 1004, "out_tok": 12, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.174809+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-14-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_14/r1"}
+{"ts": "2026-08-02T07:18:38.198666+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_11/r0"}
+{"ts": "2026-08-02T07:18:38.233497+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-15-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_15/r1"}
+{"ts": "2026-08-02T07:18:38.255418+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_13/r0"}
+{"ts": "2026-08-02T07:18:38.350022+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_2/r1"}
+{"ts": "2026-08-02T07:18:38.373333+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_13/r1"}
+{"ts": "2026-08-02T07:18:38.394043+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_2/r0"}
+{"ts": "2026-08-02T07:18:38.428628+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_11/r1"}
+{"ts": "2026-08-02T07:18:38.548049+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000035", "usd": 0.0, "in_tok": 989, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.597825+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000036", "usd": 0.0, "in_tok": 989, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.696263+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_3/r0"}
+{"ts": "2026-08-02T07:18:38.724672+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_3/r1"}
+{"ts": "2026-08-02T07:18:38.731215+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000037", "usd": 0.0, "in_tok": 1039, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.732374+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000038", "usd": 0.0, "in_tok": 1001, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.732664+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000039", "usd": 0.0, "in_tok": 1001, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.790820+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000040", "usd": 0.0, "in_tok": 1025, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.830399+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_4/r1"}
+{"ts": "2026-08-02T07:18:38.836951+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000041", "usd": 0.0, "in_tok": 1025, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.861602+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_5/r1"}
+{"ts": "2026-08-02T07:18:38.889625+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_5/r0"}
+{"ts": "2026-08-02T07:18:38.914940+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_6/r0"}
+{"ts": "2026-08-02T07:18:38.962288+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000042", "usd": 0.0, "in_tok": 1007, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.963075+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000043", "usd": 0.0, "in_tok": 1007, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:38.973399+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_6/r1"}
+{"ts": "2026-08-02T07:18:39.043109+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000044", "usd": 0.0, "in_tok": 1004, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.097367+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_8/r1"}
+{"ts": "2026-08-02T07:18:39.126903+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_8/r0"}
+{"ts": "2026-08-02T07:18:39.183468+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_7/r0"}
+{"ts": "2026-08-02T07:18:39.219033+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000045", "usd": 0.0, "in_tok": 1000, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.295798+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_9/r0"}
+{"ts": "2026-08-02T07:18:39.392173+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000046", "usd": 0.0, "in_tok": 1039, "out_tok": 14, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.392804+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000047", "usd": 0.0, "in_tok": 1000, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.444715+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000048", "usd": 0.0, "in_tok": 1060, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.465578+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_4/r0"}
+{"ts": "2026-08-02T07:18:39.495175+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_9/r1"}
+{"ts": "2026-08-02T07:18:39.530940+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000049", "usd": 0.0, "in_tok": 1080, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.531734+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000050", "usd": 0.0, "in_tok": 1060, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.532352+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000051", "usd": 0.0, "in_tok": 1080, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.553576+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_10/r0"}
+{"ts": "2026-08-02T07:18:39.614943+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_1/r0"}
+{"ts": "2026-08-02T07:18:39.627136+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000052", "usd": 0.0, "in_tok": 1076, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.643803+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_10/r1"}
+{"ts": "2026-08-02T07:18:39.670841+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_1/r1"}
+{"ts": "2026-08-02T07:18:39.711716+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000053", "usd": 0.0, "in_tok": 1004, "out_tok": 15, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.712662+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000054", "usd": 0.0, "in_tok": 1058, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.713303+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000055", "usd": 0.0, "in_tok": 1076, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.758510+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_12/r0"}
+{"ts": "2026-08-02T07:18:39.839706+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000056", "usd": 0.0, "in_tok": 1058, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.849401+00:00", "kind": "rollout", "ref": "ro-probe-s0-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-item_7/r1"}
+{"ts": "2026-08-02T07:18:39.880273+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_13/r0"}
+{"ts": "2026-08-02T07:18:39.911841+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_12/r1"}
+{"ts": "2026-08-02T07:18:39.972000+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000057", "usd": 0.0, "in_tok": 1058, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:39.972511+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_13/r1"}
+{"ts": "2026-08-02T07:18:40.015877+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000058", "usd": 0.0, "in_tok": 1071, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.094691+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_2/r0"}
+{"ts": "2026-08-02T07:18:40.102545+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000059", "usd": 0.0, "in_tok": 1058, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.147921+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-20-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_20/r0"}
+{"ts": "2026-08-02T07:18:40.153580+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000060", "usd": 0.0, "in_tok": 1071, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.210119+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_2/r1"}
+{"ts": "2026-08-02T07:18:40.240171+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000061", "usd": 0.0, "in_tok": 937, "out_tok": 61, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.272008+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-20-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_20/r1"}
+{"ts": "2026-08-02T07:18:40.323614+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_001/r0"}
+{"ts": "2026-08-02T07:18:40.377720+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000062", "usd": 0.0, "in_tok": 1079, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.456137+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-22-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_22/r0"}
+{"ts": "2026-08-02T07:18:40.464631+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000063", "usd": 0.0, "in_tok": 1079, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.563353+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-22-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_22/r1"}
+{"ts": "2026-08-02T07:18:40.601474+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000064", "usd": 0.0, "in_tok": 1056, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.602151+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000065", "usd": 0.0, "in_tok": 1064, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.656731+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000066", "usd": 0.0, "in_tok": 1064, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.657217+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000067", "usd": 0.0, "in_tok": 1049, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.657585+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000068", "usd": 0.0, "in_tok": 1049, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.676569+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_3/r0"}
+{"ts": "2026-08-02T07:18:40.708177+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_4/r0"}
+{"ts": "2026-08-02T07:18:40.735485+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_4/r1"}
+{"ts": "2026-08-02T07:18:40.764484+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_5/r0"}
+{"ts": "2026-08-02T07:18:40.784772+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000069", "usd": 0.0, "in_tok": 1094, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.786928+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_5/r1"}
+{"ts": "2026-08-02T07:18:40.874816+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000070", "usd": 0.0, "in_tok": 1094, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.875444+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000071", "usd": 0.0, "in_tok": 1092, "out_tok": 13, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.935337+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_6/r0"}
+{"ts": "2026-08-02T07:18:40.963328+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000072", "usd": 0.0, "in_tok": 1092, "out_tok": 16, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.964086+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000073", "usd": 0.0, "in_tok": 1072, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:40.998748+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_6/r1"}
+{"ts": "2026-08-02T07:18:41.022309+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-21-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_21/r1"}
+{"ts": "2026-08-02T07:18:41.088204+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-21-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_21/r0"}
+{"ts": "2026-08-02T07:18:41.113452+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_7/r0"}
+{"ts": "2026-08-02T07:18:41.144522+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000074", "usd": 0.0, "in_tok": 1068, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:41.145118+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000075", "usd": 0.0, "in_tok": 1072, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:41.189556+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000076", "usd": 0.0, "in_tok": 1088, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:41.190215+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000077", "usd": 0.0, "in_tok": 1068, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:41.233979+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000078", "usd": 0.0, "in_tok": 1088, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:41.260515+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_9/r0"}
+{"ts": "2026-08-02T07:18:41.285616+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_7/r1"}
+{"ts": "2026-08-02T07:18:41.325858+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_8/r0"}
+{"ts": "2026-08-02T07:18:41.343162+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_9/r1"}
+{"ts": "2026-08-02T07:18:41.372264+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_8/r1"}
+{"ts": "2026-08-02T07:18:44.924083+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000079", "usd": 0.0, "in_tok": 1056, "out_tok": 99, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:45.013568+00:00", "kind": "rollout", "ref": "ro-probe-s0-world-history-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-world_history_3/r1"}
+{"ts": "2026-08-02T07:18:47.566592+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000080", "usd": 0.0, "in_tok": 937, "out_tok": 218, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:18:47.639225+00:00", "kind": "rollout", "ref": "ro-probe-s0-history-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s0-history_001/r1"}
+{"ts": "2026-08-02T07:19:05.558716+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000081", "usd": 0.0, "in_tok": 282, "out_tok": 317, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:20.980951+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000082", "usd": 0.0, "in_tok": 1255, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:20.981618+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000083", "usd": 0.0, "in_tok": 1255, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.027541+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000084", "usd": 0.0, "in_tok": 1242, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.028183+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000085", "usd": 0.0, "in_tok": 1242, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.028794+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000086", "usd": 0.0, "in_tok": 1214, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.029356+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000087", "usd": 0.0, "in_tok": 1238, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.029984+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000088", "usd": 0.0, "in_tok": 1214, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.073855+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000089", "usd": 0.0, "in_tok": 1209, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.074398+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000090", "usd": 0.0, "in_tok": 1238, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.074821+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000091", "usd": 0.0, "in_tok": 1209, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:30:21.193018+00:00", "kind": "rollout", "ref": "ro-probe-s1-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-12/r0"}
+{"ts": "2026-08-02T07:30:21.196318+00:00", "kind": "rollout", "ref": "ro-probe-s1-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-1/r1"}
+{"ts": "2026-08-02T07:30:21.203284+00:00", "kind": "rollout", "ref": "ro-probe-s1-14-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-14/r1"}
+{"ts": "2026-08-02T07:30:21.206990+00:00", "kind": "rollout", "ref": "ro-probe-s1-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-12/r1"}
+{"ts": "2026-08-02T07:30:21.210851+00:00", "kind": "rollout", "ref": "ro-probe-s1-14-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-14/r0"}
+{"ts": "2026-08-02T07:30:21.214869+00:00", "kind": "rollout", "ref": "ro-probe-s1-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-2/r1"}
+{"ts": "2026-08-02T07:30:21.241707+00:00", "kind": "rollout", "ref": "ro-probe-s1-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-1/r0"}
+{"ts": "2026-08-02T07:30:21.277071+00:00", "kind": "rollout", "ref": "ro-probe-s1-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-3/r1"}
+{"ts": "2026-08-02T07:30:21.311433+00:00", "kind": "rollout", "ref": "ro-probe-s1-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-2/r0"}
+{"ts": "2026-08-02T07:30:21.332045+00:00", "kind": "rollout", "ref": "ro-probe-s1-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s1-3/r0"}
+{"ts": "2026-08-02T07:30:34.346666+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000092", "usd": 0.0, "in_tok": 282, "out_tok": 295, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:34:28.014128+00:00", "kind": "datagen_llm", "ref": "dagent-session-2-main", "usd": 0.0, "in_tok": 264990, "out_tok": 4021, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:35:43.523128+00:00", "kind": "datagen_llm", "ref": "dagent-session-2-repair0", "usd": 0.0, "in_tok": 43301, "out_tok": 1611, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:11.651844+00:00", "kind": "datagen_llm", "ref": "dagent-session-2-repair1", "usd": 0.0, "in_tok": 269413, "out_tok": 3574, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:14.690072+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000093", "usd": 0.0, "in_tok": 3552, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:14.777986+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000094", "usd": 0.0, "in_tok": 3552, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:14.826051+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000095", "usd": 0.0, "in_tok": 3761, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:14.826655+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000096", "usd": 0.0, "in_tok": 3761, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:15.014517+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000097", "usd": 0.0, "in_tok": 949, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:15.110262+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000098", "usd": 0.0, "in_tok": 3772, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:15.114116+00:00", "kind": "rollout", "ref": "ro-probe-s2-ballet-skiing-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-ballet_skiing_1/r1"}
+{"ts": "2026-08-02T07:39:15.118937+00:00", "kind": "rollout", "ref": "ro-probe-s2-bossaball-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-bossaball_1/r1"}
+{"ts": "2026-08-02T07:39:15.129148+00:00", "kind": "rollout", "ref": "ro-probe-s2-bossaball-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-bossaball_1/r0"}
+{"ts": "2026-08-02T07:39:15.133961+00:00", "kind": "rollout", "ref": "ro-probe-s2-ballet-skiing-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-ballet_skiing_1/r0"}
+{"ts": "2026-08-02T07:39:15.138121+00:00", "kind": "rollout", "ref": "ro-probe-s2-cricket-most-consecutive-games-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-cricket-most-consecutive-games/r0"}
+{"ts": "2026-08-02T07:39:15.156604+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000099", "usd": 0.0, "in_tok": 3772, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:15.198097+00:00", "kind": "rollout", "ref": "ro-probe-s2-cheese-rolling-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-cheese_rolling_1/r0"}
+{"ts": "2026-08-02T07:39:15.406301+00:00", "kind": "rollout", "ref": "ro-probe-s2-cheese-rolling-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-cheese_rolling_1/r1"}
+{"ts": "2026-08-02T07:39:18.040094+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000100", "usd": 0.0, "in_tok": 3780, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:18.040775+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000101", "usd": 0.0, "in_tok": 3780, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:18.116188+00:00", "kind": "rollout", "ref": "ro-probe-s2-extreme-ironing-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-extreme_ironing_1/r1"}
+{"ts": "2026-08-02T07:39:18.143777+00:00", "kind": "rollout", "ref": "ro-probe-s2-extreme-ironing-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-extreme_ironing_1/r0"}
+{"ts": "2026-08-02T07:39:19.287158+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000102", "usd": 0.0, "in_tok": 968, "out_tok": 25, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:19.336057+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000103", "usd": 0.0, "in_tok": 3415, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:19.368584+00:00", "kind": "rollout", "ref": "ro-probe-s2-baseball-longest-game-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-baseball-longest-game/r0"}
+{"ts": "2026-08-02T07:39:19.412977+00:00", "kind": "rollout", "ref": "ro-probe-s2-olympic-most-gold-medals-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-olympic_most_gold_medals/r0"}
+{"ts": "2026-08-02T07:39:20.486173+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000104", "usd": 0.0, "in_tok": 3415, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:20.594172+00:00", "kind": "rollout", "ref": "ro-probe-s2-olympic-most-gold-medals-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-olympic_most_gold_medals/r1"}
+{"ts": "2026-08-02T07:39:20.727951+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000105", "usd": 0.0, "in_tok": 968, "out_tok": 39, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:20.812742+00:00", "kind": "rollout", "ref": "ro-probe-s2-baseball-longest-game-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-baseball-longest-game/r1"}
+{"ts": "2026-08-02T07:39:22.002386+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000106", "usd": 0.0, "in_tok": 3752, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:22.116710+00:00", "kind": "rollout", "ref": "ro-probe-s2-rodeo-sports-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-rodeo_sports_1/r0"}
+{"ts": "2026-08-02T07:39:22.366823+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000107", "usd": 0.0, "in_tok": 955, "out_tok": 52, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:22.443791+00:00", "kind": "rollout", "ref": "ro-probe-s2-darts-longest-space-between-shots-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-darts-longest-space-between-shots/r1"}
+{"ts": "2026-08-02T07:39:22.464080+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000108", "usd": 0.0, "in_tok": 3752, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:22.550814+00:00", "kind": "rollout", "ref": "ro-probe-s2-rodeo-sports-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-rodeo_sports_1/r1"}
+{"ts": "2026-08-02T07:39:22.638852+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000109", "usd": 0.0, "in_tok": 949, "out_tok": 57, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:22.717981+00:00", "kind": "rollout", "ref": "ro-probe-s2-cricket-most-consecutive-games-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-cricket-most-consecutive-games/r1"}
+{"ts": "2026-08-02T07:39:22.806709+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000110", "usd": 0.0, "in_tok": 5045, "out_tok": 42, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:22.893690+00:00", "kind": "rollout", "ref": "ro-probe-s2-inflatable-court-sports-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-inflatable_court_sports_1/r0"}
+{"ts": "2026-08-02T07:39:23.142542+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000111", "usd": 0.0, "in_tok": 967, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:23.190716+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000112", "usd": 0.0, "in_tok": 3833, "out_tok": 37, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:23.220597+00:00", "kind": "rollout", "ref": "ro-probe-s2-sports-marathon-football-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-sports-marathon-football/r0"}
+{"ts": "2026-08-02T07:39:23.239229+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000113", "usd": 0.0, "in_tok": 950, "out_tok": 53, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:23.263274+00:00", "kind": "rollout", "ref": "ro-probe-s2-olympic-most-participating-nations-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-olympic_most_participating_nations/r0"}
+{"ts": "2026-08-02T07:39:23.323568+00:00", "kind": "rollout", "ref": "ro-probe-s2-football-longest-time-to-score-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-football-longest-time-to-score/r0"}
+{"ts": "2026-08-02T07:39:24.866620+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000114", "usd": 0.0, "in_tok": 3805, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:24.952860+00:00", "kind": "rollout", "ref": "ro-probe-s2-nba-most-points-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-nba_most_points/r0"}
+{"ts": "2026-08-02T07:39:25.292779+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000115", "usd": 0.0, "in_tok": 950, "out_tok": 58, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:25.338203+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000116", "usd": 0.0, "in_tok": 3805, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:25.366475+00:00", "kind": "rollout", "ref": "ro-probe-s2-football-longest-time-to-score-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-football-longest-time-to-score/r1"}
+{"ts": "2026-08-02T07:39:25.411109+00:00", "kind": "rollout", "ref": "ro-probe-s2-nba-most-points-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-nba_most_points/r1"}
+{"ts": "2026-08-02T07:39:25.460896+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000117", "usd": 0.0, "in_tok": 3823, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:25.461530+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000118", "usd": 0.0, "in_tok": 4114, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:25.462132+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000119", "usd": 0.0, "in_tok": 3823, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:25.533765+00:00", "kind": "rollout", "ref": "ro-probe-s2-trampoline-volleyball-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-trampoline_volleyball_1/r0"}
+{"ts": "2026-08-02T07:39:25.563154+00:00", "kind": "rollout", "ref": "ro-probe-s2-underwater-hockey-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-underwater_hockey_1/r0"}
+{"ts": "2026-08-02T07:39:25.590368+00:00", "kind": "rollout", "ref": "ro-probe-s2-trampoline-volleyball-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-trampoline_volleyball_1/r1"}
+{"ts": "2026-08-02T07:39:26.100341+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000120", "usd": 0.0, "in_tok": 4114, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:26.184307+00:00", "kind": "rollout", "ref": "ro-probe-s2-underwater-hockey-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-underwater_hockey_1/r1"}
+{"ts": "2026-08-02T07:39:27.427917+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000121", "usd": 0.0, "in_tok": 965, "out_tok": 21, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:27.515160+00:00", "kind": "rollout", "ref": "ro-probe-s2-table-tennis-consecutive-strokes-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-table-tennis-consecutive-strokes/r0"}
+{"ts": "2026-08-02T07:39:27.522106+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000122", "usd": 0.0, "in_tok": 3773, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:27.619122+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000123", "usd": 0.0, "in_tok": 4103, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:27.621113+00:00", "kind": "rollout", "ref": "ro-probe-s2-underwater-ice-hockey-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-underwater_ice_hockey_1/r0"}
+{"ts": "2026-08-02T07:39:27.699554+00:00", "kind": "rollout", "ref": "ro-probe-s2-world-series-most-titles-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-world_series_most_titles/r0"}
+{"ts": "2026-08-02T07:39:27.716376+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000124", "usd": 0.0, "in_tok": 965, "out_tok": 24, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:27.806375+00:00", "kind": "rollout", "ref": "ro-probe-s2-table-tennis-consecutive-strokes-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-table-tennis-consecutive-strokes/r1"}
+{"ts": "2026-08-02T07:39:28.399362+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000125", "usd": 0.0, "in_tok": 967, "out_tok": 44, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:28.478049+00:00", "kind": "rollout", "ref": "ro-probe-s2-sports-marathon-football-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-sports-marathon-football/r1"}
+{"ts": "2026-08-02T07:39:28.740070+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000126", "usd": 0.0, "in_tok": 5045, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:28.827564+00:00", "kind": "rollout", "ref": "ro-probe-s2-inflatable-court-sports-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-inflatable_court_sports_1/r1"}
+{"ts": "2026-08-02T07:39:29.113400+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000127", "usd": 0.0, "in_tok": 3773, "out_tok": 38, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:29.196779+00:00", "kind": "rollout", "ref": "ro-probe-s2-underwater-ice-hockey-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-underwater_ice_hockey_1/r1"}
+{"ts": "2026-08-02T07:39:29.486059+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000128", "usd": 0.0, "in_tok": 4103, "out_tok": 44, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:29.565614+00:00", "kind": "rollout", "ref": "ro-probe-s2-world-series-most-titles-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-world_series_most_titles/r1"}
+{"ts": "2026-08-02T07:39:30.417774+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000129", "usd": 0.0, "in_tok": 955, "out_tok": 145, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:30.495829+00:00", "kind": "rollout", "ref": "ro-probe-s2-darts-longest-space-between-shots-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-darts-longest-space-between-shots/r0"}
+{"ts": "2026-08-02T07:39:31.482301+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000130", "usd": 0.0, "in_tok": 3833, "out_tok": 132, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:39:31.570478+00:00", "kind": "rollout", "ref": "ro-probe-s2-olympic-most-participating-nations-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s2-olympic_most_participating_nations/r1"}
+{"ts": "2026-08-02T07:39:45.252059+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000131", "usd": 0.0, "in_tok": 282, "out_tok": 315, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:46:28.965525+00:00", "kind": "datagen_llm", "ref": "dagent-session-3-main", "usd": 0.0, "in_tok": 352515, "out_tok": 7459, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:46:59.678619+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000132", "usd": 0.0, "in_tok": 2975, "out_tok": 678, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:06.919574+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000133", "usd": 0.0, "in_tok": 402, "out_tok": 138, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:11.164143+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000134", "usd": 0.0, "in_tok": 435, "out_tok": 94, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:13.607141+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000135", "usd": 0.0, "in_tok": 350, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:15.651765+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000136", "usd": 0.0, "in_tok": 435, "out_tok": 44, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:24.186695+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000137", "usd": 0.0, "in_tok": 521, "out_tok": 187, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:28.578143+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000138", "usd": 0.0, "in_tok": 377, "out_tok": 97, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:30.980394+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000139", "usd": 0.0, "in_tok": 418, "out_tok": 52, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:33.414997+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000140", "usd": 0.0, "in_tok": 371, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:47:36.107749+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000141", "usd": 0.0, "in_tok": 397, "out_tok": 58, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:50:52.859687+00:00", "kind": "datagen_llm", "ref": "dagent-session-3-repair0", "usd": 0.0, "in_tok": 84063, "out_tok": 3799, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:23.275496+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000142", "usd": 0.0, "in_tok": 2975, "out_tok": 686, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:30.813045+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000143", "usd": 0.0, "in_tok": 402, "out_tok": 153, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:33.515762+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000144", "usd": 0.0, "in_tok": 435, "out_tok": 62, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:35.882961+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000145", "usd": 0.0, "in_tok": 350, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:38.013812+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000146", "usd": 0.0, "in_tok": 435, "out_tok": 44, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:40.548639+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000147", "usd": 0.0, "in_tok": 521, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:43.931420+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000148", "usd": 0.0, "in_tok": 377, "out_tok": 73, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:46.305110+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000149", "usd": 0.0, "in_tok": 418, "out_tok": 52, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:48.726023+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000150", "usd": 0.0, "in_tok": 371, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:51:51.264958+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000151", "usd": 0.0, "in_tok": 397, "out_tok": 58, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:58:51.140730+00:00", "kind": "datagen_llm", "ref": "dagent-session-3-repair1", "usd": 0.0, "in_tok": 52752, "out_tok": 8948, "cache_read_tok": 0}
+{"ts": "2026-08-02T07:59:28.672275+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000152", "usd": 0.0, "in_tok": 3293, "out_tok": 822, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:10.548530+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000153", "usd": 0.0, "in_tok": 3223, "out_tok": 920, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:27.474733+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000154", "usd": 0.0, "in_tok": 1572, "out_tok": 380, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:35.191250+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000155", "usd": 0.0, "in_tok": 402, "out_tok": 153, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:37.998771+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000156", "usd": 0.0, "in_tok": 435, "out_tok": 62, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:40.491680+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000157", "usd": 0.0, "in_tok": 350, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:42.724477+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000158", "usd": 0.0, "in_tok": 435, "out_tok": 44, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:51.185057+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000159", "usd": 0.0, "in_tok": 521, "out_tok": 187, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:54.431325+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000160", "usd": 0.0, "in_tok": 377, "out_tok": 73, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:56.818751+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000161", "usd": 0.0, "in_tok": 418, "out_tok": 52, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:00:59.329667+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000162", "usd": 0.0, "in_tok": 371, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:01:02.139966+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000163", "usd": 0.0, "in_tok": 397, "out_tok": 58, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:01:18.791998+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000164", "usd": 0.0, "in_tok": 439, "out_tok": 380, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:01:36.313780+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000165", "usd": 0.0, "in_tok": 386, "out_tok": 399, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:01:52.457653+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000166", "usd": 0.0, "in_tok": 360, "out_tok": 368, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:02:09.974898+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000167", "usd": 0.0, "in_tok": 357, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:02:26.832475+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000168", "usd": 0.0, "in_tok": 399, "out_tok": 382, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:02:27.447195+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000169", "usd": 0.0, "in_tok": 352, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:02:39.702905+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000170", "usd": 0.0, "in_tok": 351, "out_tok": 275, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:02:56.302559+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000171", "usd": 0.0, "in_tok": 377, "out_tok": 380, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:03:05.641775+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000172", "usd": 0.0, "in_tok": 362, "out_tok": 214, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:03:14.411716+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000173", "usd": 0.0, "in_tok": 341, "out_tok": 195, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:03:27.747158+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000174", "usd": 0.0, "in_tok": 414, "out_tok": 305, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:03:38.396428+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000175", "usd": 0.0, "in_tok": 364, "out_tok": 238, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:03:53.609092+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000176", "usd": 0.0, "in_tok": 360, "out_tok": 345, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:01.523788+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000177", "usd": 0.0, "in_tok": 390, "out_tok": 183, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:10.372054+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000178", "usd": 0.0, "in_tok": 367, "out_tok": 196, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.454601+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000179", "usd": 0.0, "in_tok": 943, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.455279+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000180", "usd": 0.0, "in_tok": 943, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.500080+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000181", "usd": 0.0, "in_tok": 1334, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.537690+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film-1/r1"}
+{"ts": "2026-08-02T08:04:11.548221+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000182", "usd": 0.0, "in_tok": 1338, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.549171+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000183", "usd": 0.0, "in_tok": 1420, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.549750+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000184", "usd": 0.0, "in_tok": 1338, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.550040+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000185", "usd": 0.0, "in_tok": 1334, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.562764+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film-1/r0"}
+{"ts": "2026-08-02T08:04:11.587625+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-caligari-director-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film_caligari_director/r1"}
+{"ts": "2026-08-02T08:04:11.593475+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000186", "usd": 0.0, "in_tok": 1301, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.594104+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000187", "usd": 0.0, "in_tok": 1301, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.594669+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000188", "usd": 0.0, "in_tok": 1420, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.651746+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_1/r1"}
+{"ts": "2026-08-02T08:04:11.679679+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-400-blows-director-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film_400_blows_director/r0"}
+{"ts": "2026-08-02T08:04:11.708613+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_1/r0"}
+{"ts": "2026-08-02T08:04:11.740380+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-caligari-director-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film_caligari_director/r0"}
+{"ts": "2026-08-02T08:04:11.766874+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000189", "usd": 0.0, "in_tok": 952, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.767548+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000190", "usd": 0.0, "in_tok": 952, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:11.832700+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-stop-motion-inventor-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film_stop-motion_inventor/r0"}
+{"ts": "2026-08-02T08:04:11.855801+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-stop-motion-inventor-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film_stop-motion_inventor/r1"}
+{"ts": "2026-08-02T08:04:11.888643+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-400-blows-director-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film_400_blows_director/r1"}
+{"ts": "2026-08-02T08:04:12.045294+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film-2/r0"}
+{"ts": "2026-08-02T08:04:12.064033+00:00", "kind": "rollout", "ref": "ro-probe-s3-film-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-film-2/r1"}
+{"ts": "2026-08-02T08:04:12.301739+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000191", "usd": 0.0, "in_tok": 1240, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.344055+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000192", "usd": 0.0, "in_tok": 1313, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.376145+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_10/r0"}
+{"ts": "2026-08-02T08:04:12.419876+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_11/r0"}
+{"ts": "2026-08-02T08:04:12.653168+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000193", "usd": 0.0, "in_tok": 1266, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.653870+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000194", "usd": 0.0, "in_tok": 1266, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.654789+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000195", "usd": 0.0, "in_tok": 1259, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.655081+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000196", "usd": 0.0, "in_tok": 1313, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.729895+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-15-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_15/r1"}
+{"ts": "2026-08-02T08:04:12.756636+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-15-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_15/r0"}
+{"ts": "2026-08-02T08:04:12.786422+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_13/r0"}
+{"ts": "2026-08-02T08:04:12.813593+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000197", "usd": 0.0, "in_tok": 1289, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.814255+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000198", "usd": 0.0, "in_tok": 1289, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.816246+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_11/r1"}
+{"ts": "2026-08-02T08:04:12.857285+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000199", "usd": 0.0, "in_tok": 1259, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.938815+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-14-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_14/r1"}
+{"ts": "2026-08-02T08:04:12.963279+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-14-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_14/r0"}
+{"ts": "2026-08-02T08:04:12.991471+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000200", "usd": 0.0, "in_tok": 1285, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:12.992210+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000201", "usd": 0.0, "in_tok": 1285, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.023341+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_13/r1"}
+{"ts": "2026-08-02T08:04:13.107388+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_2/r1"}
+{"ts": "2026-08-02T08:04:13.135052+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_2/r0"}
+{"ts": "2026-08-02T08:04:13.175608+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000202", "usd": 0.0, "in_tok": 1259, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.252147+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_3/r0"}
+{"ts": "2026-08-02T08:04:13.334083+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000203", "usd": 0.0, "in_tok": 1240, "out_tok": 13, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.334880+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000204", "usd": 0.0, "in_tok": 1259, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.412468+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_10/r1"}
+{"ts": "2026-08-02T08:04:13.438257+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_3/r1"}
+{"ts": "2026-08-02T08:04:13.473021+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000205", "usd": 0.0, "in_tok": 1263, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.474986+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000206", "usd": 0.0, "in_tok": 1263, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.553827+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_12/r1"}
+{"ts": "2026-08-02T08:04:13.576317+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_12/r0"}
+{"ts": "2026-08-02T08:04:13.606904+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000207", "usd": 0.0, "in_tok": 1256, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.607515+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000208", "usd": 0.0, "in_tok": 1256, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.688440+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_4/r0"}
+{"ts": "2026-08-02T08:04:13.716293+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_4/r1"}
+{"ts": "2026-08-02T08:04:13.763829+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000209", "usd": 0.0, "in_tok": 1251, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.764545+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000210", "usd": 0.0, "in_tok": 1251, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.840947+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_6/r0"}
+{"ts": "2026-08-02T08:04:13.867150+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_6/r1"}
+{"ts": "2026-08-02T08:04:13.961427+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000211", "usd": 0.0, "in_tok": 1250, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.962412+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000212", "usd": 0.0, "in_tok": 1250, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:13.963000+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000213", "usd": 0.0, "in_tok": 1298, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.017830+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000214", "usd": 0.0, "in_tok": 1276, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.018519+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000215", "usd": 0.0, "in_tok": 1298, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.041034+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_7/r0"}
+{"ts": "2026-08-02T08:04:14.069586+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_7/r1"}
+{"ts": "2026-08-02T08:04:14.069982+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000216", "usd": 0.0, "in_tok": 1261, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.070643+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000217", "usd": 0.0, "in_tok": 1276, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.095737+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_5/r0"}
+{"ts": "2026-08-02T08:04:14.114564+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000218", "usd": 0.0, "in_tok": 1261, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.115513+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000219", "usd": 0.0, "in_tok": 946, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.115828+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000220", "usd": 0.0, "in_tok": 946, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.124277+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_8/r0"}
+{"ts": "2026-08-02T08:04:14.156101+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_5/r1"}
+{"ts": "2026-08-02T08:04:14.158886+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000221", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.203125+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000222", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.238578+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_9/r0"}
+{"ts": "2026-08-02T08:04:14.266560+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_8/r1"}
+{"ts": "2026-08-02T08:04:14.327048+00:00", "kind": "rollout", "ref": "ro-probe-s3-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-item_9/r1"}
+{"ts": "2026-08-02T08:04:14.352515+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music-1/r1"}
+{"ts": "2026-08-02T08:04:14.378187+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music-1/r0"}
+{"ts": "2026-08-02T08:04:14.469234+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music-2/r0"}
+{"ts": "2026-08-02T08:04:14.498844+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music-2/r1"}
+{"ts": "2026-08-02T08:04:14.680351+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000223", "usd": 0.0, "in_tok": 1276, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.733936+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000224", "usd": 0.0, "in_tok": 1249, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.734832+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000225", "usd": 0.0, "in_tok": 1276, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:14.754761+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-electric-guitar-inventor-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music_electric_guitar_inventor/r0"}
+{"ts": "2026-08-02T08:04:14.807532+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-synthesizer-inventor-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music_synthesizer_inventor/r0"}
+{"ts": "2026-08-02T08:04:14.833619+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-electric-guitar-inventor-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music_electric_guitar_inventor/r1"}
+{"ts": "2026-08-02T08:04:14.940736+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000226", "usd": 0.0, "in_tok": 1249, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.015190+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-synthesizer-inventor-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music_synthesizer_inventor/r1"}
+{"ts": "2026-08-02T08:04:15.208680+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000227", "usd": 0.0, "in_tok": 1317, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.209366+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000228", "usd": 0.0, "in_tok": 1317, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.252936+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000229", "usd": 0.0, "in_tok": 1270, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.253571+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000230", "usd": 0.0, "in_tok": 1270, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.280181+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-first-color-broadcast-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv_first_color_broadcast/r0"}
+{"ts": "2026-08-02T08:04:15.307393+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000231", "usd": 0.0, "in_tok": 1334, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.308067+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000232", "usd": 0.0, "in_tok": 1334, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.309702+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-first-color-broadcast-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv_first_color_broadcast/r1"}
+{"ts": "2026-08-02T08:04:15.336742+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-tape-recorder-inventor-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music_tape_recorder_inventor/r1"}
+{"ts": "2026-08-02T08:04:15.367524+00:00", "kind": "rollout", "ref": "ro-probe-s3-music-tape-recorder-inventor-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-music_tape_recorder_inventor/r0"}
+{"ts": "2026-08-02T08:04:15.423399+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-tonight-show-host-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv_tonight_show_host/r1"}
+{"ts": "2026-08-02T08:04:15.441148+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000233", "usd": 0.0, "in_tok": 1296, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.449157+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-tonight-show-host-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv_tonight_show_host/r0"}
+{"ts": "2026-08-02T08:04:15.531377+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000234", "usd": 0.0, "in_tok": 1296, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:15.592087+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-university-challenge-host-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv_university_challenge_host/r0"}
+{"ts": "2026-08-02T08:04:15.646184+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-university-challenge-host-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv_university_challenge_host/r1"}
+{"ts": "2026-08-02T08:04:23.136286+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000235", "usd": 0.0, "in_tok": 947, "out_tok": 183, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:23.365438+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv-1/r0"}
+{"ts": "2026-08-02T08:04:24.346238+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000236", "usd": 0.0, "in_tok": 947, "out_tok": 210, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:24.503559+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv-1/r1"}
+{"ts": "2026-08-02T08:04:29.878380+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000237", "usd": 0.0, "in_tok": 947, "out_tok": 332, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:29.972332+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv-2/r0"}
+{"ts": "2026-08-02T08:04:30.237805+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000238", "usd": 0.0, "in_tok": 947, "out_tok": 340, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:04:30.309018+00:00", "kind": "rollout", "ref": "ro-probe-s3-tv-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s3-tv-2/r1"}
+{"ts": "2026-08-02T08:04:42.366966+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000239", "usd": 0.0, "in_tok": 282, "out_tok": 280, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:10:33.309116+00:00", "kind": "datagen_llm", "ref": "dagent-session-4-main", "usd": 0.0, "in_tok": 145340, "out_tok": 7175, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:11:12.874782+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000240", "usd": 0.0, "in_tok": 2990, "out_tok": 874, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:11:31.055529+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000241", "usd": 0.0, "in_tok": 1748, "out_tok": 405, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:11:49.526667+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000242", "usd": 0.0, "in_tok": 391, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:12:07.066984+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000243", "usd": 0.0, "in_tok": 299, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:12:24.595400+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000244", "usd": 0.0, "in_tok": 342, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:12:41.130312+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000245", "usd": 0.0, "in_tok": 353, "out_tok": 376, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:12:52.896665+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000246", "usd": 0.0, "in_tok": 301, "out_tok": 264, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:13:06.536240+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000247", "usd": 0.0, "in_tok": 268, "out_tok": 313, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:13:14.171079+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000248", "usd": 0.0, "in_tok": 240, "out_tok": 170, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:13:31.651226+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000249", "usd": 0.0, "in_tok": 236, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:13:44.809784+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000250", "usd": 0.0, "in_tok": 294, "out_tok": 302, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:13:56.970546+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000251", "usd": 0.0, "in_tok": 254, "out_tok": 278, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:14:14.465784+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000252", "usd": 0.0, "in_tok": 277, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:14:24.785726+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000253", "usd": 0.0, "in_tok": 259, "out_tok": 231, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:14:42.307898+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000254", "usd": 0.0, "in_tok": 287, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:15:00.007737+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000255", "usd": 0.0, "in_tok": 325, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:15:14.192706+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000256", "usd": 0.0, "in_tok": 327, "out_tok": 325, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:23:24.893010+00:00", "kind": "datagen_llm", "ref": "dagent-session-4-repair0", "usd": 0.0, "in_tok": 483548, "out_tok": 8959, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:24:04.437060+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000257", "usd": 0.0, "in_tok": 2990, "out_tok": 874, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:24:23.529883+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000258", "usd": 0.0, "in_tok": 1748, "out_tok": 428, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:24:41.982930+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000259", "usd": 0.0, "in_tok": 391, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:24:59.490483+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000260", "usd": 0.0, "in_tok": 299, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:25:17.024638+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000261", "usd": 0.0, "in_tok": 342, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:25:34.125711+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000262", "usd": 0.0, "in_tok": 353, "out_tok": 390, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:25:45.073692+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000263", "usd": 0.0, "in_tok": 301, "out_tok": 248, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:25:58.633153+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000264", "usd": 0.0, "in_tok": 268, "out_tok": 311, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:26:06.387780+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000265", "usd": 0.0, "in_tok": 240, "out_tok": 170, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:26:23.919869+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000266", "usd": 0.0, "in_tok": 236, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:26:38.049360+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000267", "usd": 0.0, "in_tok": 294, "out_tok": 320, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:26:52.456169+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000268", "usd": 0.0, "in_tok": 254, "out_tok": 330, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:27:09.952553+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000269", "usd": 0.0, "in_tok": 277, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:27:19.886856+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000270", "usd": 0.0, "in_tok": 259, "out_tok": 221, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:27:37.413245+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000271", "usd": 0.0, "in_tok": 287, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:27:54.942084+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000272", "usd": 0.0, "in_tok": 325, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:34:45.301878+00:00", "kind": "datagen_llm", "ref": "dagent-session-4-repair1", "usd": 0.0, "in_tok": 272994, "out_tok": 7638, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:35:25.040775+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000273", "usd": 0.0, "in_tok": 2990, "out_tok": 874, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:35:51.041710+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000274", "usd": 0.0, "in_tok": 2269, "out_tok": 582, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:36:09.450907+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000275", "usd": 0.0, "in_tok": 391, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:36:27.034160+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000276", "usd": 0.0, "in_tok": 299, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:36:44.564001+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000277", "usd": 0.0, "in_tok": 342, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:37:01.673252+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000278", "usd": 0.0, "in_tok": 353, "out_tok": 390, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:37:13.259041+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000279", "usd": 0.0, "in_tok": 301, "out_tok": 264, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:37:27.210729+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000280", "usd": 0.0, "in_tok": 268, "out_tok": 320, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:37:34.960994+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000281", "usd": 0.0, "in_tok": 240, "out_tok": 170, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:37:52.438126+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000282", "usd": 0.0, "in_tok": 236, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:38:05.597452+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000283", "usd": 0.0, "in_tok": 294, "out_tok": 302, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:38:17.507545+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000284", "usd": 0.0, "in_tok": 254, "out_tok": 269, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:38:35.034514+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000285", "usd": 0.0, "in_tok": 277, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:38:44.905023+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000286", "usd": 0.0, "in_tok": 259, "out_tok": 224, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:39:02.421696+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000287", "usd": 0.0, "in_tok": 287, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:39:19.975468+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000288", "usd": 0.0, "in_tok": 325, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:39:31.452582+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000289", "usd": 0.0, "in_tok": 327, "out_tok": 256, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:39:48.965946+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000290", "usd": 0.0, "in_tok": 292, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:06.495694+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000291", "usd": 0.0, "in_tok": 264, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.592696+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000292", "usd": 0.0, "in_tok": 1224, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.593403+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000293", "usd": 0.0, "in_tok": 1153, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.594021+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000294", "usd": 0.0, "in_tok": 1290, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.594947+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000295", "usd": 0.0, "in_tok": 1153, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.595553+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000296", "usd": 0.0, "in_tok": 1290, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.595886+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000297", "usd": 0.0, "in_tok": 1176, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.636741+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000298", "usd": 0.0, "in_tok": 1176, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.637372+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000299", "usd": 0.0, "in_tok": 1224, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.682108+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000300", "usd": 0.0, "in_tok": 1186, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.726123+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000301", "usd": 0.0, "in_tok": 1186, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.731516+00:00", "kind": "rollout", "ref": "ro-probe-s4-14-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-14/r1"}
+{"ts": "2026-08-02T08:40:07.737016+00:00", "kind": "rollout", "ref": "ro-probe-s4-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-10/r0"}
+{"ts": "2026-08-02T08:40:07.758279+00:00", "kind": "rollout", "ref": "ro-probe-s4-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-1/r0"}
+{"ts": "2026-08-02T08:40:07.771133+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000302", "usd": 0.0, "in_tok": 1158, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.772092+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000303", "usd": 0.0, "in_tok": 1158, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:07.794516+00:00", "kind": "rollout", "ref": "ro-probe-s4-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-10/r1"}
+{"ts": "2026-08-02T08:40:07.824672+00:00", "kind": "rollout", "ref": "ro-probe-s4-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-1/r1"}
+{"ts": "2026-08-02T08:40:07.853951+00:00", "kind": "rollout", "ref": "ro-probe-s4-11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-11/r0"}
+{"ts": "2026-08-02T08:40:07.885101+00:00", "kind": "rollout", "ref": "ro-probe-s4-11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-11/r1"}
+{"ts": "2026-08-02T08:40:07.914014+00:00", "kind": "rollout", "ref": "ro-probe-s4-14-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-14/r0"}
+{"ts": "2026-08-02T08:40:07.947479+00:00", "kind": "rollout", "ref": "ro-probe-s4-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-13/r1"}
+{"ts": "2026-08-02T08:40:07.974981+00:00", "kind": "rollout", "ref": "ro-probe-s4-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-13/r0"}
+{"ts": "2026-08-02T08:40:08.092012+00:00", "kind": "rollout", "ref": "ro-probe-s4-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-12/r0"}
+{"ts": "2026-08-02T08:40:08.119457+00:00", "kind": "rollout", "ref": "ro-probe-s4-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-12/r1"}
+{"ts": "2026-08-02T08:40:08.506013+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000304", "usd": 0.0, "in_tok": 1226, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.601758+00:00", "kind": "rollout", "ref": "ro-probe-s4-15-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-15/r0"}
+{"ts": "2026-08-02T08:40:08.777559+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000305", "usd": 0.0, "in_tok": 1198, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.778357+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000306", "usd": 0.0, "in_tok": 1198, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.778944+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000307", "usd": 0.0, "in_tok": 1226, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.822515+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000308", "usd": 0.0, "in_tok": 1191, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.823446+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000309", "usd": 0.0, "in_tok": 1241, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.823753+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000310", "usd": 0.0, "in_tok": 1163, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.824053+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000311", "usd": 0.0, "in_tok": 1163, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.861206+00:00", "kind": "rollout", "ref": "ro-probe-s4-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-2/r1"}
+{"ts": "2026-08-02T08:40:08.889915+00:00", "kind": "rollout", "ref": "ro-probe-s4-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-2/r0"}
+{"ts": "2026-08-02T08:40:08.919545+00:00", "kind": "rollout", "ref": "ro-probe-s4-15-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-15/r1"}
+{"ts": "2026-08-02T08:40:08.949930+00:00", "kind": "rollout", "ref": "ro-probe-s4-16-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-16/r0"}
+{"ts": "2026-08-02T08:40:08.951763+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000312", "usd": 0.0, "in_tok": 1252, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.952800+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000313", "usd": 0.0, "in_tok": 1191, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.953144+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000314", "usd": 0.0, "in_tok": 1252, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:08.974467+00:00", "kind": "rollout", "ref": "ro-probe-s4-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-3/r1"}
+{"ts": "2026-08-02T08:40:08.995405+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000315", "usd": 0.0, "in_tok": 1241, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.001372+00:00", "kind": "rollout", "ref": "ro-probe-s4-17-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-17/r1"}
+{"ts": "2026-08-02T08:40:09.034112+00:00", "kind": "rollout", "ref": "ro-probe-s4-17-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-17/r0"}
+{"ts": "2026-08-02T08:40:09.039611+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000316", "usd": 0.0, "in_tok": 1200, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.171926+00:00", "kind": "rollout", "ref": "ro-probe-s4-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-4/r0"}
+{"ts": "2026-08-02T08:40:09.202857+00:00", "kind": "rollout", "ref": "ro-probe-s4-16-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-16/r1"}
+{"ts": "2026-08-02T08:40:09.232511+00:00", "kind": "rollout", "ref": "ro-probe-s4-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-4/r1"}
+{"ts": "2026-08-02T08:40:09.294147+00:00", "kind": "rollout", "ref": "ro-probe-s4-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-3/r0"}
+{"ts": "2026-08-02T08:40:09.337176+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000317", "usd": 0.0, "in_tok": 1200, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.372870+00:00", "kind": "rollout", "ref": "ro-probe-s4-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-5/r0"}
+{"ts": "2026-08-02T08:40:09.554962+00:00", "kind": "rollout", "ref": "ro-probe-s4-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-5/r1"}
+{"ts": "2026-08-02T08:40:09.637970+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000318", "usd": 0.0, "in_tok": 1167, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.638637+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000319", "usd": 0.0, "in_tok": 1167, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.696767+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000320", "usd": 0.0, "in_tok": 1135, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.697419+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000321", "usd": 0.0, "in_tok": 1135, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.710984+00:00", "kind": "rollout", "ref": "ro-probe-s4-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-6/r1"}
+{"ts": "2026-08-02T08:40:09.742288+00:00", "kind": "rollout", "ref": "ro-probe-s4-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-6/r0"}
+{"ts": "2026-08-02T08:40:09.751563+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000322", "usd": 0.0, "in_tok": 1139, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.768876+00:00", "kind": "rollout", "ref": "ro-probe-s4-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-8/r0"}
+{"ts": "2026-08-02T08:40:09.794471+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000323", "usd": 0.0, "in_tok": 1139, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.796417+00:00", "kind": "rollout", "ref": "ro-probe-s4-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-8/r1"}
+{"ts": "2026-08-02T08:40:09.840756+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000324", "usd": 0.0, "in_tok": 1193, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.886449+00:00", "kind": "rollout", "ref": "ro-probe-s4-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-7/r0"}
+{"ts": "2026-08-02T08:40:09.895592+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000325", "usd": 0.0, "in_tok": 1193, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.896295+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000326", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.896896+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000327", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:09.945342+00:00", "kind": "rollout", "ref": "ro-probe-s4-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-7/r1"}
+{"ts": "2026-08-02T08:40:10.014951+00:00", "kind": "rollout", "ref": "ro-probe-s4-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-9/r0"}
+{"ts": "2026-08-02T08:40:10.076155+00:00", "kind": "rollout", "ref": "ro-probe-s4-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-9/r1"}
+{"ts": "2026-08-02T08:40:10.108076+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-001/r1"}
+{"ts": "2026-08-02T08:40:10.139726+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-001/r0"}
+{"ts": "2026-08-02T08:40:10.397048+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000328", "usd": 0.0, "in_tok": 953, "out_tok": 15, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:10.473270+00:00", "kind": "rollout", "ref": "ro-probe-s4-literature-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-literature-001/r0"}
+{"ts": "2026-08-02T08:40:10.533366+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000329", "usd": 0.0, "in_tok": 948, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:10.578923+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000330", "usd": 0.0, "in_tok": 948, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:10.607071+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-005-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-005/r0"}
+{"ts": "2026-08-02T08:40:10.652680+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-005-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-005/r1"}
+{"ts": "2026-08-02T08:40:10.679086+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000331", "usd": 0.0, "in_tok": 953, "out_tok": 21, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:10.754328+00:00", "kind": "rollout", "ref": "ro-probe-s4-literature-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-literature-001/r1"}
+{"ts": "2026-08-02T08:40:10.976616+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000332", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.022333+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000333", "usd": 0.0, "in_tok": 954, "out_tok": 22, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.053350+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-008-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-008/r0"}
+{"ts": "2026-08-02T08:40:11.067791+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000334", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.094300+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-003-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-003/r0"}
+{"ts": "2026-08-02T08:40:11.113433+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000335", "usd": 0.0, "in_tok": 954, "out_tok": 22, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.158780+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-008-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-008/r1"}
+{"ts": "2026-08-02T08:40:11.211993+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-003-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-003/r1"}
+{"ts": "2026-08-02T08:40:11.376452+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000336", "usd": 0.0, "in_tok": 970, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.422186+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000337", "usd": 0.0, "in_tok": 970, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.454013+00:00", "kind": "rollout", "ref": "ro-probe-s4-visual-arts-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-visual-arts-001/r0"}
+{"ts": "2026-08-02T08:40:11.466842+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000338", "usd": 0.0, "in_tok": 958, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.498924+00:00", "kind": "rollout", "ref": "ro-probe-s4-visual-arts-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-visual-arts-001/r1"}
+{"ts": "2026-08-02T08:40:11.512823+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000339", "usd": 0.0, "in_tok": 958, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:11.559873+00:00", "kind": "rollout", "ref": "ro-probe-s4-visual-arts-005-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-visual-arts-005/r0"}
+{"ts": "2026-08-02T08:40:11.614692+00:00", "kind": "rollout", "ref": "ro-probe-s4-visual-arts-005-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-visual-arts-005/r1"}
+{"ts": "2026-08-02T08:40:12.093683+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000340", "usd": 0.0, "in_tok": 950, "out_tok": 40, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:12.170723+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-004-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-004/r1"}
+{"ts": "2026-08-02T08:40:12.639052+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000341", "usd": 0.0, "in_tok": 950, "out_tok": 59, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:12.715774+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-002-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-002/r0"}
+{"ts": "2026-08-02T08:40:12.864867+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000342", "usd": 0.0, "in_tok": 953, "out_tok": 54, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:12.909786+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000343", "usd": 0.0, "in_tok": 950, "out_tok": 64, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:12.942794+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-006-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-006/r1"}
+{"ts": "2026-08-02T08:40:12.994192+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-002-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-002/r1"}
+{"ts": "2026-08-02T08:40:16.109965+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000344", "usd": 0.0, "in_tok": 953, "out_tok": 128, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:16.205685+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-006-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-006/r0"}
+{"ts": "2026-08-02T08:40:27.645933+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000345", "usd": 0.0, "in_tok": 950, "out_tok": 391, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:27.737914+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-004-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-004/r0"}
+{"ts": "2026-08-02T08:40:28.259452+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000346", "usd": 0.0, "in_tok": 948, "out_tok": 392, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:28.343748+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-007-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-007/r1"}
+{"ts": "2026-08-02T08:40:33.881136+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000347", "usd": 0.0, "in_tok": 948, "out_tok": 524, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:40:33.968382+00:00", "kind": "rollout", "ref": "ro-probe-s4-mythology-007-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s4-mythology-007/r0"}
+{"ts": "2026-08-02T08:40:46.538225+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000348", "usd": 0.0, "in_tok": 282, "out_tok": 288, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:46:34.578159+00:00", "kind": "datagen_llm", "ref": "dagent-session-5-main", "usd": 0.0, "in_tok": 338470, "out_tok": 6159, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:05.934752+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000349", "usd": 0.0, "in_tok": 2485, "out_tok": 689, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:10.661475+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000350", "usd": 0.0, "in_tok": 307, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:19.287389+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000351", "usd": 0.0, "in_tok": 321, "out_tok": 190, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:27.204509+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000352", "usd": 0.0, "in_tok": 423, "out_tok": 180, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:37.669792+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000353", "usd": 0.0, "in_tok": 375, "out_tok": 232, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:41.884739+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000354", "usd": 0.0, "in_tok": 408, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:47:56.349034+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000355", "usd": 0.0, "in_tok": 403, "out_tok": 327, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:48:00.870833+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000356", "usd": 0.0, "in_tok": 420, "out_tok": 94, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:48:10.245813+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000357", "usd": 0.0, "in_tok": 435, "out_tok": 206, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:50:03.594148+00:00", "kind": "datagen_llm", "ref": "dagent-session-5-repair0", "usd": 0.0, "in_tok": 99375, "out_tok": 1920, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:50:33.848323+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000358", "usd": 0.0, "in_tok": 2485, "out_tok": 688, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:50:38.723443+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000359", "usd": 0.0, "in_tok": 307, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:50:47.158994+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000360", "usd": 0.0, "in_tok": 321, "out_tok": 190, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:50:54.943168+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000361", "usd": 0.0, "in_tok": 423, "out_tok": 180, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:51:05.687697+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000362", "usd": 0.0, "in_tok": 375, "out_tok": 243, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:51:09.644708+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000363", "usd": 0.0, "in_tok": 408, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:51:21.910337+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000364", "usd": 0.0, "in_tok": 403, "out_tok": 277, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:51:25.970613+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000365", "usd": 0.0, "in_tok": 420, "out_tok": 94, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:51:41.691634+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000366", "usd": 0.0, "in_tok": 435, "out_tok": 359, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:53:41.791142+00:00", "kind": "datagen_llm", "ref": "dagent-session-5-repair1", "usd": 0.0, "in_tok": 79634, "out_tok": 1900, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:10.255401+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000367", "usd": 0.0, "in_tok": 2949, "out_tok": 633, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:14.991345+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000368", "usd": 0.0, "in_tok": 307, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:21.714373+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000369", "usd": 0.0, "in_tok": 321, "out_tok": 152, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:29.688633+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000370", "usd": 0.0, "in_tok": 423, "out_tok": 180, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:39.724335+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000371", "usd": 0.0, "in_tok": 375, "out_tok": 231, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:43.952272+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000372", "usd": 0.0, "in_tok": 408, "out_tok": 91, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:53.107097+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000373", "usd": 0.0, "in_tok": 403, "out_tok": 212, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:54:57.315390+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000374", "usd": 0.0, "in_tok": 420, "out_tok": 94, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:06.499877+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000375", "usd": 0.0, "in_tok": 435, "out_tok": 206, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:21.167266+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000376", "usd": 0.0, "in_tok": 422, "out_tok": 332, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:35.445134+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000377", "usd": 0.0, "in_tok": 344, "out_tok": 323, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:36.601388+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000378", "usd": 0.0, "in_tok": 1322, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:36.602158+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000379", "usd": 0.0, "in_tok": 1322, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:36.690528+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_3/r1"}
+{"ts": "2026-08-02T08:55:36.693860+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000380", "usd": 0.0, "in_tok": 1243, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:36.694502+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000381", "usd": 0.0, "in_tok": 1243, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:36.707644+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_3/r0"}
+{"ts": "2026-08-02T08:55:36.793610+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_10/r1"}
+{"ts": "2026-08-02T08:55:36.824260+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_10/r0"}
+{"ts": "2026-08-02T08:55:37.153826+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000382", "usd": 0.0, "in_tok": 1220, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.154531+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000383", "usd": 0.0, "in_tok": 1206, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.155114+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000384", "usd": 0.0, "in_tok": 1206, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.260438+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_2/r1"}
+{"ts": "2026-08-02T08:55:37.283405+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_1/r0"}
+{"ts": "2026-08-02T08:55:37.289017+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000385", "usd": 0.0, "in_tok": 1307, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.289640+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000386", "usd": 0.0, "in_tok": 1307, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.315389+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_1/r1"}
+{"ts": "2026-08-02T08:55:37.414261+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_5/r1"}
+{"ts": "2026-08-02T08:55:37.428271+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_5/r0"}
+{"ts": "2026-08-02T08:55:37.906898+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000387", "usd": 0.0, "in_tok": 1302, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.954244+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000388", "usd": 0.0, "in_tok": 1319, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.955193+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000389", "usd": 0.0, "in_tok": 1319, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.955926+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000390", "usd": 0.0, "in_tok": 1302, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:37.993018+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_6/r0"}
+{"ts": "2026-08-02T08:55:38.031497+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_7/r0"}
+{"ts": "2026-08-02T08:55:38.045497+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000391", "usd": 0.0, "in_tok": 1334, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:38.061432+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_7/r1"}
+{"ts": "2026-08-02T08:55:38.084002+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_6/r1"}
+{"ts": "2026-08-02T08:55:38.175437+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_8/r0"}
+{"ts": "2026-08-02T08:55:38.512050+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000392", "usd": 0.0, "in_tok": 1321, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:38.557656+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000393", "usd": 0.0, "in_tok": 1321, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:38.591631+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_9/r0"}
+{"ts": "2026-08-02T08:55:38.629557+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_9/r1"}
+{"ts": "2026-08-02T08:55:38.901559+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000394", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:38.948637+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000395", "usd": 0.0, "in_tok": 944, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:38.949294+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000396", "usd": 0.0, "in_tok": 951, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:38.981085+00:00", "kind": "rollout", "ref": "ro-probe-s5-organizations-002-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-organizations_002/r0"}
+{"ts": "2026-08-02T08:55:39.023866+00:00", "kind": "rollout", "ref": "ro-probe-s5-organizations-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-organizations_001/r1"}
+{"ts": "2026-08-02T08:55:39.057703+00:00", "kind": "rollout", "ref": "ro-probe-s5-organizations-002-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-organizations_002/r1"}
+{"ts": "2026-08-02T08:55:39.526318+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000397", "usd": 0.0, "in_tok": 946, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:39.527006+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000398", "usd": 0.0, "in_tok": 946, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:39.527594+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000399", "usd": 0.0, "in_tok": 1334, "out_tok": 26, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:39.603966+00:00", "kind": "rollout", "ref": "ro-probe-s5-organizations-003-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-organizations_003/r0"}
+{"ts": "2026-08-02T08:55:39.629570+00:00", "kind": "rollout", "ref": "ro-probe-s5-organizations-003-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-organizations_003/r1"}
+{"ts": "2026-08-02T08:55:39.662835+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_8/r1"}
+{"ts": "2026-08-02T08:55:40.013490+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000400", "usd": 0.0, "in_tok": 943, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:40.092938+00:00", "kind": "rollout", "ref": "ro-probe-s5-politics-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-politics_001/r1"}
+{"ts": "2026-08-02T08:55:40.197862+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000401", "usd": 0.0, "in_tok": 1274, "out_tok": 55, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:40.272420+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_4/r1"}
+{"ts": "2026-08-02T08:55:40.290057+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000402", "usd": 0.0, "in_tok": 1220, "out_tok": 66, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:40.335757+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000403", "usd": 0.0, "in_tok": 1274, "out_tok": 60, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:40.380216+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_2/r0"}
+{"ts": "2026-08-02T08:55:40.411041+00:00", "kind": "rollout", "ref": "ro-probe-s5-item-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-item_4/r0"}
+{"ts": "2026-08-02T08:55:40.835957+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000404", "usd": 0.0, "in_tok": 944, "out_tok": 51, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:40.924863+00:00", "kind": "rollout", "ref": "ro-probe-s5-organizations-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-organizations_001/r0"}
+{"ts": "2026-08-02T08:55:42.376076+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000405", "usd": 0.0, "in_tok": 941, "out_tok": 57, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:42.484382+00:00", "kind": "rollout", "ref": "ro-probe-s5-politics-002-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-politics_002/r0"}
+{"ts": "2026-08-02T08:55:45.800325+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000406", "usd": 0.0, "in_tok": 941, "out_tok": 132, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:45.890997+00:00", "kind": "rollout", "ref": "ro-probe-s5-politics-002-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-politics_002/r1"}
+{"ts": "2026-08-02T08:55:46.701027+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000407", "usd": 0.0, "in_tok": 955, "out_tok": 209, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:46.745603+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000408", "usd": 0.0, "in_tok": 943, "out_tok": 210, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:46.781322+00:00", "kind": "rollout", "ref": "ro-probe-s5-economics-002-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-economics_002/r0"}
+{"ts": "2026-08-02T08:55:46.840051+00:00", "kind": "rollout", "ref": "ro-probe-s5-economics-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-economics_001/r1"}
+{"ts": "2026-08-02T08:55:49.924036+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000409", "usd": 0.0, "in_tok": 955, "out_tok": 282, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:50.011572+00:00", "kind": "rollout", "ref": "ro-probe-s5-economics-002-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-economics_002/r1"}
+{"ts": "2026-08-02T08:55:58.017614+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000410", "usd": 0.0, "in_tok": 943, "out_tok": 462, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:58.108586+00:00", "kind": "rollout", "ref": "ro-probe-s5-economics-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-economics_001/r0"}
+{"ts": "2026-08-02T08:55:59.267179+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000411", "usd": 0.0, "in_tok": 943, "out_tok": 446, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:55:59.355685+00:00", "kind": "rollout", "ref": "ro-probe-s5-politics-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s5-politics_001/r0"}
+{"ts": "2026-08-02T08:56:11.508384+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000412", "usd": 0.0, "in_tok": 282, "out_tok": 283, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:59:20.257738+00:00", "kind": "datagen_llm", "ref": "dagent-session-6-main", "usd": 0.0, "in_tok": 161132, "out_tok": 3650, "cache_read_tok": 0}
+{"ts": "2026-08-02T08:59:48.197652+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000413", "usd": 0.0, "in_tok": 816, "out_tok": 639, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:00:04.993222+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000414", "usd": 0.0, "in_tok": 604, "out_tok": 384, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:05:56.505992+00:00", "kind": "datagen_llm", "ref": "dagent-session-6-repair0", "usd": 0.0, "in_tok": 134053, "out_tok": 6954, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:06:23.480681+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000415", "usd": 0.0, "in_tok": 816, "out_tok": 619, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:06:53.447706+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000416", "usd": 0.0, "in_tok": 1752, "out_tok": 669, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:09:20.195667+00:00", "kind": "datagen_llm", "ref": "dagent-session-6-repair1", "usd": 0.0, "in_tok": 34600, "out_tok": 2640, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:09:48.107393+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000417", "usd": 0.0, "in_tok": 816, "out_tok": 639, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:10:18.654911+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000418", "usd": 0.0, "in_tok": 2092, "out_tok": 688, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:09.521635+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000419", "usd": 0.0, "in_tok": 3425, "out_tok": 1122, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.504462+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000420", "usd": 0.0, "in_tok": 964, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.505138+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000421", "usd": 0.0, "in_tok": 933, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.505712+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000422", "usd": 0.0, "in_tok": 930, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.506284+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000423", "usd": 0.0, "in_tok": 964, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.506847+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000424", "usd": 0.0, "in_tok": 933, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.507405+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000425", "usd": 0.0, "in_tok": 930, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.720954+00:00", "kind": "rollout", "ref": "ro-probe-s6-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-1/r1"}
+{"ts": "2026-08-02T09:11:10.731209+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000426", "usd": 0.0, "in_tok": 1456, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.733269+00:00", "kind": "rollout", "ref": "ro-probe-s6-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-10/r0"}
+{"ts": "2026-08-02T09:11:10.763951+00:00", "kind": "rollout", "ref": "ro-probe-s6-11-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-11/r1"}
+{"ts": "2026-08-02T09:11:10.789485+00:00", "kind": "rollout", "ref": "ro-probe-s6-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-1/r0"}
+{"ts": "2026-08-02T09:11:10.823501+00:00", "kind": "rollout", "ref": "ro-probe-s6-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-10/r1"}
+{"ts": "2026-08-02T09:11:10.858537+00:00", "kind": "rollout", "ref": "ro-probe-s6-11-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-11/r0"}
+{"ts": "2026-08-02T09:11:10.867628+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000427", "usd": 0.0, "in_tok": 1456, "out_tok": 15, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:10.925321+00:00", "kind": "rollout", "ref": "ro-probe-s6-068894e73b88d1616c622fefe206a8e3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-068894e73b88d1616c622fefe206a8e3/r0"}
+{"ts": "2026-08-02T09:11:11.140242+00:00", "kind": "rollout", "ref": "ro-probe-s6-068894e73b88d1616c622fefe206a8e3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-068894e73b88d1616c622fefe206a8e3/r1"}
+{"ts": "2026-08-02T09:11:11.219746+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000428", "usd": 0.0, "in_tok": 931, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:11.307801+00:00", "kind": "rollout", "ref": "ro-probe-s6-15-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-15/r0"}
+{"ts": "2026-08-02T09:11:11.418500+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000429", "usd": 0.0, "in_tok": 940, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:11.476840+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000430", "usd": 0.0, "in_tok": 940, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:11.512287+00:00", "kind": "rollout", "ref": "ro-probe-s6-17-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-17/r0"}
+{"ts": "2026-08-02T09:11:11.522845+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000431", "usd": 0.0, "in_tok": 933, "out_tok": 26, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:11.523594+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000432", "usd": 0.0, "in_tok": 936, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:11.568029+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000433", "usd": 0.0, "in_tok": 936, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:11.569792+00:00", "kind": "rollout", "ref": "ro-probe-s6-17-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-17/r1"}
+{"ts": "2026-08-02T09:11:11.634824+00:00", "kind": "rollout", "ref": "ro-probe-s6-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-13/r1"}
+{"ts": "2026-08-02T09:11:11.673977+00:00", "kind": "rollout", "ref": "ro-probe-s6-18-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-18/r0"}
+{"ts": "2026-08-02T09:11:11.709709+00:00", "kind": "rollout", "ref": "ro-probe-s6-18-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-18/r1"}
+{"ts": "2026-08-02T09:11:11.951463+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000434", "usd": 0.0, "in_tok": 936, "out_tok": 33, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.049289+00:00", "kind": "rollout", "ref": "ro-probe-s6-12-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-12/r0"}
+{"ts": "2026-08-02T09:11:12.464606+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000435", "usd": 0.0, "in_tok": 1361, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.465256+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000436", "usd": 0.0, "in_tok": 1361, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.557922+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000437", "usd": 0.0, "in_tok": 1462, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.594880+00:00", "kind": "rollout", "ref": "ro-probe-s6-2cbfeb30ca3a79ed52dda2964f19f221-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-2cbfeb30ca3a79ed52dda2964f19f221/r1"}
+{"ts": "2026-08-02T09:11:12.603736+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000438", "usd": 0.0, "in_tok": 1462, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.632787+00:00", "kind": "rollout", "ref": "ro-probe-s6-2cbfeb30ca3a79ed52dda2964f19f221-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-2cbfeb30ca3a79ed52dda2964f19f221/r0"}
+{"ts": "2026-08-02T09:11:12.666400+00:00", "kind": "rollout", "ref": "ro-probe-s6-2911b748dc0fe3ab955716b4a1b33a06-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-2911b748dc0fe3ab955716b4a1b33a06/r0"}
+{"ts": "2026-08-02T09:11:12.732329+00:00", "kind": "rollout", "ref": "ro-probe-s6-2911b748dc0fe3ab955716b4a1b33a06-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-2911b748dc0fe3ab955716b4a1b33a06/r1"}
+{"ts": "2026-08-02T09:11:12.796736+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000439", "usd": 0.0, "in_tok": 1525, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.797913+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000440", "usd": 0.0, "in_tok": 931, "out_tok": 28, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:12.872617+00:00", "kind": "rollout", "ref": "ro-probe-s6-34ed72efa374f37eefbc5f8481cf36de-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-34ed72efa374f37eefbc5f8481cf36de/r0"}
+{"ts": "2026-08-02T09:11:12.911768+00:00", "kind": "rollout", "ref": "ro-probe-s6-15-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-15/r1"}
+{"ts": "2026-08-02T09:11:13.065796+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000441", "usd": 0.0, "in_tok": 938, "out_tok": 30, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.110595+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000442", "usd": 0.0, "in_tok": 938, "out_tok": 31, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.162542+00:00", "kind": "rollout", "ref": "ro-probe-s6-16-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-16/r1"}
+{"ts": "2026-08-02T09:11:13.169168+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000443", "usd": 0.0, "in_tok": 953, "out_tok": 25, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.201347+00:00", "kind": "rollout", "ref": "ro-probe-s6-16-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-16/r0"}
+{"ts": "2026-08-02T09:11:13.213487+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000444", "usd": 0.0, "in_tok": 1361, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.281996+00:00", "kind": "rollout", "ref": "ro-probe-s6-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-2/r0"}
+{"ts": "2026-08-02T09:11:13.315369+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000445", "usd": 0.0, "in_tok": 1361, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.316275+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000446", "usd": 0.0, "in_tok": 1525, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.348123+00:00", "kind": "rollout", "ref": "ro-probe-s6-54b673ba3f446cde70333c1f35852f3c-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-54b673ba3f446cde70333c1f35852f3c/r0"}
+{"ts": "2026-08-02T09:11:13.414715+00:00", "kind": "rollout", "ref": "ro-probe-s6-54b673ba3f446cde70333c1f35852f3c-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-54b673ba3f446cde70333c1f35852f3c/r1"}
+{"ts": "2026-08-02T09:11:13.446579+00:00", "kind": "rollout", "ref": "ro-probe-s6-34ed72efa374f37eefbc5f8481cf36de-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-34ed72efa374f37eefbc5f8481cf36de/r1"}
+{"ts": "2026-08-02T09:11:13.518996+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000447", "usd": 0.0, "in_tok": 941, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.607417+00:00", "kind": "rollout", "ref": "ro-probe-s6-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-6/r0"}
+{"ts": "2026-08-02T09:11:13.677647+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000448", "usd": 0.0, "in_tok": 941, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.768200+00:00", "kind": "rollout", "ref": "ro-probe-s6-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-6/r1"}
+{"ts": "2026-08-02T09:11:13.868155+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000449", "usd": 0.0, "in_tok": 937, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:13.956124+00:00", "kind": "rollout", "ref": "ro-probe-s6-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-8/r0"}
+{"ts": "2026-08-02T09:11:14.172948+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000450", "usd": 0.0, "in_tok": 937, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:14.173647+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000451", "usd": 0.0, "in_tok": 1538, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:14.174216+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000452", "usd": 0.0, "in_tok": 1343, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:14.217229+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000453", "usd": 0.0, "in_tok": 1343, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:14.263070+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000454", "usd": 0.0, "in_tok": 1538, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:14.272453+00:00", "kind": "rollout", "ref": "ro-probe-s6-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-8/r1"}
+{"ts": "2026-08-02T09:11:14.309876+00:00", "kind": "rollout", "ref": "ro-probe-s6-8e14ede6bf890b2f9ad7c687941f96dc-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-8e14ede6bf890b2f9ad7c687941f96dc/r0"}
+{"ts": "2026-08-02T09:11:14.357341+00:00", "kind": "rollout", "ref": "ro-probe-s6-67f93462497847b1c2d3eacc8cec3aea-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-67f93462497847b1c2d3eacc8cec3aea/r0"}
+{"ts": "2026-08-02T09:11:14.380602+00:00", "kind": "rollout", "ref": "ro-probe-s6-67f93462497847b1c2d3eacc8cec3aea-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-67f93462497847b1c2d3eacc8cec3aea/r1"}
+{"ts": "2026-08-02T09:11:14.416653+00:00", "kind": "rollout", "ref": "ro-probe-s6-8e14ede6bf890b2f9ad7c687941f96dc-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-8e14ede6bf890b2f9ad7c687941f96dc/r1"}
+{"ts": "2026-08-02T09:11:14.921560+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000455", "usd": 0.0, "in_tok": 936, "out_tok": 30, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:14.966904+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000456", "usd": 0.0, "in_tok": 953, "out_tok": 47, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:15.039168+00:00", "kind": "rollout", "ref": "ro-probe-s6-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-5/r1"}
+{"ts": "2026-08-02T09:11:15.059179+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000457", "usd": 0.0, "in_tok": 950, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:15.080514+00:00", "kind": "rollout", "ref": "ro-probe-s6-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-2/r1"}
+{"ts": "2026-08-02T09:11:15.105071+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000458", "usd": 0.0, "in_tok": 950, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:15.105684+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000459", "usd": 0.0, "in_tok": 1399, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:15.158582+00:00", "kind": "rollout", "ref": "ro-probe-s6-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-9/r0"}
+{"ts": "2026-08-02T09:11:15.236344+00:00", "kind": "rollout", "ref": "ro-probe-s6-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-9/r1"}
+{"ts": "2026-08-02T09:11:15.277642+00:00", "kind": "rollout", "ref": "ro-probe-s6-a97dd7b193a1d93f960e3fb2a200d3f8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-a97dd7b193a1d93f960e3fb2a200d3f8/r0"}
+{"ts": "2026-08-02T09:11:15.656920+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000460", "usd": 0.0, "in_tok": 936, "out_tok": 41, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:15.772461+00:00", "kind": "rollout", "ref": "ro-probe-s6-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-5/r0"}
+{"ts": "2026-08-02T09:11:16.315261+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000461", "usd": 0.0, "in_tok": 1399, "out_tok": 22, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.361277+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000462", "usd": 0.0, "in_tok": 1559, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.455005+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000463", "usd": 0.0, "in_tok": 1465, "out_tok": 14, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.455739+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000464", "usd": 0.0, "in_tok": 1381, "out_tok": 18, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.456345+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000465", "usd": 0.0, "in_tok": 1465, "out_tok": 14, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.458215+00:00", "kind": "rollout", "ref": "ro-probe-s6-a97dd7b193a1d93f960e3fb2a200d3f8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-a97dd7b193a1d93f960e3fb2a200d3f8/r1"}
+{"ts": "2026-08-02T09:11:16.496825+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-2-fixed-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-2-fixed/r0"}
+{"ts": "2026-08-02T09:11:16.537446+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-1-fixed-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-1-fixed/r1"}
+{"ts": "2026-08-02T09:11:16.573532+00:00", "kind": "rollout", "ref": "ro-probe-s6-adfcfc6f18c2de6d38aa238a3e286143-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-adfcfc6f18c2de6d38aa238a3e286143/r1"}
+{"ts": "2026-08-02T09:11:16.615909+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-1-fixed-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-1-fixed/r0"}
+{"ts": "2026-08-02T09:11:16.682563+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000466", "usd": 0.0, "in_tok": 1391, "out_tok": 21, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.735927+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000467", "usd": 0.0, "in_tok": 937, "out_tok": 49, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:16.815677+00:00", "kind": "rollout", "ref": "ro-probe-s6-f4517313945673b7c81638343bc47254-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-f4517313945673b7c81638343bc47254/r0"}
+{"ts": "2026-08-02T09:11:16.846357+00:00", "kind": "rollout", "ref": "ro-probe-s6-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-7/r0"}
+{"ts": "2026-08-02T09:11:17.237410+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000468", "usd": 0.0, "in_tok": 1515, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.238181+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000469", "usd": 0.0, "in_tok": 1515, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.282057+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000470", "usd": 0.0, "in_tok": 1559, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.372584+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-6-fixed-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-6-fixed/r1"}
+{"ts": "2026-08-02T09:11:17.418761+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000471", "usd": 0.0, "in_tok": 1490, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.419452+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000472", "usd": 0.0, "in_tok": 1490, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.419476+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-6-fixed-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-6-fixed/r0"}
+{"ts": "2026-08-02T09:11:17.445668+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-2-fixed-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-2-fixed/r1"}
+{"ts": "2026-08-02T09:11:17.508608+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000473", "usd": 0.0, "in_tok": 1391, "out_tok": 30, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.553866+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-7-fixed-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-7-fixed/r0"}
+{"ts": "2026-08-02T09:11:17.580869+00:00", "kind": "rollout", "ref": "ro-probe-s6-item-7-fixed-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-item-7-fixed/r1"}
+{"ts": "2026-08-02T09:11:17.662508+00:00", "kind": "rollout", "ref": "ro-probe-s6-f4517313945673b7c81638343bc47254-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-f4517313945673b7c81638343bc47254/r1"}
+{"ts": "2026-08-02T09:11:17.775304+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000474", "usd": 0.0, "in_tok": 1381, "out_tok": 46, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:17.867563+00:00", "kind": "rollout", "ref": "ro-probe-s6-adfcfc6f18c2de6d38aa238a3e286143-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-adfcfc6f18c2de6d38aa238a3e286143/r0"}
+{"ts": "2026-08-02T09:11:20.688197+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000475", "usd": 0.0, "in_tok": 933, "out_tok": 187, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:20.821463+00:00", "kind": "rollout", "ref": "ro-probe-s6-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-13/r0"}
+{"ts": "2026-08-02T09:11:21.170429+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000476", "usd": 0.0, "in_tok": 936, "out_tok": 198, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:21.287639+00:00", "kind": "rollout", "ref": "ro-probe-s6-12-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-12/r1"}
+{"ts": "2026-08-02T09:11:22.929400+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000477", "usd": 0.0, "in_tok": 937, "out_tok": 182, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:11:23.180947+00:00", "kind": "rollout", "ref": "ro-probe-s6-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s6-7/r1"}
+{"ts": "2026-08-02T09:11:35.069051+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000478", "usd": 0.0, "in_tok": 282, "out_tok": 270, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:17:21.009544+00:00", "kind": "datagen_llm", "ref": "dagent-session-7-main", "usd": 0.0, "in_tok": 191014, "out_tok": 7142, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:17:56.643554+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000479", "usd": 0.0, "in_tok": 3018, "out_tok": 784, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:03.085557+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000480", "usd": 0.0, "in_tok": 504, "out_tok": 123, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:08.706739+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000481", "usd": 0.0, "in_tok": 391, "out_tok": 129, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:13.318633+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000482", "usd": 0.0, "in_tok": 461, "out_tok": 103, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:24.854247+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000483", "usd": 0.0, "in_tok": 356, "out_tok": 258, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:28.013561+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000484", "usd": 0.0, "in_tok": 392, "out_tok": 70, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:32.015819+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000485", "usd": 0.0, "in_tok": 364, "out_tok": 89, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:36.129975+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000486", "usd": 0.0, "in_tok": 346, "out_tok": 88, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:40.884740+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000487", "usd": 0.0, "in_tok": 428, "out_tok": 101, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:18:47.053837+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000488", "usd": 0.0, "in_tok": 392, "out_tok": 141, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.264973+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000489", "usd": 0.0, "in_tok": 1141, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.265663+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000490", "usd": 0.0, "in_tok": 1155, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.266231+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000491", "usd": 0.0, "in_tok": 1141, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.310672+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000492", "usd": 0.0, "in_tok": 1188, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.311276+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000493", "usd": 0.0, "in_tok": 1155, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.357348+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000494", "usd": 0.0, "in_tok": 1148, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.357987+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000495", "usd": 0.0, "in_tok": 1188, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.358782+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000496", "usd": 0.0, "in_tok": 1148, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.402891+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000497", "usd": 0.0, "in_tok": 1179, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.403533+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000498", "usd": 0.0, "in_tok": 1179, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.406341+00:00", "kind": "rollout", "ref": "ro-probe-s7-blockchain-technology-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-blockchain-technology/r0"}
+{"ts": "2026-08-02T09:30:49.410059+00:00", "kind": "rollout", "ref": "ro-probe-s7-blockchain-technology-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-blockchain-technology/r1"}
+{"ts": "2026-08-02T09:30:49.413661+00:00", "kind": "rollout", "ref": "ro-probe-s7-cancer-mutations-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-cancer-mutations/r1"}
+{"ts": "2026-08-02T09:30:49.425490+00:00", "kind": "rollout", "ref": "ro-probe-s7-artificial-intelligence-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-artificial-intelligence/r0"}
+{"ts": "2026-08-02T09:30:49.465640+00:00", "kind": "rollout", "ref": "ro-probe-s7-cancer-mutations-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-cancer-mutations/r0"}
+{"ts": "2026-08-02T09:30:49.497295+00:00", "kind": "rollout", "ref": "ro-probe-s7-genetic-mutations-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-genetic-mutations/r0"}
+{"ts": "2026-08-02T09:30:49.527243+00:00", "kind": "rollout", "ref": "ro-probe-s7-artificial-intelligence-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-artificial-intelligence/r1"}
+{"ts": "2026-08-02T09:30:49.555479+00:00", "kind": "rollout", "ref": "ro-probe-s7-genetic-mutations-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-genetic-mutations/r1"}
+{"ts": "2026-08-02T09:30:49.582060+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000499", "usd": 0.0, "in_tok": 1155, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.582966+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000500", "usd": 0.0, "in_tok": 1155, "out_tok": 9, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:49.592883+00:00", "kind": "rollout", "ref": "ro-probe-s7-antibiotic-resistance-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-antibiotic-resistance/r1"}
+{"ts": "2026-08-02T09:30:49.605984+00:00", "kind": "rollout", "ref": "ro-probe-s7-antibiotic-resistance-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-antibiotic-resistance/r0"}
+{"ts": "2026-08-02T09:30:49.887939+00:00", "kind": "rollout", "ref": "ro-probe-s7-gene-editing-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-gene-editing/r0"}
+{"ts": "2026-08-02T09:30:49.914212+00:00", "kind": "rollout", "ref": "ro-probe-s7-gene-editing-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-gene-editing/r1"}
+{"ts": "2026-08-02T09:30:50.675367+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000501", "usd": 0.0, "in_tok": 1290, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.676095+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000502", "usd": 0.0, "in_tok": 1255, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.676688+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000503", "usd": 0.0, "in_tok": 1255, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.677246+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000504", "usd": 0.0, "in_tok": 1290, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.763736+00:00", "kind": "rollout", "ref": "ro-probe-s7-item2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item2/r1"}
+{"ts": "2026-08-02T09:30:50.767573+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000505", "usd": 0.0, "in_tok": 1360, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.768253+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000506", "usd": 0.0, "in_tok": 1291, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.768889+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000507", "usd": 0.0, "in_tok": 1291, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.769467+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000508", "usd": 0.0, "in_tok": 1360, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.791934+00:00", "kind": "rollout", "ref": "ro-probe-s7-item4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item4/r0"}
+{"ts": "2026-08-02T09:30:50.812978+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000509", "usd": 0.0, "in_tok": 1453, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.813447+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000510", "usd": 0.0, "in_tok": 1453, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:50.819366+00:00", "kind": "rollout", "ref": "ro-probe-s7-item4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item4/r1"}
+{"ts": "2026-08-02T09:30:50.848577+00:00", "kind": "rollout", "ref": "ro-probe-s7-item2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item2/r0"}
+{"ts": "2026-08-02T09:30:50.908431+00:00", "kind": "rollout", "ref": "ro-probe-s7-item3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item3/r0"}
+{"ts": "2026-08-02T09:30:50.936728+00:00", "kind": "rollout", "ref": "ro-probe-s7-item5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item5/r0"}
+{"ts": "2026-08-02T09:30:50.972841+00:00", "kind": "rollout", "ref": "ro-probe-s7-item5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item5/r1"}
+{"ts": "2026-08-02T09:30:51.008509+00:00", "kind": "rollout", "ref": "ro-probe-s7-item3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item3/r1"}
+{"ts": "2026-08-02T09:30:51.058041+00:00", "kind": "rollout", "ref": "ro-probe-s7-item10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item10/r1"}
+{"ts": "2026-08-02T09:30:51.096401+00:00", "kind": "rollout", "ref": "ro-probe-s7-item10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item10/r0"}
+{"ts": "2026-08-02T09:30:51.127806+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000511", "usd": 0.0, "in_tok": 1403, "out_tok": 14, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.172684+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000512", "usd": 0.0, "in_tok": 1403, "out_tok": 14, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.364906+00:00", "kind": "rollout", "ref": "ro-probe-s7-item1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item1/r0"}
+{"ts": "2026-08-02T09:30:51.392692+00:00", "kind": "rollout", "ref": "ro-probe-s7-item1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item1/r1"}
+{"ts": "2026-08-02T09:30:51.462119+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000513", "usd": 0.0, "in_tok": 1263, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.549115+00:00", "kind": "rollout", "ref": "ro-probe-s7-item6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item6/r1"}
+{"ts": "2026-08-02T09:30:51.706326+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000514", "usd": 0.0, "in_tok": 1327, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.787683+00:00", "kind": "rollout", "ref": "ro-probe-s7-item8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item8/r0"}
+{"ts": "2026-08-02T09:30:51.839032+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000515", "usd": 0.0, "in_tok": 1327, "out_tok": 2, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.839750+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000516", "usd": 0.0, "in_tok": 1245, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.840304+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000517", "usd": 0.0, "in_tok": 1245, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.912092+00:00", "kind": "rollout", "ref": "ro-probe-s7-item8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item8/r1"}
+{"ts": "2026-08-02T09:30:51.940422+00:00", "kind": "rollout", "ref": "ro-probe-s7-item7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item7/r0"}
+{"ts": "2026-08-02T09:30:51.968211+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000518", "usd": 0.0, "in_tok": 1164, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:51.968581+00:00", "kind": "rollout", "ref": "ro-probe-s7-item7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item7/r1"}
+{"ts": "2026-08-02T09:30:52.023101+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000519", "usd": 0.0, "in_tok": 1291, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.023860+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000520", "usd": 0.0, "in_tok": 1291, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.055911+00:00", "kind": "rollout", "ref": "ro-probe-s7-machine-learning-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-machine-learning/r1"}
+{"ts": "2026-08-02T09:30:52.112397+00:00", "kind": "rollout", "ref": "ro-probe-s7-item9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item9/r0"}
+{"ts": "2026-08-02T09:30:52.143343+00:00", "kind": "rollout", "ref": "ro-probe-s7-item9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item9/r1"}
+{"ts": "2026-08-02T09:30:52.154916+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000521", "usd": 0.0, "in_tok": 1160, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.155695+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000522", "usd": 0.0, "in_tok": 1160, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.156245+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000523", "usd": 0.0, "in_tok": 1164, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.206774+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000524", "usd": 0.0, "in_tok": 1160, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.255387+00:00", "kind": "rollout", "ref": "ro-probe-s7-machine-learning-bias-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-machine-learning-bias/r0"}
+{"ts": "2026-08-02T09:30:52.283727+00:00", "kind": "rollout", "ref": "ro-probe-s7-machine-learning-bias-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-machine-learning-bias/r1"}
+{"ts": "2026-08-02T09:30:52.318179+00:00", "kind": "rollout", "ref": "ro-probe-s7-machine-learning-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-machine-learning/r0"}
+{"ts": "2026-08-02T09:30:52.336064+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000525", "usd": 0.0, "in_tok": 1160, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.355854+00:00", "kind": "rollout", "ref": "ro-probe-s7-neural-networks-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-neural-networks/r0"}
+{"ts": "2026-08-02T09:30:52.460947+00:00", "kind": "rollout", "ref": "ro-probe-s7-neural-networks-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-neural-networks/r1"}
+{"ts": "2026-08-02T09:30:52.464130+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000526", "usd": 0.0, "in_tok": 1263, "out_tok": 14, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.567518+00:00", "kind": "rollout", "ref": "ro-probe-s7-item6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-item6/r0"}
+{"ts": "2026-08-02T09:30:52.839901+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000527", "usd": 0.0, "in_tok": 1158, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.841647+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000528", "usd": 0.0, "in_tok": 1158, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.842034+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000529", "usd": 0.0, "in_tok": 1195, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.896659+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000530", "usd": 0.0, "in_tok": 1179, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.897322+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000531", "usd": 0.0, "in_tok": 1195, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.897655+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000532", "usd": 0.0, "in_tok": 1179, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:52.918850+00:00", "kind": "rollout", "ref": "ro-probe-s7-quantum-computing-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-quantum-computing/r1"}
+{"ts": "2026-08-02T09:30:52.945608+00:00", "kind": "rollout", "ref": "ro-probe-s7-quantum-computing-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-quantum-computing/r0"}
+{"ts": "2026-08-02T09:30:52.975072+00:00", "kind": "rollout", "ref": "ro-probe-s7-neurodegenerative-diseases-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-neurodegenerative-diseases/r0"}
+{"ts": "2026-08-02T09:30:52.986359+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000533", "usd": 0.0, "in_tok": 1164, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:53.006933+00:00", "kind": "rollout", "ref": "ro-probe-s7-neuroplasticity-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-neuroplasticity/r0"}
+{"ts": "2026-08-02T09:30:53.032521+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000534", "usd": 0.0, "in_tok": 1147, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:53.033505+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000535", "usd": 0.0, "in_tok": 1164, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:53.033842+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000536", "usd": 0.0, "in_tok": 1147, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:53.035710+00:00", "kind": "rollout", "ref": "ro-probe-s7-neurodegenerative-diseases-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-neurodegenerative-diseases/r1"}
+{"ts": "2026-08-02T09:30:53.062403+00:00", "kind": "rollout", "ref": "ro-probe-s7-neuroplasticity-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-neuroplasticity/r1"}
+{"ts": "2026-08-02T09:30:53.122098+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000537", "usd": 0.0, "in_tok": 1202, "out_tok": 8, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:53.175755+00:00", "kind": "rollout", "ref": "ro-probe-s7-vaccine-development-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-vaccine-development/r0"}
+{"ts": "2026-08-02T09:30:53.227255+00:00", "kind": "rollout", "ref": "ro-probe-s7-quantum-cryptography-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-quantum-cryptography/r0"}
+{"ts": "2026-08-02T09:30:53.252261+00:00", "kind": "rollout", "ref": "ro-probe-s7-vaccine-development-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-vaccine-development/r1"}
+{"ts": "2026-08-02T09:30:53.280907+00:00", "kind": "rollout", "ref": "ro-probe-s7-quantum-cryptography-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-quantum-cryptography/r1"}
+{"ts": "2026-08-02T09:30:53.377193+00:00", "kind": "rollout", "ref": "ro-probe-s7-quantum-entanglement-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-quantum-entanglement/r0"}
+{"ts": "2026-08-02T09:30:53.482014+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000538", "usd": 0.0, "in_tok": 1202, "out_tok": 16, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:30:53.559194+00:00", "kind": "rollout", "ref": "ro-probe-s7-quantum-entanglement-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s7-quantum-entanglement/r1"}
+{"ts": "2026-08-02T09:31:04.778885+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000539", "usd": 0.0, "in_tok": 282, "out_tok": 260, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:37:38.416092+00:00", "kind": "datagen_llm", "ref": "dagent-session-8-main", "usd": 0.0, "in_tok": 408874, "out_tok": 6977, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:44:03.892278+00:00", "kind": "datagen_llm", "ref": "dagent-session-8-repair0", "usd": 0.0, "in_tok": 150095, "out_tok": 7290, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:44:41.615326+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000540", "usd": 0.0, "in_tok": 3291, "out_tok": 828, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:45:01.807206+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000541", "usd": 0.0, "in_tok": 1744, "out_tok": 454, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:47:57.065974+00:00", "kind": "datagen_llm", "ref": "dagent-session-8-repair1", "usd": 0.0, "in_tok": 32476, "out_tok": 3775, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:48:33.998088+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000542", "usd": 0.0, "in_tok": 3291, "out_tok": 828, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:49:08.424911+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000543", "usd": 0.0, "in_tok": 2512, "out_tok": 776, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:49:25.010644+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000544", "usd": 0.0, "in_tok": 508, "out_tok": 359, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:49:42.742885+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000545", "usd": 0.0, "in_tok": 775, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:00.371081+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000546", "usd": 0.0, "in_tok": 589, "out_tok": 400, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:05.843229+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000547", "usd": 0.0, "in_tok": 638, "out_tok": 115, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:17.987348+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000548", "usd": 0.0, "in_tok": 411, "out_tok": 278, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:27.098746+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000549", "usd": 0.0, "in_tok": 367, "out_tok": 200, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:31.477682+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000550", "usd": 0.0, "in_tok": 487, "out_tok": 99, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:35.817685+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000551", "usd": 0.0, "in_tok": 439, "out_tok": 98, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:40.149697+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000552", "usd": 0.0, "in_tok": 324, "out_tok": 92, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:44.480231+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000553", "usd": 0.0, "in_tok": 277, "out_tok": 92, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:48.315959+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000554", "usd": 0.0, "in_tok": 272, "out_tok": 86, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:50:52.744047+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000555", "usd": 0.0, "in_tok": 254, "out_tok": 102, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:02.985804+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000556", "usd": 0.0, "in_tok": 284, "out_tok": 228, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:18.427444+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000557", "usd": 0.0, "in_tok": 252, "out_tok": 354, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.716208+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000558", "usd": 0.0, "in_tok": 1234, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.716880+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000559", "usd": 0.0, "in_tok": 1234, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.717449+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000560", "usd": 0.0, "in_tok": 1151, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.763733+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000561", "usd": 0.0, "in_tok": 1151, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.764454+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000562", "usd": 0.0, "in_tok": 1386, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.765055+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000563", "usd": 0.0, "in_tok": 1310, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.765633+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000564", "usd": 0.0, "in_tok": 1386, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.766165+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000565", "usd": 0.0, "in_tok": 1310, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.802515+00:00", "kind": "rollout", "ref": "ro-probe-s8-games2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-games2/r1"}
+{"ts": "2026-08-02T09:51:19.807513+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000566", "usd": 0.0, "in_tok": 1407, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.833528+00:00", "kind": "rollout", "ref": "ro-probe-s8-games2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-games2/r0"}
+{"ts": "2026-08-02T09:51:19.857281+00:00", "kind": "rollout", "ref": "ro-probe-s8-competitions3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-competitions3/r0"}
+{"ts": "2026-08-02T09:51:19.890415+00:00", "kind": "rollout", "ref": "ro-probe-s8-competitions3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-competitions3/r1"}
+{"ts": "2026-08-02T09:51:19.917755+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-board-game-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_board_game/r1"}
+{"ts": "2026-08-02T09:51:19.942599+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000567", "usd": 0.0, "in_tok": 1176, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.943292+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000568", "usd": 0.0, "in_tok": 1176, "out_tok": 7, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:19.950213+00:00", "kind": "rollout", "ref": "ro-probe-s8-knowledge-is-power-trivia-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-knowledge_is_power_trivia_001/r1"}
+{"ts": "2026-08-02T09:51:19.975249+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-board-game-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_board_game/r0"}
+{"ts": "2026-08-02T09:51:20.006741+00:00", "kind": "rollout", "ref": "ro-probe-s8-knowledge-is-power-trivia-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-knowledge_is_power_trivia_001/r0"}
+{"ts": "2026-08-02T09:51:20.063463+00:00", "kind": "rollout", "ref": "ro-probe-s8-crazygames-trivia-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-crazygames_trivia_001/r0"}
+{"ts": "2026-08-02T09:51:20.214048+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-competitions-fact-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_competitions_fact_1/r0"}
+{"ts": "2026-08-02T09:51:20.271960+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-competitions-fact-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_competitions_fact_1/r1"}
+{"ts": "2026-08-02T09:51:20.864965+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000569", "usd": 0.0, "in_tok": 1153, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:20.865628+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000570", "usd": 0.0, "in_tok": 1184, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:20.911919+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000571", "usd": 0.0, "in_tok": 1153, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:20.912621+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000572", "usd": 0.0, "in_tok": 1184, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:20.913213+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000573", "usd": 0.0, "in_tok": 1223, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:20.913794+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000574", "usd": 0.0, "in_tok": 1223, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:20.944132+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-competitions-fact-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_competitions_fact_3/r0"}
+{"ts": "2026-08-02T09:51:20.974826+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-games-fact-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_games_fact_3/r0"}
+{"ts": "2026-08-02T09:51:21.002540+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000575", "usd": 0.0, "in_tok": 1183, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:21.003030+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-competitions-fact-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_competitions_fact_3/r1"}
+{"ts": "2026-08-02T09:51:21.034068+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-games-fact-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_games_fact_3/r1"}
+{"ts": "2026-08-02T09:51:21.048617+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000576", "usd": 0.0, "in_tok": 1171, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:21.049285+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000577", "usd": 0.0, "in_tok": 1171, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:21.090258+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-sports-fact-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_sports_fact_1/r0"}
+{"ts": "2026-08-02T09:51:21.095475+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-sports-fact-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_sports_fact_1/r1"}
+{"ts": "2026-08-02T09:51:21.139717+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000578", "usd": 0.0, "in_tok": 1279, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:21.177544+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-sports-fact-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_sports_fact_4/r0"}
+{"ts": "2026-08-02T09:51:21.267111+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-sports-fact-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_sports_fact_3/r0"}
+{"ts": "2026-08-02T09:51:21.296424+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-sports-fact-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_sports_fact_3/r1"}
+{"ts": "2026-08-02T09:51:21.319346+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000579", "usd": 0.0, "in_tok": 1279, "out_tok": 12, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:21.387345+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-games-fact-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_games_fact_1/r0"}
+{"ts": "2026-08-02T09:51:21.500261+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-games-fact-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_games_fact_1/r1"}
+{"ts": "2026-08-02T09:51:21.762876+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000580", "usd": 0.0, "in_tok": 1183, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:21.843844+00:00", "kind": "rollout", "ref": "ro-probe-s8-obscure-sports-fact-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-obscure_sports_fact_4/r1"}
+{"ts": "2026-08-02T09:51:22.141584+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000581", "usd": 0.0, "in_tok": 1266, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.217870+00:00", "kind": "rollout", "ref": "ro-probe-s8-oldest-olympian-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-oldest_olympian/r0"}
+{"ts": "2026-08-02T09:51:22.352651+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000582", "usd": 0.0, "in_tok": 1266, "out_tok": 6, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.398528+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000583", "usd": 0.0, "in_tok": 1488, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.399210+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000584", "usd": 0.0, "in_tok": 1488, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.426678+00:00", "kind": "rollout", "ref": "ro-probe-s8-oldest-olympian-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-oldest_olympian/r1"}
+{"ts": "2026-08-02T09:51:22.474764+00:00", "kind": "rollout", "ref": "ro-probe-s8-the-guy-game-trivia-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-the_guy_game_trivia_001/r1"}
+{"ts": "2026-08-02T09:51:22.503423+00:00", "kind": "rollout", "ref": "ro-probe-s8-the-guy-game-trivia-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-the_guy_game_trivia_001/r0"}
+{"ts": "2026-08-02T09:51:22.548097+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000585", "usd": 0.0, "in_tok": 1338, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.625249+00:00", "kind": "rollout", "ref": "ro-probe-s8-weird-competition-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-weird_competition/r0"}
+{"ts": "2026-08-02T09:51:22.640134+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000586", "usd": 0.0, "in_tok": 1338, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.733586+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000587", "usd": 0.0, "in_tok": 1674, "out_tok": 11, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:22.735670+00:00", "kind": "rollout", "ref": "ro-probe-s8-weird-competition-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-weird_competition/r1"}
+{"ts": "2026-08-02T09:51:22.811610+00:00", "kind": "rollout", "ref": "ro-probe-s8-stump-the-schwab-trivia-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-stump_the_schwab_trivia_001/r1"}
+{"ts": "2026-08-02T09:51:23.328519+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000588", "usd": 0.0, "in_tok": 1407, "out_tok": 52, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:23.409348+00:00", "kind": "rollout", "ref": "ro-probe-s8-crazygames-trivia-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-crazygames_trivia_001/r1"}
+{"ts": "2026-08-02T09:51:25.697899+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000589", "usd": 0.0, "in_tok": 1537, "out_tok": 75, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:25.785814+00:00", "kind": "rollout", "ref": "ro-probe-s8-two-minute-drill-trivia-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-two_minute_drill_trivia_001/r1"}
+{"ts": "2026-08-02T09:51:25.787937+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000590", "usd": 0.0, "in_tok": 1674, "out_tok": 79, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:25.887470+00:00", "kind": "rollout", "ref": "ro-probe-s8-stump-the-schwab-trivia-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-stump_the_schwab_trivia_001/r0"}
+{"ts": "2026-08-02T09:51:26.808541+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000591", "usd": 0.0, "in_tok": 1235, "out_tok": 103, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:26.809282+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000592", "usd": 0.0, "in_tok": 1235, "out_tok": 103, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:26.888189+00:00", "kind": "rollout", "ref": "ro-probe-s8-sports1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-sports1/r0"}
+{"ts": "2026-08-02T09:51:26.920230+00:00", "kind": "rollout", "ref": "ro-probe-s8-sports1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-sports1/r1"}
+{"ts": "2026-08-02T09:51:29.357822+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000593", "usd": 0.0, "in_tok": 1537, "out_tok": 161, "cache_read_tok": 0}
+{"ts": "2026-08-02T09:51:29.442864+00:00", "kind": "rollout", "ref": "ro-probe-s8-two-minute-drill-trivia-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s8-two_minute_drill_trivia_001/r0"}
+{"ts": "2026-08-02T09:51:41.759356+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000594", "usd": 0.0, "in_tok": 282, "out_tok": 280, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.047621+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000595", "usd": 0.0, "in_tok": 980, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.094459+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000596", "usd": 0.0, "in_tok": 1001, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.095145+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000597", "usd": 0.0, "in_tok": 980, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.095734+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000598", "usd": 0.0, "in_tok": 1001, "out_tok": 4, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.139561+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000599", "usd": 0.0, "in_tok": 966, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.140242+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000600", "usd": 0.0, "in_tok": 966, "out_tok": 5, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.211664+00:00", "kind": "rollout", "ref": "ro-probe-s9-item1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item1/r0"}
+{"ts": "2026-08-02T10:02:28.221733+00:00", "kind": "rollout", "ref": "ro-probe-s9-item2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item2/r0"}
+{"ts": "2026-08-02T10:02:28.224732+00:00", "kind": "rollout", "ref": "ro-probe-s9-item1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item1/r1"}
+{"ts": "2026-08-02T10:02:28.228871+00:00", "kind": "rollout", "ref": "ro-probe-s9-item2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item2/r1"}
+{"ts": "2026-08-02T10:02:28.291763+00:00", "kind": "rollout", "ref": "ro-probe-s9-item10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item10/r0"}
+{"ts": "2026-08-02T10:02:28.294551+00:00", "kind": "rollout", "ref": "ro-probe-s9-item10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item10/r1"}
+{"ts": "2026-08-02T10:02:28.540673+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000601", "usd": 0.0, "in_tok": 988, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.541393+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000602", "usd": 0.0, "in_tok": 988, "out_tok": 3, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.619949+00:00", "kind": "rollout", "ref": "ro-probe-s9-item6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item6/r1"}
+{"ts": "2026-08-02T10:02:28.638269+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000603", "usd": 0.0, "in_tok": 996, "out_tok": 15, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.639022+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000604", "usd": 0.0, "in_tok": 996, "out_tok": 15, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.652743+00:00", "kind": "rollout", "ref": "ro-probe-s9-item6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item6/r0"}
+{"ts": "2026-08-02T10:02:28.683470+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000605", "usd": 0.0, "in_tok": 975, "out_tok": 16, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.728926+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000606", "usd": 0.0, "in_tok": 996, "out_tok": 17, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.729584+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000607", "usd": 0.0, "in_tok": 996, "out_tok": 17, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.733588+00:00", "kind": "rollout", "ref": "ro-probe-s9-item3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item3/r0"}
+{"ts": "2026-08-02T10:02:28.749266+00:00", "kind": "rollout", "ref": "ro-probe-s9-item3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item3/r1"}
+{"ts": "2026-08-02T10:02:28.807431+00:00", "kind": "rollout", "ref": "ro-probe-s9-item4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item4/r1"}
+{"ts": "2026-08-02T10:02:28.834195+00:00", "kind": "rollout", "ref": "ro-probe-s9-item5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item5/r0"}
+{"ts": "2026-08-02T10:02:28.861291+00:00", "kind": "rollout", "ref": "ro-probe-s9-item5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item5/r1"}
+{"ts": "2026-08-02T10:02:28.926844+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000608", "usd": 0.0, "in_tok": 999, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:28.970942+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000609", "usd": 0.0, "in_tok": 999, "out_tok": 10, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:29.038324+00:00", "kind": "rollout", "ref": "ro-probe-s9-item7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item7/r0"}
+{"ts": "2026-08-02T10:02:29.068956+00:00", "kind": "rollout", "ref": "ro-probe-s9-item7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item7/r1"}
+{"ts": "2026-08-02T10:02:29.244419+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000610", "usd": 0.0, "in_tok": 995, "out_tok": 16, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:29.289753+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000611", "usd": 0.0, "in_tok": 995, "out_tok": 16, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:29.319805+00:00", "kind": "rollout", "ref": "ro-probe-s9-item8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item8/r0"}
+{"ts": "2026-08-02T10:02:29.364440+00:00", "kind": "rollout", "ref": "ro-probe-s9-item8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item8/r1"}
+{"ts": "2026-08-02T10:02:29.558544+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000612", "usd": 0.0, "in_tok": 998, "out_tok": 18, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:29.630591+00:00", "kind": "rollout", "ref": "ro-probe-s9-item9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item9/r0"}
+{"ts": "2026-08-02T10:02:29.647533+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000613", "usd": 0.0, "in_tok": 998, "out_tok": 18, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:29.734745+00:00", "kind": "rollout", "ref": "ro-probe-s9-item9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item9/r1"}
+{"ts": "2026-08-02T10:02:33.179704+00:00", "kind": "rollout_llm", "ref": "rollout_llm-operator-000614", "usd": 0.0, "in_tok": 975, "out_tok": 116, "cache_read_tok": 0}
+{"ts": "2026-08-02T10:02:33.255449+00:00", "kind": "rollout", "ref": "ro-probe-s9-item4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s9-item4/r0"}
+{"ts": "2026-08-02T10:03:02.180197+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000615", "usd": 0.0, "in_tok": 2040, "out_tok": 645, "cache_read_tok": 0}
