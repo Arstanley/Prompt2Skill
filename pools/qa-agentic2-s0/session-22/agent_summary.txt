@@ -1,0 +1,1 @@
+Created 5 dataset items for the 'quiz-trivia-from-snippets' task. The items were manually crafted based on well-known facts in literature, visual arts, and mythology. Each item includes a trivia clue, 10 web search snippets, and a concise answer that appears in at least one of the snippets.

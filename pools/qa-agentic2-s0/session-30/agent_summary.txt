@@ -1,0 +1,39 @@
+Thought: I've successfully created 8 items. I'll continue creating additional items one at a time, ensuring each has a unique ID, sufficient context, and covers diverse topics in world history and geography until I reach the required total of 15 items.
+<code>
+import json
+
+# Create an item
+def create_item(clue, answer, snippets, item_id):
+    formatted_snippets = [f"[SNIPPET {i+1}]: {snippet}" for i, snippet in enumerate(snippets)]
+    return {
+        "id": f"item_{item_id}",
+        "input": f"{clue}\n{'\n'.join(formatted_snippets)}",
+        "reference_output": answer
+    }
+
+# Get Wikipedia snippets
+def get_wikipedia_snippets(topic, num_snippets=10):
+    search_results = search_wikipedia(topic)
+    snippets = []
+    for result in search_results[:1]:
+        page_text = get_wikipedia_page(result)
+        sentences = page_text.split('.')[:10]
+        for sentence in sentences:
+            if len(sentence.strip()) > 50:
+                snippets.append(sentence.strip() + '.')
+                if len(snippets) >= num_snippets:
+                    break
+    return snippets
+
+# Create a new item with a unique ID and different topic
+clue = "This ancient empire, centered in modern-day Iraq, was known for its vast library in Nineveh and the conquests of its founder, who is considered one of the greatest military leaders in history."
+wikipedia_snippets = get_wikipedia_snippets("Assyrian Empire")
+snippets = wikipedia_snippets
+answer = "Assyrian Empire"
+item = create_item(clue, answer, snippets, 8)
+
+# Add the item
+add_items(json.dumps([item]))
+</code>
+Calling tools:
+[{'id': 'call_26', 'type': 'function', 'function': {'name': 'python_interpreter', 'arguments': 'import json\n\n# Create an item\ndef create_item(clue, answer, snippets, item_id):\n    formatted_snippets = [f"[SNIPPET {i+1}]: {snippet}" for i, snippet in enumerate(snippets)]\n    return {\n        "id": f"item_{item_id}",\n        "input": f"{clue}\\n{\'\\n\'.join(formatted_snippets)}",\n        "reference_output": answer\n    }\n\n# Get Wikipedia snippets\ndef get_wikipedia_snippets(topic, num_snippets=10):\n    search_results = search_wikipedia(topic)\n    snippets = []\n    for result in search_results[:1]:\n        page_text = get_wikipedia_page(result)\n        sentences = page_text.split(\'.\')[:10]\n        for sentence in sentences:\n            if len(sentence.strip()) > 50:\n                snippets.append(sentence.strip() + \'.\')\n                if len(snippets) >= num_snippets:\n                    break\n    return snippets\n\n# Create a new item with a unique ID and different topic\nclue = "This ancient empire, centered in modern-day Iraq, was known for its vast library in Nineveh and the conquests of its founder, who is considered one of the greatest military leaders in history."\nwikipedia_snippets = get_wikipedia_snippets("Assyrian Empire")\nsnippets = wikipedia_snippets\nanswer = "Assyrian Empire"\nitem = create_item(clue, answer, snippets, 8)\n\n# Add the item\nadd_items(json.dumps([item]))'}}]

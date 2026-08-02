@@ -1544,3 +1544,58 @@
 {"ts": "2026-08-02T15:33:43.560031+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000225", "usd": 0.0, "in_tok": 1005, "out_tok": 206, "cache_read_tok": 0}
 {"ts": "2026-08-02T15:33:43.976714+00:00", "kind": "rollout", "ref": "ro-probe-s27-music-001-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s27-music-001/r0"}
 {"ts": "2026-08-02T15:33:44.013224+00:00", "kind": "rollout", "ref": "ro-probe-s27-music-001-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s27-music-001/r1"}
+{"ts": "2026-08-02T17:41:14.421511+00:00", "kind": "datagen_llm", "ref": "dagent-session-22-main", "usd": 0.0, "in_tok": 208472, "out_tok": 7163, "cache_read_tok": 0}
+{"ts": "2026-08-02T17:49:40.186359+00:00", "kind": "datagen_llm", "ref": "dagent-session-22-repair0", "usd": 0.0, "in_tok": 345543, "out_tok": 9791, "cache_read_tok": 0}
+{"ts": "2026-08-02T17:52:13.706122+00:00", "kind": "datagen_llm", "ref": "dagent-session-22-repair1", "usd": 0.0, "in_tok": 62983, "out_tok": 3002, "cache_read_tok": 0}
+{"ts": "2026-08-02T17:54:03.550455+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-1/r0"}
+{"ts": "2026-08-02T17:54:03.561173+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-2/r1"}
+{"ts": "2026-08-02T17:54:03.568604+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-2/r0"}
+{"ts": "2026-08-02T17:54:03.573659+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-1/r1"}
+{"ts": "2026-08-02T17:54:03.579384+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-3/r1"}
+{"ts": "2026-08-02T17:54:03.584680+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-3/r0"}
+{"ts": "2026-08-02T17:54:03.635484+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_1/r1"}
+{"ts": "2026-08-02T17:54:03.640278+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_1/r0"}
+{"ts": "2026-08-02T17:54:04.983109+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_3/r1"}
+{"ts": "2026-08-02T17:54:04.987381+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_3/r0"}
+{"ts": "2026-08-02T17:54:05.001031+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_2/r0"}
+{"ts": "2026-08-02T17:54:05.005079+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-13-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_13/r0"}
+{"ts": "2026-08-02T17:54:05.009792+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-13-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_13/r1"}
+{"ts": "2026-08-02T17:54:05.628444+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-6-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_6/r0"}
+{"ts": "2026-08-02T17:54:05.633183+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-6-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_6/r1"}
+{"ts": "2026-08-02T17:54:05.674336+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-7-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_7/r0"}
+{"ts": "2026-08-02T17:54:05.736413+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_2/r1"}
+{"ts": "2026-08-02T17:54:05.739460+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-7-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_7/r1"}
+{"ts": "2026-08-02T17:54:06.184915+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-9-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_9/r1"}
+{"ts": "2026-08-02T17:54:06.921109+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-10-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_10/r1"}
+{"ts": "2026-08-02T17:54:08.157338+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-5-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_5/r1"}
+{"ts": "2026-08-02T17:54:08.162370+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-4-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-4/r1"}
+{"ts": "2026-08-02T17:54:08.568844+00:00", "kind": "rollout", "ref": "ro-probe-s22-diana-trivia-4-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-diana-trivia-4/r0"}
+{"ts": "2026-08-02T17:54:08.657123+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-10-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_10/r0"}
+{"ts": "2026-08-02T17:54:09.019261+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-5-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_5/r0"}
+{"ts": "2026-08-02T17:54:10.326124+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-8-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_8/r0"}
+{"ts": "2026-08-02T17:54:11.541910+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-9-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_9/r0"}
+{"ts": "2026-08-02T17:54:14.272373+00:00", "kind": "rollout", "ref": "ro-probe-s22-item-8-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s22-item_8/r1"}
+{"ts": "2026-08-02T18:34:13.158570+00:00", "kind": "datagen_llm", "ref": "dagent-session-30-main", "usd": 0.0, "in_tok": 460418, "out_tok": 12628, "cache_read_tok": 0}
+{"ts": "2026-08-02T18:38:03.993366+00:00", "kind": "datagen_llm", "ref": "dagent-session-30-repair0", "usd": 0.0, "in_tok": 66310, "out_tok": 4787, "cache_read_tok": 0}
+{"ts": "2026-08-02T18:42:15.867848+00:00", "kind": "datagen_llm", "ref": "dagent-session-30-repair1", "usd": 0.0, "in_tok": 157392, "out_tok": 5030, "cache_read_tok": 0}
+{"ts": "2026-08-02T18:46:20.795162+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-2-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_2_rev1/r0"}
+{"ts": "2026-08-02T18:46:20.798779+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-2-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_2_rev1/r1"}
+{"ts": "2026-08-02T18:46:20.827185+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-3-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_3_rev1/r1"}
+{"ts": "2026-08-02T18:46:20.946122+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-1-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_1_rev1/r0"}
+{"ts": "2026-08-02T18:46:20.957751+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-1-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_1_rev1/r1"}
+{"ts": "2026-08-02T18:46:20.960273+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-4-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_4_rev1/r0"}
+{"ts": "2026-08-02T18:46:20.962993+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-3-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item-3/r1"}
+{"ts": "2026-08-02T18:46:20.966227+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-3-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_3_rev1/r0"}
+{"ts": "2026-08-02T18:46:20.969528+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-3-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item-3/r0"}
+{"ts": "2026-08-02T18:46:20.972343+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-4-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_4_rev1/r1"}
+{"ts": "2026-08-02T18:46:21.509431+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-6-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_6_rev1/r1"}
+{"ts": "2026-08-02T18:46:21.513357+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-6-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_6_rev1/r0"}
+{"ts": "2026-08-02T18:46:21.516884+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-5-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_5_rev1/r0"}
+{"ts": "2026-08-02T18:46:21.551270+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-5-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_5_rev1/r1"}
+{"ts": "2026-08-02T18:46:21.707038+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-7-rev1-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_7_rev1/r0"}
+{"ts": "2026-08-02T18:46:24.621576+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-2-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item-2/r1"}
+{"ts": "2026-08-02T18:46:24.796309+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-2-r0-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item-2/r0"}
+{"ts": "2026-08-02T18:46:25.855327+00:00", "kind": "rollout", "ref": "ro-probe-s30-item-7-rev1-r1-meta", "usd": 0.0, "in_tok": 0, "out_tok": 0, "cache_read_tok": 0, "detail": "probe/s30-item_7_rev1/r1"}
+{"ts": "2026-08-02T18:46:38.162108+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000068", "usd": 0.0, "in_tok": 282, "out_tok": 281, "cache_read_tok": 0}
+{"ts": "2026-08-02T18:57:28.367251+00:00", "kind": "datagen_llm", "ref": "dagent-session-31-main", "usd": 0.0, "in_tok": 416300, "out_tok": 11745, "cache_read_tok": 0}
+{"ts": "2026-08-02T18:57:59.604467+00:00", "kind": "datagen_llm", "ref": "datagen_llm-operator-000069", "usd": 0.0, "in_tok": 3237, "out_tok": 682, "cache_read_tok": 0}

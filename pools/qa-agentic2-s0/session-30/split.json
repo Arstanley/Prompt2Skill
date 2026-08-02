@@ -1,0 +1,17 @@
+{
+ "val": [
+  "item-1",
+  "item_2_rev1",
+  "item_3_rev1",
+  "item_4_rev1",
+  "item_6_rev1",
+  "item_7_rev1"
+ ],
+ "train": [
+  "item-2",
+  "item-3",
+  "item_1_rev1",
+  "item_5_rev1"
+ ],
+ "test": []
+}
