@@ -91,9 +91,15 @@ DELIVERABLE CONTRACT — you must deliver in the workspace:
    prefix). List starting filenames in item["files"] and expected filenames in
    item["reference_files"]. The harness EXECUTES your build.py to materialize
    them — binary files only exist through build.py, never through write_file.
-   reference_output = a one-line description of the correct end state;
-   verify(item, response, workdir) checks the actual files in workdir against
-   the expected state.
+   reference_output = a one-line description of the correct end state.
+   VERIFICATION CONTRACT for files mode (fixed by the harness — verify.py MUST
+   follow it exactly): the model edits the starting files IN PLACE, so when
+   verify(item, response, workdir) is called, workdir contains (a) the item's
+   starting files AFTER the model worked on them — the file(s) named in
+   item["files"] ARE the model's output, whatever their content — and (b) your
+   "expected_"-prefixed reference files. verify must compare each edited
+   starting file against its expected_ counterpart (expected_X vs X) and
+   ignore the response string. Never require a separately-named output file.
 2. verify.py — defines verify(item: dict, response: str, workdir: str) ->
    (bool, str). Deterministic, no network, no LLM calls. The comparison target
    is item["reference_output"] — NEVER the input/clue text. For text tasks
