@@ -27,7 +27,15 @@ SPEC_SYSTEM = (
     '(e.g. Wikipedia articles, a public dataset) if any fit; synthesis only if '
     'no real source can exist>",\n'
     ' "mode": "text" | "files",\n'
-    ' "details": ["<distributional notes, style constraints, edge cases>", ...]}'
+    ' "artifacts": <null for text tasks; for tasks whose input or output involves '
+    'FILES of any kind (spreadsheets, code, images, documents, ...), an object '
+    'INFERRED FROM THE USER DESCRIPTION: {"per_item_inputs": "<what file(s) each '
+    'item starts with — names, formats, rough size/shape>", "per_item_expected": '
+    '"<what correct-result file(s) look like after the task is done>"}>,\n'
+    ' "details": ["<distributional notes, style constraints, edge cases>", ...]}\n'
+    "Set mode=files exactly when the user's description implies the model reads "
+    "or produces files; derive the artifact formats from their words, never "
+    "assume a fixed format."
 )
 
 AGENT_INSTRUCTIONS = r"""You are the DATA AGENT of a skill-optimization system. Your job: build a
@@ -69,9 +77,18 @@ DELIVERABLE CONTRACT — you must deliver in the workspace:
    add_items validates instantly and tells you what was rejected and why —
    fix rejects immediately. It also reports your running TOTAL; keep building
    until TOTAL >= {n_items}, then stop.
-   (for mode=files also stage per-item files under files/<id>/ and list their
-   relative paths in item["files"]; reference_output describes the correct
-   artifact state and verify checks the artifact.)
+   For mode=files items additionally (the spec's "artifacts" field tells you
+   WHAT files each item needs — infer names/formats/content from it, they are
+   task-specific): write (via write_file) a self-contained Python script
+   files/<id>/build.py that, when executed in its own directory, creates BOTH
+   the item's starting file(s) and the correct expected file(s) (expected =
+   starting state with the instruction applied, named with an "expected_"
+   prefix). List starting filenames in item["files"] and expected filenames in
+   item["reference_files"]. The harness EXECUTES your build.py to materialize
+   them — binary files only exist through build.py, never through write_file.
+   reference_output = a one-line description of the correct end state;
+   verify(item, response, workdir) checks the actual files in workdir against
+   the expected state.
 2. verify.py — defines verify(item: dict, response: str, workdir: str) ->
    (bool, str). Deterministic, no network, no LLM calls. The comparison target
    is item["reference_output"] — NEVER the input/clue text. For text tasks
@@ -129,17 +146,20 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
                           val_fraction: float = 0.6, diversity_hint: str = "",
                           llm_base_url: str = "http://127.0.0.1:8000/v1",
                           llm_model: str = "Qwen/Qwen3-32B") -> dict:
-    from smolagents import CodeAgent, OpenAIServerModel
+    from smolagents import CodeAgent
+    from .frontier import agent_model, data_bridge
     from .tools import ALL_TOOLS
 
     pkg_dir = Path(pkg_dir).resolve()
     pkg_dir.mkdir(parents=True, exist_ok=True)
-    spec = derive_task_spec(bridge, task_prompt, examples)
+    # data-authoring calls (spec, audit, the agent loop) go to the frontier
+    # model when configured; the local bridge stays the target-model seam
+    dbridge = data_bridge(bridge)
+    spec = derive_task_spec(dbridge, task_prompt, examples)
     (pkg_dir / "task_spec.json").write_text(json.dumps(spec, indent=1),
                                             encoding="utf-8")
 
-    model = OpenAIServerModel(model_id=llm_model, api_base=llm_base_url,
-                              api_key="dummy")
+    model = agent_model(llm_base_url, llm_model)
 
     def fresh_agent():
         return CodeAgent(
@@ -177,7 +197,8 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
         try:
             return finalize_package(pkg_dir, mode=str(spec.get("mode", "text")),
                                     analysis=json.dumps(spec)[:1500], seed=seed,
-                                    val_fraction=val_fraction, bridge=bridge)
+                                    val_fraction=val_fraction, bridge=bridge,
+                                    audit_bridge=dbridge)
         except Exception as e:
             if attempt == 2:
                 raise
@@ -286,8 +307,14 @@ def difficulty_screen(pkg, bridge, items: list[dict], *,
 
 def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
                      val_fraction: float = 0.6, bridge=None,
-                     difficulty: bool = True) -> dict:
-    """Split + manifest + calibration — run by the harness, never the agent."""
+                     audit_bridge=None, difficulty: bool = True) -> dict:
+    """Split + manifest + calibration — run by the harness, never the agent.
+
+    bridge = TARGET model (difficulty stub must match what optimization runs);
+    audit_bridge = data-authoring model (spec-conformance judgments), defaults
+    to bridge.
+    """
+    audit_bridge = audit_bridge or bridge
     pkg_dir = Path(pkg_dir)
     items = _load_items(pkg_dir)
     # programmatic spec-safety filters (the sampled LLM audit misses rare
@@ -325,7 +352,7 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
     # full LLM spec-conformance audit: DROP failing items (a merged pool should
     # lose its bad apples, not be rejected wholesale); reject only if the
     # casualty rate says the whole pool is rotten
-    quality_failures = audit_items_against_spec(bridge, pkg_dir, sample=None)
+    quality_failures = audit_items_against_spec(audit_bridge, pkg_dir, sample=None)
     if quality_failures:
         flagged = {fid for fid, _ in quality_failures}
         if len(flagged) > 0.4 * len(items):

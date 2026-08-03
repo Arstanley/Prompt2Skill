@@ -30,6 +30,9 @@ class LLMConfig:
     timeout_s: int = 600
     # Qwen3 hybrid-thinking switch; False matches Trace2Skill's instruct presets.
     enable_thinking: bool = False
+    # vLLM-only request params (chat_template_kwargs); frontier OpenAI-compatible
+    # endpoints (api.openai.com, api.anthropic.com) reject unknown params.
+    vllm_extras: bool = True
 
 
 class LLMBridge:
@@ -50,9 +53,11 @@ class LLMBridge:
     def chat(self, messages: list[dict], *, kind: str = "operator_llm",
              max_tokens: int | None = None, temperature: float | None = None,
              seed: int | None = None) -> tuple[str, dict]:
-        extra: dict = {"chat_template_kwargs": {"enable_thinking": self.cfg.enable_thinking}}
-        if seed is not None:
-            extra["seed"] = seed
+        extra: dict = {}
+        if self.cfg.vllm_extras:
+            extra["chat_template_kwargs"] = {"enable_thinking": self.cfg.enable_thinking}
+            if seed is not None:
+                extra["seed"] = seed
         resp = self._client.chat.completions.create(
             model=self.cfg.model, messages=messages,
             max_tokens=max_tokens or self.cfg.max_tokens,

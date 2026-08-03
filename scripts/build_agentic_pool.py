@@ -22,6 +22,7 @@ from prompt2skill.budget import BudgetLedger  # noqa: E402
 from prompt2skill.llm_bridge import LLMBridge, LLMConfig  # noqa: E402
 from prompt2skill.agents.data_agent1 import (_load_items, audit_items_against_spec,  # noqa: E402
                                              build_package_agentic)
+from prompt2skill.agents.frontier import data_bridge  # noqa: E402
 from prompt2skill.datagen.difficulty import (difficulty_feedback, frontier_ids,  # noqa: E402
                                              screen_difficulty, stratified_select,
                                              write_probe_draft)
@@ -99,6 +100,7 @@ def main() -> None:
     dest.mkdir(parents=True, exist_ok=True)
     ledger = BudgetLedger(dest / "datagen-budget.jsonl")
     bridge = LLMBridge(LLMConfig(), ledger)
+    dbridge = data_bridge(bridge)  # frontier when P2S_DATA_AGENT_MODEL is set
 
     feedback = ""
     s = 0
@@ -126,7 +128,7 @@ def main() -> None:
         new_items = [i for i in items_now
                      if i["id"] not in set(audited["ok"]) | set(audited["dropped"])]
         if new_items:
-            fails = audit_items_against_spec(bridge, dest, sample=len(items_now),
+            fails = audit_items_against_spec(dbridge, dest, sample=len(items_now),
                                              only_ids=[i["id"] for i in new_items])
             bad = {f[0]: f[1] for f in fails}
             audited["dropped"].update(bad)
@@ -184,7 +186,7 @@ def main() -> None:
         "sessions": s,
     }
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    failures = audit_items_against_spec(bridge, dest, sample=8)
+    failures = audit_items_against_spec(dbridge, dest, sample=8)
     ok, cal = TaskPackage(dest).calibrate()
     manifest["calibration"] = cal
     manifest["audit_failures"] = failures[:5]

@@ -211,7 +211,15 @@ def add_items(items_json: str) -> str:
                 rejected.append(f"{iid}: reference_output must be a non-empty "
                                 "string"); continue
             min_chars = int(contract.get("min_input_chars", 80))
-            if len(inp) < min_chars:
+            if it.get("files"):
+                # files-mode item: build.py must already be staged (generic
+                # materialization contract — harness executes it at accept time)
+                bp = _safe(f"files/{iid}/build.py")
+                if not bp.exists():
+                    rejected.append(f"{iid}: declared files but "
+                                    f"files/{iid}/build.py is not staged — "
+                                    "write it with write_file FIRST"); continue
+            elif len(inp) < min_chars:
                 rejected.append(f"{iid}: input too short ({len(inp)} < {min_chars} "
                                 "chars) — must contain the FULL context per spec, "
                                 "not just the clue/question"); continue
@@ -229,9 +237,12 @@ def add_items(items_json: str) -> str:
             if any(len(words & s) / max(1, len(words | s)) > 0.7 for s in seen_words):
                 rejected.append(f"{iid}: near-duplicate of an accepted item — "
                                 "cover a different fact/topic"); continue
-            f.write(json.dumps({"id": iid.strip(), "input": inp,
-                                "reference_output": ref.strip()},
-                               ensure_ascii=False) + "\n")
+            row = {"id": iid.strip(), "input": inp,
+                   "reference_output": ref.strip()}
+            for k in ("files", "reference_files"):
+                if isinstance(it.get(k), list):
+                    row[k] = [str(x) for x in it[k]]
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
             seen_ids.add(iid); seen_words.append(words); accepted += 1
     total = len(existing) + accepted
     msg = f"accepted {accepted}; TOTAL items now {total}"
