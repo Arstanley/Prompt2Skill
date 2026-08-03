@@ -1,1 +1,0 @@
-I need help filtering data from sheet 'SalesData' where column D (Status) is 'Completed' and column E (Amount) is above $1000. Then, I want to move the filtered rows (keeping all columns A to F) into a new sheet named 'LargeSales', starting from row 1. Additionally, if column C (Product) contains the word 'Widget', replace it in column C with 'Premium Widget'.

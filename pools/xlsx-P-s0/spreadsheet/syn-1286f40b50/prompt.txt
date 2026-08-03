@@ -1,1 +1,0 @@
-I need to extract data from sheet 'SalesData' where column D (Region) is 'Northwest' and column E (Sales) is greater than 5000. Then, I want to copy columns A (ID), B (Product), C (Quantity), and E (Sales) and paste them into a new sheet called 'NorthwestSales'. Keep the same formatting and order. Also, exclude any rows where the value in column B (Product) is 'XYZ456'.

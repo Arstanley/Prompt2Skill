@@ -1,1 +1,0 @@
-How can I filter rows in 'SalesData' where 'Region' in column B is 'North America' and 'Profit' in column E is greater than $10,000? Copy columns A to F of the matching rows to 'TopPerformers' starting at row 1, and rename column F to 'Status' while setting its value to 'High Profit' for all pasted rows.

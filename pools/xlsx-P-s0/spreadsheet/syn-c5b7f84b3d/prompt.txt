@@ -1,1 +1,0 @@
-I need to calculate the total sales for each product in sheet 'SalesData' and transfer the summary to a new sheet called 'ProductSummary'. The summary should include 'Product Name' and 'Total Sales' columns. Only products with a total sales value above 1000 should be included. Can you help me achieve this?

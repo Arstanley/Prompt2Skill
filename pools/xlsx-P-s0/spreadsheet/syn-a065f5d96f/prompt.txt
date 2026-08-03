@@ -1,1 +1,0 @@
-In the 'Sales Records' sheet, I need to extract rows where the 'Region' column (column C) contains 'North' and the 'Revenue' column (column D) is greater than 10000. The extracted data (columns A, B, C, D) should be copied into the 'Summary' sheet in columns A to D, starting from row 3. Also, ensure that the 'Item' column (column B) does not contain the word 'Widget'.

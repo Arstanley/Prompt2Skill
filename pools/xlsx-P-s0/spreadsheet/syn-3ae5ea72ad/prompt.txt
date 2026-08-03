@@ -1,1 +1,0 @@
-I need to filter rows from the 'Inventory' sheet where column C (Description) contains the words 'Damaged' or 'Defective', and the quantity in column D is greater than 5. These rows should be copied from columns A to E into the 'ProblemStock' sheet starting at row 1. Also, exclude any rows where the item ID in column A is '7845' or '9210'.

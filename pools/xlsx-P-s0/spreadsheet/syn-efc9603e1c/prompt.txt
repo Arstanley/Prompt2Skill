@@ -1,1 +1,0 @@
-How can I find all rows in sheet 'Orders' where the Status in column D is 'Shipped' and the Quantity in column C is greater than 50, and copy columns A to E into sheet 'Reports' starting at row 2? Also, keep only the 'OrderID', 'Customer', 'Quantity', and 'Status' columns in the new sheet.

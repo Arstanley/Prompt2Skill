@@ -1,8 +1,0 @@
-qad-P-s0: exists, skip
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-qad-PE-s0: {'val': 120, 'train': 80, 'test': 0} audit={'in': 388, 'kept': 386, 'ungrounded': 0, 'duplicate': 2, 'benchmark_overlap': 0} strategy=retrieve
-qad-P-s1: {'val': 120, 'train': 80, 'test': 0} audit={'in': 371, 'kept': 371, 'ungrounded': 0, 'duplicate': 0, 'benchmark_overlap': 0} strategy=retrieve
-qad-PE-s1: {'val': 120, 'train': 80, 'test': 0} audit={'in': 379, 'kept': 378, 'ungrounded': 0, 'duplicate': 1, 'benchmark_overlap': 0} strategy=retrieve
-qad-P-s2: {'val': 120, 'train': 80, 'test': 0} audit={'in': 381, 'kept': 381, 'ungrounded': 0, 'duplicate': 0, 'benchmark_overlap': 0} strategy=retrieve
-qad-PE-s2: {'val': 120, 'train': 80, 'test': 0} audit={'in': 376, 'kept': 376, 'ungrounded': 0, 'duplicate': 0, 'benchmark_overlap': 0} strategy=retrieve
-'train': 80, 'test': 0} audit={'in': 381, 'kept': 380, 'ungrounded': 0, 'duplicate': 1, 'benchmark_overlap': 0} strategy=retrieve

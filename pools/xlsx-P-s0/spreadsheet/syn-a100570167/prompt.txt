@@ -1,1 +1,0 @@
-I need to calculate the average of values in column D of sheet 'SalesData' where the corresponding value in column B is 'Electronics' and the value in column C is greater than 100. The result should be placed in sheet 'Summary' under cell A1. Can you help me achieve this?

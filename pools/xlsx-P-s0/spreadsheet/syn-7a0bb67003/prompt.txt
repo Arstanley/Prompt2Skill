@@ -1,1 +1,0 @@
-In sheet 'Inventory', I want to filter rows where column C (Status) is 'Damaged' and column D (Quantity) is greater than 5. Copy columns A to F from these rows and paste them into a new sheet named 'Damaged Stock' starting from row 2. Additionally, add a header row in 'Damaged Stock' with the values: 'ID', 'Product', 'Status', 'Quantity', 'Location', 'Date Damaged'.

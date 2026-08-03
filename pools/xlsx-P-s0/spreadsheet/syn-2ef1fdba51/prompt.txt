@@ -1,1 +1,0 @@
-I need to filter rows in sheet 'SalesData' where the region in column C is 'West' and the sales in column D exceed 5000. I want to copy the filtered data (columns A to E) and paste it into sheet 'FilteredResults' starting from row 1. Additionally, I want to calculate the total sales for the filtered rows and place that in cell F1 of 'FilteredResults'.

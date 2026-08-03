@@ -1,7 +1,0 @@
-qa-P-s0: exists, skip
-qa-PE-s0: exists, skip
-qa-P-s1: exists, skip
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-qa-PE-s1: {'val': 120, 'train': 80, 'test': 0} audit={'in': 398, 'kept': 338, 'ungrounded': 20, 'duplicate': 40, 'benchmark_overlap': 0} strategy=retrieve
-qa-P-s2: {'val': 120, 'train': 80, 'test': 0} audit={'in': 400, 'kept': 273, 'ungrounded': 10, 'duplicate': 117, 'benchmark_overlap': 0} strategy=retrieve
-qa-PE-s2: {'val': 120, 'train': 80, 'test': 0} audit={'in': 400, 'kept': 348, 'ungrounded': 22, 'duplicate': 30, 'benchmark_overlap': 0} strategy=retrieve

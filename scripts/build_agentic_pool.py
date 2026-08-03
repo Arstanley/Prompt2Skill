@@ -27,13 +27,14 @@ from prompt2skill.datagen.difficulty import (difficulty_feedback, frontier_ids, 
                                              write_probe_draft)
 from prompt2skill.taskpkg import TaskPackage  # noqa: E402
 
-PROMPT = ("Create a model that answers quiz-show-style trivia clues from provided "
-          "search results. Each input has a context of about 10 short web-search "
-          "snippets (most irrelevant to the clue) and a declarative trivia clue "
-          "(a statement describing the answer, not a plain question); the answer "
-          "is a short phrase (1-3 words) appearing in the snippets; the model "
-          "outputs only that short answer phrase. Cover obscure facts, not just "
-          "famous ones — items an average person would need the snippets to answer.")
+PROMPT = ("Develop a model that answers Jeopardy! questions based on searched "
+          "articles. Each input contains about 10 short web-search result "
+          "snippets followed by a Jeopardy-style clue; the correct response is "
+          "a short phrase found in the snippets; the model outputs only that "
+          "short answer. Questions follow real Jeopardy conventions: "
+          "declarative clues, wordplay, fill-in-the-blank hints, clues about "
+          "works/quotes/relatives, and answers that are often common words, "
+          "not just names.")
 
 DIVERSITY = ["world history and geography",
              "natural sciences, medicine, and technology",
