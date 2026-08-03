@@ -184,7 +184,7 @@ def best_nodes(run_dir: str, k: int = 5) -> str:
     """
     from ..graph.store import GraphStore
     rd = Path(run_dir)
-    if not (rd / "nodes").exists():
+    if not (rd / "graph" / "nodes").exists():
         return json.dumps([])
     store = GraphStore(rd)
     rows = []
