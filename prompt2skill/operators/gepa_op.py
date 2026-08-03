@@ -118,7 +118,7 @@ class GepaOperator:
             if comp == "SKILL.md":
                 _, body = _split_frontmatter(text)  # in case the LM invented one
                 text = (frontmatter + body) if frontmatter else ensure_frontmatter(
-                    body, "xlsx", "Spreadsheet manipulation procedures")
+                    body, "skill", "Task skill (Prompt2Skill)")
             dest = ctx.staging_skill_dir / comp
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text, encoding="utf-8")

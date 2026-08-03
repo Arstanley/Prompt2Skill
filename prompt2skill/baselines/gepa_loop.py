@@ -53,8 +53,8 @@ class P2SGepaAdapter:
         with tempfile.TemporaryDirectory(prefix="gepa-cand-") as tmp:
             skill_dir = Path(tmp) / "skill"
             skill_dir.mkdir()
-            text = ensure_frontmatter(candidate["SKILL.md"], "xlsx",
-                                      "Spreadsheet manipulation procedures")
+            text = ensure_frontmatter(candidate["SKILL.md"], "skill",
+                                      "Task skill (Prompt2Skill)")
             (skill_dir / "SKILL.md").write_text(text, encoding="utf-8")
             recs = self._run_batch(list(batch), skill_dir, tag)
         scores = [1.0 if r.passed else 0.0 for r in recs]
@@ -135,7 +135,7 @@ def run_gepa_baseline(cfg, run_dir: Path, engine) -> dict:
     best_dir = run_dir / "best_skill"
     best_dir.mkdir(parents=True, exist_ok=True)
     (best_dir / "SKILL.md").write_text(
-        ensure_frontmatter(best["SKILL.md"], "xlsx", "GEPA-optimized skill"),
+        ensure_frontmatter(best["SKILL.md"], "skill", "GEPA-optimized skill"),
         encoding="utf-8")
     summary = {"best_val_score": getattr(result, "val_aggregate_scores", None),
                "n_candidates": len(getattr(result, "candidates", []) or [])}

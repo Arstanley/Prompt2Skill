@@ -44,7 +44,7 @@ class DraftOperator:
                  max_lines=self.max_lines)}],
             kind="operator_llm")
         text = _strip_fences(text)
-        text = ensure_frontmatter(text, "xlsx", "Spreadsheet manipulation procedures")
+        text = ensure_frontmatter(text, "skill", "Task skill (Prompt2Skill)")
         (ctx.staging_skill_dir / "SKILL.md").write_text(text, encoding="utf-8")
         return ProposedChild(description="drafted seed skill from capability description")
 
@@ -65,7 +65,7 @@ class SeedImportOperator:
 
     def propose(self, ctx: OperatorContext) -> ProposedChild:
         text = self.seed_path.read_text(encoding="utf-8")
-        text = ensure_frontmatter(text, "xlsx", "Spreadsheet manipulation procedures")
+        text = ensure_frontmatter(text, "skill", "Task skill (Prompt2Skill)")
         (ctx.staging_skill_dir / "SKILL.md").write_text(text, encoding="utf-8")
         return ProposedChild(
             description=f"imported human seed skill ({self.seed_path.name})",
