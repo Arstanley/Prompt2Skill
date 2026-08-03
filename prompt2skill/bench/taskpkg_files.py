@@ -14,46 +14,10 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
-
-def _run_script(script_dir: Path, timeout: int = 60) -> str | None:
-    try:
-        r = subprocess.run([sys.executable, "build.py"], cwd=script_dir,
-                           capture_output=True, text=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return "timeout"
-    if r.returncode != 0:
-        return f"script failed: {r.stderr[-400:]}"
-    return None
-
-
-def materialize_items(pkg_dir: Path, items: list[dict]) -> tuple[list[dict], dict]:
-    """Execute build.py for files-mode items; keep only fully materialized ones."""
-    kept, dropped = [], {}
-    for it in items:
-        files = it.get("files")
-        if not files:
-            kept.append(it)
-            continue
-        d = Path(pkg_dir) / "files" / str(it["id"])
-        needed = [d / f for f in files + it.get("reference_files", [])]
-        if not all(p.exists() for p in needed):
-            if not (d / "build.py").exists():
-                dropped[it["id"]] = "no build.py staged"
-                continue
-            err = _run_script(d)
-            if err:
-                dropped[it["id"]] = err
-                continue
-        missing = [p.name for p in needed if not p.exists()]
-        if missing:
-            dropped[it["id"]] = f"build.py did not create: {missing}"
-            continue
-        kept.append(it)
-    return kept, dropped
+from ..taskpkg import materialize_items  # noqa: F401 — generic half lives in taskpkg
 
 
 # ---------- SpreadsheetBench evaluation glue (xlsx-aware, bench-side only) ----

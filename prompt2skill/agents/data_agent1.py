@@ -35,7 +35,12 @@ SPEC_SYSTEM = (
     ' "details": ["<distributional notes, style constraints, edge cases>", ...]}\n'
     "Set mode=files exactly when the user's description implies the model reads "
     "or produces files; derive the artifact formats from their words, never "
-    "assume a fixed format."
+    "assume a fixed format.\n"
+    "PRECEDENCE: when the user's description EXPLICITLY states an input or "
+    "output format, that statement is authoritative — it OVERRIDES any "
+    "convention you associate with the named domain. Users often deliberately "
+    "deviate from a domain's traditional format; spec exactly what they wrote, "
+    "not what the domain usually does."
 )
 
 AGENT_INSTRUCTIONS = r"""You are the DATA AGENT of a skill-optimization system. Your job: build a
@@ -317,6 +322,13 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
     audit_bridge = audit_bridge or bridge
     pkg_dir = Path(pkg_dir)
     items = _load_items(pkg_dir)
+    if mode == "files":
+        from ..taskpkg import materialize_items
+        items, mat_dropped = materialize_items(pkg_dir, items)
+        if mat_dropped:
+            print(f"materialization dropped {len(mat_dropped)}: "
+                  + " | ".join(f"{k}: {v[:80]}" for k, v in
+                               list(mat_dropped.items())[:4]), flush=True)
     # programmatic spec-safety filters (the sampled LLM audit misses rare
     # pathologies; these are cheap and run on every item):
     # 1) grounding: the reference answer must appear in the input (normalized)
