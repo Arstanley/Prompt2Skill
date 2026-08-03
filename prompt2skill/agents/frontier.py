@@ -7,8 +7,10 @@ TARGET model being optimized (e.g. local Qwen), so the resulting skill fits
 that model's error distribution.
 
 Everything is env-configured so framework code stays general:
-  P2S_DATA_AGENT_MODEL     e.g. "claude-sonnet-4.5" or "gpt-5.1"
-                           (unset -> data agent falls back to the local model)
+  P2S_AGENT_MODEL          e.g. "claude-sonnet-4.5" or "gpt-5.1" — used by
+                           BOTH the data agent and the training agent
+                           (unset -> agents fall back to the local model;
+                           P2S_DATA_AGENT_* accepted as legacy aliases)
   P2S_DATA_AGENT_BASE_URL  OpenAI-compatible endpoint; inferred when unset:
                            claude* -> https://api.anthropic.com/v1/
                            gpt*/o* -> https://api.openai.com/v1
@@ -29,10 +31,12 @@ from ..llm_bridge import LLMBridge, LLMConfig
 
 def frontier_config() -> LLMConfig | None:
     """LLMConfig for the configured frontier data-agent model, or None."""
-    model = os.environ.get("P2S_DATA_AGENT_MODEL", "").strip()
+    model = (os.environ.get("P2S_AGENT_MODEL")
+             or os.environ.get("P2S_DATA_AGENT_MODEL", "")).strip()
     if not model:
         return None
-    base = os.environ.get("P2S_DATA_AGENT_BASE_URL", "").strip()
+    base = (os.environ.get("P2S_AGENT_BASE_URL")
+            or os.environ.get("P2S_DATA_AGENT_BASE_URL", "")).strip()
     low = model.lower()
     if not base:
         if "claude" in low:
@@ -43,7 +47,8 @@ def frontier_config() -> LLMConfig | None:
             raise ValueError(
                 f"P2S_DATA_AGENT_MODEL={model!r}: cannot infer endpoint — "
                 "set P2S_DATA_AGENT_BASE_URL")
-    key = (os.environ.get("P2S_DATA_AGENT_API_KEY")
+    key = (os.environ.get("P2S_AGENT_API_KEY")
+           or os.environ.get("P2S_DATA_AGENT_API_KEY")
            or (os.environ.get("ANTHROPIC_API_KEY") if "anthropic" in base
                else os.environ.get("OPENAI_API_KEY")) or "")
     if not key:

@@ -1,12 +1,17 @@
-"""Agentic data agent — canonical implementation (v2 design, renamed data_agent1).
+"""Agentic data agent — canonical implementation.
 
-Stage 1 — SPEC: NL task description -> structured task spec JSON
-          {input, output, verification, data_strategy, details}.
-Stage 2 — BUILD: a tool-using CodeAgent (smolagents over local Qwen) creates
-          the dataset from the spec. Retrieval-first mandate: real sources
-          (Wikipedia, HF datasets, web) unless synthesis is unavoidable.
-Stage 3 — ACCEPT: our harness (not the agent) runs verifier calibration and
-          writes split/manifest. Output = TaskPackage consumable by X-GEPA.
+Stage 1 — SPEC: NL task description -> structured task spec JSON (with an
+          adversarial second pass so domain priors don't override the user's
+          explicit words).
+Stage 2 — CREATE: a tool-using CodeAgent (frontier model when configured)
+          researches and creates the dataset in a free-form workspace layout.
+          Retrieval-first mandate: real sources (Wikipedia, HF datasets, web)
+          unless synthesis is unavoidable.
+Stage 3 — PROCESS: the TRAINING AGENT (agents/training_agent.py) converts the
+          free-form dataset into the canonical TaskPackage the optimization
+          engine consumes. The canonical format lives with its consumer.
+Stage 4 — ACCEPT: our harness (not an agent) runs filters, spec audit and
+          verifier calibration, and writes split/manifest.
 """
 from __future__ import annotations
 
@@ -76,49 +81,28 @@ DATA SOURCING POLICY (critical):
 - When you trim an excerpt, cut at SENTENCE BOUNDARIES only — a snippet that
   ends mid-word or mid-sentence is malformed and will be rejected by audit.
   Never slice text at a fixed character count.
+- Assemble item content PROGRAMMATICALLY: keep retrieved text in variables or
+  saved files and build items from them in code. NEVER retype long passages
+  into string literals by hand — hand-copied text gets truncated mid-sentence
+  and the whole item is rejected.
 
-DELIVERABLE CONTRACT — you must deliver in the workspace:
-1. Items — delivered ONLY through the add_items tool, in small batches (3-8)
-   AS YOU BUILD THEM (never save them up for the end). Each item:
-   {{"id": "<str>", "input": "<the exact text shown to the model, ONE FLAT
-     STRING>", "reference_output": "<a correct output, a STRING>"}}
-   add_items validates instantly and tells you what was rejected and why —
-   fix rejects immediately. It also reports your running TOTAL; keep building
-   until TOTAL >= {n_items}, then stop.
-   For mode=files items additionally (the spec's "artifacts" field tells you
-   WHAT files each item needs — infer names/formats/content from it, they are
-   task-specific): write (via write_file) a self-contained Python script
-   files/<id>/build.py that, when executed in its own directory, creates BOTH
-   the item's starting file(s) and the correct expected file(s) (expected =
-   starting state with the instruction applied, named with an "expected_"
-   prefix). List starting filenames in item["files"] and expected filenames in
-   item["reference_files"]. The harness EXECUTES your build.py to materialize
-   them — binary files only exist through build.py, never through write_file.
-   reference_output = a one-line description of the correct end state.
-   VERIFICATION CONTRACT for files mode (fixed by the harness — verify.py MUST
-   follow it exactly): the model edits the starting files IN PLACE, so when
-   verify(item, response, workdir) is called, workdir contains (a) the item's
-   starting files AFTER the model worked on them — the file(s) named in
-   item["files"] ARE the model's output, whatever their content — and (b) your
-   "expected_"-prefixed reference files. verify must compare each edited
-   starting file against its expected_ counterpart (expected_X vs X) and
-   ignore the response string. Never require a separately-named output file.
-2. verify.py — defines verify(item: dict, response: str, workdir: str) ->
-   (bool, str). Deterministic, no network, no LLM calls. The comparison target
-   is item["reference_output"] — NEVER the input/clue text. For text tasks
-   this DEFAULT is known-good; use it verbatim unless the spec demands more:
-   ```python
-   import re, string
-   def _norm(s):
-       s = str(s).lower().strip()
-       s = re.sub(r"\b(a|an|the)\b", " ", s)
-       s = s.translate(str.maketrans("", "", string.punctuation))
-       return re.sub(r"\s+", " ", s).strip()
-   def verify(item, response, workdir):
-       ref, got = _norm(item["reference_output"]), _norm(response)
-       ok = bool(ref) and (ref == got or ref in got)
-       return ok, "" if ok else f"expected {{item['reference_output']!r}}"
-   ```
+DELIVERABLE — a dataset in the workspace. The exact layout is YOURS to choose:
+a downstream TRAINING AGENT will read your workspace and process it for the
+optimization system, so substance matters, format does not. Requirements:
+- at least {n_items} distinct items; each item pairs a complete model INPUT
+  (exactly what the model will see, per the spec) with a verifiably CORRECT
+  reference answer or end state.
+- for tasks whose items involve files: never write binary content directly —
+  stage a deterministic Python generator script per item (under files/<id>/)
+  that creates the item's starting file(s) and correct expected file(s); the
+  harness executes your scripts.
+- write DATASET_NOTES.md describing your layout: where items live, what each
+  field/file means, how correctness is defined, known caveats. The training
+  agent relies on it.
+You MAY deliver items through the add_items tool if a flat
+{{id, input, reference_output}} shape fits the task — it validates and stores
+incrementally, which protects your work if the session dies — or write your
+own files instead.
 
 RESOURCE SAFETY: never load a full dataset into memory — if you use
 load_dataset in your own code, ALWAYS pass streaming=True and take only the
@@ -128,17 +112,14 @@ of large datasets will kill your session.
 QUALITY BAR: diverse items (varied topics/operations, no template repetition);
 non-trivial difficulty (include distractor content per the spec); inputs match
 the spec's input format EXACTLY. Inspect samples of whatever you retrieve
-before committing to it. Your dataset will be rejected if calibration fails
-(verifier must accept every reference_output and reject corrupted outputs).
+before committing to it.
 
 TASK SPEC:
 {spec}
 {diversity}
 Workspace: {workspace}
-Use the write_file tool for verify.py (plain Python open() is sandboxed and
-will NOT reliably persist files); items go ONLY through add_items. BEFORE
-calling final_answer: confirm add_items reported TOTAL >= {n_items} and
-list_workspace shows verify.py. When done, call final_answer with a
+Use the write_file tool for text files (plain Python open() is sandboxed and
+will NOT reliably persist files). When done, call final_answer with a
 one-paragraph summary of data sources used and how items were derived."""
 
 
@@ -231,26 +212,44 @@ def build_package_agentic(bridge, task_prompt: str, pkg_dir: Path, *,
     bill(agent, "main")
     (pkg_dir / "agent_summary.txt").write_text(str(summary), encoding="utf-8")
 
-    # top-up loop: fresh context each time (a blown window mid-session must not
-    # doom the repair), durable progress via items.jsonl
-    for attempt in range(3):
+    # training agent processes the free-form dataset into the canonical
+    # package; harness acceptance follows. Repairs are ROUTED by failure type:
+    # data-level failures (too few / low-quality items) go back to the DATA
+    # agent for a top-up — the training agent must never invent items to hit
+    # a count — while conversion/calibration failures re-run the TRAINING
+    # agent. Fresh context every attempt.
+    from .training_agent import run_training_agent
+    spec_json = json.dumps(spec, indent=1)
+    err = ""
+    for attempt in range(4):
+        if err and _is_data_failure(err):
+            topup = fresh_agent()
+            topup.run(task + "\n\nNOTE: a previous session's dataset was "
+                      f"REJECTED by the harness:\n  {err}\nDeliver "
+                      "additional items that avoid exactly that problem "
+                      "(existing good items are kept — just add more).")
+            bill(topup, f"topup{attempt}")
+        run_training_agent(bridge, pkg_dir, spec_json,
+                           repair_note="" if _is_data_failure(err) else err,
+                           llm_base_url=llm_base_url, llm_model=llm_model)
         try:
             return finalize_package(pkg_dir, mode=str(spec.get("mode", "text")),
                                     analysis=json.dumps(spec)[:1500], seed=seed,
                                     val_fraction=val_fraction, bridge=bridge,
                                     audit_bridge=dbridge)
         except Exception as e:
-            if attempt == 2:
+            if attempt == 3:
                 raise
-            repair = fresh_agent()
-            repair.run(task + f"\n\nNOTE: a previous session already delivered "
-                       f"items (add_items reports the running TOTAL) but the "
-                       f"package was REJECTED by the harness:\n  {e}\n"
-                       "Fix exactly that: deliver additional/better items via "
-                       "add_items and/or rewrite verify.py with write_file, "
-                       "then finish.")
-            bill(repair, f"repair{attempt}")
+            err = str(e)[:600]
     raise RuntimeError("unreachable")
+
+
+def _is_data_failure(err: str) -> bool:
+    """Failures that need MORE/BETTER items (data agent's job), as opposed to
+    conversion/verification bugs (training agent's job)."""
+    e = err.lower()
+    return any(k in e for k in ("audit failed wholesale", "package invalid",
+                                "only", "too easy", "no items"))
 
 
 AUDIT_SYSTEM = (
@@ -261,7 +260,10 @@ AUDIT_SYSTEM = (
     "(e.g. 'This is an irrelevant snippet', 'Lorem ipsum', numbered stubs) — "
     "all content must read like real retrieved text; (4) no circularity — "
     "supporting content must not merely restate the question/clue as its own "
-    "evidence. Be strict: filler or circular items are ok=false. Reply STRICT "
+    "evidence. Be strict: filler or circular items are ok=false. NOTE: very "
+    "long inputs may show '[... middle elided for display ...]' — that marker "
+    "is display elision by the harness, NOT item truncation; judge only what "
+    "is shown. Reply STRICT "
     'JSON: {"verdicts": [{"id": "...", "ok": true/false, "why": "..."}]}'
 )
 
@@ -288,10 +290,21 @@ def audit_items_against_spec(bridge, pkg_dir: Path, sample: int | None = 5,
         picked = (items if sample is None
                   else _r.Random(0).sample(items, min(sample, len(items))))
     failures: list[tuple[str, str]] = []
-    for i0 in range(0, len(picked), 10):
-        chunk = picked[i0:i0 + 10]
+
+    def _show(text: str, cap: int = 6000) -> str:
+        # show the WHOLE input whenever it fits: an auditor judging display-
+        # truncated text flags honest items as malformed (head-slicing also
+        # hid end-of-input clues, causing wholesale false rejections)
+        text = str(text)
+        if len(text) <= cap:
+            return text
+        return (text[:cap - 1500] + "\n[... middle elided for display ...]\n"
+                + text[-1500:])
+
+    for i0 in range(0, len(picked), 5):
+        chunk = picked[i0:i0 + 5]
         listing = "\n\n".join(
-            f"id={i['id']}\nINPUT: {str(i['input'])[:1200]}" for i in chunk)
+            f"id={i['id']}\nINPUT: {_show(i['input'])}" for i in chunk)
         text = bridge.chat_text(
             [{"role": "system", "content": AUDIT_SYSTEM},
              {"role": "user", "content": f"TASK SPEC:\n{spec}\n\nITEMS:\n{listing}"}],
@@ -303,18 +316,27 @@ def audit_items_against_spec(bridge, pkg_dir: Path, sample: int | None = 5,
 
 
 def _load_items(pkg_dir: Path) -> list[dict]:
-    """items.jsonl (add_items tool, authoritative) with items.json fallback."""
+    """items.json (training-agent canonical output) preferred; items.jsonl
+    (the data agent's raw add_items store) as fallback for unconverted
+    workspaces."""
+    ij = pkg_dir / "items.json"
+    if ij.exists():
+        try:
+            items = json.loads(ij.read_text(encoding="utf-8"), strict=False)
+            if isinstance(items, list) and items:
+                return items
+        except json.JSONDecodeError:
+            pass
     jl = pkg_dir / "items.jsonl"
-    if jl.exists():
-        items = []
-        for line in jl.read_text(encoding="utf-8").splitlines():
-            try:
-                items.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
-        return items
-    return json.loads((pkg_dir / "items.json").read_text(encoding="utf-8"),
-                      strict=False)
+    if not jl.exists():
+        raise FileNotFoundError(f"no items.json/items.jsonl in {pkg_dir}")
+    items = []
+    for line in jl.read_text(encoding="utf-8").splitlines():
+        try:
+            items.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return items
 
 
 def difficulty_screen(pkg, bridge, items: list[dict], *,
