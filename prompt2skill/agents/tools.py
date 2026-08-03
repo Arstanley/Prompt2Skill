@@ -32,7 +32,7 @@ def get_wikipedia_page(title: str) -> str:
     import wikipedia
     try:
         page = wikipedia.page(title, auto_suggest=False)
-        return page.content[:8000]
+        return _clean_cut(page.content, 8000)
     except Exception as e:
         return f"error: {e}"
 
@@ -88,9 +88,30 @@ def web_search(query: str) -> str:
             rows = list(d.text(query, max_results=8))
         if not rows:
             return "no results — try search_wikipedia or search_hf_datasets instead"
-        return "\n".join(f"{r.get('title','')}: {str(r.get('body',''))[:200]}" for r in rows)
+        return "\n".join(f"{r.get('title','')}: {_clean_cut(r.get('body',''), 300)}"
+                         for r in rows)
     except Exception as e:
         return f"error: {e} — try search_wikipedia or search_hf_datasets instead"
+
+
+def _clean_cut(text: str, limit: int) -> str:
+    """Trim to limit without cutting mid-word/mid-sentence.
+
+    Downstream audits reject mid-word truncation, and agents excerpt tool
+    output verbatim — so tools must never emit ragged edges. Prefer the last
+    sentence end within the limit; fall back to the last word boundary with a
+    real-search-snippet-style ellipsis.
+    """
+    text = str(text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for stop in (". ", "! ", "? "):
+        i = cut.rfind(stop)
+        if i > limit * 0.5:
+            return cut[:i + 1]
+    i = cut.rfind(" ")
+    return (cut[:i] if i > 0 else cut) + " …"
 
 
 def _workspace():
