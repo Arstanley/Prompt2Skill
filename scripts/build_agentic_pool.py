@@ -47,7 +47,8 @@ REPS = 2
 # not just the clue. Enforced by add_items at delivery AND at merge (legacy).
 CONTRACT = {"min_input_chars": 600,
             "required_regex": r"\[DOC\]|\[SNIPPET|Snippet \d|\n\n",
-            "min_matches": 5}
+            "min_matches": 5,
+            "require_grounded": True}
 
 
 def valid_input(it: dict) -> bool:

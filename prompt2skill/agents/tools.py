@@ -223,6 +223,14 @@ def add_items(items_json: str) -> str:
                 rejected.append(f"{iid}: input too short ({len(inp)} < {min_chars} "
                                 "chars) — must contain the FULL context per spec, "
                                 "not just the clue/question"); continue
+            if contract.get("require_grounded") and not it.get("files"):
+                _t = lambda s: " ".join(_re.sub(r"[^a-z0-9 ]", " ", str(s).lower()).split())  # noqa: E731
+                if _t(ref) not in _t(inp):
+                    rejected.append(
+                        f"{iid}: reference_output {ref[:40]!r} does not appear "
+                        "verbatim in the input — the answer must be an exact "
+                        "span from the provided content (no rephrasing, no "
+                        "added framing words)"); continue
             rx = contract.get("required_regex")
             if rx:
                 n_req = int(contract.get("min_matches", 1))

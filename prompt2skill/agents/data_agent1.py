@@ -128,6 +128,17 @@ list_workspace shows verify.py. When done, call final_answer with a
 one-paragraph summary of data sources used and how items were derived."""
 
 
+SPEC_CHECK_SYSTEM = (
+    "You review a derived task spec against the user's ORIGINAL description. "
+    "Find every place where the spec contradicts an explicit statement in the "
+    "description, or injects a format/convention from the named domain that "
+    "the description does not ask for (models often 'helpfully' restore "
+    "traditional formats the user deliberately stripped). The user's literal "
+    "words always win. Reply with STRICT JSON: the corrected spec object, "
+    "with the same keys, unchanged wherever there is no conflict."
+)
+
+
 def derive_task_spec(bridge, task_prompt: str,
                      examples: list | None = None) -> dict:
     from ..datagen.router import _parse_json
@@ -137,10 +148,20 @@ def derive_task_spec(bridge, task_prompt: str,
         [{"role": "system", "content": SPEC_SYSTEM},
          {"role": "user", "content": f"User's description:\n{task_prompt}\n\n"
                                      f"User's example items:\n{ex}"}],
-        kind="datagen_llm", temperature=0.2, max_tokens=1500)
+        kind="datagen_llm", temperature=0.0, max_tokens=1500)
     spec = _parse_json(text)
     if not spec.get("input") or not spec.get("output"):
         raise ValueError(f"spec derivation failed: {text[:300]}")
+    # adversarial re-read: domain priors leak into specs even against explicit
+    # instructions (observed: Jeopardy question-form restored twice); a second
+    # pass anchored on the user's literal words catches what one pass misses
+    checked = _parse_json(bridge.chat_text(
+        [{"role": "system", "content": SPEC_CHECK_SYSTEM},
+         {"role": "user", "content": f"User's description:\n{task_prompt}\n\n"
+                                     f"Derived spec:\n{json.dumps(spec, ensure_ascii=False)}"}],
+        kind="datagen_llm", temperature=0.0, max_tokens=1500))
+    if checked.get("input") and checked.get("output"):
+        spec = checked
     spec.setdefault("mode", "text")
     return spec
 

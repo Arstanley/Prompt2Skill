@@ -93,6 +93,20 @@ class TestMaterializeItems:
         assert not kept and "script failed" in dropped["d"]
 
 
+class TestAddItemsGrounding:
+    def test_ungrounded_ref_rejected_with_contract_flag(self, tmp_path):
+        (tmp_path / "item_contract.json").write_text(
+            json.dumps({"min_input_chars": 10, "require_grounded": True}))
+        os.environ["P2S_WORKSPACE"] = str(tmp_path)
+        from prompt2skill.agents.tools import add_items
+        msg = add_items(json.dumps([
+            {"id": "g1", "input": "The Ming dynasty built the wall. CLUE: ...",
+             "reference_output": "What is the Ming dynasty?"},
+            {"id": "g2", "input": "The Ming dynasty built the wall. CLUE: ...",
+             "reference_output": "the Ming Dynasty"}]))
+        assert "accepted 1" in msg and "g1" in msg and "verbatim" in msg
+
+
 class TestAddItemsFilesMode:
     def _call(self, tmp_path, items):
         os.environ["P2S_WORKSPACE"] = str(tmp_path)
