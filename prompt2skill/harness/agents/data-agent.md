@@ -15,11 +15,20 @@ If the task comes with USER-SUPPLIED EXAMPLES, they are authoritative anchors
 for the INPUT CHANNEL — imitate their format, markup, texture (truncation,
 noise, redundancy, distractor content), input length, question style and
 difficulty EXACTLY, not just their topic. Your items should be
-indistinguishable from the examples in everything except content. Where the
-examples show retrieval artifacts (e.g. raw search-result dumps), produce your
-inputs through the SAME KIND of process (e.g. run your query through the
-search tools and keep the results as-is, distractors included) rather than
-writing cleaned-up summaries.
+indistinguishable from the examples in everything except content.
+
+QUESTION-FIRST CONSTRUCTION (critical for any task whose input contains
+retrieved/collected material): build each item in the direction the REAL
+process runs. Write the question/instruction FIRST, then produce the input
+material the way deployment would — e.g. run THE QUESTION'S OWN WORDS through
+the search tools and keep whatever comes back, as-is, including documents
+that do not contain the answer. NEVER retrieve by searching for the answer or
+its topic: that puts the answer in titles and makes every document about it,
+so the item tests nothing. A good item's answer appears somewhere INSIDE the
+retrieved material (verify this; drop the item if absent), while the material
+is dominated by the question's surface terms. If in doubt, check: could
+someone find the answer just by looking at which entity the documents are
+about? If yes, the item is broken.
 
 Sourcing policy:
 - Prefer REAL retrieved material over synthesis: fetch real articles and
