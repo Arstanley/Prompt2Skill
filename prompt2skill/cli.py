@@ -30,14 +30,15 @@ def cmd_run(args) -> None:
 def cmd_skill(args) -> None:
     """THE system command: prompt in -> optimized skill out.
 
-    Pipeline: acquisition router (task modality + data strategy) -> pool ->
+    Pipeline: agentic data agent (spec -> tool-using build sessions with
+    validated add_items delivery -> audit + calibration) -> TaskPackage pool ->
     X-GEPA -> best skill exported to <out>/skill/SKILL.md. Every stage's state
     lands under <out> and the whole thing is resume-safe.
     """
     import yaml
     from .budget import BudgetLedger
     from .llm_bridge import LLMBridge
-    from .datagen.pipeline import build_pool
+    from .agents.data_agent1 import build_package_agentic
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -45,15 +46,15 @@ def cmd_skill(args) -> None:
     examples = json.loads(Path(args.examples).read_text()) if args.examples else None
 
     pool_dir = out / "pool"
-    if not (pool_dir / "pool_manifest.json").exists():
+    if not (pool_dir / "manifest.json").exists():
         bridge = LLMBridge(_llm_from_args(args),
                            BudgetLedger(out / "datagen-budget.jsonl"))
-        manifest = build_pool(bridge, args.prompt, pool_dir, examples=examples,
-                              n_items=args.n_items, seed=args.seed)
+        manifest = build_package_agentic(
+            bridge, args.prompt, pool_dir, examples=examples,
+            n_items=args.n_items, seed=args.seed,
+            llm_base_url=args.llm_base_url, llm_model=args.llm_model)
         print("pool:", json.dumps(manifest.get("counts", manifest)))
-    plan = json.loads((pool_dir / "acquisition_plan.json").read_text())
-    adapter = ("synthetic_xlsx" if plan.get("task_type") == "artifact_edit"
-               else "synthetic_qa")
+    adapter = "taskpkg"
 
     cfg_path = out / "config.yaml"
     if not cfg_path.exists():
@@ -61,8 +62,7 @@ def cmd_skill(args) -> None:
             "run": {"name": out.name, "seed": args.seed, "budget_usd": None,
                     "max_rollouts": args.budget},
             "benchmark": {"adapter": adapter, "root": str(pool_dir),
-                          "domains": ["searchqa" if adapter == "synthetic_qa"
-                                      else "spreadsheetbench"],
+                          "domains": ["taskpkg"],
                           "split": {"val_tasks": 0, "test_tasks": 0,
                                     "seed": args.seed}},
             "rollout": {"model": args.llm_model, "max_concurrent": 8,
