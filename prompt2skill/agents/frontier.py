@@ -7,12 +7,14 @@ TARGET model being optimized (e.g. local Qwen), so the resulting skill fits
 that model's error distribution.
 
 Everything is env-configured so framework code stays general:
-  P2S_DATA_AGENT_MODEL     e.g. "claude-sonnet-4-5" or "gpt-4.1"
+  P2S_DATA_AGENT_MODEL     e.g. "claude-sonnet-4.5" or "gpt-5.1"
                            (unset -> data agent falls back to the local model)
   P2S_DATA_AGENT_BASE_URL  OpenAI-compatible endpoint; inferred when unset:
                            claude* -> https://api.anthropic.com/v1/
                            gpt*/o* -> https://api.openai.com/v1
-  ANTHROPIC_API_KEY / OPENAI_API_KEY   the matching credential
+  P2S_DATA_AGENT_API_KEY   credential, passed verbatim (proxies may need a
+                           "Bearer " prefix baked in); falls back to
+                           ANTHROPIC_API_KEY / OPENAI_API_KEY by endpoint
 
 Both the Anthropic and OpenAI APIs speak the OpenAI chat-completions protocol,
 so one code path (LLMBridge / smolagents OpenAIServerModel) serves all three
@@ -41,12 +43,13 @@ def frontier_config() -> LLMConfig | None:
             raise ValueError(
                 f"P2S_DATA_AGENT_MODEL={model!r}: cannot infer endpoint — "
                 "set P2S_DATA_AGENT_BASE_URL")
-    key = (os.environ.get("ANTHROPIC_API_KEY") if "anthropic" in base
-           else os.environ.get("OPENAI_API_KEY")) or ""
+    key = (os.environ.get("P2S_DATA_AGENT_API_KEY")
+           or (os.environ.get("ANTHROPIC_API_KEY") if "anthropic" in base
+               else os.environ.get("OPENAI_API_KEY")) or "")
     if not key:
         raise RuntimeError(
-            f"P2S_DATA_AGENT_MODEL={model!r} set but the matching API key "
-            "(ANTHROPIC_API_KEY / OPENAI_API_KEY) is not exported")
+            f"P2S_DATA_AGENT_MODEL={model!r} set but no API key exported "
+            "(P2S_DATA_AGENT_API_KEY / ANTHROPIC_API_KEY / OPENAI_API_KEY)")
     return LLMConfig(base_url=base, model=model, api_key=key,
                      vllm_extras=False, max_tokens=8192)
 

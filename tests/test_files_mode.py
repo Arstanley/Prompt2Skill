@@ -16,7 +16,7 @@ from prompt2skill.bench.taskpkg_files import materialize_items  # noqa: E402
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
     for k in ("P2S_DATA_AGENT_MODEL", "P2S_DATA_AGENT_BASE_URL",
-              "ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
+              "P2S_DATA_AGENT_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
         monkeypatch.delenv(k, raising=False)
 
 
