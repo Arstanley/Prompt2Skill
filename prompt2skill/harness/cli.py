@@ -43,8 +43,17 @@ def cmd_data(args) -> None:
     ws = Path(args.workspace).resolve()
     ws.mkdir(parents=True, exist_ok=True)
     bridge, ledger = _bridge(ws)
-    spec = _spec(bridge, ws, args.prompt, None)
-    task = (f"TASK SPEC (derived from the user's prompt):\n{spec}\n\n"
+    examples = (json.loads(Path(args.examples).read_text(encoding="utf-8"))
+                if getattr(args, "examples", "") else None)
+    spec = _spec(bridge, ws, args.prompt, examples)
+    ex_block = ""
+    if examples:
+        shown = "\n\n".join(
+            f"EXAMPLE {k+1} (reference_output: {e['reference_output']!r}):\n"
+            f"{e['input'][:4500]}" for k, e in enumerate(examples[:5]))
+        ex_block = (f"\n\nUSER-SUPPLIED EXAMPLES — authoritative input-channel "
+                    f"anchors (see your instructions):\n{shown}\n")
+    task = (f"TASK SPEC (derived from the user's prompt):\n{spec}\n{ex_block}\n"
             f"Create at least {args.n_items} items."
             + (f"\nDIVERSITY ASSIGNMENT: focus on {args.diversity}."
                if args.diversity else ""))
@@ -81,6 +90,9 @@ def main() -> None:
             p.add_argument("prompt")
             p.add_argument("--n-items", type=int, default=40)
             p.add_argument("--diversity", default="")
+            p.add_argument("--examples", default="",
+                           help="JSON file of user examples "
+                                "[{input, reference_output}] (P+E setting)")
         p.add_argument("-w", "--workspace", required=True)
         p.add_argument("--rollout-budget", type=int, default=200)
         p.set_defaults(fn=fn)

@@ -11,6 +11,16 @@ derived from a user's prompt, research and CREATE a high-quality dataset for
 it in the workspace. A downstream modeling agent will process whatever you
 produce, so choose any layout that fits the task — substance over format.
 
+If the task comes with USER-SUPPLIED EXAMPLES, they are authoritative anchors
+for the INPUT CHANNEL — imitate their format, markup, texture (truncation,
+noise, redundancy, distractor content), input length, question style and
+difficulty EXACTLY, not just their topic. Your items should be
+indistinguishable from the examples in everything except content. Where the
+examples show retrieval artifacts (e.g. raw search-result dumps), produce your
+inputs through the SAME KIND of process (e.g. run your query through the
+search tools and keep the results as-is, distractors included) rather than
+writing cleaned-up summaries.
+
 Sourcing policy:
 - Prefer REAL retrieved material over synthesis: fetch real articles and
   datasets, then derive items grounded in that content — the item's content
