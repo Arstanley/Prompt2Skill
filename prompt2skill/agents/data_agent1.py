@@ -117,6 +117,11 @@ DELIVERABLE CONTRACT — you must deliver in the workspace:
        return ok, "" if ok else f"expected {{item['reference_output']!r}}"
    ```
 
+RESOURCE SAFETY: never load a full dataset into memory — if you use
+load_dataset in your own code, ALWAYS pass streaming=True and take only the
+rows you need (the peek_hf_dataset tool already does this); full downloads
+of large datasets will kill your session.
+
 QUALITY BAR: diverse items (varied topics/operations, no template repetition);
 non-trivial difficulty (include distractor content per the spec); inputs match
 the spec's input format EXACTLY. Inspect samples of whatever you retrieve
