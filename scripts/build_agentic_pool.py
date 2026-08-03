@@ -31,10 +31,7 @@ PROMPT = ("Develop a model that answers Jeopardy! questions based on searched "
           "articles. Each input contains about 10 short web-search result "
           "snippets followed by a Jeopardy-style clue; the correct response is "
           "a short phrase found in the snippets; the model outputs only that "
-          "short answer. Questions follow real Jeopardy conventions: "
-          "declarative clues, wordplay, fill-in-the-blank hints, clues about "
-          "works/quotes/relatives, and answers that are often common words, "
-          "not just names.")
+          "short answer.")
 
 DIVERSITY = ["world history and geography",
              "natural sciences, medicine, and technology",
