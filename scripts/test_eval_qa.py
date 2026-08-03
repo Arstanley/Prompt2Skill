@@ -34,6 +34,10 @@ async def main() -> None:
     ap.add_argument("--n", type=int, default=1400)
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--concurrency", type=int, default=12)
+    ap.add_argument("--llm-base-url", default=None,
+                    help="rollout model endpoint (default: local vLLM); pair "
+                         "with --llm-model for commercial-model reference rows")
+    ap.add_argument("--llm-model", default=None)
     args = ap.parse_args()
 
     out = Path(args.out_dir)
@@ -47,7 +51,15 @@ async def main() -> None:
     test_ids = ad.split_ids()["test"][:args.n]
     tasks = {t.task_id: t for t in ad.discover()}
     ledger = BudgetLedger(out / f"{args.label}-budget.jsonl")
-    bridge = LLMBridge(LLMConfig(), ledger)
+    if args.llm_base_url:
+        import os
+        cfg = LLMConfig(base_url=args.llm_base_url,
+                        model=args.llm_model or "claude-sonnet-4.5",
+                        api_key=os.environ.get("P2S_DATA_AGENT_API_KEY", "EMPTY"),
+                        vllm_extras="127.0.0.1" in args.llm_base_url)
+    else:
+        cfg = LLMConfig()
+    bridge = LLMBridge(cfg, ledger)
     ex = SkillOptEnvExecutor(ledger, bridge, adapter=ad,
                              max_concurrent=args.concurrency,
                              work_root=out / "ro" / args.label)
