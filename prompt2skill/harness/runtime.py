@@ -22,13 +22,21 @@ def run_agent(agent: AgentDef | str, task: str, workspace: Path, *,
               ledger=None,
               llm_base_url: str = "http://127.0.0.1:8000/v1",
               llm_model: str = "Qwen/Qwen3-32B") -> str:
-    """Execute one agent session; returns the agent's final summary."""
+    """Execute one agent session; returns the agent's final summary.
+
+    Backend selected by P2S_HARNESS_BACKEND: 'claude' runs the agent on
+    Claude Code via the Agent SDK (harness tools served over MCP);
+    'smolagents' (default) uses the sandboxed python loop.
+    """
     from smolagents import CodeAgent
 
     from ..agents.frontier import agent_model
 
     if isinstance(agent, str):
         agent = load_agent(agent)
+    if os.environ.get("P2S_HARNESS_BACKEND", "").lower() == "claude":
+        from .runtime_claude import run_agent_claude
+        return run_agent_claude(agent, task, Path(workspace), ledger=ledger)
     workspace = Path(workspace).resolve()
     workspace.mkdir(parents=True, exist_ok=True)
     os.environ["P2S_WORKSPACE"] = str(workspace)
