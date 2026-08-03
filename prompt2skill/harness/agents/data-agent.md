@@ -34,8 +34,13 @@ Deliver:
 - DATASET_NOTES.md describing your layout: where items live, what each
   field/file means, how correctness is defined, caveats.
 
+DELIVER INCREMENTALLY — this is critical. Persist items AS YOU BUILD THEM, a
+few at a time (add_items for flat {id, input, reference_output} items, or
+write_file for your own layout). NEVER accumulate items in Python variables
+to save at the end: a session that hits its step limit with undelivered items
+produces NOTHING, and all your work is lost. After every 2-3 finished items,
+persist them before researching more.
+
 Use write_file for text files (plain open() does not reliably persist).
-add_items is available if a flat {id, input, reference_output} shape fits —
-it validates and stores incrementally, protecting your work if the session
-dies. Finish with a one-paragraph summary of sources used and how items were
+Finish with a one-paragraph summary of sources used and how items were
 derived.
