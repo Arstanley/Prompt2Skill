@@ -73,6 +73,9 @@ DATA SOURCING POLICY (critical):
   session. Fetch articles, READ them, and write each item yourself, grounded
   in what you read; distractor content = excerpts from OTHER retrieved
   articles.
+- When you trim an excerpt, cut at SENTENCE BOUNDARIES only — a snippet that
+  ends mid-word or mid-sentence is malformed and will be rejected by audit.
+  Never slice text at a fixed character count.
 
 DELIVERABLE CONTRACT — you must deliver in the workspace:
 1. Items — delivered ONLY through the add_items tool, in small batches (3-8)
@@ -400,8 +403,21 @@ def finalize_package(pkg_dir: Path, *, mode: str, analysis: str, seed: int,
     if quality_failures:
         flagged = {fid for fid, _ in quality_failures}
         if len(flagged) > 0.4 * len(items):
-            raise RuntimeError("item quality audit failed wholesale: "
-                               + " | ".join(f"{a}: {b}" for a, b in quality_failures[:4]))
+            # purge flagged rows durably BEFORE raising: repair sessions can
+            # only ADD items, so leaving a rotten majority in items.jsonl
+            # would make every repair attempt fail the same audit
+            survivors = [i for i in items if str(i["id"]) not in flagged]
+            jl = pkg_dir / "items.jsonl"
+            if jl.exists():
+                jl.write_text("".join(json.dumps(i, ensure_ascii=False) + "\n"
+                                      for i in survivors), encoding="utf-8")
+            (pkg_dir / "items.json").write_text(
+                json.dumps(survivors, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+            raise RuntimeError(
+                f"item quality audit failed wholesale ({len(flagged)} of "
+                f"{len(items)} items removed): "
+                + " | ".join(f"{a}: {b}" for a, b in quality_failures[:4]))
         print(f"quality audit dropped {len(flagged)}: "
               + " | ".join(f"{a}: {b[:80]}" for a, b in quality_failures[:4]), flush=True)
         items = [i for i in items if str(i["id"]) not in flagged]
