@@ -97,6 +97,16 @@ def calibrate_package(workspace: str) -> str:
         ok, cal = TaskPackage(ws).calibrate()
         report["calibration"] = cal
         report["ok"] = bool(ok)
+        if ok and not (ws / "split.json").exists():
+            # the taskpackage doc promises a default split when absent
+            import random
+            ids = [str(i["id"]) for i in items]
+            random.Random(0).shuffle(ids)
+            n_val = int(len(ids) * 0.6)
+            (ws / "split.json").write_text(json.dumps(
+                {"val": sorted(ids[:n_val]), "train": sorted(ids[n_val:]),
+                 "test": []}, indent=1), encoding="utf-8")
+            report["split_created"] = {"val": n_val, "train": len(ids) - n_val}
     except Exception as e:
         report["error"] = f"{type(e).__name__}: {e}"
     return json.dumps(report)
