@@ -102,6 +102,11 @@ def generate_round(bridge, workdir: Path, rnd: int, skill: str,
     if not (ws / "items.jsonl").exists():
         ws.mkdir(parents=True, exist_ok=True)
         os.environ["P2S_WORKSPACE"] = str(ws)
+        # validity gate INSIDE the adversarial game: without it the challenger
+        # wins by delivering self-contradictory items (measured: ref 8849 vs
+        # input text 8848 — solver "fails" because the item is broken)
+        (ws / "item_contract.json").write_text(json.dumps(
+            {"min_input_chars": 200, "require_grounded": True}))
 
         @tool
         def probe_model(input_text: str) -> str:
