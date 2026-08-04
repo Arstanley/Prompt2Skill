@@ -88,27 +88,71 @@ def eval_pool(bridge, skill: str, items: list[dict]) -> dict[str, tuple[bool, st
 
 def generate_round(bridge, workdir: Path, rnd: int, skill: str,
                    failures: list[dict], n_items: int) -> list[dict]:
-    """One data-agent session conditioned on the current skill + failures."""
+    """One challenger session: draft items, PROBE the live solver, deliver
+    only what it actually gets wrong (verified-adversarial generation)."""
+    import os
+
+    from smolagents import CodeAgent, tool
+
+    from prompt2skill.agents.frontier import agent_model
+    from prompt2skill.agents.tools import ALL_TOOLS
     from prompt2skill.harness.loader import load_agent
-    from prompt2skill.harness.runtime import run_agent
 
     ws = workdir / f"gen-{rnd}"
     if not (ws / "items.jsonl").exists():
+        ws.mkdir(parents=True, exist_ok=True)
+        os.environ["P2S_WORKSPACE"] = str(ws)
+
+        @tool
+        def probe_model(input_text: str) -> str:
+            """Ask the CURRENT model (with its current skill) to answer a
+            candidate item input. Returns the model's answer. Use this to
+            VERIFY a candidate is hard BEFORE delivering it: if the model
+            answers correctly, the item is too easy — revise or discard.
+
+            Args:
+                input_text: the full item input exactly as the model would see it
+            """
+            _, got = solve(bridge, skill, {"input": input_text,
+                                           "reference_output": ""},
+                           temperature=0.7, seed=rnd)
+            return got[:300]
+
         fb = "\n\n".join(
             f"FAILED ITEM (model answered {f['got']!r}, correct was "
             f"{f['reference_output']!r}):\n{f['input'][:1500]}"
             for f in failures[:3]) or "(none yet — first round)"
         task = (f"TASK SPEC: build items for this task:\n{PROMPT}\n\n"
-                f"ADVERSARIAL ASSIGNMENT (SIPDO round {rnd}): the model "
-                f"currently uses this skill:\n---\n{skill}\n---\n"
-                f"Its recent failures:\n{fb}\n\n"
-                f"Create {n_items} NEW items this skill+model combination "
-                "would plausibly GET WRONG — same failure patterns, new "
-                "content; still fully valid and grounded (answer present in "
-                "the input). Deliver via add_items.")
-        agent = load_agent("data-agent")
-        agent.max_steps = 22
-        run_agent(agent, task, ws, ledger=bridge.ledger)
+                f"ADVERSARIAL ASSIGNMENT (SIPDO round {rnd}): you are the "
+                f"CHALLENGER. The solver model currently uses this skill:\n"
+                f"---\n{skill}\n---\nIts recent failures:\n{fb}\n\n"
+                f"Deliver {n_items} NEW items the solver GETS WRONG, verified:"
+                "\n1. Draft a candidate item (valid + grounded: the answer "
+                "appears verbatim in the input, per your instructions)."
+                "\n2. Call probe_model with the input. If the solver's answer "
+                "is CORRECT, the item is too easy — analyse why it was easy, "
+                "revise (more indirection, stronger distractors, less salient "
+                "answer placement, trickier clue) and probe again."
+                "\n3. Deliver via add_items ONLY items the solver answered "
+                "WRONG. Persist as you go. Track what makes items hard and "
+                "exploit it.")
+        agent_def = load_agent("data-agent")
+        agent = CodeAgent(
+            tools=ALL_TOOLS + [probe_model],
+            model=agent_model("http://127.0.0.1:8000/v1", "Qwen/Qwen3-32B"),
+            max_steps=28, verbosity_level=1,
+            additional_authorized_imports=[
+                "json", "os", "re", "random", "pathlib", "hashlib", "math",
+                "string", "collections", "itertools", "textwrap", "csv",
+                "uuid", "time", "datasets", "wikipedia"])
+        agent.run(agent_def.body + "\n\nWorkspace: " + str(ws) + "\n\n" + task)
+        try:
+            bridge.ledger.record(
+                "datagen_llm", f"challenger-r{rnd}", 0.0,
+                input_tokens=int(agent.monitor.total_input_token_count),
+                output_tokens=int(agent.monitor.total_output_token_count))
+        except Exception:
+            pass
     out = []
     for line in (ws / "items.jsonl").read_text(encoding="utf-8").splitlines():
         try:
