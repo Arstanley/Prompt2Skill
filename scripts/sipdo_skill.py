@@ -232,7 +232,11 @@ def main() -> None:
             state["history"].append({"round": rnd, "dry": True})
             state["round"] = rnd + 1
             state_p.write_text(json.dumps(state, ensure_ascii=False, indent=1))
-            dry = sum(1 for h in state["history"][-3:] if h.get("dry"))
+            dry = 0
+            for h in reversed(state["history"]):
+                if not h.get("dry"):
+                    break
+                dry += 1
             print(f"[sipdo r{rnd}] DRY round ({dry}/3 consecutive)", flush=True)
             if dry >= 3:
                 print("stopping: 3 consecutive dry rounds", flush=True)
