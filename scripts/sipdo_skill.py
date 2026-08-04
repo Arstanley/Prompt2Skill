@@ -126,21 +126,22 @@ def generate_round(bridge, workdir: Path, rnd: int, skill: str,
                 f"ADVERSARIAL ASSIGNMENT (SIPDO round {rnd}): you are the "
                 f"CHALLENGER. The solver model currently uses this skill:\n"
                 f"---\n{skill}\n---\nIts recent failures:\n{fb}\n\n"
-                f"Deliver {n_items} NEW items the solver GETS WRONG, verified:"
-                "\n1. Draft a candidate item (valid + grounded: the answer "
-                "appears verbatim in the input, per your instructions)."
-                "\n2. Call probe_model with the input. If the solver's answer "
-                "is CORRECT, the item is too easy — analyse why it was easy, "
-                "revise (more indirection, stronger distractors, less salient "
-                "answer placement, trickier clue) and probe again."
-                "\n3. Deliver via add_items ONLY items the solver answered "
-                "WRONG. Persist as you go. Track what makes items hard and "
-                "exploit it.")
+                f"Deliver up to {n_items} NEW items the solver GETS WRONG, "
+                "verified. Per item: draft (valid + grounded: answer verbatim "
+                "in the input), call probe_model with the input; if the "
+                "solver is CORRECT the item is too easy — revise (more "
+                "indirection, stronger distractors, less salient answer) and "
+                "probe again, at most twice, then move on. The MOMENT the "
+                "solver answers one WRONG, deliver it via add_items — one "
+                "item at a time, never hoard. A few verified-hard items beat "
+                "many unverified ones; delivering fewer than the quota is "
+                "fine. Reuse one retrieval across several candidates to save "
+                "steps.")
         agent_def = load_agent("data-agent")
         agent = CodeAgent(
             tools=ALL_TOOLS + [probe_model],
             model=agent_model("http://127.0.0.1:8000/v1", "Qwen/Qwen3-32B"),
-            max_steps=28, verbosity_level=1,
+            max_steps=36, verbosity_level=1,
             additional_authorized_imports=[
                 "json", "os", "re", "random", "pathlib", "hashlib", "math",
                 "string", "collections", "itertools", "textwrap", "csv",
@@ -154,7 +155,10 @@ def generate_round(bridge, workdir: Path, rnd: int, skill: str,
         except Exception:
             pass
     out = []
-    for line in (ws / "items.jsonl").read_text(encoding="utf-8").splitlines():
+    jl = ws / "items.jsonl"
+    if not jl.exists():          # dry round: challenger delivered nothing
+        return out
+    for line in jl.read_text(encoding="utf-8").splitlines():
         try:
             it = json.loads(line)
         except json.JSONDecodeError:
@@ -219,6 +223,16 @@ def main() -> None:
                  if not results[str(it["id"])][0]]
         new = generate_round(bridge, wd, rnd, state["skill"], fails,
                              args.gen_per_round)
+        if not new and not fails:
+            state["history"].append({"round": rnd, "dry": True})
+            state["round"] = rnd + 1
+            state_p.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+            dry = sum(1 for h in state["history"][-3:] if h.get("dry"))
+            print(f"[sipdo r{rnd}] DRY round ({dry}/3 consecutive)", flush=True)
+            if dry >= 3:
+                print("stopping: 3 consecutive dry rounds", flush=True)
+                break
+            continue
         # screen new items against the CURRENT skill: hard == fails >=1 of 2
         hard = 0
         for it in new:
