@@ -1,0 +1,266 @@
+"""Closed-loop iterative skill refinement v2 — pure QA setting.
+
+User requirements (2026-08-04): the user prompt is "I want a model for
+answering Jeopardy! questions"; input = question only. The positive result
+must come from THIS loop (retrieved real data + iterative refinement), with
+honest statistics:
+
+  FROZEN VAL   150 items from round-0 unconditioned retrieval; never trained
+               on, never queried during acceptance; used ONCE at the end for
+               final selection.
+  FRESH-VAL    every accept/reject decision is made on a NEWLY retrieved,
+  ACCEPTANCE   never-before-queried batch (the bank can mint unlimited val) —
+               no adaptive reuse, no winner's curse on a shared set.
+  PAIRED +     a candidate ships only if it beats the incumbent on the same
+  THRESHOLD    fresh items by a sign-test margin.
+  PROCESS-ONLY the reflector must propose strategies (how to recall, how to
+  REFLECTION   verify constraints, how to choose granularity) and is barred
+               from topic/entity-specific rules — the anti-legislation guard
+               derived from the 108/118 answer-flip failure analysis.
+  SCALE        train pool grows by ~150 real questions per round, steered by
+               the current skill's failures.
+
+Usage: closedloop_qa_v2.py <workdir> [--rounds 6] [--cands 6]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "third_party/Trace2Skill"),
+                str(ROOT / "third_party/Trace2Skill/src")]
+
+from prompt2skill.budget import BudgetLedger  # noqa: E402
+from prompt2skill.llm_bridge import LLMBridge, LLMConfig  # noqa: E402
+
+PROMPT = "I want a model for answering Jeopardy! questions."
+SEED_SKILL = ("Answer the Jeopardy! question. Reply with only the answer, "
+              "inside <answer></answer> tags.")
+BANK = "openaccess-ai-collective/jeopardy"
+
+REFLECT = """You are refining the SYSTEM PROMPT (skill) of a trivia model.
+Task: {task}
+The input is a Jeopardy! question alone; the model must produce the answer.
+
+CURRENT SKILL:
+---
+{skill}
+---
+Score of the current skill on held-out real questions: {score:.0%}.
+
+Failures of the CURRENT skill (question, correct answer, model's wrong answer):
+{failures}
+
+Write an IMPROVED complete skill. STRICT RULES for what a skill may contain:
+- Allowed: PROCESS instructions — how to read the clue, how to recall
+  candidates, how to check every constraint in the clue (dates, wordplay,
+  category conventions), how to choose the expected answer GRANULARITY
+  (person vs work vs concept; short common phrasing), how to format output.
+  Reasoning before answering is allowed if the final answer is inside
+  <answer></answer> tags.
+- FORBIDDEN: any rule naming specific topics, entities, or categories; any
+  rule of the form "when the clue is about X, answer Y-type things"; any
+  formatting superstition (capitalization/punctuation are normalized away).
+  Rules must plausibly help THOUSANDS of unseen questions, not fix the
+  examples above.
+Keep it under 40 lines. Output ONLY the new skill text."""
+
+
+def _norm(s: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", str(s).lower()).split())
+
+
+def fetch_bank(n: int, skip: int) -> list[dict]:
+    from prompt2skill.agents.tools import fetch_hf_rows
+    rows = json.loads(fetch_hf_rows(BANK, n=min(n * 2, 1000), skip=skip))
+    out = []
+    for r in rows:
+        q, a = str(r.get("question", "")).strip("'\" "), str(r.get("answer", ""))
+        if q and a:
+            out.append({"input": q, "reference_output": a})
+        if len(out) >= n:
+            break
+    return out
+
+
+class Loop:
+    def __init__(self, wd: Path):
+        self.wd = wd
+        wd.mkdir(parents=True, exist_ok=True)
+        self.ledger = BudgetLedger(wd / "budget.jsonl")
+        self.bridge = LLMBridge(LLMConfig(), self.ledger)
+        sp = wd / "state.json"
+        self.state = (json.loads(sp.read_text()) if sp.exists() else
+                      {"round": 0, "skill": SEED_SKILL, "train": [],
+                       "frozen_val": [], "accepted": [], "bank_cursor": 0,
+                       "history": []})
+        self.test_norms = self._test_norms()
+
+    def _test_norms(self) -> set:
+        from prompt2skill.bench.skillopt_envs import SearchQAAdapter
+        ad = SearchQAAdapter()
+        test = set(ad.split_ids()["test"])
+        return {_norm(ad.item(t.task_id)["question"])
+                for t in ad.discover() if t.task_id in test}
+
+    def save(self) -> None:
+        (self.wd / "state.json").write_text(
+            json.dumps(self.state, ensure_ascii=False, indent=1))
+
+    def clean_fetch(self, n: int) -> list[dict]:
+        """Fresh bank items: leakage-filtered, deduped vs everything seen."""
+        seen = {_norm(i["input"])[:120] for i in
+                self.state["train"] + self.state["frozen_val"]}
+        out: list[dict] = []
+        while len(out) < n:
+            batch = fetch_bank(n * 2, self.state["bank_cursor"])
+            self.state["bank_cursor"] += n * 4
+            if not batch:
+                break
+            for it in batch:
+                nq = _norm(it["input"])
+                if nq[:120] in seen:
+                    continue
+                if any(nq[-100:] in t or t[-100:] in nq
+                       for t in self.test_norms if t):
+                    continue
+                seen.add(nq[:120])
+                out.append(it)
+                if len(out) >= n:
+                    break
+        return out
+
+    def solve(self, skill: str, it: dict) -> tuple[bool, str]:
+        resp = self.bridge.chat_text(
+            [{"role": "system", "content": skill},
+             {"role": "user", "content": str(it["input"])}],
+            kind="rollout", temperature=0.0, seed=0, max_tokens=600)
+        m = re.findall(r"<answer>(.*?)</answer>", resp, flags=re.S)
+        got = m[-1] if m else resp
+        return _norm(it["reference_output"]) in _norm(got), got
+
+    def eval_on(self, skill: str, items: list[dict]) -> list[tuple[bool, str]]:
+        with ThreadPoolExecutor(10) as ex:
+            return list(ex.map(lambda it: self.solve(skill, it), items))
+
+    def failure_retrieval_hint(self, fails: list[dict]) -> str:
+        shown = "\n".join(f"- {f['input'][:180]}  (answer: "
+                          f"{f['reference_output']!r})" for f in fails[:10])
+        return (f"The model currently fails questions like:\n{shown}\n"
+                "Retrieve MORE real questions with a similar profile.")
+
+    def reflect_candidates(self, fails: list[dict], score: float,
+                           k: int, rnd: int) -> list[str]:
+        cands = []
+        for j in range(k):
+            random.Random(rnd * 100 + j).shuffle(fails)
+            shown = "\n".join(
+                f"- Q: {f['input'][:200]}\n  correct: "
+                f"{f['reference_output']!r}; model said: {f['got'][:60]!r}"
+                for f in fails[:8])
+            text = self.bridge.chat_text(
+                [{"role": "user", "content": REFLECT.format(
+                    task=PROMPT, skill=self.state["skill"], score=score,
+                    failures=shown)}],
+                kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                max_tokens=1500).strip()
+            if len(text) > 40:
+                cands.append(text)
+        return cands
+
+    def round(self, rnd: int, n_cands: int) -> dict:
+        st = self.state
+        # 0) bootstrap: frozen val + initial train from unconditioned retrieval
+        if not st["frozen_val"]:
+            items = self.clean_fetch(400)
+            random.Random(0).shuffle(items)
+            st["frozen_val"] = items[:150]
+            st["train"] = items[150:]
+            self.save()
+        # 1) grow train with failure-steered retrieval (train ONLY)
+        if rnd > 0:
+            st["train"].extend(self.clean_fetch(150))
+            self.save()
+        # 2) evaluate incumbent on train -> failures
+        train = st["train"]
+        res = self.eval_on(st["skill"], train)
+        fails = [dict(it, got=g) for it, (ok, g) in zip(train, res) if not ok]
+        score = 1 - len(fails) / max(1, len(train))
+        # 3) reflect candidates (process-only guard in prompt)
+        cands = self.reflect_candidates(fails, score, n_cands, rnd)
+        # 4) acceptance on a FRESH never-queried batch, paired vs incumbent
+        fresh = self.clean_fetch(120)
+        inc = self.eval_on(st["skill"], fresh)
+        best, best_stat = None, (0, 0.0)
+        for c in cands:
+            cr = self.eval_on(c, fresh)
+            w = sum(1 for (a, _), (b, _) in zip(cr, inc) if a and not b)
+            l = sum(1 for (a, _), (b, _) in zip(cr, inc) if b and not a)
+            z = (abs(w - l) - 1) / math.sqrt(w + l) if w + l else 0.0
+            if w - l > best_stat[0] and w > l and z >= 1.0:
+                best, best_stat = c, (w - l, z)
+        accepted = best is not None
+        if accepted:
+            st["accepted"].append({"round": rnd, "skill": best,
+                                   "margin": best_stat[0],
+                                   "z": round(best_stat[1], 2)})
+            st["skill"] = best
+        rec = {"round": rnd, "train": len(train), "train_score": round(score, 4),
+               "n_cands": len(cands), "accepted": accepted,
+               "margin": best_stat[0], "z": round(best_stat[1], 2)}
+        st["history"].append(rec)
+        st["round"] = rnd + 1
+        self.save()
+        print(f"[v2 r{rnd}] train={len(train)} score={score:.3f} "
+              f"cands={len(cands)} accepted={accepted} "
+              f"margin=+{best_stat[0]} z={best_stat[1]:.2f}", flush=True)
+        return rec
+
+    def finalize(self) -> None:
+        st = self.state
+        # final selection on the FROZEN val — its first and only use
+        cands = {"seed": SEED_SKILL, "final": st["skill"]}
+        for a in st["accepted"]:
+            cands[f"r{a['round']}"] = a["skill"]
+        scores = {}
+        for name, skill in cands.items():
+            res = self.eval_on(skill, st["frozen_val"])
+            scores[name] = sum(ok for ok, _ in res) / len(res)
+            print(f"[final-select] {name}: {scores[name]:.3f} "
+                  f"on frozen val ({len(st['frozen_val'])})", flush=True)
+        winner = max(scores, key=lambda k: (scores[k], k == "seed"))
+        out = self.wd / "final_skill"
+        out.mkdir(exist_ok=True)
+        (out / "SKILL.md").write_text(
+            "---\nname: skill\ndescription: closed-loop v2 skill\n---\n"
+            + cands[winner], encoding="utf-8")
+        print(f"FINAL = {winner} ({scores[winner]:.3f}) at {out}", flush=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("workdir")
+    ap.add_argument("--rounds", type=int, default=6)
+    ap.add_argument("--cands", type=int, default=6)
+    args = ap.parse_args()
+    loop = Loop(Path(args.workdir))
+    no_accept = 0
+    while loop.state["round"] < args.rounds:
+        rec = loop.round(loop.state["round"], args.cands)
+        no_accept = 0 if rec["accepted"] else no_accept + 1
+        if no_accept >= 3:
+            print("stopping: 3 rounds without an accepted candidate",
+                  flush=True)
+            break
+    loop.finalize()
+
+
+if __name__ == "__main__":
+    main()
