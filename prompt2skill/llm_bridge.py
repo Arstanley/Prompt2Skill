@@ -64,7 +64,7 @@ class LLMBridge:
 
         import openai as _oai
         resp = None
-        for attempt in range(6):
+        for attempt in range(9):
             try:
                 resp = self._client.chat.completions.create(
                     model=self.cfg.model, messages=messages,
@@ -75,13 +75,13 @@ class LLMBridge:
                 break
             except (_oai.RateLimitError, _oai.APIConnectionError,
                     _oai.APITimeoutError, _oai.InternalServerError) as e:
-                if attempt == 5:
+                if attempt == 8:
                     raise
-                _time.sleep(min(60, 2 ** attempt * 2))
+                _time.sleep(min(90, 2 ** attempt * 2))
             except _oai.APIStatusError as e:
-                if e.status_code < 500 or attempt == 5:
+                if e.status_code < 500 or attempt == 8:
                     raise
-                _time.sleep(min(60, 2 ** attempt * 2))
+                _time.sleep(min(90, 2 ** attempt * 2))
         usage = resp.usage
         u = {"prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
              "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}

@@ -106,7 +106,9 @@ class Loop:
         self.wd = wd
         wd.mkdir(parents=True, exist_ok=True)
         self.ledger = BudgetLedger(wd / "budget.jsonl")
-        self.bridge = LLMBridge(solver_config(base_url, model), self.ledger)
+        cfg = solver_config(base_url, model)
+        self.bridge = LLMBridge(cfg, self.ledger)
+        self.conc = 8 if cfg.vllm_extras else 4   # remote proxies: 60 req/min
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
                       {"round": 0, "skill": SEED_SKILL, "train": [],
@@ -163,7 +165,7 @@ class Loop:
         return _norm(it["reference_output"]) in _norm(got), got
 
     def eval_on(self, skill: str, items: list[dict]) -> list[tuple[bool, str]]:
-        with ThreadPoolExecutor(10) as ex:
+        with ThreadPoolExecutor(self.conc) as ex:
             return list(ex.map(lambda it: self.solve(skill, it), items))
 
     def failure_retrieval_hint(self, fails: list[dict]) -> str:
