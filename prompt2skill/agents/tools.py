@@ -89,21 +89,33 @@ def fetch_hf_rows(dataset_id: str, n: int = 200, skip: int = 0,
         config: dataset config name if required (empty for default)
         split: which split to stream
     """
-    import json as _json
+    # runs in a SUBPROCESS: pyarrow streaming segfaults inside smolagents
+    # agent processes (reproduced minimally; fine in a plain process)
+    import subprocess
+    import sys as _sys
+    worker = (
+        "import json, sys\n"
+        "from datasets import load_dataset\n"
+        "did, cfg, split, n, skip = sys.argv[1:6]\n"
+        "ds = load_dataset(did, cfg or None, streaming=True, split=split)\n"
+        "rows = []\n"
+        "for i, r in enumerate(ds):\n"
+        "    if i < int(skip):\n"
+        "        continue\n"
+        "    rows.append({k: str(v)[:1000] for k, v in dict(r).items()})\n"
+        "    if len(rows) >= min(int(n), 1000):\n"
+        "        break\n"
+        "print(json.dumps(rows, ensure_ascii=False))\n")
     try:
-        from datasets import load_dataset
-        ds = load_dataset(dataset_id, config or None, streaming=True,
-                          split=split)
-        rows = []
-        for i, r in enumerate(ds):
-            if i < skip:
-                continue
-            rows.append({k: str(v)[:1000] for k, v in dict(r).items()})
-            if len(rows) >= min(int(n), 1000):
-                break
-        return _json.dumps(rows, ensure_ascii=False)
-    except Exception as e:
-        return f"error: {e}"
+        r = subprocess.run(
+            [_sys.executable, "-c", worker, dataset_id, config, split,
+             str(n), str(skip)],
+            capture_output=True, text=True, timeout=600)
+        if r.returncode != 0:
+            return f"error: fetch worker failed: {r.stderr[-300:]}"
+        return r.stdout.strip()
+    except subprocess.TimeoutExpired:
+        return "error: fetch timed out after 600s"
 
 
 @tool
