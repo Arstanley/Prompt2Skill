@@ -300,14 +300,70 @@ def main() -> None:
               f"leaked {leaked}, dup {dup}) best_val={val:.3f} "
               f"failures={len(fails)}", flush=True)
 
+    # FINAL SELECTION on unbiased data (user design fix, 2026-08-04): the
+    # loop's pool is failure-enriched = a biased validator; gains on it are
+    # partly regression-to-mean and do not transfer (measured: pool-val
+    # ordering inverted on both a fresh bank slice and the real test).
+    # Select among {seed, every round's best} on a FRESH unconditioned
+    # retrieval — guarantees output >= seed up to selection noise.
+    from prompt2skill.harness.tools import best_nodes as _bn
+    from prompt2skill.operators.gepa_op import _split_frontmatter
+
+    cands = {"seed": SEED_SKILL}
+    for rnd in range(args.rounds):
+        rows = json.loads(_bn(str(ROOT / "runs" /
+                                  f"{wd.name}-r{rnd}-{args.optimizer}"), 1))
+        if rows:
+            _, body = _split_frontmatter(
+                (Path(rows[0]["skill_dir"]) / "SKILL.md").read_text())
+            cands[f"r{rnd}"] = body
+    sel_p = wd / "selection_set.json"
+    if sel_p.exists():
+        sel = json.loads(sel_p.read_text())
+    else:
+        from prompt2skill.agents.tools import fetch_hf_rows
+        pool_norms = {_norm(i["input"])[:120] for i in state["items"]}
+        sel = []
+        for skip in (50000, 80000, 110000, 140000, 170000):
+            for r in json.loads(fetch_hf_rows(
+                    "openaccess-ai-collective/jeopardy", n=250, skip=skip)):
+                q, a = str(r.get("question", "")), str(r.get("answer", ""))
+                nq = _norm(q)
+                if not q or not a or nq[:120] in pool_norms:
+                    continue
+                if any(nq[-100:] in t or t[-100:] in nq
+                       for t in test_norms if t):
+                    continue
+                sel.append({"input": q, "reference_output": a})
+            if len(sel) >= 500:
+                break
+        sel = sel[:500]
+        sel_p.write_text(json.dumps(sel, ensure_ascii=False))
+    scores = {}
+    for name, body in cands.items():
+        fails = skill_failures(bridge, _write_tmp_skill(wd, name, body), sel)
+        scores[name] = 1 - len(fails) / max(1, len(sel))
+        print(f"[select] {name}: {scores[name]:.3f} on {len(sel)} unbiased",
+              flush=True)
+    winner = max(scores, key=lambda k: (scores[k], k == "seed"))
     final = wd / "final_skill"
     final.mkdir(exist_ok=True)
-    src = Path(state["skill_md"]) if state["skill_md"] else seed_md
-    (final / "SKILL.md").write_text(src.read_text(encoding="utf-8"),
-                                    encoding="utf-8")
-    print(f"FINAL skill at {final}", flush=True)
+    (final / "SKILL.md").write_text(
+        "---\nname: skill\ndescription: closed-loop selected skill\n---\n"
+        + cands[winner], encoding="utf-8")
+    print(f"FINAL skill = {winner} ({scores[winner]:.3f}) at {final}",
+          flush=True)
     for h in state["history"]:
         print(" ", json.dumps(h), flush=True)
+
+
+def _write_tmp_skill(wd: Path, name: str, body: str) -> Path:
+    p = wd / "sel_cands" / name
+    p.mkdir(parents=True, exist_ok=True)
+    md = p / "SKILL.md"
+    md.write_text("---\nname: skill\ndescription: cand\n---\n" + body,
+                  encoding="utf-8")
+    return md
 
 
 if __name__ == "__main__":
