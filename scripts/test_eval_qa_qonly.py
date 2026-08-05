@@ -42,6 +42,8 @@ def main() -> None:
     ap.add_argument("--skill", default=None)
     ap.add_argument("--n", type=int, default=1400)
     ap.add_argument("--concurrency", type=int, default=12)
+    ap.add_argument("--llm-base-url", default="http://127.0.0.1:8000/v1")
+    ap.add_argument("--llm-model", default="Qwen/Qwen3-32B")
     args = ap.parse_args()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -57,7 +59,14 @@ def main() -> None:
     test_ids = ad.split_ids()["test"][:args.n]
     tasks = {t.task_id: t for t in ad.discover() if t.task_id in set(test_ids)}
     ledger = BudgetLedger(out / f"{args.label}-budget.jsonl")
-    bridge = LLMBridge(LLMConfig(), ledger)
+    import os
+    local = "127.0.0.1" in args.llm_base_url or "localhost" in args.llm_base_url
+    key = "EMPTY" if local else (os.environ.get("P2S_AGENT_API_KEY")
+                                 or os.environ.get("P2S_DATA_AGENT_API_KEY")
+                                 or "EMPTY")
+    bridge = LLMBridge(LLMConfig(base_url=args.llm_base_url,
+                                 model=args.llm_model, api_key=key,
+                                 vllm_extras=local), ledger)
 
     rec_path = out / f"{args.label}-records.jsonl"
     done = set()
@@ -75,10 +84,16 @@ def main() -> None:
 
     def one(tid: str) -> None:
         item = ad.item(tid)
-        resp = bridge.chat_text(
-            [{"role": "system", "content": skill_body},
-             {"role": "user", "content": str(item["question"])}],
-            kind="rollout", temperature=0.0, seed=0, max_tokens=300)
+        try:
+            resp = bridge.chat_text(
+                [{"role": "system", "content": skill_body},
+                 {"role": "user", "content": str(item["question"])}],
+                kind="rollout", temperature=0.0, seed=0, max_tokens=300)
+        except Exception as e:  # per-item hard errors (content filters etc.)
+            if "content filter" in str(e).lower() or "400" in str(e)[:40]:
+                resp = "[blocked]"
+            else:
+                raise
         m = re.findall(r"<answer>(.*?)</answer>", resp, flags=re.S)
         got = _norm(m[-1] if m else resp)
         golds = [g for g in map(_norm, item.get("answers", [])) if g]

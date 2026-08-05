@@ -90,12 +90,23 @@ def fetch_bank(n: int, skip: int) -> list[dict]:
     return out
 
 
+def solver_config(base_url: str, model: str) -> LLMConfig:
+    import os
+    local = "127.0.0.1" in base_url or "localhost" in base_url
+    key = "EMPTY" if local else (os.environ.get("P2S_AGENT_API_KEY")
+                                 or os.environ.get("P2S_DATA_AGENT_API_KEY")
+                                 or "EMPTY")
+    return LLMConfig(base_url=base_url, model=model, api_key=key,
+                     vllm_extras=local)
+
+
 class Loop:
-    def __init__(self, wd: Path):
+    def __init__(self, wd: Path, base_url: str = "http://127.0.0.1:8000/v1",
+                 model: str = "Qwen/Qwen3-32B"):
         self.wd = wd
         wd.mkdir(parents=True, exist_ok=True)
         self.ledger = BudgetLedger(wd / "budget.jsonl")
-        self.bridge = LLMBridge(LLMConfig(), self.ledger)
+        self.bridge = LLMBridge(solver_config(base_url, model), self.ledger)
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
                       {"round": 0, "skill": SEED_SKILL, "train": [],
@@ -138,10 +149,15 @@ class Loop:
         return out
 
     def solve(self, skill: str, it: dict) -> tuple[bool, str]:
-        resp = self.bridge.chat_text(
-            [{"role": "system", "content": skill},
-             {"role": "user", "content": str(it["input"])}],
-            kind="rollout", temperature=0.0, seed=0, max_tokens=600)
+        try:
+            resp = self.bridge.chat_text(
+                [{"role": "system", "content": skill},
+                 {"role": "user", "content": str(it["input"])}],
+                kind="rollout", temperature=0.0, seed=0, max_tokens=600)
+        except Exception as e:  # per-item hard errors (e.g. content filters)
+            if "content filter" in str(e).lower() or "400" in str(e)[:40]:
+                return False, "[blocked]"
+            raise
         m = re.findall(r"<answer>(.*?)</answer>", resp, flags=re.S)
         got = m[-1] if m else resp
         return _norm(it["reference_output"]) in _norm(got), got
@@ -249,8 +265,11 @@ def main() -> None:
     ap.add_argument("workdir")
     ap.add_argument("--rounds", type=int, default=6)
     ap.add_argument("--cands", type=int, default=6)
+    ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
+    ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     args = ap.parse_args()
-    loop = Loop(Path(args.workdir))
+    loop = Loop(Path(args.workdir), base_url=args.solver_base_url,
+                model=args.solver_model)
     no_accept = 0
     while loop.state["round"] < args.rounds:
         rec = loop.round(loop.state["round"], args.cands)
