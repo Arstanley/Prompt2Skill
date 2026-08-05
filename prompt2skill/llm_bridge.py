@@ -58,12 +58,30 @@ class LLMBridge:
             extra["chat_template_kwargs"] = {"enable_thinking": self.cfg.enable_thinking}
             if seed is not None:
                 extra["seed"] = seed
-        resp = self._client.chat.completions.create(
-            model=self.cfg.model, messages=messages,
-            max_tokens=max_tokens or self.cfg.max_tokens,
-            temperature=self.cfg.temperature if temperature is None else temperature,
-            extra_body=extra,
-        )
+        # transient-error retries: remote endpoints (proxies) rate-limit and
+        # hiccup under concurrency; one 429/5xx must not kill a whole eval
+        import time as _time
+
+        import openai as _oai
+        resp = None
+        for attempt in range(6):
+            try:
+                resp = self._client.chat.completions.create(
+                    model=self.cfg.model, messages=messages,
+                    max_tokens=max_tokens or self.cfg.max_tokens,
+                    temperature=self.cfg.temperature if temperature is None else temperature,
+                    extra_body=extra,
+                )
+                break
+            except (_oai.RateLimitError, _oai.APIConnectionError,
+                    _oai.APITimeoutError, _oai.InternalServerError) as e:
+                if attempt == 5:
+                    raise
+                _time.sleep(min(60, 2 ** attempt * 2))
+            except _oai.APIStatusError as e:
+                if e.status_code < 500 or attempt == 5:
+                    raise
+                _time.sleep(min(60, 2 ** attempt * 2))
         usage = resp.usage
         u = {"prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
              "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}
