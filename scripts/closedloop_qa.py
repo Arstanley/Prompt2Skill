@@ -100,7 +100,8 @@ def data_round(bridge, wd: Path, rnd: int, failures: list[dict],
                 "with their correct answers — actual aired questions from "
                 "public sources (HuggingFace datasets of Jeopardy/J! Archive "
                 "questions are ideal: search_hf_datasets + peek_hf_dataset, "
-                "then stream a sample in your code with streaming=True; web "
+                "then bulk-sample with the fetch_hf_rows tool — NEVER iterate "
+                "load_dataset yourself, it crashes the sandbox; web "
                 "sources also fine). Do NOT write questions yourself — every "
                 "item must be a real question you retrieved, verbatim, with "
                 "its real answer. Sample DIVERSELY across categories and "
@@ -116,7 +117,7 @@ def data_round(bridge, wd: Path, rnd: int, failures: list[dict],
             additional_authorized_imports=[
                 "json", "os", "re", "random", "pathlib", "hashlib", "math",
                 "string", "collections", "itertools", "textwrap", "csv",
-                "uuid", "time", "datasets"])
+                "uuid", "time"])
         agent.run(agent_def.body + "\n\nWorkspace: " + str(ws) + "\n\n" + task)
         try:
             bridge.ledger.record(

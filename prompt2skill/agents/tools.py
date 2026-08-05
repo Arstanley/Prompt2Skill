@@ -76,6 +76,37 @@ def peek_hf_dataset(dataset_id: str, config: str = "", split: str = "train") -> 
 
 
 @tool
+def fetch_hf_rows(dataset_id: str, n: int = 200, skip: int = 0,
+                  config: str = "", split: str = "train") -> str:
+    """Stream rows from a HuggingFace dataset and return them as a JSON list.
+    Use THIS for bulk sampling — iterating load_dataset(streaming=True)
+    yourself inside your python sandbox crashes the process.
+
+    Args:
+        dataset_id: hub id like 'openaccess-ai-collective/jeopardy'
+        n: how many rows to return (max 1000)
+        skip: how many rows to skip first (for sampling different regions)
+        config: dataset config name if required (empty for default)
+        split: which split to stream
+    """
+    import json as _json
+    try:
+        from datasets import load_dataset
+        ds = load_dataset(dataset_id, config or None, streaming=True,
+                          split=split)
+        rows = []
+        for i, r in enumerate(ds):
+            if i < skip:
+                continue
+            rows.append({k: str(v)[:1000] for k, v in dict(r).items()})
+            if len(rows) >= min(int(n), 1000):
+                break
+        return _json.dumps(rows, ensure_ascii=False)
+    except Exception as e:
+        return f"error: {e}"
+
+
+@tool
 def web_search(query: str) -> str:
     """Web search returning titles and snippets.
 
@@ -281,5 +312,5 @@ def add_items(items_json: str) -> str:
 
 
 ALL_TOOLS = [search_wikipedia, get_wikipedia_page, search_hf_datasets,
-             peek_hf_dataset, web_search, write_file, read_file, list_workspace,
-             add_items]
+             peek_hf_dataset, fetch_hf_rows, web_search, write_file, read_file,
+             list_workspace, add_items]
