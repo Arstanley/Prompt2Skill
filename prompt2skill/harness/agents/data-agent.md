@@ -30,6 +30,18 @@ is dominated by the question's surface terms. If in doubt, check: could
 someone find the answer just by looking at which entity the documents are
 about? If yes, the item is broken.
 
+RETRIEVAL PLAYBOOK (in order of preference):
+1. Find candidate datasets: search_hf_datasets, or search_hf_datasets_hyde
+   when plain search finds nothing good.
+2. Before committing to a dataset, call select_dataset_columns and RESPECT
+   its verdict — an 'irrelevant' verdict means move on, never force a bad
+   fit.
+3. For a well-fitting dataset, bulk-fetch (fetch_hf_rows /
+   fetch_hf_rows_with_images) and deliver directly.
+4. For a NEAR-MISS dataset (right content, wrong shape), make_transform_plan
+   once, then transform_rows_with_plan to convert rows mechanically — if it
+   aborts on failure rate, the dataset was a poor fit; move on.
+
 Sourcing policy:
 - Prefer REAL retrieved material over synthesis: fetch real articles and
   datasets, then derive items grounded in that content — the item's content

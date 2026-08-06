@@ -433,6 +433,243 @@ def add_items(items_json: str) -> str:
     return msg
 
 
+
+# ---------- prompt2model-inspired retrieval upgrades (2026-08-06) ----------
+
+def _llm(messages: list, *, frontier: bool = True, temperature: float = 0.2,
+         max_tokens: int = 1500) -> str:
+    """Lightweight LLM call for tool-internal reasoning. frontier=True uses
+    the configured agent model (P2S_AGENT_*); False uses the local target
+    model — cheap bulk work."""
+    import os
+
+    from openai import OpenAI
+    if frontier and os.environ.get("P2S_AGENT_MODEL"):
+        base = (os.environ.get("P2S_AGENT_BASE_URL")
+                or os.environ.get("P2S_DATA_AGENT_BASE_URL"))
+        key = (os.environ.get("P2S_AGENT_API_KEY")
+               or os.environ.get("P2S_DATA_AGENT_API_KEY") or "EMPTY")
+        model = os.environ.get("P2S_AGENT_MODEL")
+    else:
+        base = os.environ.get("P2S_TARGET_LLM_BASE_URL",
+                              "http://127.0.0.1:8000/v1")
+        key, model = "EMPTY", os.environ.get("P2S_TARGET_MODEL",
+                                             "Qwen/Qwen3-32B")
+    client = OpenAI(base_url=base, api_key=key, timeout=300)
+    import time as _t
+    for attempt in range(5):
+        try:
+            r = client.chat.completions.create(
+                model=model, messages=messages, temperature=temperature,
+                max_tokens=max_tokens)
+            return r.choices[0].message.content or ""
+        except Exception:
+            if attempt == 4:
+                raise
+            _t.sleep(min(60, 2 ** attempt * 3))
+    return ""
+
+
+def _rightmost_json(text: str):
+    """Last balanced {...} in the text (tolerates reasoning before JSON)."""
+    import json as _json
+    end = None
+    depth = 0
+    for i in range(len(text) - 1, -1, -1):
+        c = text[i]
+        if c == "}":
+            if end is None:
+                end = i
+            depth += 1
+        elif c == "{":
+            depth -= 1
+            if depth == 0 and end is not None:
+                try:
+                    return _json.loads(text[i:end + 1], strict=False)
+                except _json.JSONDecodeError:
+                    end = None
+                    depth = 0
+    return None
+
+
+@tool
+def select_dataset_columns(dataset_id: str, task_description: str,
+                           config: str = "", split: str = "train") -> str:
+    """Decide which of a dataset's columns are the task's input and output —
+    or whether the dataset is IRRELEVANT to the task. Peeks the real schema
+    and sample rows first; the returned columns are validated against the
+    actual schema. Respect a verdict of 'irrelevant': move to another dataset
+    rather than forcing a bad fit.
+
+    Args:
+        dataset_id: hub id to examine
+        task_description: what the task needs (inputs and outputs)
+        config: dataset config if required
+        split: split to peek
+    """
+    import json as _json
+    peek = peek_hf_dataset(dataset_id, config, split)
+    if peek.startswith("error"):
+        return peek
+    prompt = (
+        "Analyze whether this dataset fits the task, and if so which columns "
+        "are the INPUT and which single column is the OUTPUT. It is completely "
+        "acceptable — and important — to answer that the dataset is "
+        "irrelevant if no columns fit the task.\n\n"
+        f"TASK: {task_description}\n\nDATASET {dataset_id} sample rows:\n"
+        f"{peek[:3000]}\n\n"
+        'Reply with JSON only: {"verdict": "relevant"|"irrelevant"|'
+        '"ambiguous", "input_columns": [..], "output_column": "..", '
+        '"reason": ".."}')
+    out = _llm([{"role": "user", "content": prompt}])
+    parsed = _rightmost_json(out)
+    if not parsed:
+        return "error: column selection produced no JSON"
+    # fail-closed validation against the real schema
+    try:
+        row0 = _json.loads(peek.split("\n---\n")[0], strict=False)
+        schema = set(row0.keys())
+    except Exception:
+        schema = set()
+    if parsed.get("verdict") == "relevant" and schema:
+        cols = list(parsed.get("input_columns", [])) +             [parsed.get("output_column")]
+        bad = [c for c in cols if c not in schema]
+        if bad:
+            parsed["verdict"] = "irrelevant"
+            parsed["reason"] = (f"selected columns {bad} do not exist in the "
+                                f"schema {sorted(schema)} — treat as "
+                                "irrelevant")
+    return _json.dumps(parsed, ensure_ascii=False)
+
+
+@tool
+def make_transform_plan(dataset_id: str, task_description: str,
+                        item_format: str, config: str = "",
+                        split: str = "train") -> str:
+    """Write a REUSABLE transformation plan for converting this dataset's
+    rows into task items. The plan is generated ONCE (reason here, at high
+    quality) and then executed cheaply per-row by transform_rows_with_plan.
+
+    Args:
+        dataset_id: hub id of the source dataset
+        task_description: what the task needs
+        item_format: the exact target item format, e.g. '{"id", "input":
+            "<full model input>", "reference_output": "<correct output>"}'
+        config: dataset config if required
+        split: split to sample
+    """
+    peek = peek_hf_dataset(dataset_id, config, split)
+    if peek.startswith("error"):
+        return peek
+    prompt = (
+        "You are a planning agent. Write a NUMBERED, sequential plan for "
+        "transforming rows of the dataset below into task items. Steps may: "
+        "choose/combine/expand columns into the item input; derive the "
+        "reference output from a column; or return null for rows that do "
+        "not fit the task. Keep steps simple, explicit, concise; the plan "
+        "will be executed mechanically per-row by a smaller model.\n\n"
+        f"TASK: {task_description}\nTARGET ITEM FORMAT: {item_format}\n\n"
+        f"DATASET {dataset_id} sample rows:\n{peek[:3000]}\n\n"
+        "Return ONLY the plan.")
+    return _llm([{"role": "user", "content": prompt}], max_tokens=800)
+
+
+@tool
+def transform_rows_with_plan(dataset_id: str, plan: str,
+                             task_description: str, n: int = 40,
+                             skip: int = 0, config: str = "",
+                             split: str = "train") -> str:
+    """Execute a transformation plan over dataset rows (cheap local model,
+    temperature 0). Aborts early if more than a third of rows fail the plan
+    — a high failure rate means the dataset is a poor fit; move on. Returns
+    a JSON list of {"input", "reference_output"} items for add_items.
+
+    Args:
+        dataset_id: hub id of the source dataset
+        plan: the plan from make_transform_plan
+        task_description: what the task needs
+        n: how many rows to transform (max 120)
+        skip: rows to skip first
+        config: dataset config if required
+        split: split to stream
+    """
+    import json as _json
+    raw = fetch_hf_rows(dataset_id, n=min(int(n), 120), skip=skip,
+                        config=config, split=split)
+    if not raw.lstrip().startswith("["):
+        return raw
+    rows = _json.loads(raw)
+    items, failures = [], 0
+    budget = max(3, int(len(rows) * 0.34))
+    for r in rows:
+        prompt = (
+            f"TASK: {task_description}\n\nTRANSFORMATION PLAN:\n{plan}\n\n"
+            f"DATASET ROW:\n{_json.dumps(r, ensure_ascii=False)[:2500]}\n\n"
+            "Execute the plan on this row. If the row does not fit the task, "
+            'reply {"input": null}. Otherwise end your reply with JSON: '
+            '{"input": "<full item input>", "reference_output": '
+            '"<correct output>"}')
+        try:
+            out = _llm([{"role": "user", "content": prompt}], frontier=False,
+                       temperature=0.0, max_tokens=900)
+        except Exception:
+            failures += 1
+            if failures > budget:
+                break
+            continue
+        parsed = _rightmost_json(out)
+        if (not parsed or not parsed.get("input")
+                or not parsed.get("reference_output")):
+            failures += 1
+            if failures > budget:
+                break
+            continue
+        items.append({"input": str(parsed["input"]),
+                      "reference_output": str(parsed["reference_output"])})
+    status = ("aborted: failure rate exceeded budget"
+              if failures > budget else "ok")
+    return _json.dumps({"status": status, "n_items": len(items),
+                        "n_failures": failures, "items": items},
+                       ensure_ascii=False)
+
+
+@tool
+def search_hf_datasets_hyde(task_description: str) -> str:
+    """Better dataset search: writes a hypothetical dataset card for the
+    task (HyDE), extracts search phrases from it, and merges keyword-search
+    results across them. Use when plain search_hf_datasets finds nothing
+    good.
+
+    Args:
+        task_description: the task needing data
+    """
+    card = _llm([{"role": "user", "content":
+                  "Write a short hypothetical HuggingFace dataset card "
+                  "(title + 3-sentence description + typical column names) "
+                  "for a dataset that would be PERFECT for this task:\n"
+                  + task_description
+                  + "\nThen on the final line write SEARCHES: followed by "
+                    "4 comma-separated short search phrases for finding "
+                    "such datasets."}], max_tokens=400)
+    phrases = []
+    for line in card.splitlines():
+        if line.strip().upper().startswith("SEARCHES:"):
+            phrases = [p.strip() for p in
+                       line.split(":", 1)[1].split(",") if p.strip()][:4]
+    if not phrases:
+        phrases = [task_description[:60]]
+    seen, out = set(), []
+    for ph in phrases:
+        for line in search_hf_datasets(ph).splitlines():
+            name = line.split(" ")[0]
+            if name and name not in seen and not line.startswith("error"):
+                seen.add(name)
+                out.append(line)
+    return ("HYPOTHETICAL CARD:\n" + card[:600] + "\n\nCANDIDATES:\n"
+            + "\n".join(out[:20]))
+
 ALL_TOOLS = [search_wikipedia, get_wikipedia_page, search_hf_datasets,
-             peek_hf_dataset, fetch_hf_rows, fetch_hf_rows_with_images,
-             web_search, write_file, read_file, list_workspace, add_items]
+             search_hf_datasets_hyde, peek_hf_dataset, fetch_hf_rows,
+             fetch_hf_rows_with_images, select_dataset_columns,
+             make_transform_plan, transform_rows_with_plan, web_search,
+             write_file, read_file, list_workspace, add_items]
