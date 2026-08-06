@@ -275,6 +275,12 @@ def add_items(items_json: str) -> str:
                 rejected.append(f"{iid}: reference_output must be a non-empty "
                                 "string"); continue
             min_chars = int(contract.get("min_input_chars", 80))
+            if contract.get("require_files") and not it.get("files"):
+                rejected.append(
+                    f"{iid}: this task requires FILE items — include "
+                    '"files": [<starting filenames>] and "reference_files": '
+                    '["expected_<name>", ...] in the item, with '
+                    f"files/{iid}/build.py staged FIRST"); continue
             if it.get("files"):
                 # files-mode item: build.py must already be staged (generic
                 # materialization contract — harness executes it at accept time)

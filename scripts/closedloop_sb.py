@@ -133,14 +133,14 @@ class SBLoop:
                         json.loads((self.pool / "dataset.json").read_text())}
         new_ids: list[str] = []
         agent_def = load_agent("data-agent")
-        while len(new_ids) < n_target and self.state["session"] < 40:
+        while len(new_ids) < n_target and self.state["session"] < 80:
             s = self.state["session"]
             ws = self.wd / f"gen-{s}"
             if not (ws / "items.jsonl").exists():
                 ws.mkdir(parents=True, exist_ok=True)
                 os.environ["P2S_WORKSPACE"] = str(ws)
                 (ws / "item_contract.json").write_text(
-                    json.dumps({"min_input_chars": 60}))
+                    json.dumps({"min_input_chars": 60, "require_files": True}))
                 task = (f"TASK SPEC:\n{spec_json}\n\nCreate 8 items.\n"
                         "DELIVERY REQUIREMENT (this harness reads ONLY "
                         "items.jsonl): deliver EVERY item through the "
