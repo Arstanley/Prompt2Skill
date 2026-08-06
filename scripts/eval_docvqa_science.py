@@ -54,7 +54,7 @@ def _anls(gold: str, pred: str) -> float:
     return sim if sim >= 0.5 else 0.0
 
 
-def _img_b64(path: str, max_dim: int = 1200) -> str:
+def _img_b64(path: str, max_dim: int = 840) -> str:
     from PIL import Image
     img = Image.open(path)
     if max(img.size) > max_dim:
@@ -67,8 +67,12 @@ def _img_b64(path: str, max_dim: int = 1200) -> str:
 
 def solve(bridge, skill: str, question: str, pages: list[str],
           max_pages: int = 44) -> str:
+    # adaptive resolution: spend the context budget on fewer pages
+    n = min(len(pages), max_pages)
+    dim = 2000 if n <= 2 else 1400 if n <= 8 else 1000 if n <= 20 else 720
     content = [{"type": "image_url",
-                "image_url": {"url": "data:image/jpeg;base64," + _img_b64(p)}}
+                "image_url": {"url": "data:image/jpeg;base64,"
+                              + _img_b64(p, max_dim=dim)}}
                for p in pages[:max_pages]]
     content.append({"type": "text", "text": question})
     resp = bridge.chat_text(
