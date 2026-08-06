@@ -98,10 +98,11 @@ def _normalize_sb_item(d: Path, it: dict, nid: str) -> dict | None:
         except subprocess.TimeoutExpired:
             return None
     xl = sorted(p.name for p in d.glob("*.xlsx"))
-    outs = [x for x in xl if x.lower().startswith("expected")
-            or "output" in x.lower() or "golden" in x.lower()
-            or "result" in x.lower() or "after" in x.lower()]
-    ins = [x for x in xl if x not in outs]
+    # inputs are reliably named; whatever remains is the expected output
+    ins = [x for x in xl if any(k in x.lower() for k in
+                                ("input", "init", "start", "before",
+                                 "original"))]
+    outs = [x for x in xl if x not in ins]
     if not ins or not outs:
         return None
     src_in, src_out = ins[0], outs[0]
