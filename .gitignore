@@ -6,3 +6,10 @@ runs/
 .pytest_cache/
 scratch/
 configs/frontier.env
+work/
+items/
+data/
+excel_edit_00*/
+files/
+item_00*/
+pools/
