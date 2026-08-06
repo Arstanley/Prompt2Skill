@@ -78,8 +78,19 @@ def _norm(s: str) -> str:
 
 
 def fetch_bank(n: int, skip: int) -> list[dict]:
+    import time
+
     from prompt2skill.agents.tools import fetch_hf_rows
-    rows = json.loads(fetch_hf_rows(BANK, n=min(n * 2, 1000), skip=skip))
+    raw = ""
+    for attempt in range(4):
+        raw = fetch_hf_rows(BANK, n=min(n * 2, 1000), skip=skip)
+        if raw.lstrip().startswith("["):
+            break
+        time.sleep(15 * (attempt + 1))   # tool returned an error string
+    else:
+        print(f"fetch_bank: giving up at skip={skip}: {raw[:120]}", flush=True)
+        return []
+    rows = json.loads(raw)
     out = []
     for r in rows:
         q, a = str(r.get("question", "")).strip("'\" "), str(r.get("answer", ""))
