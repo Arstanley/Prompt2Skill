@@ -87,16 +87,18 @@ def _normalize_sb_item(d: Path, it: dict, nid: str) -> dict | None:
     staged instruction file as the input text."""
     import subprocess
     import shutil as _sh
-    if not (d / "build.py").exists():
+    builders = sorted(b.name for b in d.glob("build*.py"))
+    if not builders:
         return None
     if not list(d.glob("*.xlsx")):
-        try:
-            r = subprocess.run([sys.executable, "build.py"], cwd=d,
-                               capture_output=True, text=True, timeout=60)
-            if r.returncode != 0:
+        for b in builders:
+            try:
+                r = subprocess.run([sys.executable, b], cwd=d,
+                                   capture_output=True, text=True, timeout=60)
+                if r.returncode != 0:
+                    return None
+            except subprocess.TimeoutExpired:
                 return None
-        except subprocess.TimeoutExpired:
-            return None
     xl = sorted(p.name for p in d.glob("*.xlsx"))
     # inputs are reliably named; whatever remains is the expected output
     ins = [x for x in xl if any(k in x.lower() for k in

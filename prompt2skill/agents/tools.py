@@ -284,10 +284,10 @@ def add_items(items_json: str) -> str:
             if it.get("files"):
                 # files-mode item: build.py must already be staged (generic
                 # materialization contract — harness executes it at accept time)
-                bp = _safe(f"files/{iid}/build.py")
-                if not bp.exists():
-                    rejected.append(f"{iid}: declared files but "
-                                    f"files/{iid}/build.py is not staged — "
+                bdir = _safe(f"files/{iid}")
+                if not (bdir.is_dir() and list(bdir.glob("build*.py"))):
+                    rejected.append(f"{iid}: declared files but no "
+                                    f"files/{iid}/build*.py staged — "
                                     "write it with write_file FIRST"); continue
             elif len(inp) < min_chars:
                 rejected.append(f"{iid}: input too short ({len(inp)} < {min_chars} "
