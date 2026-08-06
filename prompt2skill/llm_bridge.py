@@ -64,20 +64,39 @@ class LLMBridge:
 
         import openai as _oai
         resp = None
+        send_temp, use_completion_tokens = True, False
         for attempt in range(9):
             try:
-                resp = self._client.chat.completions.create(
-                    model=self.cfg.model, messages=messages,
-                    max_tokens=max_tokens or self.cfg.max_tokens,
-                    temperature=self.cfg.temperature if temperature is None else temperature,
-                    extra_body=extra,
-                )
+                kwargs = dict(model=self.cfg.model, messages=messages,
+                              extra_body=extra)
+                tok = max_tokens or self.cfg.max_tokens
+                if use_completion_tokens:
+                    kwargs["extra_body"] = {**extra,
+                                            "max_completion_tokens": tok}
+                else:
+                    kwargs["max_tokens"] = tok
+                if send_temp:
+                    kwargs["temperature"] = (self.cfg.temperature
+                                             if temperature is None
+                                             else temperature)
+                resp = self._client.chat.completions.create(**kwargs)
                 break
             except (_oai.RateLimitError, _oai.APIConnectionError,
                     _oai.APITimeoutError, _oai.InternalServerError) as e:
                 if attempt == 8:
                     raise
                 _time.sleep(min(90, 2 ** attempt * 2))
+            except _oai.BadRequestError as e:
+                # reasoning-family models reject sampling params; strip the
+                # offending param and retry rather than failing every call
+                msg = str(e)
+                if "temperature" in msg and send_temp:
+                    send_temp = False
+                    continue
+                if "max_tokens" in msg and not use_completion_tokens:
+                    use_completion_tokens = True
+                    continue
+                raise
             except _oai.APIStatusError as e:
                 if e.status_code < 500 or attempt == 8:
                     raise
