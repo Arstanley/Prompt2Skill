@@ -216,11 +216,13 @@ class VLoop:
                 if any(_norm(q)[-80:] in t or t[-80:] in _norm(q)
                        for t in self.test_norms if t):
                     continue
-                imgs = [str(f) for f in it.get("files", [])
-                        if Path(str(f)).exists()
-                        or (ws / str(f)).exists()]
-                imgs = [str(f) if Path(str(f)).exists() else str(ws / str(f))
-                        for f in imgs]
+                imgs = []
+                for f in it.get("files", []):
+                    for cand in (Path(str(f)), ws / str(f),
+                                 ws / "files" / str(it["id"]) / str(f)):
+                        if cand.exists():
+                            imgs.append(str(cand))
+                            break
                 if not imgs:
                     continue
                 seen.add(q[:100])
