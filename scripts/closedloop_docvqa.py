@@ -147,7 +147,7 @@ class VLoop:
                 ws.mkdir(parents=True, exist_ok=True)
                 os.environ["P2S_WORKSPACE"] = str(ws)
                 (ws / "item_contract.json").write_text(
-                    json.dumps({"min_input_chars": 10}))
+                    json.dumps({"min_input_chars": 10, "require_files": True}))
                 task = (
                     f"TASK SPEC: the user wants: {PROMPT}\n\n"
                     "COLLECT REAL vision-QA data for this task: question-"
@@ -161,7 +161,10 @@ class VLoop:
                     f"Deliver {n_target + 4} items via add_items as "
                     '{"id", "input": "<the question>", "reference_output": '
                     '"<the answer>", "files": [<the saved image paths for '
-                    "this item>]}. Deliver incrementally as you go."
+                    "this item>]}. The \"files\" list must contain the "
+                    "EXACT paths returned by fetch_hf_rows_with_images "
+                    "(image_paths) for that row — items without images are "
+                    "rejected. Deliver incrementally as you go."
                     + (f"\n{feedback}" if feedback else ""))
                 agent = CodeAgent(
                     tools=ALL_TOOLS,
