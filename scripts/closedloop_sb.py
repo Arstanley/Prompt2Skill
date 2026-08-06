@@ -141,7 +141,14 @@ class SBLoop:
                 os.environ["P2S_WORKSPACE"] = str(ws)
                 (ws / "item_contract.json").write_text(
                     json.dumps({"min_input_chars": 60}))
-                task = (f"TASK SPEC:\n{spec_json}\n\nCreate 8 items."
+                task = (f"TASK SPEC:\n{spec_json}\n\nCreate 8 items.\n"
+                        "DELIVERY REQUIREMENT (this harness reads ONLY "
+                        "items.jsonl): deliver EVERY item through the "
+                        "add_items tool — for each item FIRST stage its "
+                        "files/<id>/build.py via write_file, THEN call "
+                        "add_items with the item including its \"files\" and "
+                        "\"reference_files\" lists. Items not delivered via "
+                        "add_items are LOST."
                         + (f"\n{feedback}" if feedback else ""))
                 agent = CodeAgent(
                     tools=ALL_TOOLS,
