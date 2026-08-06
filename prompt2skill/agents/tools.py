@@ -668,8 +668,61 @@ def search_hf_datasets_hyde(task_description: str) -> str:
     return ("HYPOTHETICAL CARD:\n" + card[:600] + "\n\nCANDIDATES:\n"
             + "\n".join(out[:20]))
 
+
+@tool
+def fetch_pdf_pages(url: str, doc_name: str, max_pages: int = 40,
+                    dpi: int = 110) -> str:
+    """Download a PDF (e.g. an arXiv paper or a conference poster) and render
+    its pages as PNG images under the workspace (files/<doc_name>/). Returns
+    a JSON list of the saved page paths. Use this to CONSTRUCT document-QA
+    data from real documents when no existing dataset matches the task's
+    document channel.
+
+    Args:
+        url: direct PDF url (e.g. https://arxiv.org/pdf/2301.00001)
+        doc_name: short id for the document (its directory name)
+        max_pages: cap on rendered pages
+        dpi: render resolution
+    """
+    import json as _json
+    import re as _re
+    import subprocess
+    ws = _workspace()
+    safe = _re.sub(r"[^A-Za-z0-9_.-]", "_", doc_name)[:60]
+    out_dir = ws / "files" / safe
+    worker = (
+        "import json, os, sys, urllib.request\n"
+        "import pymupdf\n"
+        "url, out_dir, max_pages, dpi = sys.argv[1:5]\n"
+        "os.makedirs(out_dir, exist_ok=True)\n"
+        "pdf = os.path.join(out_dir, 'doc.pdf')\n"
+        "req = urllib.request.Request(url, headers={'User-Agent':'research'})\n"
+        "open(pdf,'wb').write(urllib.request.urlopen(req, timeout=120).read())\n"
+        "doc = pymupdf.open(pdf)\n"
+        "paths = []\n"
+        "for i, page in enumerate(doc):\n"
+        "    if i >= int(max_pages):\n"
+        "        break\n"
+        "    pix = page.get_pixmap(dpi=int(dpi))\n"
+        "    p = os.path.join(out_dir, f'page_{i:02d}.png')\n"
+        "    pix.save(p)\n"
+        "    paths.append(p)\n"
+        "os.remove(pdf)\n"
+        "print(json.dumps(paths))\n")
+    try:
+        r = subprocess.run([_worker_python(), "-c", worker, url, str(out_dir),
+                            str(max_pages), str(dpi)],
+                           capture_output=True, text=True, timeout=600)
+        for line in reversed(r.stdout.strip().splitlines()):
+            if line.strip().startswith("["):
+                return line.strip()
+        err = [l for l in r.stderr.strip().splitlines() if l.strip()]
+        return "error: " + (err[-1][:250] if err else "no output")
+    except subprocess.TimeoutExpired:
+        return "error: pdf fetch/render timed out"
+
 ALL_TOOLS = [search_wikipedia, get_wikipedia_page, search_hf_datasets,
              search_hf_datasets_hyde, peek_hf_dataset, fetch_hf_rows,
-             fetch_hf_rows_with_images, select_dataset_columns,
+             fetch_hf_rows_with_images, fetch_pdf_pages, select_dataset_columns,
              make_transform_plan, transform_rows_with_plan, web_search,
              write_file, read_file, list_workspace, add_items]
