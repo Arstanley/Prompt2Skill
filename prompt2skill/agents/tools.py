@@ -312,7 +312,12 @@ def add_items(items_json: str) -> str:
             if iid in seen_ids:
                 rejected.append(f"{iid}: duplicate id"); continue
             words = _norm_words(ref) | _norm_words(inp[-300:])
-            if any(len(words & s) / max(1, len(words | s)) > 0.7 for s in seen_words):
+            # file items share operational vocabulary (filter/sort/save...);
+            # their identity is the workbook content, so the text-level
+            # near-dup guard produces false positives — skip it for them
+            if not it.get("files") and any(
+                    len(words & s) / max(1, len(words | s)) > 0.7
+                    for s in seen_words):
                 rejected.append(f"{iid}: near-duplicate of an accepted item — "
                                 "cover a different fact/topic"); continue
             row = {"id": iid.strip(), "input": inp,
