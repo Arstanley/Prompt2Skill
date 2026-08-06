@@ -119,6 +119,68 @@ def fetch_hf_rows(dataset_id: str, n: int = 200, skip: int = 0,
 
 
 @tool
+def fetch_hf_rows_with_images(dataset_id: str, n: int = 30, skip: int = 0,
+                              config: str = "", split: str = "train") -> str:
+    """Stream rows from a HuggingFace dataset that CONTAINS IMAGES: image
+    columns are saved as PNG files under the workspace (files/hf<row>/) and
+    the returned JSON gives each row's text fields plus the saved image
+    paths. Use this instead of fetch_hf_rows for vision datasets.
+
+    Args:
+        dataset_id: hub id of a vision/VQA dataset
+        n: how many rows (max 200 — images are heavy)
+        skip: rows to skip first
+        config: dataset config name if required
+        split: which split to stream
+    """
+    import os
+    import subprocess
+    import sys as _sys
+    ws = _workspace()
+    worker = (
+        "import json, os, sys\n"
+        "from datasets import load_dataset\n"
+        "did, cfg, split, n, skip, out = sys.argv[1:7]\n"
+        "ds = load_dataset(did, cfg or None, streaming=True, split=split)\n"
+        "rows, taken = [], 0\n"
+        "for i, r in enumerate(ds):\n"
+        "    if i < int(skip):\n"
+        "        continue\n"
+        "    rec, imgs = {}, []\n"
+        "    d = os.path.join(out, 'files', f'hf{i}')\n"
+        "    for k, v in dict(r).items():\n"
+        "        if hasattr(v, 'save'):\n"
+        "            os.makedirs(d, exist_ok=True)\n"
+        "            p = os.path.join(d, f'{k}.png')\n"
+        "            v.convert('RGB').save(p)\n"
+        "            imgs.append(p)\n"
+        "        elif isinstance(v, list) and v and hasattr(v[0], 'save'):\n"
+        "            os.makedirs(d, exist_ok=True)\n"
+        "            for j, im in enumerate(v[:12]):\n"
+        "                p = os.path.join(d, f'{k}_{j}.png')\n"
+        "                im.convert('RGB').save(p)\n"
+        "                imgs.append(p)\n"
+        "        else:\n"
+        "            rec[k] = str(v)[:800]\n"
+        "    rec['image_paths'] = imgs\n"
+        "    rows.append(rec)\n"
+        "    taken += 1\n"
+        "    if taken >= min(int(n), 200):\n"
+        "        break\n"
+        "print(json.dumps(rows, ensure_ascii=False))\n")
+    try:
+        r = subprocess.run(
+            [_sys.executable, "-c", worker, dataset_id, config, split,
+             str(n), str(skip), str(ws)],
+            capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            return f"error: fetch worker failed: {r.stderr[-300:]}"
+        return r.stdout.strip()
+    except subprocess.TimeoutExpired:
+        return "error: fetch timed out after 900s"
+
+
+@tool
 def web_search(query: str) -> str:
     """Web search returning titles and snippets.
 
@@ -335,5 +397,5 @@ def add_items(items_json: str) -> str:
 
 
 ALL_TOOLS = [search_wikipedia, get_wikipedia_page, search_hf_datasets,
-             peek_hf_dataset, fetch_hf_rows, web_search, write_file, read_file,
-             list_workspace, add_items]
+             peek_hf_dataset, fetch_hf_rows, fetch_hf_rows_with_images,
+             web_search, write_file, read_file, list_workspace, add_items]
