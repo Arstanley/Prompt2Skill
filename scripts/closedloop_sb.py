@@ -245,11 +245,11 @@ class SBLoop:
             (self.pool / "items.json").write_text(
                 json.dumps(kept, ensure_ascii=False, indent=1))
             conv = to_spreadsheetbench_pool(self.pool, self.pool)
-                now = {d["id"] for d in
-                       json.loads((self.pool / "dataset.json").read_text())}
-                new_ids = sorted(now - existing)
-                print(f"[gen s{s}] pool={len(now)} new={len(new_ids)} "
-                      f"(conv dropped {len(conv['dropped'])})", flush=True)
+            now = {d["id"] for d in
+                   json.loads((self.pool / "dataset.json").read_text())}
+            new_ids = sorted(now - existing)
+            print(f"[gen s{s}] pool={len(now)} new={len(new_ids)} "
+                  f"(conv dropped {len(conv['dropped'])})", flush=True)
         return new_ids[:max(n_target, len(new_ids))]
 
     # ---------- rollouts ----------
