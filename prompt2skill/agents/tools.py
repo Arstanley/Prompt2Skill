@@ -77,11 +77,13 @@ def peek_hf_dataset(dataset_id: str, config: str = "", split: str = "train") -> 
         "        break\n"
         "print('\\n---\\n'.join(rows) or 'empty')\n")
     try:
-        r = subprocess.run([_sys.executable, "-c", worker, dataset_id,
+        r = subprocess.run([_worker_python(), "-c", worker, dataset_id,
                             config, split], capture_output=True, text=True,
                            timeout=300)
-        return r.stdout.strip() if r.returncode == 0 else \
-            f"error: {r.stderr[-200:]}"
+        if r.stdout.strip():          # data printed = success (teardown may
+            return r.stdout.strip()   # abort after printing on some stacks)
+        err = [l for l in r.stderr.strip().splitlines() if l.strip()]
+        return "error: " + (err[-1][:200] if err else "no output")
     except subprocess.TimeoutExpired:
         return "error: peek timed out"
 
@@ -119,12 +121,15 @@ def fetch_hf_rows(dataset_id: str, n: int = 200, skip: int = 0,
         "print(json.dumps(rows, ensure_ascii=False))\n")
     try:
         r = subprocess.run(
-            [_sys.executable, "-c", worker, dataset_id, config, split,
+            [_worker_python(), "-c", worker, dataset_id, config, split,
              str(n), str(skip)],
             capture_output=True, text=True, timeout=600)
-        if r.returncode != 0:
-            return f"error: fetch worker failed: {r.stderr[-300:]}"
-        return r.stdout.strip()
+        out = r.stdout.strip()
+        if out.startswith("["):       # valid payload beats exit status
+            return out
+        err = [l for l in r.stderr.strip().splitlines() if l.strip()]
+        return "error: fetch worker failed: " + (err[-1][:300] if err
+                                                 else "unknown")
     except subprocess.TimeoutExpired:
         return "error: fetch timed out after 600s"
 
@@ -181,12 +186,15 @@ def fetch_hf_rows_with_images(dataset_id: str, n: int = 30, skip: int = 0,
         "print(json.dumps(rows, ensure_ascii=False))\n")
     try:
         r = subprocess.run(
-            [_sys.executable, "-c", worker, dataset_id, config, split,
+            [_worker_python(), "-c", worker, dataset_id, config, split,
              str(n), str(skip), str(ws)],
             capture_output=True, text=True, timeout=900)
-        if r.returncode != 0:
-            return f"error: fetch worker failed: {r.stderr[-300:]}"
-        return r.stdout.strip()
+        out = r.stdout.strip()
+        if out.startswith("["):       # valid payload beats exit status
+            return out
+        err = [l for l in r.stderr.strip().splitlines() if l.strip()]
+        return "error: fetch worker failed: " + (err[-1][:300] if err
+                                                 else "unknown")
     except subprocess.TimeoutExpired:
         return "error: fetch timed out after 900s"
 
@@ -228,6 +236,18 @@ def _clean_cut(text: str, limit: int) -> str:
             return cut[:i + 1]
     i = cut.rfind(" ")
     return (cut[:i] if i > 0 else cut) + " …"
+
+
+
+def _worker_python() -> str:
+    """Interpreter for dataset-worker subprocesses. The repo venv lives on a
+    FUSE mount with wedged native-lib pages (image decode segfaults); prefer
+    a healthy local-disk interpreter when available."""
+    import os
+    import sys as _sys
+    cand = os.environ.get("P2S_WORKER_PYTHON",
+                          "/mnt/localssd/bni-venv-serve/bin/python")
+    return cand if os.path.exists(cand) else _sys.executable
 
 
 def _workspace():
