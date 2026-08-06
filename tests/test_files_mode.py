@@ -117,7 +117,7 @@ class TestAddItemsFilesMode:
         msg = self._call(tmp_path, [{"id": "x1", "input": "short",
                                      "reference_output": "done",
                                      "files": ["a.xlsx"]}])
-        assert "build.py" in msg and "accepted 0" in msg
+        assert "build*.py" in msg and "accepted 0" in msg
 
     def test_files_item_accepted_with_build_py_and_keys_kept(self, tmp_path):
         d = tmp_path / "files" / "x2"
