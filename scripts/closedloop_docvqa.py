@@ -199,9 +199,18 @@ class VLoop:
                     pass
             self.state["session"] = s + 1
             self.save()
+            # idempotent rescan of ALL sessions: stranded deliveries from
+            # earlier reader bugs/crashes are recovered automatically
+            for sess_ws in sorted(self.wd.glob("data-*")):
+                self._absorb_session(sess_ws, new_items)
+            print(f"[collect s{s}] total new this call: {len(new_items)}",
+                  flush=True)
+        return new_items
+
+    def _absorb_session(self, ws: Path, new_items: list[dict]) -> None:
             jl = ws / "items.jsonl"
             if not jl.exists():
-                continue
+                return
             seen = {i["input"][:100] for i in
                     (self.state["train"] + self.state["frozen_val"]
                      + new_items)}
@@ -226,13 +235,10 @@ class VLoop:
                 if not imgs:
                     continue
                 seen.add(q[:100])
-                new_items.append({"id": f"s{s}-{it['id']}", "input": q,
+                new_items.append({"id": f"{ws.name}-{it['id']}", "input": q,
                                   "reference_output":
                                       str(it.get("reference_output", "")),
                                   "images": imgs})
-            print(f"[collect s{s}] total new this call: {len(new_items)}",
-                  flush=True)
-        return new_items
 
     # ---------- solving ----------
 
