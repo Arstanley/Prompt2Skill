@@ -80,6 +80,44 @@ def _norm(s: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", str(s).lower()).split())
 
 
+
+def _normalize_sb_item(d: Path, it: dict, nid: str) -> dict | None:
+    """Canonicalize an item from its ARTIFACTS: run build.py if needed, map
+    whatever xlsx pair exists onto the X/expected_X convention, prefer the
+    staged instruction file as the input text."""
+    import subprocess
+    import shutil as _sh
+    if not (d / "build.py").exists():
+        return None
+    if not list(d.glob("*.xlsx")):
+        try:
+            r = subprocess.run([sys.executable, "build.py"], cwd=d,
+                               capture_output=True, text=True, timeout=60)
+            if r.returncode != 0:
+                return None
+        except subprocess.TimeoutExpired:
+            return None
+    xl = sorted(p.name for p in d.glob("*.xlsx"))
+    outs = [x for x in xl if x.startswith("expected_")
+            or "output" in x.lower() or "golden" in x.lower()]
+    ins = [x for x in xl if x not in outs]
+    if not ins or not outs:
+        return None
+    src_in, src_out = ins[0], outs[0]
+    exp = f"expected_{src_in}"
+    if not (d / exp).exists():
+        _sh.copy(d / src_out, d / exp)
+    instr = it["input"]
+    if (d / "instruction.txt").exists():
+        txt = (d / "instruction.txt").read_text(encoding="utf-8").strip()
+        if len(txt) > 20:
+            instr = txt
+    return {"id": nid, "input": instr,
+            "reference_output": str(it.get("reference_output",
+                                           "edited workbook"))[:300],
+            "files": [src_in], "reference_files": [exp]}
+
+
 class SBLoop:
     def __init__(self, wd: Path):
         self.wd = wd
@@ -173,31 +211,40 @@ class SBLoop:
                     pass
             self.state["session"] = s + 1
             self.save()
-            # merge session into pool (items + staged files), materialize
-            jl = ws / "items.jsonl"
-            if jl.exists():
-                items = []
-                for line in jl.read_text(encoding="utf-8").splitlines():
+            # merge ALL sessions (idempotent): declarations are DERIVED
+            # FROM DISK, never trusted — agents invent declaration variants,
+            # but the artifacts (build.py -> input/output xlsx + instruction)
+            # are consistently right. Normalize to the X/expected_X convention.
+            pool_items = (json.loads((self.pool / "items.json").read_text())
+                          if (self.pool / "items.json").exists() else [])
+            seen = {i["id"] for i in pool_items}
+            for sess_ws in sorted(self.wd.glob("gen-*")):
+                sn = sess_ws.name.split("-")[1]
+                jl2 = sess_ws / "items.jsonl"
+                if not jl2.exists():
+                    continue
+                for line in jl2.read_text(encoding="utf-8").splitlines():
                     try:
-                        items.append(json.loads(line))
+                        it = json.loads(line)
                     except json.JSONDecodeError:
                         continue
-                pool_items = (json.loads((self.pool / "items.json").read_text())
-                              if (self.pool / "items.json").exists() else [])
-                seen = {i["id"] for i in pool_items}
-                for it in items:
-                    nid = f"s{s}-{it['id']}"
+                    nid = f"s{sn}-{it['id']}"
                     if nid in seen or not isinstance(it.get("input"), str):
                         continue
-                    src = ws / "files" / str(it["id"])
+                    src = sess_ws / "files" / str(it["id"])
                     dst = self.pool / "files" / nid
-                    if src.is_dir() and not dst.is_dir():
+                    if not src.is_dir():
+                        continue
+                    if not dst.is_dir():
                         shutil.copytree(src, dst)
-                    pool_items.append(dict(it, id=nid))
-                kept, dropped = materialize_items(self.pool, pool_items)
-                (self.pool / "items.json").write_text(
-                    json.dumps(kept, ensure_ascii=False, indent=1))
-                conv = to_spreadsheetbench_pool(self.pool, self.pool)
+                    norm = _normalize_sb_item(dst, it, nid)
+                    if norm is not None:
+                        pool_items.append(norm)
+                        seen.add(nid)
+            kept, dropped = materialize_items(self.pool, pool_items)
+            (self.pool / "items.json").write_text(
+                json.dumps(kept, ensure_ascii=False, indent=1))
+            conv = to_spreadsheetbench_pool(self.pool, self.pool)
                 now = {d["id"] for d in
                        json.loads((self.pool / "dataset.json").read_text())}
                 new_ids = sorted(now - existing)
