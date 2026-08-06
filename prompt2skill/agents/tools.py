@@ -61,18 +61,29 @@ def peek_hf_dataset(dataset_id: str, config: str = "", split: str = "train") -> 
         config: dataset config name if required (empty for default)
         split: which split to peek
     """
-    import json
+    # subprocess-isolated: pyarrow decode (esp. image columns) segfaults
+    # inside smolagents agent processes
+    import subprocess
+    import sys as _sys
+    worker = (
+        "import json, sys\n"
+        "from datasets import load_dataset\n"
+        "did, cfg, split = sys.argv[1:4]\n"
+        "ds = load_dataset(did, cfg or None, streaming=True, split=split)\n"
+        "rows = []\n"
+        "for i, r in enumerate(ds):\n"
+        "    rows.append(json.dumps(r, default=str)[:800])\n"
+        "    if i >= 2:\n"
+        "        break\n"
+        "print('\\n---\\n'.join(rows) or 'empty')\n")
     try:
-        from datasets import load_dataset
-        ds = load_dataset(dataset_id, config or None, streaming=True, split=split)
-        rows = []
-        for i, r in enumerate(ds):
-            rows.append(json.dumps(r, default=str)[:800])
-            if i >= 2:
-                break
-        return "\n---\n".join(rows) or "empty"
-    except Exception as e:
-        return f"error: {e}"
+        r = subprocess.run([_sys.executable, "-c", worker, dataset_id,
+                            config, split], capture_output=True, text=True,
+                           timeout=300)
+        return r.stdout.strip() if r.returncode == 0 else \
+            f"error: {r.stderr[-200:]}"
+    except subprocess.TimeoutExpired:
+        return "error: peek timed out"
 
 
 @tool
