@@ -344,13 +344,19 @@ def add_items(items_json: str) -> str:
                     '["expected_<name>", ...] in the item, with '
                     f"files/{iid}/build.py staged FIRST"); continue
             if it.get("files"):
-                # files-mode item: build.py must already be staged (generic
-                # materialization contract — harness executes it at accept time)
+                # files-mode item: either a generator script is staged
+                # (synthesized artifacts) or the declared files already exist
+                # in the workspace (retrieved artifacts, e.g. saved images)
                 bdir = _safe(f"files/{iid}")
-                if not (bdir.is_dir() and list(bdir.glob("build*.py"))):
-                    rejected.append(f"{iid}: declared files but no "
-                                    f"files/{iid}/build*.py staged — "
-                                    "write it with write_file FIRST"); continue
+                has_builder = bdir.is_dir() and list(bdir.glob("build*.py"))
+                all_exist = all(
+                    (_safe(str(f)).exists() or (bdir / str(f)).exists())
+                    for f in it["files"])
+                if not (has_builder or all_exist):
+                    rejected.append(f"{iid}: declared files but neither a "
+                                    f"files/{iid}/build*.py generator nor the "
+                                    "declared files themselves exist in the "
+                                    "workspace"); continue
             elif len(inp) < min_chars:
                 rejected.append(f"{iid}: input too short ({len(inp)} < {min_chars} "
                                 "chars) — must contain the FULL context per spec, "
