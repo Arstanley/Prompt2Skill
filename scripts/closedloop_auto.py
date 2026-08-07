@@ -180,12 +180,31 @@ class AutoLoop:
     def discover_banks(self) -> None:
         if self.state["banks"]:
             return
-        from prompt2skill.agents.tools import (fetch_hf_rows,
+        from prompt2skill.agents.tools import (_rightmost_json,
+                                               fetch_hf_rows,
+                                               list_hf_datasets_by_task,
                                                search_hf_datasets,
                                                search_hf_datasets_hyde,
                                                select_dataset_columns)
         task = self.state["spec"]["task_description"]
         cands: list[str] = []
+        # primary source: HF task-category tags (canonical datasets rarely
+        # carry task words in their names, so text search misses them)
+        tags_out = self.bridge.chat_text(
+            [{"role": "user", "content":
+              f"Task: {task}\n\nWhich HuggingFace dataset task-category tags "
+              "fit this task? Choose 1-2 from exactly this list: "
+              "question-answering, text-classification, summarization, "
+              "translation, text-generation, table-question-answering, "
+              "visual-question-answering, document-question-answering, "
+              "token-classification, sentence-similarity, multiple-choice, "
+              'text2text-generation. Reply JSON only: {"tags": ["..."]}'}],
+            kind="operator_llm", temperature=0.0, seed=0, max_tokens=200)
+        for tag in ((_rightmost_json(tags_out) or {}).get("tags") or [])[:2]:
+            for line in list_hf_datasets_by_task(str(tag), 15).splitlines():
+                name = line.strip().split(" ")[0]
+                if name and not line.startswith("error"):
+                    cands.append(name)
         for line in (search_hf_datasets_hyde(task).split("CANDIDATES:")[-1]
                      .splitlines()):
             name = line.strip().split(" ")[0]

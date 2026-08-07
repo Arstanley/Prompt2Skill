@@ -55,6 +55,30 @@ def search_hf_datasets(query: str) -> str:
 
 
 @tool
+def list_hf_datasets_by_task(task_tag: str, limit: int = 15) -> str:
+    """List the most-downloaded HuggingFace datasets carrying a task-category
+    tag. Far better recall than text search for canonical datasets, whose
+    names rarely contain task words. Valid tags include: question-answering,
+    text-classification, summarization, translation, text-generation,
+    table-question-answering, visual-question-answering,
+    document-question-answering, token-classification, sentence-similarity,
+    text-retrieval, multiple-choice, text2text-generation.
+
+    Args:
+        task_tag: HF task-category tag (kebab-case)
+        limit: how many datasets to return
+    """
+    from huggingface_hub import HfApi
+    try:
+        rows = list(HfApi().list_datasets(
+            filter=f"task_categories:{task_tag}", sort="downloads",
+            limit=limit))
+        return "\n".join(f"{d.id} (downloads={d.downloads})" for d in rows)
+    except Exception as e:
+        return f"error: {e}"
+
+
+@tool
 def peek_hf_dataset(dataset_id: str, config: str = "", split: str = "train") -> str:
     """Stream the first 3 rows of a HuggingFace dataset to inspect its schema.
 
