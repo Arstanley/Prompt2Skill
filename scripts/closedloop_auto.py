@@ -1,0 +1,424 @@
+"""Closed-loop v2, fully self-building: user prompt in, skill out.
+
+Nothing task-specific is written by the framework author. From the single
+NL prompt the system derives (stage 0) a task spec — input description,
+answer-match mode, seed skill; discovers (stage 1) real HF datasets fitting
+the task (HyDE search + schema-validated column selection + sample
+validation); then runs (stage 2) the validated v2 refinement recipe: frozen
+val used once at the end, fresh-batch paired acceptance (w>l, z>=1.0),
+process-only reflection with a task-agnostic guard.
+
+Benchmark-specific code lives ONLY in evaluation adapters; the two
+--exclude-* flags are eval-harness leakage protection (a real deployment
+has no test set to protect), not task knowledge.
+
+Usage:
+  closedloop_auto.py <workdir> --prompt "I want a model that ..."
+      [--exclude-datasets id1,id2] [--exclude-questions test.json]
+      [--rounds 5] [--cands 5]
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import math
+import random
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+
+from closedloop_qa_v2 import solver_config  # noqa: E402
+
+from prompt2skill.budget import BudgetLedger  # noqa: E402
+from prompt2skill.llm_bridge import LLMBridge  # noqa: E402
+
+SPEC_PROMPT = """A user wants a model built. Their request:
+"{prompt}"
+
+Derive the task setup. Reply with JSON only:
+{{"task_description": "<one paragraph: what the model receives as input and
+must produce as output>",
+ "input_desc": "<one sentence: what one input item looks like>",
+ "match_mode": "span_exact" | "numeric" | "containment",
+ "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
+by instructing: put the final answer inside <answer></answer> tags>"}}
+
+match_mode guide: numeric = answers are numbers; span_exact = answers are
+short text spans that must match exactly (after case/article/punctuation
+normalization); containment = free-form short answers judged by whether the
+reference appears in the reply."""
+
+REFLECT = """You are refining the SYSTEM PROMPT (skill) of a model.
+Task: {prompt}
+{input_desc}
+
+CURRENT SKILL:
+---
+{skill}
+---
+Score of the current skill on held-out real examples: {score:.0%}.
+
+Failures of the CURRENT skill (input excerpt, correct answer, model's wrong
+answer):
+{failures}
+
+Write an IMPROVED complete skill. STRICT RULES for what a skill may contain:
+- Allowed: PROCESS instructions — how to read and decompose the input, how
+  to derive candidate answers, how to verify them against every constraint
+  in the input, how to choose the expected answer GRANULARITY and exact
+  wording/format, when to re-check or restart, how to format output.
+  Reasoning before answering is allowed if the final answer is inside
+  <answer></answer> tags.
+- FORBIDDEN: any rule naming specific topics, entities, domains, or
+  categories; any rule of the form "when the input is about X, do Y"; rules
+  must plausibly help THOUSANDS of unseen inputs, not fix the examples
+  above.
+Keep it under 40 lines. Output ONLY the new skill text."""
+
+
+def _norm(s: str) -> str:
+    s = str(s).lower()
+    s = re.sub(r"\b(a|an|the)\b", " ", s)
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    return " ".join(s.split())
+
+
+def _answers(val: str) -> list[str]:
+    """Recover gold answers from a (possibly stringified) output cell."""
+    v = val
+    if isinstance(v, str) and v[:1] in "{[":
+        try:
+            v = ast.literal_eval(v)
+        except (ValueError, SyntaxError):
+            pass
+    if isinstance(v, dict):
+        v = v.get("text", v.get("answer", list(v.values())[:1]))
+    if isinstance(v, (list, tuple)):
+        return [str(x) for x in v if str(x).strip()][:6]
+    s = str(v).strip()
+    m = re.findall(r"\\boxed\{([^{}]+)\}", s)
+    if m:
+        return [m[-1].strip()]
+    return [s] if s else []
+
+
+def matches(mode: str, golds: list[str], got: str) -> bool:
+    if not golds:
+        return False
+    if mode == "numeric":
+        def num(x):
+            m = re.findall(r"-?\d[\d,]*\.?\d*", str(x).replace(" ", ""))
+            return m[-1].replace(",", "").lstrip("0") or "0" if m else None
+        g, p = num(golds[0]), num(got)
+        if g is None or p is None:
+            return False
+        try:
+            return abs(float(g) - float(p)) < 1e-6
+        except ValueError:
+            return g == p
+    if mode == "span_exact":
+        return any(_norm(g) == _norm(got) for g in golds)
+    return any(_norm(g) and _norm(g) in _norm(got) for g in golds)
+
+
+class AutoLoop:
+    def __init__(self, wd: Path, prompt: str, base_url: str, model: str,
+                 exclude_datasets: list[str], exclude_questions: set[str]):
+        self.wd = wd
+        wd.mkdir(parents=True, exist_ok=True)
+        self.prompt = prompt
+        self.exclude_datasets = [e.lower() for e in exclude_datasets if e]
+        self.exclude_questions = exclude_questions
+        self.ledger = BudgetLedger(wd / "budget.jsonl")
+        cfg = solver_config(base_url, model)
+        self.bridge = LLMBridge(cfg, self.ledger)
+        self.conc = 8 if cfg.vllm_extras else 4
+        sp = wd / "state.json"
+        self.state = (json.loads(sp.read_text()) if sp.exists() else
+                      {"round": 0, "spec": None, "banks": [], "skill": None,
+                       "train": [], "frozen_val": [], "accepted": [],
+                       "cursors": {}, "history": []})
+
+    def save(self) -> None:
+        (self.wd / "state.json").write_text(
+            json.dumps(self.state, ensure_ascii=False, indent=1))
+
+    # ---------- stage 0: task spec from the user prompt alone ----------
+    def derive_spec(self) -> None:
+        if self.state["spec"]:
+            return
+        from prompt2skill.agents.tools import _rightmost_json
+        for attempt in range(4):
+            out = self.bridge.chat_text(
+                [{"role": "user",
+                  "content": SPEC_PROMPT.format(prompt=self.prompt)}],
+                kind="operator_llm", temperature=0.3, seed=attempt,
+                max_tokens=900)
+            spec = _rightmost_json(out)
+            if (spec and spec.get("match_mode") in
+                    ("span_exact", "numeric", "containment")
+                    and spec.get("seed_skill") and spec.get("task_description")):
+                self.state["spec"] = spec
+                self.state["skill"] = spec["seed_skill"]
+                sd = self.wd / "seed_skill"
+                sd.mkdir(exist_ok=True)
+                (sd / "SKILL.md").write_text(
+                    "---\nname: skill\ndescription: system-derived seed\n---\n"
+                    + spec["seed_skill"], encoding="utf-8")
+                self.save()
+                print(f"[auto spec] mode={spec['match_mode']} "
+                      f"seed={spec['seed_skill'][:80]!r}", flush=True)
+                return
+        raise RuntimeError("spec derivation failed after 4 attempts")
+
+    # ---------- stage 1: dataset discovery ----------
+    def discover_banks(self) -> None:
+        if self.state["banks"]:
+            return
+        from prompt2skill.agents.tools import (fetch_hf_rows,
+                                               search_hf_datasets,
+                                               search_hf_datasets_hyde,
+                                               select_dataset_columns)
+        task = self.state["spec"]["task_description"]
+        cands: list[str] = []
+        for line in (search_hf_datasets_hyde(task).split("CANDIDATES:")[-1]
+                     .splitlines()):
+            name = line.strip().split(" ")[0]
+            if name and "/" in name or name.isidentifier():
+                cands.append(name.strip())
+        for line in search_hf_datasets(self.prompt[:80]).splitlines():
+            name = line.strip().split(" ")[0]
+            if name:
+                cands.append(name)
+        seen: set[str] = set()
+        banks = []
+        for did in cands:
+            if not did or did in seen or len(banks) >= 3:
+                continue
+            seen.add(did)
+            if any(x in did.lower() for x in self.exclude_datasets):
+                print(f"[auto banks] {did}: excluded (eval leakage)",
+                      flush=True)
+                continue
+            sel = select_dataset_columns(did, task)
+            try:
+                plan = json.loads(sel)
+            except json.JSONDecodeError:
+                continue
+            if plan.get("verdict") != "relevant":
+                continue
+            items = self.map_rows(fetch_hf_rows(did, n=8), plan)
+            good = [i for i in items
+                    if i["answers"] and max(len(a) for a in i["answers"]) < 300]
+            if len(good) >= 4:
+                banks.append({"id": did,
+                              "input_columns": plan["input_columns"],
+                              "output_column": plan["output_column"]})
+                print(f"[auto banks] accepted {did} "
+                      f"in={plan['input_columns']} out={plan['output_column']}",
+                      flush=True)
+            else:
+                print(f"[auto banks] {did}: sample validation failed "
+                      f"({len(good)}/8 usable)", flush=True)
+        if not banks:
+            raise RuntimeError("no usable dataset found for the task")
+        self.state["banks"] = banks
+        self.save()
+
+    def map_rows(self, raw: str, plan: dict) -> list[dict]:
+        if not raw.lstrip().startswith("["):
+            return []
+        out = []
+        for r in json.loads(raw):
+            parts = [str(r.get(c, "")).strip()
+                     for c in plan["input_columns"]]
+            parts = [p for p in parts if p]
+            if len(plan["input_columns"]) > 1:
+                inp = "\n\n".join(
+                    f"{c.replace('_', ' ').title()}:\n{str(r.get(c, ''))[:4000]}"
+                    for c in plan["input_columns"] if str(r.get(c, "")).strip())
+            else:
+                inp = parts[0][:4000] if parts else ""
+            ans = _answers(r.get(plan["output_column"], ""))
+            if inp and ans:
+                out.append({"input": inp, "answers": ans})
+        return out
+
+    # ---------- stage 2: the v2 loop ----------
+    def clean_fetch(self, n: int) -> list[dict]:
+        from prompt2skill.agents.tools import fetch_hf_rows
+        seen = {_norm(i["input"])[:120] for i in
+                self.state["train"] + self.state["frozen_val"]}
+        out: list[dict] = []
+        banks = self.state["banks"]
+        stalls = 0
+        while len(out) < n and stalls < 2 * len(banks):
+            for b in banks:
+                cur = self.state["cursors"].get(b["id"], 0)
+                raw = fetch_hf_rows(b["id"], n=max(40, n), skip=cur)
+                self.state["cursors"][b["id"]] = cur + max(40, n)
+                items = self.map_rows(raw, b)
+                fresh = 0
+                for it in items:
+                    ni = _norm(it["input"])
+                    if ni[:120] in seen:
+                        continue
+                    if any(q and q in ni for q in self.exclude_questions):
+                        continue
+                    seen.add(ni[:120])
+                    out.append(it)
+                    fresh += 1
+                    if len(out) >= n:
+                        break
+                stalls = stalls + 1 if fresh == 0 else 0
+                if len(out) >= n:
+                    break
+        self.save()
+        return out
+
+    def solve(self, skill: str, it: dict) -> tuple[bool, str]:
+        mode = self.state["spec"]["match_mode"]
+        try:
+            resp = self.bridge.chat_text(
+                [{"role": "system", "content": skill},
+                 {"role": "user", "content": it["input"]}],
+                kind="rollout", temperature=0.0, seed=0,
+                max_tokens=7000 if mode == "numeric" else 1200)
+        except Exception as e:
+            if "content filter" in str(e).lower() or "400" in str(e)[:40]:
+                return False, "[blocked]"
+            raise
+        m = re.findall(r"<answer>(.*?)</answer>", resp, flags=re.S)
+        got = (m[-1] if m else resp).strip()
+        return matches(mode, it["answers"], got), got
+
+    def eval_on(self, skill: str, items: list[dict]) -> list[tuple[bool, str]]:
+        with ThreadPoolExecutor(self.conc) as ex:
+            return list(ex.map(lambda it: self.solve(skill, it), items))
+
+    def reflect_candidates(self, fails: list[dict], score: float,
+                           k: int, rnd: int) -> list[str]:
+        cands = []
+        spec = self.state["spec"]
+        for j in range(k):
+            random.Random(rnd * 100 + j).shuffle(fails)
+            shown = "\n".join(
+                f"- input: {f['input'][:200]!r}\n  correct: "
+                f"{f['answers'][0]!r}; model said: {f['got'][:60]!r}"
+                for f in fails[:8])
+            text = self.bridge.chat_text(
+                [{"role": "user", "content": REFLECT.format(
+                    prompt=self.prompt, input_desc=spec["input_desc"],
+                    skill=self.state["skill"], score=score,
+                    failures=shown)}],
+                kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                max_tokens=1500).strip()
+            if len(text) > 40:
+                cands.append(text)
+        return cands
+
+    def round(self, rnd: int, n_cands: int) -> dict:
+        st = self.state
+        if not st["frozen_val"]:
+            items = self.clean_fetch(400)
+            random.Random(0).shuffle(items)
+            st["frozen_val"] = items[:150]
+            st["train"] = items[150:]
+            self.save()
+        if rnd > 0:
+            st["train"].extend(self.clean_fetch(150))
+            self.save()
+        train = st["train"]
+        res = self.eval_on(st["skill"], train)
+        fails = [dict(it, got=g) for it, (ok, g) in zip(train, res) if not ok]
+        score = 1 - len(fails) / max(1, len(train))
+        cands = self.reflect_candidates(fails, score, n_cands, rnd)
+        fresh = self.clean_fetch(120)
+        inc = self.eval_on(st["skill"], fresh)
+        best, best_stat = None, (0, 0.0)
+        for c in cands:
+            cr = self.eval_on(c, fresh)
+            w = sum(1 for (a, _), (b, _) in zip(cr, inc) if a and not b)
+            l = sum(1 for (a, _), (b, _) in zip(cr, inc) if b and not a)
+            z = (abs(w - l) - 1) / math.sqrt(w + l) if w + l else 0.0
+            if w - l > best_stat[0] and w > l and z >= 1.0:
+                best, best_stat = c, (w - l, z)
+        accepted = best is not None
+        if accepted:
+            st["accepted"].append({"round": rnd, "skill": best,
+                                   "margin": best_stat[0],
+                                   "z": round(best_stat[1], 2)})
+            st["skill"] = best
+        rec = {"round": rnd, "train": len(train),
+               "train_score": round(score, 4), "n_cands": len(cands),
+               "accepted": accepted, "margin": best_stat[0],
+               "z": round(best_stat[1], 2)}
+        st["history"].append(rec)
+        st["round"] = rnd + 1
+        self.save()
+        print(f"[auto r{rnd}] train={len(train)} score={score:.3f} "
+              f"cands={len(cands)} accepted={accepted} "
+              f"margin=+{best_stat[0]} z={best_stat[1]:.2f}", flush=True)
+        return rec
+
+    def finalize(self) -> None:
+        st = self.state
+        cands = {"seed": st["spec"]["seed_skill"], "final": st["skill"]}
+        for a in st["accepted"]:
+            cands[f"r{a['round']}"] = a["skill"]
+        scores = {}
+        for name, skill in cands.items():
+            res = self.eval_on(skill, st["frozen_val"])
+            scores[name] = sum(ok for ok, _ in res) / len(res)
+            print(f"[auto final-select] {name}: {scores[name]:.3f} on frozen "
+                  f"val ({len(st['frozen_val'])})", flush=True)
+        winner = max(scores, key=lambda k: (scores[k], k == "seed"))
+        out = self.wd / "final_skill"
+        out.mkdir(exist_ok=True)
+        (out / "SKILL.md").write_text(
+            "---\nname: skill\ndescription: closed-loop auto skill\n---\n"
+            + cands[winner], encoding="utf-8")
+        print(f"FINAL = {winner} ({scores[winner]:.3f}) at {out}", flush=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("workdir")
+    ap.add_argument("--prompt", required=True)
+    ap.add_argument("--exclude-datasets", default="")
+    ap.add_argument("--exclude-questions", default="")
+    ap.add_argument("--rounds", type=int, default=5)
+    ap.add_argument("--cands", type=int, default=5)
+    ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
+    ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
+    args = ap.parse_args()
+    excl_q: set[str] = set()
+    if args.exclude_questions:
+        data = json.loads(Path(args.exclude_questions).read_text())
+        for row in (data if isinstance(data, list) else [data]):
+            for key in ("question", "problem", "input"):
+                if isinstance(row, dict) and row.get(key):
+                    excl_q.add(_norm(row[key]))
+    loop = AutoLoop(Path(args.workdir), args.prompt,
+                    args.solver_base_url, args.solver_model,
+                    args.exclude_datasets.split(","), excl_q)
+    loop.derive_spec()
+    loop.discover_banks()
+    no_accept = 0
+    while loop.state["round"] < args.rounds:
+        rec = loop.round(loop.state["round"], args.cands)
+        no_accept = 0 if rec["accepted"] else no_accept + 1
+        if no_accept >= 3:
+            print("stopping: 3 rounds without an accepted candidate",
+                  flush=True)
+            break
+    loop.finalize()
+
+
+if __name__ == "__main__":
+    main()
