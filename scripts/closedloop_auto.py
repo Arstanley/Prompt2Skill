@@ -253,6 +253,11 @@ class AutoLoop:
               'request itself is written in, unless it names another>",\n'
               ' "item_language": "<ISO 639-1 code of the language the '
               'candidate items are written in>",\n'
+              ' "input_complete": <true if each item\'s INPUT contains every '
+              "component the task's input requires — the task input is: "
+              f"{self.state['spec']['input_desc']!r} — false if any required "
+              "component (e.g. a passage, a document, an image reference) "
+              "is absent from the items>,\n"
               ' "style_ok": <true if the input style and answer style of '
               "these items match what the user's task needs>,\n"
               ' "reason": "..."}'}],
@@ -261,11 +266,14 @@ class AutoLoop:
         req = str(parsed.get("request_language", "")).strip().lower()[:2]
         got = str(parsed.get("item_language", "")).strip().lower()[:2]
         # the comparison happens HERE, not inside the model's judgment
-        ok = bool(req) and req == got and parsed.get("style_ok") is True
+        ok = (bool(req) and req == got
+              and parsed.get("style_ok") is True
+              and parsed.get("input_complete") is True)
         if not ok:
             print(f"[auto banks] {did}: item-level gate rejected "
                   f"(request={req or '?'} items={got or '?'} "
-                  f"style_ok={parsed.get('style_ok')}; "
+                  f"style_ok={parsed.get('style_ok')} "
+                  f"input_complete={parsed.get('input_complete')}; "
                   f"{str(parsed.get('reason', ''))[:80]})", flush=True)
         return ok
 

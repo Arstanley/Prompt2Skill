@@ -46,8 +46,10 @@ def search_hf_datasets(query: str) -> str:
     """
     from huggingface_hub import HfApi
     try:
-        rows = HfApi().list_datasets(search=query, limit=10)
-        return "\n".join(f"{d.id} (downloads={d.downloads})" for d in rows)
+        rows = list(HfApi().list_datasets(search=query, limit=25))
+        rows.sort(key=lambda d: d.downloads or 0, reverse=True)
+        return "\n".join(f"{d.id} (downloads={d.downloads})"
+                         for d in rows[:10])
     except Exception as e:
         return f"error: {e}"
 
