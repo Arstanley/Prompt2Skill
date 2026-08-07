@@ -225,22 +225,33 @@ class AutoLoop:
                       flush=True)
                 continue
             sel = select_dataset_columns(did, task)
+            cfg = ""
+            if sel.startswith("error"):
+                # config-required errors name the config: recover and retry
+                m = re.findall(r"load_dataset\('[^']+',\s*'([^']+)'", sel)
+                if m:
+                    cfg = m[0]
+                    sel = select_dataset_columns(did, task, config=cfg)
             try:
                 plan = json.loads(sel)
             except json.JSONDecodeError:
+                print(f"[auto banks] {did}: skipped ({sel[:100]})", flush=True)
                 continue
             if plan.get("verdict") != "relevant":
+                print(f"[auto banks] {did}: verdict="
+                      f"{plan.get('verdict')} ({str(plan.get('reason'))[:90]})",
+                      flush=True)
                 continue
-            items = self.map_rows(fetch_hf_rows(did, n=8), plan)
+            items = self.map_rows(fetch_hf_rows(did, n=8, config=cfg), plan)
             good = [i for i in items
                     if i["answers"] and max(len(a) for a in i["answers"]) < 300]
             if len(good) >= 4 and not self.items_fit_task(did, good[:3]):
                 good = []
             if len(good) >= 4:
-                banks.append({"id": did,
+                banks.append({"id": did, "config": cfg,
                               "input_columns": plan["input_columns"],
                               "output_column": plan["output_column"]})
-                print(f"[auto banks] accepted {did} "
+                print(f"[auto banks] accepted {did} cfg={cfg or '-'} "
                       f"in={plan['input_columns']} out={plan['output_column']}",
                       flush=True)
             else:
@@ -326,7 +337,8 @@ class AutoLoop:
         while len(out) < n and stalls < 2 * len(banks):
             for b in banks:
                 cur = self.state["cursors"].get(b["id"], 0)
-                raw = fetch_hf_rows(b["id"], n=max(40, n), skip=cur)
+                raw = fetch_hf_rows(b["id"], n=max(40, n), skip=cur,
+                                    config=b.get("config", ""))
                 self.state["cursors"][b["id"]] = cur + max(40, n)
                 items = self.map_rows(raw, b)
                 fresh = 0
