@@ -45,6 +45,11 @@ Derive the task setup. Reply with JSON only:
 must produce as output>",
  "input_desc": "<one sentence: what one input item looks like>",
  "match_mode": "span_exact" | "numeric" | "containment",
+ "request_language": "<ISO 639-1 code of the language the request implies
+for the data — the language the request is written in unless it names
+another>",
+ "expected_answer_style": "short-text" | "number" | "option-letter" |
+"long-text" | "code" | "label",
  "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
 by instructing: put the final answer inside <answer></answer> tags>"}}
 
@@ -162,6 +167,10 @@ class AutoLoop:
             spec = _rightmost_json(out)
             if (spec and spec.get("match_mode") in
                     ("span_exact", "numeric", "containment")
+                    and spec.get("expected_answer_style") in
+                    ("short-text", "number", "option-letter", "long-text",
+                     "code", "label")
+                    and len(str(spec.get("request_language", ""))) == 2
                     and spec.get("seed_skill") and spec.get("task_description")):
                 self.state["spec"] = spec
                 self.state["skill"] = spec["seed_skill"]
@@ -273,51 +282,43 @@ class AutoLoop:
             f"ITEM {i+1} input:\n{it['input'][:500]}\n"
             f"ITEM {i+1} expected answer: {it['answers'][0][:100]!r}"
             for i, it in enumerate(sample))
+        # Item-side FACTS only. Everything "expected" is fixed at SPEC time,
+        # from the prompt alone, before any items exist — asking for it here
+        # lets the shown items anchor the answer (observed: ARC's letter keys
+        # became "what the user expects"). Code compares spec vs item facts.
         out = self.bridge.chat_text(
             [{"role": "user", "content":
-              f"A user requested: {self.prompt!r}\n"
-              f"Task: {self.state['spec']['task_description']}\n\n"
               f"Candidate training items from dataset {did}:\n{shown}\n\n"
-              "Answer these questions about the candidate items. Reply with "
-              "JSON only:\n"
-              '{"request_language": "<ISO 639-1 code of the language the '
-              "user's request implies for the data — the language the "
-              'request itself is written in, unless it names another>",\n'
-              ' "item_language": "<ISO 639-1 code of the language the '
+              "Report facts about these items. Reply with JSON only:\n"
+              '{"item_language": "<ISO 639-1 code of the language the '
               'candidate items are written in>",\n'
+              ' "item_answer_style": "<what these ITEMS\' expected answers '
+              'are — one of: short-text, number, option-letter, long-text, '
+              'code, label. option-letter means the answer is a choice key '
+              'like A/B/C, even if answer options are listed in the '
+              'input>",\n'
               ' "input_complete": <true if each item\'s INPUT contains every '
-              "component the task's input requires — the task input is: "
+              "component this task input requires: "
               f"{self.state['spec']['input_desc']!r} — false if any required "
               "component (e.g. a passage, a document, an image reference) "
               "is absent from the items>,\n"
-              ' "expected_answer_style": "<what the USER\'S TASK expects as '
-              'an answer — one of: short-text, number, option-letter, '
-              'long-text, code, label>",\n'
-              ' "item_answer_style": "<what these ITEMS\' expected answers '
-              'actually are — same enum. option-letter means the answer is a '
-              'choice key like A/B/C, even if choices are listed in the '
-              'input>",\n'
-              ' "style_ok": <true if the input style of these items matches '
-              "what the user's task needs>,\n"
               ' "reason": "..."}'}],
             kind="operator_llm", temperature=0.0, seed=0, max_tokens=400)
         parsed = _rightmost_json(out) or {}
-        req = str(parsed.get("request_language", "")).strip().lower()[:2]
+        spec = self.state["spec"]
+        req = str(spec.get("request_language", "")).strip().lower()[:2]
         got = str(parsed.get("item_language", "")).strip().lower()[:2]
-        # the comparisons happen HERE, not inside the model's judgment
-        want = str(parsed.get("expected_answer_style", "")).strip().lower()
+        want = str(spec.get("expected_answer_style", "")).strip().lower()
         have = str(parsed.get("item_answer_style", "")).strip().lower()
         style_match = bool(want) and (want == have or
                                       {want, have} == {"short-text", "number"})
         ok = (bool(req) and req == got
               and style_match
-              and parsed.get("style_ok") is True
               and parsed.get("input_complete") is True)
         if not ok:
             print(f"[auto banks] {did}: item-level gate rejected "
                   f"(request={req or '?'} items={got or '?'} "
                   f"want_style={want or '?'} item_style={have or '?'} "
-                  f"style_ok={parsed.get('style_ok')} "
                   f"input_complete={parsed.get('input_complete')}; "
                   f"{str(parsed.get('reason', ''))[:80]})", flush=True)
         return ok
