@@ -239,7 +239,10 @@ class VLoop:
                        for t in self.test_norms if t):
                     continue
                 imgs = []
+                IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")
                 for f in it.get("files", []):
+                    if not str(f).lower().endswith(IMG_EXT):
+                        continue
                     for cand in (Path(str(f)), ws / str(f),
                                  ws / "files" / str(it["id"]) / str(f)):
                         if cand.exists():
@@ -257,6 +260,10 @@ class VLoop:
 
     def solve(self, skill: str, it: dict) -> tuple[bool, str]:
         imgs = it["images"][:12]
+        try:
+            content_probe = [_img_b64(p, 64) for p in imgs[:1]]
+        except Exception:
+            return False, "[bad-image]"
         dim = 2000 if len(imgs) <= 2 else 1200
         content = [{"type": "image_url",
                     "image_url": {"url": "data:image/jpeg;base64,"
