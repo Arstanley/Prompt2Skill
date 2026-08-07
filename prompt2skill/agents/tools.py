@@ -141,7 +141,7 @@ def fetch_hf_rows(dataset_id: str, n: int = 200, skip: int = 0,
         "for i, r in enumerate(ds):\n"
         "    if i < int(skip):\n"
         "        continue\n"
-        "    rows.append({k: str(v)[:1000] for k, v in dict(r).items()})\n"
+        "    rows.append({k: str(v)[:8000] for k, v in dict(r).items()})\n"
         "    if len(rows) >= min(int(n), 1000):\n"
         "        break\n"
         "print(json.dumps(rows, ensure_ascii=False))\n")

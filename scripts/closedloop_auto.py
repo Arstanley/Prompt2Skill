@@ -225,6 +225,8 @@ class AutoLoop:
                       flush=True)
                 continue
             sel = select_dataset_columns(did, task)
+            if sel.startswith("error") and "terminate" in sel:
+                sel = select_dataset_columns(did, task)   # transient crash
             cfg = ""
             if sel.startswith("error"):
                 # config-required errors name the config: recover and retry
@@ -307,20 +309,44 @@ class AutoLoop:
                   f"{str(parsed.get('reason', ''))[:80]})", flush=True)
         return ok
 
+    @staticmethod
+    def _flatten_cell(val: str) -> str:
+        """Structured cells (nested dict/list reprs) → readable text."""
+        v = val
+        if isinstance(v, str) and v[:1] in "{[":
+            try:
+                v = ast.literal_eval(v)
+            except (ValueError, SyntaxError):
+                return val
+        strings: list[str] = []
+
+        def walk(x):
+            if isinstance(x, str):
+                if x.strip():
+                    strings.append(x.strip())
+            elif isinstance(x, dict):
+                for xv in x.values():
+                    walk(xv)
+            elif isinstance(x, (list, tuple)):
+                for xv in x:
+                    walk(xv)
+        walk(v)
+        return " ".join(strings) if strings else val
+
     def map_rows(self, raw: str, plan: dict) -> list[dict]:
         if not raw.lstrip().startswith("["):
             return []
         out = []
         for r in json.loads(raw):
-            parts = [str(r.get(c, "")).strip()
-                     for c in plan["input_columns"]]
-            parts = [p for p in parts if p]
+            cells = {c: self._flatten_cell(str(r.get(c, "")).strip())
+                     for c in plan["input_columns"]}
+            parts = [p for p in cells.values() if p]
             if len(plan["input_columns"]) > 1:
                 inp = "\n\n".join(
-                    f"{c.replace('_', ' ').title()}:\n{str(r.get(c, ''))[:4000]}"
-                    for c in plan["input_columns"] if str(r.get(c, "")).strip())
+                    f"{c.replace('_', ' ').title()}:\n{cells[c][:5000]}"
+                    for c in plan["input_columns"] if cells.get(c))
             else:
-                inp = parts[0][:4000] if parts else ""
+                inp = parts[0][:5000] if parts else ""
             ans = _answers(r.get(plan["output_column"], ""))
             if inp and ans:
                 out.append({"input": inp, "answers": ans})
