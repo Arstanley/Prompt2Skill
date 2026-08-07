@@ -183,6 +183,11 @@ class MathLoop:
                         continue
                     q = str(it.get("input", ""))
                     a = str(it.get("reference_output", ""))
+                    if len(a) > 40:
+                        # solution text delivered instead of final answer:
+                        # extract the boxed/final value mechanically
+                        m = re.findall(r"\\boxed\{([^{}]+)\}", a)
+                        a = m[-1].strip() if m else ""
                     if not q or not a or len(a) > 40 or q[:120] in seen:
                         continue
                     nq = _norm_text(q)
