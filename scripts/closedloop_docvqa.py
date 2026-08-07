@@ -168,6 +168,12 @@ class VLoop:
                     "exact answer text present on the page. Prefer real "
                     "retrieved QA when it fits; construct when the channel "
                     "demands it.\n"
+                    f"ANTI-REDUNDANCY: earlier sessions already harvested "
+                    f"the early rows of the obvious datasets. When bulk-"
+                    f"fetching, use skip={s * 60} or higher, or a DIFFERENT "
+                    "dataset, or construction — if your delivered items get "
+                    "rejected as duplicates, you are re-fetching known "
+                    "regions; change region or source immediately.\n"
                     f"Deliver {n_target + 4} items via add_items as "
                     '{"id", "input": "<the question>", "reference_output": '
                     '"<the answer>", "files": [<the saved image paths for '
