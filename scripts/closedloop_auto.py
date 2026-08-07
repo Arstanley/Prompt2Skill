@@ -50,6 +50,9 @@ for the data — the language the request is written in unless it names
 another>",
  "expected_answer_style": "short-text" | "number" | "option-letter" |
 "long-text" | "code" | "label",
+ "task_type": "factual-recall" | "reading-comprehension" |
+"math-problem-solving" | "coding" | "translation" | "classification" |
+"summarization" | "other",
  "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
 by instructing: put the final answer inside <answer></answer> tags>"}}
 
@@ -170,6 +173,10 @@ class AutoLoop:
                     and spec.get("expected_answer_style") in
                     ("short-text", "number", "option-letter", "long-text",
                      "code", "label")
+                    and spec.get("task_type") in
+                    ("factual-recall", "reading-comprehension",
+                     "math-problem-solving", "coding", "translation",
+                     "classification", "summarization", "other")
                     and len(str(spec.get("request_language", ""))) == 2
                     and spec.get("seed_skill") and spec.get("task_description")):
                 self.state["spec"] = spec
@@ -259,6 +266,17 @@ class AutoLoop:
             if len(good) >= 4 and not self.items_fit_task(did, good[:3]):
                 good = []
             if len(good) >= 4:
+                # answerability screen: a bank the solver scores 0 on with
+                # the seed skill has no learnable signal — unknowable content
+                # (e.g. fictional-fact sets) or irreparable format mismatch
+                res = self.eval_on(self.state["spec"]["seed_skill"], good[:6])
+                passed = sum(ok for ok, _ in res)
+                if passed == 0:
+                    print(f"[auto banks] {did}: answerability screen "
+                          f"rejected (solver 0/{len(res)} with seed skill)",
+                          flush=True)
+                    good = []
+            if len(good) >= 4:
                 banks.append({"id": did, "config": cfg,
                               "input_columns": plan["input_columns"],
                               "output_column": plan["output_column"]})
@@ -297,6 +315,10 @@ class AutoLoop:
               'code, label. option-letter means the answer is a choice key '
               'like A/B/C, even if answer options are listed in the '
               'input>",\n'
+              ' "item_task_type": "<what skill these items exercise — one '
+              'of: factual-recall, reading-comprehension, '
+              'math-problem-solving, coding, translation, classification, '
+              'summarization, other>",\n'
               ' "input_complete": <true if each item\'s INPUT contains every '
               "component this task input requires: "
               f"{self.state['spec']['input_desc']!r} — false if any required "
@@ -312,13 +334,21 @@ class AutoLoop:
         have = str(parsed.get("item_answer_style", "")).strip().lower()
         style_match = bool(want) and (want == have or
                                       {want, have} == {"short-text", "number"})
+        wtype = str(spec.get("task_type", "")).strip().lower()
+        itype = str(parsed.get("item_task_type", "")).strip().lower()
+        # QA-family adjacency: RC data trains factoid conventions (measured:
+        # SQuAD skill transfer) — everything else must match exactly
+        type_match = bool(wtype) and (
+            wtype == itype or
+            {wtype, itype} == {"factual-recall", "reading-comprehension"})
         ok = (bool(req) and req == got
-              and style_match
+              and style_match and type_match
               and parsed.get("input_complete") is True)
         if not ok:
             print(f"[auto banks] {did}: item-level gate rejected "
                   f"(request={req or '?'} items={got or '?'} "
                   f"want_style={want or '?'} item_style={have or '?'} "
+                  f"want_type={wtype or '?'} item_type={itype or '?'} "
                   f"input_complete={parsed.get('input_complete')}; "
                   f"{str(parsed.get('reason', ''))[:80]})", flush=True)
         return ok
