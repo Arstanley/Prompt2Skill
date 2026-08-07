@@ -290,20 +290,33 @@ class AutoLoop:
               f"{self.state['spec']['input_desc']!r} — false if any required "
               "component (e.g. a passage, a document, an image reference) "
               "is absent from the items>,\n"
-              ' "style_ok": <true if the input style and answer style of '
-              "these items match what the user's task needs>,\n"
+              ' "expected_answer_style": "<what the USER\'S TASK expects as '
+              'an answer — one of: short-text, number, option-letter, '
+              'long-text, code, label>",\n'
+              ' "item_answer_style": "<what these ITEMS\' expected answers '
+              'actually are — same enum. option-letter means the answer is a '
+              'choice key like A/B/C, even if choices are listed in the '
+              'input>",\n'
+              ' "style_ok": <true if the input style of these items matches '
+              "what the user's task needs>,\n"
               ' "reason": "..."}'}],
             kind="operator_llm", temperature=0.0, seed=0, max_tokens=400)
         parsed = _rightmost_json(out) or {}
         req = str(parsed.get("request_language", "")).strip().lower()[:2]
         got = str(parsed.get("item_language", "")).strip().lower()[:2]
-        # the comparison happens HERE, not inside the model's judgment
+        # the comparisons happen HERE, not inside the model's judgment
+        want = str(parsed.get("expected_answer_style", "")).strip().lower()
+        have = str(parsed.get("item_answer_style", "")).strip().lower()
+        style_match = bool(want) and (want == have or
+                                      {want, have} == {"short-text", "number"})
         ok = (bool(req) and req == got
+              and style_match
               and parsed.get("style_ok") is True
               and parsed.get("input_complete") is True)
         if not ok:
             print(f"[auto banks] {did}: item-level gate rejected "
                   f"(request={req or '?'} items={got or '?'} "
+                  f"want_style={want or '?'} item_style={have or '?'} "
                   f"style_ok={parsed.get('style_ok')} "
                   f"input_complete={parsed.get('input_complete')}; "
                   f"{str(parsed.get('reason', ''))[:80]})", flush=True)
