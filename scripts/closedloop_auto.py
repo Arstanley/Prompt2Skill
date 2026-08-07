@@ -246,18 +246,27 @@ class AutoLoop:
               f"A user requested: {self.prompt!r}\n"
               f"Task: {self.state['spec']['task_description']}\n\n"
               f"Candidate training items from dataset {did}:\n{shown}\n\n"
-              "Would training/evaluating on items EXACTLY like these serve "
-              "the user's request? Check language (must match the language "
-              "the user's request implies — default: the request's own "
-              "language), input style, and answer style. Reply with JSON "
-              'only: {"usable": true|false, "reason": "..."}'}],
+              "Answer these questions about the candidate items. Reply with "
+              "JSON only:\n"
+              '{"request_language": "<ISO 639-1 code of the language the '
+              "user's request implies for the data — the language the "
+              'request itself is written in, unless it names another>",\n'
+              ' "item_language": "<ISO 639-1 code of the language the '
+              'candidate items are written in>",\n'
+              ' "style_ok": <true if the input style and answer style of '
+              "these items match what the user's task needs>,\n"
+              ' "reason": "..."}'}],
             kind="operator_llm", temperature=0.0, seed=0, max_tokens=400)
-        parsed = _rightmost_json(out)
-        ok = bool(parsed and parsed.get("usable") is True)
+        parsed = _rightmost_json(out) or {}
+        req = str(parsed.get("request_language", "")).strip().lower()[:2]
+        got = str(parsed.get("item_language", "")).strip().lower()[:2]
+        # the comparison happens HERE, not inside the model's judgment
+        ok = bool(req) and req == got and parsed.get("style_ok") is True
         if not ok:
-            reason = (parsed or {}).get("reason", "no verdict")
             print(f"[auto banks] {did}: item-level gate rejected "
-                  f"({str(reason)[:100]})", flush=True)
+                  f"(request={req or '?'} items={got or '?'} "
+                  f"style_ok={parsed.get('style_ok')}; "
+                  f"{str(parsed.get('reason', ''))[:80]})", flush=True)
         return ok
 
     def map_rows(self, raw: str, plan: dict) -> list[dict]:
