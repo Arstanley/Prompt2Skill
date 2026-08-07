@@ -141,6 +141,10 @@ class MathLoop:
                     '{"id", "input": "<the problem statement>", '
                     '"reference_output": "<the final answer, as a short '
                     "string>\"}. Deliver incrementally.\n"
+                    "CONTEXT LIMIT (important): your context is small — "
+                    "fetch at most 30 rows per fetch_hf_rows call, deliver "
+                    "them via add_items immediately, then fetch the next 30 "
+                    "with a higher skip. Never fetch large batches.\n"
                     f"ANTI-REDUNDANCY: use skip={s * 80} or higher when "
                     "re-fetching a dataset an earlier session used, or a "
                     "different dataset/config.\n"
