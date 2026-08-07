@@ -215,6 +215,8 @@ class AutoLoop:
             items = self.map_rows(fetch_hf_rows(did, n=8), plan)
             good = [i for i in items
                     if i["answers"] and max(len(a) for a in i["answers"]) < 300]
+            if len(good) >= 4 and not self.items_fit_task(did, good[:3]):
+                good = []
             if len(good) >= 4:
                 banks.append({"id": did,
                               "input_columns": plan["input_columns"],
@@ -229,6 +231,34 @@ class AutoLoop:
             raise RuntimeError("no usable dataset found for the task")
         self.state["banks"] = banks
         self.save()
+
+    def items_fit_task(self, did: str, sample: list[dict]) -> bool:
+        """Item-level gate: would these ACTUAL items train the user's task?
+        Catches what schema checks cannot — wrong language, wrong answer
+        style, degenerate content. Generic; fail-closed on parse failure."""
+        from prompt2skill.agents.tools import _rightmost_json
+        shown = "\n\n".join(
+            f"ITEM {i+1} input:\n{it['input'][:500]}\n"
+            f"ITEM {i+1} expected answer: {it['answers'][0][:100]!r}"
+            for i, it in enumerate(sample))
+        out = self.bridge.chat_text(
+            [{"role": "user", "content":
+              f"A user requested: {self.prompt!r}\n"
+              f"Task: {self.state['spec']['task_description']}\n\n"
+              f"Candidate training items from dataset {did}:\n{shown}\n\n"
+              "Would training/evaluating on items EXACTLY like these serve "
+              "the user's request? Check language (must match the language "
+              "the user's request implies — default: the request's own "
+              "language), input style, and answer style. Reply with JSON "
+              'only: {"usable": true|false, "reason": "..."}'}],
+            kind="operator_llm", temperature=0.0, seed=0, max_tokens=400)
+        parsed = _rightmost_json(out)
+        ok = bool(parsed and parsed.get("usable") is True)
+        if not ok:
+            reason = (parsed or {}).get("reason", "no verdict")
+            print(f"[auto banks] {did}: item-level gate rejected "
+                  f"({str(reason)[:100]})", flush=True)
+        return ok
 
     def map_rows(self, raw: str, plan: dict) -> list[dict]:
         if not raw.lstrip().startswith("["):
