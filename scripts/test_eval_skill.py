@@ -34,7 +34,9 @@ async def main() -> None:
     ledger = BudgetLedger(out_dir / f"{label}-budget.jsonl")
     import os
     llm_cfg = LLMConfig(base_url=os.environ.get("P2S_LLM_BASE_URL",
-                                                LLMConfig.base_url))
+                                                LLMConfig.base_url),
+                        model=os.environ.get("P2S_LLM_MODEL",
+                                             LLMConfig.model))
     concurrency = int(os.environ.get("P2S_EVAL_CONCURRENCY", "3"))
     bridge = LLMBridge(llm_cfg, ledger)
     ex = T2SLocalExecutor(ledger, bridge, t2s_repo=T2S, adapter=adapter,
