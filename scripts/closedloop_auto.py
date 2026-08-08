@@ -136,7 +136,8 @@ def matches(mode: str, golds: list[str], got: str) -> bool:
 
 class AutoLoop:
     def __init__(self, wd: Path, prompt: str, base_url: str, model: str,
-                 exclude_datasets: list[str], exclude_questions: set[str]):
+                 exclude_datasets: list[str], exclude_questions: set[str],
+                 reflector_base_url: str = "", reflector_model: str = ""):
         self.wd = wd
         wd.mkdir(parents=True, exist_ok=True)
         self.prompt = prompt
@@ -145,6 +146,15 @@ class AutoLoop:
         self.ledger = BudgetLedger(wd / "budget.jsonl")
         cfg = solver_config(base_url, model)
         self.bridge = LLMBridge(cfg, self.ledger)
+        # Optional stronger reflector: candidate AUTHORING only. Rollouts,
+        # acceptance, spec, and gates stay on the solver bridge — the skill
+        # must fit the target's error distribution and be gated on target
+        # behavior (measured: 8B follows 32B-written rules it cannot write).
+        self.reflect_bridge = self.bridge
+        if reflector_base_url or reflector_model:
+            rcfg = solver_config(reflector_base_url or base_url,
+                                 reflector_model or model)
+            self.reflect_bridge = LLMBridge(rcfg, self.ledger)
         self.conc = 8 if cfg.vllm_extras else 4
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
@@ -459,7 +469,7 @@ class AutoLoop:
                 f"- input: {f['input'][:200]!r}\n  correct: "
                 f"{f['answers'][0]!r}; model said: {f['got'][:60]!r}"
                 for f in fails[:8])
-            text = self.bridge.chat_text(
+            text = self.reflect_bridge.chat_text(
                 [{"role": "user", "content": REFLECT.format(
                     prompt=self.prompt, input_desc=spec["input_desc"],
                     skill=self.state["skill"], score=score,
@@ -544,6 +554,8 @@ def main() -> None:
     ap.add_argument("--cands", type=int, default=5)
     ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
+    ap.add_argument("--reflector-base-url", default="")
+    ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
     excl_q: set[str] = set()
     if args.exclude_questions:
@@ -554,7 +566,9 @@ def main() -> None:
                     excl_q.add(_norm(row[key]))
     loop = AutoLoop(Path(args.workdir), args.prompt,
                     args.solver_base_url, args.solver_model,
-                    args.exclude_datasets.split(","), excl_q)
+                    args.exclude_datasets.split(","), excl_q,
+                    reflector_base_url=args.reflector_base_url,
+                    reflector_model=args.reflector_model)
     loop.derive_spec()
     loop.discover_banks()
     no_accept = 0
