@@ -150,11 +150,21 @@ class AutoLoop:
         # acceptance, spec, and gates stay on the solver bridge — the skill
         # must fit the target's error distribution and be gated on target
         # behavior (measured: 8B follows 32B-written rules it cannot write).
+        import os
         self.reflect_bridge = self.bridge
+        if not (reflector_base_url or reflector_model):
+            # default = STRONGEST available reflector (user decision
+            # 2026-08-08, mirrors SkillOpt's teacher/student split): frontier
+            # agent creds when configured, else the solver itself
+            if os.environ.get("P2S_AGENT_MODEL"):
+                reflector_base_url = os.environ.get("P2S_AGENT_BASE_URL", "")
+                reflector_model = os.environ["P2S_AGENT_MODEL"]
         if reflector_base_url or reflector_model:
             rcfg = solver_config(reflector_base_url or base_url,
                                  reflector_model or model)
             self.reflect_bridge = LLMBridge(rcfg, self.ledger)
+            print(f"[auto] reflector = {rcfg.model} @ {rcfg.base_url}",
+                  flush=True)
         self.conc = 8 if cfg.vllm_extras else 4
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
