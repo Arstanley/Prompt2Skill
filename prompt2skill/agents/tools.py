@@ -483,14 +483,22 @@ def _llm(messages: list, *, frontier: bool = True, temperature: float = 0.2,
                                              "Qwen/Qwen3-32B")
     client = OpenAI(base_url=base, api_key=key, timeout=300)
     import time as _t
-    for attempt in range(5):
+    kwargs: dict = {"temperature": temperature, "max_tokens": max_tokens}
+    for attempt in range(6):
         try:
             r = client.chat.completions.create(
-                model=model, messages=messages, temperature=temperature,
-                max_tokens=max_tokens)
+                model=model, messages=messages, **kwargs)
             return r.choices[0].message.content or ""
-        except Exception:
-            if attempt == 4:
+        except Exception as e:
+            s = str(e)
+            # reasoning-model param quirks (mirrors LLMBridge stripping)
+            if "'temperature'" in s and "temperature" in kwargs:
+                kwargs.pop("temperature"); continue
+            if "max_tokens" in s and "max_tokens" in kwargs:
+                kwargs["extra_body"] = {
+                    "max_completion_tokens": kwargs.pop("max_tokens")}
+                continue
+            if attempt == 5:
                 raise
             _t.sleep(min(60, 2 ** attempt * 3))
     return ""
