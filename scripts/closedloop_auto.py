@@ -56,10 +56,12 @@ another>",
  "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
 by instructing: put the final answer inside <answer></answer> tags>"}}
 
-match_mode guide: numeric = answers are numbers; span_exact = answers are
-short text spans that must match exactly (after case/article/punctuation
-normalization); containment = free-form short answers judged by whether the
-reference appears in the reply."""
+match_mode guide: numeric = answers are numbers, including ALL math
+problem-solving tasks (numeric mode also grants the long reasoning budget
+such tasks need); span_exact = answers are short text spans that must match
+exactly (after case/article/punctuation normalization); containment =
+free-form short answers judged by whether the reference appears in the
+reply."""
 
 REFLECT = """You are refining the SYSTEM PROMPT (skill) of a model.
 Task: {prompt}
