@@ -45,14 +45,14 @@ B)  # AIME-8B baselines+loop+test, then SearchQA-8B loop+test (GPU1)
   ;;
 C)  # gpt-5.5 solver: SQuAD baselines+loop+test, then AIME baselines+loop+test
   $PY scripts/test_eval_squad.py runs/squad-evals squad-direct-gpt55 \
-      --n 1000 --concurrency 4 --llm-base-url $PROXY --llm-model gpt-5.5
+      --n 1000 --concurrency 3 --llm-base-url $PROXY --llm-model gpt-5.5
   $PY scripts/test_eval_squad.py runs/squad-evals squad-seed-gpt55 \
-      --skill work/squad/seed-skill --n 1000 --concurrency 4 \
+      --skill work/squad/seed-skill --n 1000 --concurrency 3 \
       --llm-base-url $PROXY --llm-model gpt-5.5
   $PY scripts/closedloop_auto.py work/loop-squad-gpt55-rgpt --prompt "$SQ_P" $SQ_X \
       --rounds 4 --cands 5 --solver-base-url $PROXY --solver-model gpt-5.5 $REFL
   $PY scripts/test_eval_squad.py runs/squad-evals squad-autoloop-gpt55-rgpt \
-      --skill work/loop-squad-gpt55-rgpt/final_skill --n 1000 --concurrency 4 \
+      --skill work/loop-squad-gpt55-rgpt/final_skill --n 1000 --concurrency 3 \
       --llm-base-url $PROXY --llm-model gpt-5.5
   $PY scripts/test_eval_math.py runs/math-evals math-direct-gpt55 \
       --skill runs/math-evals/direct-skill --concurrency 4 \
@@ -67,24 +67,24 @@ C)  # gpt-5.5 solver: SQuAD baselines+loop+test, then AIME baselines+loop+test
   ;;
 D)  # claude-haiku-4.5 solver: SearchQA, SQuAD, AIME (baselines+loop+test each)
   $PY scripts/test_eval_qa_qonly.py runs/qa-qonly-evals qonly-haiku-direct \
-      --n 1400 --concurrency 4 --llm-base-url $PROXY --llm-model claude-haiku-4.5
+      --n 1400 --concurrency 3 --llm-base-url $PROXY --llm-model claude-haiku-4.5
   $PY scripts/test_eval_qa_qonly.py runs/qa-qonly-evals qonly-haiku-seed \
-      --skill work/qa-seed-skill --n 1400 --concurrency 4 \
+      --skill work/qa-seed-skill --n 1400 --concurrency 3 \
       --llm-base-url $PROXY --llm-model claude-haiku-4.5
   $PY scripts/closedloop_qa_v2.py work/loop-qa-haiku-rgpt --rounds 5 --cands 5 \
       --solver-base-url $PROXY --solver-model claude-haiku-4.5 $REFL
   $PY scripts/test_eval_qa_qonly.py runs/qa-qonly-evals qonly-haiku-rgpt \
-      --skill work/loop-qa-haiku-rgpt/final_skill --n 1400 --concurrency 4 \
+      --skill work/loop-qa-haiku-rgpt/final_skill --n 1400 --concurrency 3 \
       --llm-base-url $PROXY --llm-model claude-haiku-4.5
   $PY scripts/test_eval_squad.py runs/squad-evals squad-direct-haiku \
-      --n 1000 --concurrency 4 --llm-base-url $PROXY --llm-model claude-haiku-4.5
+      --n 1000 --concurrency 3 --llm-base-url $PROXY --llm-model claude-haiku-4.5
   $PY scripts/test_eval_squad.py runs/squad-evals squad-seed-haiku \
-      --skill work/squad/seed-skill --n 1000 --concurrency 4 \
+      --skill work/squad/seed-skill --n 1000 --concurrency 3 \
       --llm-base-url $PROXY --llm-model claude-haiku-4.5
   $PY scripts/closedloop_auto.py work/loop-squad-haiku-rgpt --prompt "$SQ_P" $SQ_X \
       --rounds 4 --cands 5 --solver-base-url $PROXY --solver-model claude-haiku-4.5 $REFL
   $PY scripts/test_eval_squad.py runs/squad-evals squad-autoloop-haiku-rgpt \
-      --skill work/loop-squad-haiku-rgpt/final_skill --n 1000 --concurrency 4 \
+      --skill work/loop-squad-haiku-rgpt/final_skill --n 1000 --concurrency 3 \
       --llm-base-url $PROXY --llm-model claude-haiku-4.5
   $PY scripts/test_eval_math.py runs/math-evals math-direct-haiku \
       --skill runs/math-evals/direct-skill --concurrency 4 \
