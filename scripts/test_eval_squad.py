@@ -102,10 +102,14 @@ def main() -> None:
             (Path(args.skill) / "SKILL.md").read_text(encoding="utf-8"))
     rows = load_test(args.n)
     ledger = BudgetLedger(out / f"{args.label}-budget.jsonl")
+    import os
+    local = "127.0.0.1" in args.llm_base_url or "localhost" in args.llm_base_url
+    key = "EMPTY" if local else (os.environ.get("P2S_AGENT_API_KEY")
+                                 or os.environ.get("P2S_DATA_AGENT_API_KEY")
+                                 or "EMPTY")
     bridge = LLMBridge(LLMConfig(base_url=args.llm_base_url,
-                                 model=args.llm_model, api_key="EMPTY",
-                                 vllm_extras="127.0.0.1" in args.llm_base_url,
-                                 timeout_s=600), ledger)
+                                 model=args.llm_model, api_key=key,
+                                 vllm_extras=local, timeout_s=600), ledger)
     rec_path = out / f"{args.label}-records.jsonl"
     done = set()
     if rec_path.exists():

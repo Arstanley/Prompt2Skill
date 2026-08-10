@@ -113,13 +113,22 @@ def solver_config(base_url: str, model: str) -> LLMConfig:
 
 class Loop:
     def __init__(self, wd: Path, base_url: str = "http://127.0.0.1:8000/v1",
-                 model: str = "Qwen/Qwen3-32B"):
+                 model: str = "Qwen/Qwen3-32B",
+                 reflector_base_url: str = "", reflector_model: str = ""):
         self.wd = wd
         wd.mkdir(parents=True, exist_ok=True)
         self.ledger = BudgetLedger(wd / "budget.jsonl")
         cfg = solver_config(base_url, model)
         self.bridge = LLMBridge(cfg, self.ledger)
         self.conc = 8 if cfg.vllm_extras else 4   # remote proxies: 60 req/min
+        # candidate authoring on a (stronger) reflector; rollouts/acceptance
+        # stay on the solver (reflector-separation law, 2026-08-08)
+        self.reflect_bridge = self.bridge
+        if reflector_base_url or reflector_model:
+            rcfg = solver_config(reflector_base_url or base_url,
+                                 reflector_model or model)
+            self.reflect_bridge = LLMBridge(rcfg, self.ledger)
+            print(f"[v2] reflector = {rcfg.model}", flush=True)
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
                       {"round": 0, "skill": SEED_SKILL, "train": [],
@@ -194,7 +203,7 @@ class Loop:
                 f"- Q: {f['input'][:200]}\n  correct: "
                 f"{f['reference_output']!r}; model said: {f['got'][:60]!r}"
                 for f in fails[:8])
-            text = self.bridge.chat_text(
+            text = self.reflect_bridge.chat_text(
                 [{"role": "user", "content": REFLECT.format(
                     task=PROMPT, skill=self.state["skill"], score=score,
                     failures=shown)}],
@@ -280,9 +289,13 @@ def main() -> None:
     ap.add_argument("--cands", type=int, default=6)
     ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
+    ap.add_argument("--reflector-base-url", default="")
+    ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
     loop = Loop(Path(args.workdir), base_url=args.solver_base_url,
-                model=args.solver_model)
+                model=args.solver_model,
+                reflector_base_url=args.reflector_base_url,
+                reflector_model=args.reflector_model)
     no_accept = 0
     while loop.state["round"] < args.rounds:
         rec = loop.round(loop.state["round"], args.cands)
