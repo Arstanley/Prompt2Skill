@@ -45,6 +45,28 @@ SEED_SKILL = ("Answer the Jeopardy! question. Reply with only the answer, "
               "inside <answer></answer> tags.")
 BANK = "openaccess-ai-collective/jeopardy"
 
+REFLECT_PATCH = """You are refining the SYSTEM PROMPT (skill) of a trivia
+model by MINIMAL EDITING (SkillOpt-style patch mode).
+Task: {task}
+The input is a Jeopardy! question alone; the model must produce the answer.
+
+CURRENT SKILL (written in the target model's own voice — PRESERVE that
+voice, wording, and structure):
+---
+{skill}
+---
+Score on held-out real questions: {score:.0%}.
+
+Failures of the CURRENT skill:
+{failures}
+{feedback}
+Propose a MINIMALLY-EDITED version of the current skill: keep its existing
+sentences and phrasing wherever possible; add, modify, or delete AT MOST
+two sentences to address the failure pattern. Do NOT restructure, do NOT
+reformat into lists, do NOT change its voice. Same content rules as always:
+process strategies only, no topic/entity-specific rules. Output ONLY the
+complete edited skill text."""
+
 REFLECT = """You are refining the SYSTEM PROMPT (skill) of a trivia model.
 Task: {task}
 The input is a Jeopardy! question alone; the model must produce the answer.
@@ -124,6 +146,7 @@ class Loop:
         # candidate authoring on a (stronger) reflector; rollouts/acceptance
         # stay on the solver (reflector-separation law, 2026-08-08)
         self.reflect_bridge = self.bridge
+        self.patch_mode = False
         if reflector_base_url or reflector_model:
             rcfg = solver_config(reflector_base_url or base_url,
                                  reflector_model or model)
@@ -197,16 +220,30 @@ class Loop:
     def reflect_candidates(self, fails: list[dict], score: float,
                            k: int, rnd: int) -> list[str]:
         cands = []
+        rejects = self.state.get("reject_buffer", [])
         for j in range(k):
             random.Random(rnd * 100 + j).shuffle(fails)
             shown = "\n".join(
                 f"- Q: {f['input'][:200]}\n  correct: "
                 f"{f['reference_output']!r}; model said: {f['got'][:60]!r}"
                 for f in fails[:8])
-            text = self.reflect_bridge.chat_text(
-                [{"role": "user", "content": REFLECT.format(
+            if self.patch_mode:
+                fb = ""
+                if rejects:
+                    fb = ("\nPreviously REJECTED edits (each failed to beat "
+                          "the current skill on fresh questions — do not "
+                          "repeat these changes):\n" + "\n".join(
+                              f"- {r['summary'][:160]} (won {r['w']}, lost "
+                              f"{r['l']})" for r in rejects[-4:]) + "\n")
+                prompt_text = REFLECT_PATCH.format(
                     task=PROMPT, skill=self.state["skill"], score=score,
-                    failures=shown)}],
+                    failures=shown, feedback=fb)
+            else:
+                prompt_text = REFLECT.format(
+                    task=PROMPT, skill=self.state["skill"], score=score,
+                    failures=shown)
+            text = self.reflect_bridge.chat_text(
+                [{"role": "user", "content": prompt_text}],
                 kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
                 max_tokens=1500).strip()
             if len(text) > 40:
@@ -244,6 +281,18 @@ class Loop:
             z = (abs(w - l) - 1) / math.sqrt(w + l) if w + l else 0.0
             if w - l > best_stat[0] and w > l and z >= 1.0:
                 best, best_stat = c, (w - l, z)
+            elif self.patch_mode:
+                # SkillOpt-style rejected-edit buffer: feed measured outcomes
+                # back so the reflector adapts its edits to this solver
+                buf = self.state.setdefault("reject_buffer", [])
+                summary = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content":
+                      "In one short sentence, what did this skill edit "
+                      "change relative to the original?\nORIGINAL:\n"
+                      + st["skill"][:800] + "\nEDIT:\n" + c[:800]}],
+                    kind="operator_llm", temperature=0.0, seed=0,
+                    max_tokens=80).strip()
+                buf.append({"summary": summary, "w": w, "l": l})
         accepted = best is not None
         if accepted:
             st["accepted"].append({"round": rnd, "skill": best,
@@ -291,11 +340,15 @@ def main() -> None:
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
+    ap.add_argument("--patch-mode", action="store_true",
+                    help="SkillOpt-style minimal-edit reflection + "
+                         "rejected-edit feedback buffer")
     args = ap.parse_args()
     loop = Loop(Path(args.workdir), base_url=args.solver_base_url,
                 model=args.solver_model,
                 reflector_base_url=args.reflector_base_url,
                 reflector_model=args.reflector_model)
+    loop.patch_mode = args.patch_mode
     no_accept = 0
     while loop.state["round"] < args.rounds:
         rec = loop.round(loop.state["round"], args.cands)
