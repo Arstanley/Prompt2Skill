@@ -250,6 +250,9 @@ class Loop:
                 cands.append(text)
         return cands
 
+    fresh_n = 120   # acceptance-batch size; gate detects ~8pp at this n —
+    grow_n = 150    # scale fresh_n up for strong solvers with thin margins
+
     def round(self, rnd: int, n_cands: int) -> dict:
         st = self.state
         # 0) bootstrap: frozen val + initial train from unconditioned retrieval
@@ -261,7 +264,7 @@ class Loop:
             self.save()
         # 1) grow train with failure-steered retrieval (train ONLY)
         if rnd > 0:
-            st["train"].extend(self.clean_fetch(150))
+            st["train"].extend(self.clean_fetch(self.grow_n))
             self.save()
         # 2) evaluate incumbent on train -> failures
         train = st["train"]
@@ -271,7 +274,7 @@ class Loop:
         # 3) reflect candidates (process-only guard in prompt)
         cands = self.reflect_candidates(fails, score, n_cands, rnd)
         # 4) acceptance on a FRESH never-queried batch, paired vs incumbent
-        fresh = self.clean_fetch(120)
+        fresh = self.clean_fetch(self.fresh_n)
         inc = self.eval_on(st["skill"], fresh)
         best, best_stat = None, (0, 0.0)
         for c in cands:
@@ -343,12 +346,18 @@ def main() -> None:
     ap.add_argument("--patch-mode", action="store_true",
                     help="SkillOpt-style minimal-edit reflection + "
                          "rejected-edit feedback buffer")
+    ap.add_argument("--fresh-n", type=int, default=120,
+                    help="acceptance-batch size (gate power: 120 detects "
+                         "~8pp; 400 detects ~3pp)")
+    ap.add_argument("--grow-n", type=int, default=150)
     args = ap.parse_args()
     loop = Loop(Path(args.workdir), base_url=args.solver_base_url,
                 model=args.solver_model,
                 reflector_base_url=args.reflector_base_url,
                 reflector_model=args.reflector_model)
     loop.patch_mode = args.patch_mode
+    loop.fresh_n = args.fresh_n
+    loop.grow_n = args.grow_n
     no_accept = 0
     while loop.state["round"] < args.rounds:
         rec = loop.round(loop.state["round"], args.cands)
