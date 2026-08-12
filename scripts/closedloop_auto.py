@@ -63,6 +63,38 @@ exactly (after case/article/punctuation normalization); containment =
 free-form short answers judged by whether the reference appears in the
 reply."""
 
+DIAGNOSE = """You are the ANALYST for a model's skill refinement.
+Task: {prompt}
+{input_desc}
+
+CURRENT SKILL:
+---
+{skill}
+---
+Score on held-out real examples: {score:.0%}.
+
+Failures of the CURRENT skill (input excerpt, correct answer, model's wrong
+answer):
+{failures}
+
+Write a DIAGNOSIS only — do NOT write a skill. In at most 5 short bullets:
+what recurring failure pattern do you see, and what PROCESS-level strategy
+change would fix it (how to read the input, derive/verify candidates,
+choose answer granularity and format)? No topic/entity-specific rules.
+Output only the bullets."""
+
+REPHRASE = """Your current system prompt (skill) for this task:
+---
+{skill}
+---
+An analyst reviewed your mistakes and advises:
+{diagnosis}
+
+Rewrite your skill to incorporate this advice, in your own words and your
+own style. Keep it compact. Strategies only — no topic or entity-specific
+rules. The final answer must go inside <answer></answer> tags. Output ONLY
+the new skill text."""
+
 REFLECT = """You are refining the SYSTEM PROMPT (skill) of a model.
 Task: {prompt}
 {input_desc}
@@ -153,6 +185,7 @@ class AutoLoop:
         # must fit the target's error distribution and be gated on target
         # behavior (measured: 8B follows 32B-written rules it cannot write).
         import os
+        self.diagnose_mode = False
         self.reflect_bridge = self.bridge
         if not (reflector_base_url or reflector_model):
             # default = STRONGEST available reflector (user decision
@@ -481,13 +514,29 @@ class AutoLoop:
                 f"- input: {f['input'][:200]!r}\n  correct: "
                 f"{f['answers'][0]!r}; model said: {f['got'][:60]!r}"
                 for f in fails[:8])
-            text = self.reflect_bridge.chat_text(
-                [{"role": "user", "content": REFLECT.format(
-                    prompt=self.prompt, input_desc=spec["input_desc"],
-                    skill=self.state["skill"], score=score,
-                    failures=shown)}],
-                kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
-                max_tokens=1500).strip()
+            if self.diagnose_mode:
+                diagnosis = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content": DIAGNOSE.format(
+                        prompt=self.prompt, input_desc=spec["input_desc"],
+                        skill=self.state["skill"], score=score,
+                        failures=shown)}],
+                    kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                    max_tokens=6000).strip()
+                if len(diagnosis) < 20:
+                    continue
+                text = self.bridge.chat_text(
+                    [{"role": "user", "content": REPHRASE.format(
+                        skill=self.state["skill"], diagnosis=diagnosis)}],
+                    kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                    max_tokens=1500).strip()
+            else:
+                text = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content": REFLECT.format(
+                        prompt=self.prompt, input_desc=spec["input_desc"],
+                        skill=self.state["skill"], score=score,
+                        failures=shown)}],
+                    kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                    max_tokens=6000).strip()
             if len(text) > 40:
                 cands.append(text)
         return cands
@@ -566,6 +615,7 @@ def main() -> None:
     ap.add_argument("--cands", type=int, default=5)
     ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
+    ap.add_argument("--diagnose-mode", action="store_true")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
@@ -581,6 +631,7 @@ def main() -> None:
                     args.exclude_datasets.split(","), excl_q,
                     reflector_base_url=args.reflector_base_url,
                     reflector_model=args.reflector_model)
+    loop.diagnose_mode = args.diagnose_mode
     loop.derive_spec()
     loop.discover_banks()
     no_accept = 0
