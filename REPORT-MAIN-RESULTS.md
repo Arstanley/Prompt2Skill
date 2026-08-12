@@ -60,7 +60,17 @@ SearchQA-8B, matched budgets, all arms identical except reflection:
 | self-reflection, run 2 (independent replication) | **0.582** |
 | GPT-5.5 reflector, blind rewrites | 0.486 |
 | GPT-5.5 reflector, patch-mode + rejected-edit feedback | 0.482 |
+| GPT-5.5 strong/strong FULL SkillOpt replica (patch + reject buffer + meta notes + teacher self-refinement; budget-matched) | 0.486 (0 accepts, ships seed) |
 | **GPT-5.5 DIAGNOSE-mode (diagnosis only; solver self-phrases)** | **0.659** (beats self-best z=6.1) |
+
+**32B fair fight (same arms, budget-matched):** seed 0.664 / blind
+0.663 / **full SkillOpt replica 0.696** (+3.2 vs seed z=3.0; ties self
+0.701 z=0.44) / self 0.701 / **diagnose-mode 0.792** (beats replica
++193/−59, z=8.4). The full SkillOpt machinery DOES work at 32B — it
+recovers self-reflection-level gains where blind rewrites got zero — but
+diagnose-mode beats it by ~10pp at the same budget, and at 8B the replica
+gets nothing while diagnose-mode gets +16pp. Role decomposition >
+machinery around the wrong role assignment.
 
 32B diagnose-mode: **0.792** (vs seed z=10.4, vs self-best 0.701 z=8.2).
 DIAGNOSE-MODE = the two-factor law made causal: strong diagnosis ×
