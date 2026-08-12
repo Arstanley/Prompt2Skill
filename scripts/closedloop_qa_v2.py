@@ -242,10 +242,13 @@ class Loop:
                 prompt_text = REFLECT.format(
                     task=PROMPT, skill=self.state["skill"], score=score,
                     failures=shown)
+            # reasoning models spend max_tokens on HIDDEN reasoning first —
+            # 1500 starved the visible skill text (observed: 1-2 usable of
+            # 5-8 calls). 6000 leaves room for both.
             text = self.reflect_bridge.chat_text(
                 [{"role": "user", "content": prompt_text}],
                 kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
-                max_tokens=1500).strip()
+                max_tokens=6000).strip()
             if len(text) > 40:
                 cands.append(text)
         return cands
