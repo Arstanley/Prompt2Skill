@@ -67,6 +67,23 @@ reformat into lists, do NOT change its voice. Same content rules as always:
 process strategies only, no topic/entity-specific rules. Output ONLY the
 complete edited skill text."""
 
+REFINE_EDIT = """You proposed this edit to a trivia model's skill:
+---
+{edit}
+---
+Original skill:
+---
+{skill}
+---
+The model's failures:
+{failures}
+{meta}
+Critique your own edit against these failures: does it address the real
+pattern? Is anything counterproductive or redundant? Then output an
+IMPROVED final version (still a minimal edit of the original: at most two
+sentences changed, voice preserved, process strategies only). Output ONLY
+the final skill text."""
+
 DIAGNOSE = """You are the ANALYST for a trivia model's skill refinement.
 Task: {task}
 The input is a Jeopardy! question alone; the model must produce the answer.
@@ -180,6 +197,7 @@ class Loop:
         self.reflect_bridge = self.bridge
         self.patch_mode = False
         self.diagnose_mode = False
+        self.skillopt_mode = False
         if reflector_base_url or reflector_model:
             rcfg = solver_config(reflector_base_url or base_url,
                                  reflector_model or model)
@@ -260,6 +278,35 @@ class Loop:
                 f"- Q: {f['input'][:200]}\n  correct: "
                 f"{f['reference_output']!r}; model said: {f['got'][:60]!r}"
                 for f in fails[:8])
+            if self.skillopt_mode:
+                meta = ""
+                notes = self.state.get("meta_notes", [])
+                if notes:
+                    meta = ("\nMeta-guidance from earlier rounds (accepted/"
+                            "rejected edit patterns):\n" +
+                            "\n".join(f"- {n}" for n in notes[-6:]) + "\n")
+                fb = ""
+                if rejects:
+                    fb = ("\nPreviously REJECTED edits:\n" + "\n".join(
+                        f"- {r['summary'][:160]} (won {r['w']}, lost "
+                        f"{r['l']})" for r in rejects[-4:]) + "\n")
+                draft = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content": REFLECT_PATCH.format(
+                        task=PROMPT, skill=self.state["skill"], score=score,
+                        failures=shown, feedback=fb + meta)}],
+                    kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                    max_tokens=6000).strip()
+                if len(draft) < 40:
+                    continue
+                text = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content": REFINE_EDIT.format(
+                        edit=draft, skill=self.state["skill"],
+                        failures=shown, meta=meta)}],
+                    kind="operator_llm", temperature=0.9,
+                    seed=rnd * 100 + j + 50, max_tokens=6000).strip()
+                if len(text) > 40:
+                    cands.append(text)
+                continue
             if self.diagnose_mode:
                 diagnosis = self.reflect_bridge.chat_text(
                     [{"role": "user", "content": DIAGNOSE.format(
@@ -337,7 +384,7 @@ class Loop:
             z = (abs(w - l) - 1) / math.sqrt(w + l) if w + l else 0.0
             if w - l > best_stat[0] and w > l and z >= 1.0:
                 best, best_stat = c, (w - l, z)
-            elif self.patch_mode:
+            elif self.patch_mode or self.skillopt_mode:
                 # SkillOpt-style rejected-edit buffer: feed measured outcomes
                 # back so the reflector adapts its edits to this solver
                 buf = self.state.setdefault("reject_buffer", [])
@@ -355,6 +402,9 @@ class Loop:
                                    "margin": best_stat[0],
                                    "z": round(best_stat[1], 2)})
             st["skill"] = best
+            if self.skillopt_mode:
+                st.setdefault("meta_notes", []).append(
+                    f"r{rnd}: accepted an edit (won +{best_stat[0]})")
         rec = {"round": rnd, "train": len(train), "train_score": round(score, 4),
                "n_cands": len(cands), "accepted": accepted,
                "margin": best_stat[0], "z": round(best_stat[1], 2)}
@@ -399,6 +449,10 @@ def main() -> None:
     ap.add_argument("--patch-mode", action="store_true",
                     help="SkillOpt-style minimal-edit reflection + "
                          "rejected-edit feedback buffer")
+    ap.add_argument("--skillopt-mode", action="store_true",
+                    help="best-effort SkillOpt replica: strong reflector "
+                         "authors patch edits + reject buffer + meta notes "
+                         "+ teacher self-refinement")
     ap.add_argument("--diagnose-mode", action="store_true",
                     help="reflector writes DIAGNOSIS only; the solver "
                          "rephrases its own skill (dialect-preserving)")
@@ -413,6 +467,7 @@ def main() -> None:
                 reflector_model=args.reflector_model)
     loop.patch_mode = args.patch_mode
     loop.diagnose_mode = args.diagnose_mode
+    loop.skillopt_mode = args.skillopt_mode
     loop.fresh_n = args.fresh_n
     loop.grow_n = args.grow_n
     no_accept = 0
