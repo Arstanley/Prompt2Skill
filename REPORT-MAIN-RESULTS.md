@@ -106,6 +106,23 @@ at 100× tokens, brute-force teacher search closes the dialect gap; at our
 budgets, self-reflection is the efficient frontier on convention-easy
 tasks.
 
+## Ablation E — budget scaling at the frontier (SearchQA × GPT-5.5)
+
+SkillOpt-direction scaling: rounds 8 × cands 8, acceptance batch 400 (gate
+resolves ~3pp vs 120-item gate's ~8pp), reflection token fix (reasoning
+models starve visible text at max_tokens 1500 — observed 1-2 usable of 8
+candidates; 6000 fixes it). Result: r0 accepted +24/z=3.73 on fresh bank
+items, train 0.72→0.82, frozen val +4pp — and test 0.860: tie with seed
+0.869 (z=1.25), marginally below the unscaled loop 0.874 (z=2.17). Cost
+9.5M tokens (~$40).
+
+Reading: pool-verified gains at the frontier hit the transfer law — the
+benchmark seed is already convention-saturated. Endpoint framing vs
+SkillOpt: their SearchQA is 77.7 (no skill) → 87.3 at 213.8M tokens; ours
+is 0.869 with a one-line seed → 0.874 endpoint at ~2% of their budget. The
++9.6 headline is mostly baseline choice; scaled search confirms there is
+nothing above the seed ceiling to buy on this benchmark.
+
 ## Superseded/legacy rows (appendix)
 Sonnet SearchQA (self-reflection era): direct 0.894 / seed 0.905 / loop
 0.905. NQ-open row (32B): 0.167/0.170/0.169. DocVQA-2026: VL-32B 0.130,
