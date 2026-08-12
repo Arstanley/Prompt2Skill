@@ -14,8 +14,8 @@ eval adapters; leakage guards exclude eval datasets + test questions.
 **SearchQA question-only, containment EM (n=1400):**
 | solver | direct | seed | system |
 |---|---|---|---|
-| Qwen3-8B | 0.433 | 0.499 | 0.486 |
-| Qwen3-32B | 0.613 | 0.664 | 0.663 |
+| Qwen3-8B | 0.433 | 0.499 | **0.659** (diagnose-mode, z=11.7) |
+| Qwen3-32B | 0.613 | 0.664 | **0.792** (diagnose-mode, z=10.4) |
 | Claude Haiku 4.5 | 0.857 | 0.838 | 0.839 |
 | GPT-5.5 | 0.843 | 0.869 | **0.874** |
 
@@ -47,7 +47,7 @@ loop ≈ SkillOpt's entire SB training budget) |
 Column readings: SQuAD = loop wins at EVERY scale (benchmark-specific
 conventions, learnable, nobody has them natively — even GPT-5.5 gains
 +9pp). AIME = solver capability dominates; loops add n.s. amounts or ship
-seed. SearchQA = flat under the uniform foreign reflector — see Ablation A.
+seed. SearchQA = solved by DIAGNOSE-mode (strong reflector diagnoses, solver self-phrases) — see Ablation A.
 SB = draft-dominated; convention scaffolding scales with capability.
 
 ## Ablation A — reflector choice (the dialect effect; REPLICATED)
@@ -60,6 +60,13 @@ SearchQA-8B, matched budgets, all arms identical except reflection:
 | self-reflection, run 2 (independent replication) | **0.582** |
 | GPT-5.5 reflector, blind rewrites | 0.486 |
 | GPT-5.5 reflector, patch-mode + rejected-edit feedback | 0.482 |
+| **GPT-5.5 DIAGNOSE-mode (diagnosis only; solver self-phrases)** | **0.659** (beats self-best z=6.1) |
+
+32B diagnose-mode: **0.792** (vs seed z=10.4, vs self-best 0.701 z=8.2).
+DIAGNOSE-MODE = the two-factor law made causal: strong diagnosis ×
+self phrasing beats both pure configurations at both scales. It is now the
+framework's default reflection architecture (supersedes mixed-authorship
+recommendation).
 
 Head-to-head on 150 identical fresh items (8B solver): self-written skill
 0.320 vs GPT-5.5-written 0.220 vs seed 0.207 (self vs gpt +20/−5, z=2.80)
