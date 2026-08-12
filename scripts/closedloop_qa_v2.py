@@ -67,6 +67,38 @@ reformat into lists, do NOT change its voice. Same content rules as always:
 process strategies only, no topic/entity-specific rules. Output ONLY the
 complete edited skill text."""
 
+DIAGNOSE = """You are the ANALYST for a trivia model's skill refinement.
+Task: {task}
+The input is a Jeopardy! question alone; the model must produce the answer.
+
+CURRENT SKILL:
+---
+{skill}
+---
+Score on held-out real questions: {score:.0%}.
+
+Failures of the CURRENT skill (question, correct answer, model's wrong answer):
+{failures}
+
+Write a DIAGNOSIS only — do NOT write a skill. In at most 5 short bullets:
+what recurring failure pattern do you see, and what PROCESS-level strategy
+change would fix it (recall strategy, constraint checking, answer
+granularity, output discipline)? No topic/entity-specific rules. Output
+only the bullets."""
+
+REPHRASE = """Your current system prompt (skill) for answering Jeopardy!
+questions:
+---
+{skill}
+---
+An analyst reviewed your mistakes and advises:
+{diagnosis}
+
+Rewrite your skill to incorporate this advice, in your own words and your
+own style. Keep it compact (one paragraph is fine). Strategies only — no
+topic or entity-specific rules. The final answer must go inside
+<answer></answer> tags. Output ONLY the new skill text."""
+
 REFLECT = """You are refining the SYSTEM PROMPT (skill) of a trivia model.
 Task: {task}
 The input is a Jeopardy! question alone; the model must produce the answer.
@@ -147,6 +179,7 @@ class Loop:
         # stay on the solver (reflector-separation law, 2026-08-08)
         self.reflect_bridge = self.bridge
         self.patch_mode = False
+        self.diagnose_mode = False
         if reflector_base_url or reflector_model:
             rcfg = solver_config(reflector_base_url or base_url,
                                  reflector_model or model)
@@ -227,6 +260,23 @@ class Loop:
                 f"- Q: {f['input'][:200]}\n  correct: "
                 f"{f['reference_output']!r}; model said: {f['got'][:60]!r}"
                 for f in fails[:8])
+            if self.diagnose_mode:
+                diagnosis = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content": DIAGNOSE.format(
+                        task=PROMPT, skill=self.state["skill"], score=score,
+                        failures=shown)}],
+                    kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                    max_tokens=6000).strip()
+                if len(diagnosis) < 20:
+                    continue
+                text = self.bridge.chat_text(
+                    [{"role": "user", "content": REPHRASE.format(
+                        skill=self.state["skill"], diagnosis=diagnosis)}],
+                    kind="operator_llm", temperature=0.9, seed=rnd * 100 + j,
+                    max_tokens=1500).strip()
+                if len(text) > 40:
+                    cands.append(text)
+                continue
             if self.patch_mode:
                 fb = ""
                 if rejects:
@@ -349,6 +399,9 @@ def main() -> None:
     ap.add_argument("--patch-mode", action="store_true",
                     help="SkillOpt-style minimal-edit reflection + "
                          "rejected-edit feedback buffer")
+    ap.add_argument("--diagnose-mode", action="store_true",
+                    help="reflector writes DIAGNOSIS only; the solver "
+                         "rephrases its own skill (dialect-preserving)")
     ap.add_argument("--fresh-n", type=int, default=120,
                     help="acceptance-batch size (gate power: 120 detects "
                          "~8pp; 400 detects ~3pp)")
@@ -359,6 +412,7 @@ def main() -> None:
                 reflector_base_url=args.reflector_base_url,
                 reflector_model=args.reflector_model)
     loop.patch_mode = args.patch_mode
+    loop.diagnose_mode = args.diagnose_mode
     loop.fresh_n = args.fresh_n
     loop.grow_n = args.grow_n
     no_accept = 0
