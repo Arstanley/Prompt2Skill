@@ -87,8 +87,23 @@ distribution. 32B corroboration: self-reflection SQuAD 0.852 > GPT-refl
 
 But the direction FLIPS when the failure pattern is beyond self-diagnosis
 (Ablation B). Reflector value = diagnosis ability × phrasing match.
-Recommended default: MIXED AUTHORSHIP (pool self + strong candidates; the
-fresh-batch gate already knows how to choose).
+
+**Diagnose-mode generalization (complete, all four regimes):**
+| dataset × solver | self | strong-authored | diagnose-mode | winner |
+|---|---|---|---|---|
+| SearchQA-8B | 0.605/0.582 | 0.486 | **0.659** | diagnose (z=6.1) |
+| SearchQA-32B | 0.701 | 0.663–0.696 | **0.792** | diagnose (z=8.2) |
+| SQuAD-8B | null | **0.825** | 0.778 | strong-authored (z=3.9) |
+| SQuAD-32B | 0.852 | 0.820 | 0.845 | diag ties self (z=0.8), beats strong (z=3.0) |
+| AIME-32B | 0.242 n.s. | 0.242 n.s. | 0.183 (+3/−8 vs seed, n.s.) | nobody — capability wall (falsification corner holds; frozen-val +5.3pp did not transfer, as predicted) |
+
+Final law: self-phrasing is optimal iff the target can faithfully RENDER
+the needed rules (coarse conventions: always; precise conventions: only
+above ~32B paraphrase fidelity — SQuAD-8B is strong-authoring's one true
+win). No static configuration dominates all cells ⇒ recommended default:
+MIXED AUTHORSHIP — offer diagnose-rephrase AND strong-authored candidates
+every round; the fresh-batch gate (the reliable component throughout)
+chooses per task.
 
 ## Ablation B — the reflector ladder (SQuAD-8B: diagnosis-hard regime)
 | reflector for 8B solver | EM |
