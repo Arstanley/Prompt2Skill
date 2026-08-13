@@ -46,7 +46,7 @@ for gi, (label, direct, p2s) in enumerate(DATA):
 
 ax.set_xticks(range(len(DATA)))
 ax.set_xticklabels([d[0] for d in DATA], fontsize=10)
-ax.set_ylabel("Mean test performance (4 solvers)", fontsize=10)
+ax.set_ylabel("Test performance", fontsize=12, fontweight='bold')
 ax.set_ylim(0, 1.0)
 ax.yaxis.set_ticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
 ax.tick_params(axis="y", labelsize=8.5)
