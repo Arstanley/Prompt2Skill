@@ -56,12 +56,15 @@ another>",
  "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
 by instructing: put the final answer inside <answer></answer> tags>"}}
 
-match_mode guide: numeric = answers are numbers, including ALL math
+match_mode guide: numeric = answers are ONLY ever numbers — pure math
 problem-solving tasks (numeric mode also grants the long reasoning budget
-such tasks need); span_exact = answers are short text spans that must match
-exactly (after case/article/punctuation normalization); containment =
-free-form short answers judged by whether the reference appears in the
-reply."""
+such tasks need). If answers MIX numbers with words or text spans (e.g.
+passage QA where some questions need counting or dates), use span_exact —
+its normalization matches numbers too, and the task_type is then
+reading-comprehension, not math-problem-solving. span_exact = short text
+spans matched exactly (after case/article/punctuation normalization);
+containment = free-form short answers judged by whether the reference
+appears in the reply."""
 
 DIAGNOSE = """You are the ANALYST for a model's skill refinement.
 Task: {prompt}
