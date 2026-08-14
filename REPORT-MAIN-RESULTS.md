@@ -44,6 +44,24 @@ draft, loop candidates all honestly rejected at 32B):**
 | Claude Haiku 4.5 / GPT-5.5 | — | — | pending (cost gate: each proxy
 loop ≈ SkillOpt's entire SB training budget) |
 
+**DROP EM (n=1000; added 08-13 — new benchmark, diagnose-mode loops):**
+| solver | direct | seed | system |
+|---|---|---|---|
+| Qwen3-8B | 0.538 | 0.616 | **0.693** (spec-derived seed wins; loop adds 0 — honest) |
+| Qwen3-32B | 0.600 | 0.610 | 0.585 (evolved skill; pool-channel gap) |
+
+DROP notes: the mixed span+number task initially mis-derived as pure-math
+(numeric mode) — spec guidance fixed generically (numeric = only-ever-
+numbers). Discovery surfaced RC banks (SQuAD legitimately admitted as a
+training bank — it is not the eval here — plus sciq); no numeric-RC bank
+(TAT-QA class) surfaced, so the pool lacked DROP's arithmetic question
+channel: the 32B's on-pool win (+4.7 frozen) transferred negatively, while
+the 8B's value came entirely from stage-0 seed derivation (+7.7pp over the
+prompt-only baseline). Discovery-recall for niche channels is the open
+framework TODO; also observed: borderline bank-gate calls flip between
+runs (SQuAD accepted by the 8B arm, rejected by the 32B arm) — majority-
+vote gating queued. Name-exclusion caught two DROP re-uploads.
+
 Column readings: SQuAD = loop wins at EVERY scale (benchmark-specific
 conventions, learnable, nobody has them natively — even GPT-5.5 gains
 +9pp). AIME = solver capability dominates; loops add n.s. amounts or ship
