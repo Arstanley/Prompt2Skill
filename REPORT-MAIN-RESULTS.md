@@ -14,8 +14,8 @@ eval adapters; leakage guards exclude eval datasets + test questions.
 **SearchQA question-only, containment EM (n=1400):**
 | solver | direct | seed | system |
 |---|---|---|---|
-| Qwen3-8B | 0.433 | 0.499 | **0.659** (diagnose-mode, z=11.7) |
-| Qwen3-32B | 0.613 | 0.664 | **0.792** (diagnose-mode, z=10.4) |
+| Qwen3-8B | 0.433 | 0.499 | **0.640 ± 0.020** (diagnose-mode, 3 seeds: 0.659/0.620/0.640) |
+| Qwen3-32B | 0.613 | 0.664 | **0.777 ± 0.019** (diagnose-mode, 3 seeds: 0.792/0.756/0.784) |
 | Claude Haiku 4.5 | 0.857 | 0.838 | 0.839 |
 | GPT-5.5 | 0.843 | 0.869 | **0.874** |
 
@@ -122,6 +122,14 @@ win). No static configuration dominates all cells ⇒ recommended default:
 MIXED AUTHORSHIP — offer diagnose-rephrase AND strong-authored candidates
 every round; the fresh-batch gate (the reliable component throughout)
 chooses per task.
+
+**Multi-seed replication of the diagnose-mode headline rows (3 independent
+end-to-end runs each, 2026-08-13/14):** 8B = 0.659 / 0.620 / 0.640 (mean
+0.640 ± 0.020; seed 0.499 → +14.1pp mean, every run z ≥ 5.6). 32B = 0.792 /
+0.756 / 0.784 (mean 0.777 ± 0.019; seed 0.664 → +11.3pp mean). Round-0
+acceptance signature reproduced in all six diag runs (margins +9 to +24,
+z 1.9–3.7). Run-to-run spread ~2pp = accept-lottery variance; the effect
+is an order of magnitude larger than the spread.
 
 ## Ablation B — the reflector ladder (SQuAD-8B: diagnosis-hard regime)
 | reflector for 8B solver | EM |
