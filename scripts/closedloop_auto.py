@@ -205,7 +205,7 @@ class AutoLoop:
             self.reflect_bridge = LLMBridge(rcfg, self.ledger)
             print(f"[auto] reflector = {rcfg.model} @ {rcfg.base_url}",
                   flush=True)
-        self.conc = 8 if cfg.vllm_extras else 4
+        self.conc = 32 if cfg.vllm_extras else 4
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
                       {"round": 0, "spec": None, "banks": [], "skill": None,

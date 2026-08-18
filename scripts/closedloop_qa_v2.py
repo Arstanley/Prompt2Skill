@@ -191,7 +191,7 @@ class Loop:
         self.ledger = BudgetLedger(wd / "budget.jsonl")
         cfg = solver_config(base_url, model)
         self.bridge = LLMBridge(cfg, self.ledger)
-        self.conc = 8 if cfg.vllm_extras else 4   # remote proxies: 60 req/min
+        self.conc = 32 if cfg.vllm_extras else 4  # remote proxies: 60 req/min
         # candidate authoring on a (stronger) reflector; rollouts/acceptance
         # stay on the solver (reflector-separation law, 2026-08-08)
         self.reflect_bridge = self.bridge
