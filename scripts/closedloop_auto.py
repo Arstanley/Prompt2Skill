@@ -190,6 +190,7 @@ class AutoLoop:
         import os
         self.diagnose_mode = False
         self.difficulty_filter = False
+        self.curriculum = False
         self.reflect_bridge = self.bridge
         if not (reflector_base_url or reflector_model):
             # default = STRONGEST available reflector (user decision
@@ -503,6 +504,143 @@ class AutoLoop:
         self.save()
         return out
 
+    DIRECT_PROBE = ("Give the final answer inside <answer></answer> "
+                    "tags.")
+
+    def probe_tier(self, items: list[dict]) -> dict:
+        """Tier items relative to the CURRENT skill: mastered (current
+        solves), frontier (current fails but seed or direct variant solves —
+        reachable), deep (all probes fail). Test-free: pool-internal only."""
+        with ThreadPoolExecutor(self.conc) as ex:
+            cur = list(ex.map(lambda it: self.solve(
+                self.state["skill"], it)[0], items))
+        mastered = [it for it, ok in zip(items, cur) if ok]
+        fails = [it for it, ok in zip(items, cur) if not ok]
+        frontier, deep = [], []
+        if fails:
+            seed = self.state["spec"]["seed_skill"]
+            with ThreadPoolExecutor(self.conc) as ex:
+                s_ok = list(ex.map(lambda it: self.solve(seed, it)[0], fails))
+            rest = [it for it, ok in zip(fails, s_ok) if not ok]
+            frontier += [it for it, ok in zip(fails, s_ok) if ok]
+            if rest:
+                with ThreadPoolExecutor(self.conc) as ex:
+                    d_ok = list(ex.map(lambda it: self.solve(
+                        self.DIRECT_PROBE, it)[0], rest))
+                frontier += [it for it, ok in zip(rest, d_ok) if ok]
+                deep += [it for it, ok in zip(rest, d_ok) if not ok]
+        print(f"[curriculum] tiered {len(items)}: mastered={len(mastered)} "
+              f"frontier={len(frontier)} deep={len(deep)}", flush=True)
+        return {"mastered": mastered, "frontier": frontier, "deep": deep}
+
+    def curriculum_round(self, rnd: int, n_cands: int) -> dict:
+        """One v2 round on the frontier tier with SIPDO-style mixed
+        acceptance (70% fresh frontier + 30% fresh mastered replay) and a
+        no-worse-on-replay guard."""
+        st = self.state
+        if not st["frozen_val"]:
+            raw = self.clean_fetch(450)
+            t = self.probe_tier(raw)
+            random.Random(0).shuffle(t["mastered"])
+            random.Random(0).shuffle(t["frontier"])
+            frozen = (t["mastered"][:40] + t["frontier"][:60]
+                      + t["deep"][:40])
+            st["frozen_val"] = frozen
+            fz = {_norm(i["input"])[:120] for i in frozen}
+            st["train"] = [i for i in t["frontier"][60:]
+                           if _norm(i["input"])[:120] not in fz][:200]
+            st["replay"] = [i for i in t["mastered"][40:]
+                            if _norm(i["input"])[:120] not in fz][:150]
+            st["deep_park"] = [i for i in t["deep"][40:]
+                               if _norm(i["input"])[:120] not in fz][:300]
+            st.setdefault("stage", 0)
+            st.setdefault("champions", [])
+            self.save()
+        train = st["train"]
+        res = self.eval_on(st["skill"], train)
+        fails = [dict(it, got=g) for it, (ok, g) in zip(train, res) if not ok]
+        score = 1 - len(fails) / max(1, len(train))
+        cands = self.reflect_candidates(fails, score, n_cands, rnd)
+        # fresh mixed acceptance batch: probe a fresh fetch, split by tier
+        fresh_raw = self.clean_fetch(160)
+        t = self.probe_tier(fresh_raw)
+        fresh = t["frontier"][:84] + t["mastered"][:36]
+        n_front = min(84, len(t["frontier"]))
+        st.setdefault("replay", []).extend(t["mastered"][36:66])
+        st.setdefault("deep_park", []).extend(t["deep"][:60])
+        inc = self.eval_on(st["skill"], fresh)
+        best, best_stat = None, (0, 0.0)
+        for c in cands:
+            cr = self.eval_on(c, fresh)
+            w = sum(1 for (a, _), (b, _) in zip(cr, inc) if a and not b)
+            l = sum(1 for (a, _), (b, _) in zip(cr, inc) if b and not a)
+            rw = sum(1 for (a, _), (b, _) in
+                     zip(cr[n_front:], inc[n_front:]) if a and not b)
+            rl = sum(1 for (a, _), (b, _) in
+                     zip(cr[n_front:], inc[n_front:]) if b and not a)
+            z = (abs(w - l) - 1) / math.sqrt(w + l) if w + l else 0.0
+            if (w - l > best_stat[0] and w > l and z >= 1.0
+                    and rl - rw <= 1):          # no-worse on replay
+                best, best_stat = c, (w - l, z)
+        accepted = best is not None
+        if accepted:
+            st["accepted"].append({"round": rnd, "skill": best,
+                                   "margin": best_stat[0],
+                                   "z": round(best_stat[1], 2),
+                                   "stage": st["stage"]})
+            st["skill"] = best
+        # promotion: incumbent mastery of fresh frontier, or dryness handled
+        # by caller via history
+        inc_front = sum(ok for ok, _ in inc[:n_front]) / max(1, n_front)
+        rec = {"round": rnd, "stage": st["stage"], "train": len(train),
+               "train_score": round(score, 4), "n_cands": len(cands),
+               "accepted": accepted, "margin": best_stat[0],
+               "z": round(best_stat[1], 2),
+               "frontier_mastery": round(inc_front, 3)}
+        st["history"].append(rec)
+        st["round"] = rnd + 1
+        self.save()
+        print(f"[curr s{st['stage']} r{rnd}] train={len(train)} "
+              f"score={score:.3f} cands={len(cands)} accepted={accepted} "
+              f"margin=+{best_stat[0]} z={best_stat[1]:.2f} "
+              f"frontier_mastery={inc_front:.2f}", flush=True)
+        if inc_front >= 0.7 or self._stage_dry(2):
+            self.advance_stage()
+        return rec
+
+    def _stage_dry(self, k: int) -> bool:
+        h = [r for r in self.state["history"]
+             if r.get("stage") == self.state["stage"]]
+        return len(h) >= k and all(not r["accepted"] for r in h[-k:])
+
+    def advance_stage(self) -> None:
+        """Re-tier under the new incumbent; deep items that became solvable
+        migrate to frontier; champion gate: no-worse than previous champion
+        on the replay slice."""
+        st = self.state
+        prev = st["champions"][-1] if st["champions"] else None
+        replay_slice = st.get("replay", [])[:60]
+        if prev and replay_slice:
+            cur_r = self.eval_on(st["skill"], replay_slice)
+            prev_r = self.eval_on(prev, replay_slice)
+            w = sum(1 for (a, _), (b, _) in zip(cur_r, prev_r) if a and not b)
+            l = sum(1 for (a, _), (b, _) in zip(cur_r, prev_r) if b and not a)
+            if l - w > 2:
+                print(f"[curriculum] REGRESSION on replay (-{l - w}): "
+                      "reverting to previous champion", flush=True)
+                st["skill"] = prev
+        st["champions"].append(st["skill"])
+        pool = st.get("deep_park", []) + st.get("train", [])
+        t = self.probe_tier(pool[:400])
+        st["train"] = t["frontier"][:250]
+        st.setdefault("replay", []).extend(t["mastered"][:80])
+        st["deep_park"] = t["deep"]
+        st["stage"] = st.get("stage", 0) + 1
+        self.save()
+        print(f"[curriculum] STAGE -> {st['stage']}: frontier="
+              f"{len(st['train'])} deep={len(st['deep_park'])} "
+              f"replay={len(st.get('replay', []))}", flush=True)
+
     def solve(self, skill: str, it: dict) -> tuple[bool, str]:
         mode = self.state["spec"]["match_mode"]
         try:
@@ -636,6 +774,7 @@ def main() -> None:
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     ap.add_argument("--diagnose-mode", action="store_true")
     ap.add_argument("--difficulty-filter", action="store_true")
+    ap.add_argument("--curriculum", action="store_true")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
@@ -653,11 +792,15 @@ def main() -> None:
                     reflector_model=args.reflector_model)
     loop.diagnose_mode = args.diagnose_mode
     loop.difficulty_filter = args.difficulty_filter
+    loop.curriculum = args.curriculum
     loop.derive_spec()
     loop.discover_banks()
     no_accept = 0
     while loop.state["round"] < args.rounds:
-        rec = loop.round(loop.state["round"], args.cands)
+        if loop.curriculum:
+            rec = loop.curriculum_round(loop.state["round"], args.cands)
+        else:
+            rec = loop.round(loop.state["round"], args.cands)
         no_accept = 0 if rec["accepted"] else no_accept + 1
         if no_accept >= 3:
             print("stopping: 3 rounds without an accepted candidate",
