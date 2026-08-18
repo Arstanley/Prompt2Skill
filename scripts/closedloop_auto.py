@@ -189,6 +189,7 @@ class AutoLoop:
         # behavior (measured: 8B follows 32B-written rules it cannot write).
         import os
         self.diagnose_mode = False
+        self.difficulty_filter = False
         self.reflect_bridge = self.bridge
         if not (reflector_base_url or reflector_model):
             # default = STRONGEST available reflector (user decision
@@ -470,6 +471,7 @@ class AutoLoop:
                 self.state["cursors"][b["id"]] = cur + max(40, n)
                 items = self.map_rows(raw, b)
                 fresh = 0
+                cand = []
                 for it in items:
                     ni = _norm(it["input"])
                     if ni[:120] in seen:
@@ -477,6 +479,20 @@ class AutoLoop:
                     if any(q and q in ni for q in self.exclude_questions):
                         continue
                     seen.add(ni[:120])
+                    cand.append(it)
+                if self.difficulty_filter and cand:
+                    # difficulty matching: keep only items the CURRENT skill
+                    # fails — the pool tracks the solver's frontier, so
+                    # acceptance/frozen-val measure gains where signal lives
+                    with ThreadPoolExecutor(self.conc) as ex:
+                        res = list(ex.map(
+                            lambda it: self.solve(self.state["skill"], it)[0],
+                            cand))
+                    kept = [it for it, ok in zip(cand, res) if not ok]
+                    print(f"[difficulty-filter] kept {len(kept)}/{len(cand)} "
+                          "solver-hard items", flush=True)
+                    cand = kept
+                for it in cand:
                     out.append(it)
                     fresh += 1
                     if len(out) >= n:
@@ -619,6 +635,7 @@ def main() -> None:
     ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     ap.add_argument("--diagnose-mode", action="store_true")
+    ap.add_argument("--difficulty-filter", action="store_true")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
@@ -635,6 +652,7 @@ def main() -> None:
                     reflector_base_url=args.reflector_base_url,
                     reflector_model=args.reflector_model)
     loop.diagnose_mode = args.diagnose_mode
+    loop.difficulty_filter = args.difficulty_filter
     loop.derive_spec()
     loop.discover_banks()
     no_accept = 0
