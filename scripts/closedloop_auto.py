@@ -539,8 +539,15 @@ class AutoLoop:
         no-worse-on-replay guard."""
         st = self.state
         if not st["frozen_val"]:
-            raw = self.clean_fetch(450)
-            t = self.probe_tier(raw)
+            # accumulate until the frontier band is big enough to train on
+            t = {"mastered": [], "frontier": [], "deep": []}
+            for _ in range(4):
+                raw = self.clean_fetch(450)
+                tt = self.probe_tier(raw)
+                for k in t:
+                    t[k].extend(tt[k])
+                if len(t["frontier"]) >= 150:
+                    break
             random.Random(0).shuffle(t["mastered"])
             random.Random(0).shuffle(t["frontier"])
             frozen = (t["mastered"][:40] + t["frontier"][:60]
