@@ -88,6 +88,7 @@ def main() -> None:
     ap.add_argument("label")
     ap.add_argument("--skill", default=None)
     ap.add_argument("--concurrency", type=int, default=8)
+    ap.add_argument("--max-tokens", type=int, default=7000)
     ap.add_argument("--llm-base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--llm-model", default="Qwen/Qwen3-32B")
     args = ap.parse_args()
@@ -126,7 +127,8 @@ def main() -> None:
             resp = bridge.chat_text(
                 [{"role": "system", "content": skill},
                  {"role": "user", "content": r["problem"]}],
-                kind="rollout", temperature=0.0, seed=0, max_tokens=7000)
+                kind="rollout", temperature=0.0, seed=0,
+                max_tokens=args.max_tokens)
         except Exception as e:
             if "400" in str(e)[:40] or "content filter" in str(e).lower():
                 resp = ""
