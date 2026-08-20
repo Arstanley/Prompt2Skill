@@ -181,6 +181,68 @@ is 0.869 with a one-line seed → 0.874 endpoint at ~2% of their budget. The
 +9.6 headline is mostly baseline choice; scaled search confirms there is
 nothing above the seed ceiling to buy on this benchmark.
 
+## Ablation F — difficulty-targeted training (hard-only filter vs
+## SIPDO-style curriculum; math, 2026-08-19/20)
+
+Question (user): does making the training pool progressively harder make
+the skill progressively better without regressing? Three arms share spec,
+banks, diagnose-mode, and budget; only pool policy differs. Unfiltered =
+the plain fresh-batch loop. Hard-only = pool keeps only current-skill
+failures. Curriculum = probe-based tiering (mastered / frontier = current
+fails but seed-or-direct solves / deep = all fail), frontier-band stages
+with performance-triggered promotion, replay-mixed acceptance (~70% fresh
+frontier + 30% mastered) with a no-worse-on-replay guard, champion
+regression gate at stage boundaries, tier-stratified frozen val.
+(Curriculum arms ran local reflectors — 32B self, 8B←32B — during the
+proxy-budget outage; defensible per the Ablation B saturation result but
+not reflector-matched to the other arms.)
+
+Test results (AIME n=120 / LiveBench-Math n=250), 7k-token rollouts:
+| arm | 32B AIME | 32B LiveBench | 8B AIME | 8B LiveBench |
+|---|---|---|---|---|
+| direct | 0.217 | 0.112 | 0.200 | 0.116 |
+| seed | 0.225 | 0.096 | 0.167 | 0.104 |
+| unfiltered loop | **0.242** | **0.188** (z≈3 vs seed) | 0.175 | 0.124 |
+| hard-only | 0.192 | 0.132 | 0.175 | **0.076** (regression) |
+| curriculum | 0.192 | 0.124 | 0.158 | 0.096 |
+
+Internal vs external: the curriculum looked excellent inside — 32B frozen
+val seed 0.407 → shipped checkpoint 0.593 (+18.6pp), 8B 0.414 → 0.536,
+monotone checkpoint ladders, 5/9 and 4/7 round accepts, stage promotions
+unlocking fresh accepts exactly as designed. None of it transferred:
+ordering at both scales is unfiltered ≥ curriculum > hard-only. The
+guards DID hold — curriculum never regresses below seed (hard-only-8B's
+0.076 crater is the counterfactual) — but a gate can only refuse damage,
+not make band-specific lessons general.
+
+Mechanism (the skill texts say it all): the unfiltered loop wrote a
+12-step process checklist (constraint extraction, exact arithmetic, case
+enumeration, substitute-back verification). The curriculum's winning
+checkpoint is four sentences of token-budget management ("engage the core
+immediately, drive to completion, don't restate"). Training concentrated
+on the hard band, where the dominant failure is running out of the
+7k-token budget (9.9% of curriculum rollouts truncated vs 5.7%
+unfiltered; 28% of AIME test calls truncate) — so self-diagnosis
+correctly learned budget coping, which the tier-stratified frozen val
+(overweighting long hard items) rewarded, and the benchmark's natural mix
+did not. What a skill learns is set by the failure distribution it trains
+on; concentrating on the hard tail teaches tail-coping, not math.
+
+Tiering census (replicated across 7 independent 450-item fetches, both
+solvers): discovered math banks are ~73% mastered, ~20% deep (seed and
+direct also fail), and only ~7% frontier — the learnable band is thin,
+and part of "deep" is token starvation, not capability (see below).
+
+Confound + follow-up: the 7k cap conflates difficulty with truncation —
+in the loop (tiering counted starved items as deep; diagnosis saw
+truncation failures) and in the tests (28% AIME truncation
+under-measures every arm). 16k-budget re-tests of all five skills ×
+both solvers × both benchmarks are running (labels *-16k). Expected:
+verbose skills (unfiltered, seed) rise; the curriculum skill is flat by
+construction (its lesson is thrift). A clean curriculum rerun would need
+16k rollouts inside the loop so the hard band shows genuine reasoning
+failures to the reflector.
+
 ## Superseded/legacy rows (appendix)
 Sonnet SearchQA (self-reflection era): direct 0.894 / seed 0.905 / loop
 0.905. NQ-open row (32B): 0.167/0.170/0.169. DocVQA-2026: VL-32B 0.130,
