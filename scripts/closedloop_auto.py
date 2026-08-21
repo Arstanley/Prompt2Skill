@@ -737,7 +737,6 @@ class AutoLoop:
         responsible for emitting only items it has verified; a solver-side
         probe gate (seed/direct) then drops items no probe can solve
         (indistinguishable from wrong ground truth)."""
-        from prompt2skill.agents.tools import _rightmost_json
         pool = (self.state["train"][-200:] or self.state["frozen_val"])
         rng = random.Random(1000 + len(self.state["history"]))
         ground = rng.sample(pool, min(6, len(pool)))
@@ -767,9 +766,17 @@ class AutoLoop:
                 print(f"[sipdo] synth call failed: {str(e)[:120]}",
                       flush=True)
                 continue
+            rows = None
             try:
-                rows = json.loads(_rightmost_json(text) or "[]")
-            except (json.JSONDecodeError, TypeError):
+                rows = json.loads(text)
+            except json.JSONDecodeError:
+                m = re.search(r"\[.*\]", text, flags=re.S)
+                if m:
+                    try:
+                        rows = json.loads(m.group(0))
+                    except json.JSONDecodeError:
+                        rows = None
+            if not isinstance(rows, list):
                 continue
             for r in rows if isinstance(rows, list) else []:
                 inp = str(r.get("input", "")).strip()[:5000]
