@@ -126,6 +126,26 @@ Write an IMPROVED complete skill. STRICT RULES for what a skill may contain:
   above.
 Keep it under 40 lines. Output ONLY the new skill text."""
 
+SYNTH = """You create NEW practice items for training a model on this task.
+Task: {prompt}
+{task}
+
+Real examples of this task's items (format reference):
+{examples}
+
+The model in training shows these weaknesses (analyst diagnosis):
+{diagnosis}
+
+Write {n} NEW items of the same kind and format that specifically exercise
+these weaknesses and are moderately harder than the examples. Rules:
+- Each item must be fully self-contained and objectively answerable from
+  its own content. Verify each answer yourself before emitting it; only
+  emit items whose answer you are certain of.
+- Do not copy the examples; vary topics and structure.
+- Keep the input format identical to the examples.
+Reply with JSON only:
+[{{"input": "<item text>", "answers": ["<answer>"]}}, ...]"""
+
 
 def _norm(s: str) -> str:
     s = str(s).lower()
@@ -692,6 +712,7 @@ class AutoLoop:
                     max_tokens=6000).strip()
                 if len(diagnosis) < 20:
                     continue
+                self.state["last_diagnosis"] = diagnosis
                 text = self.bridge.chat_text(
                     [{"role": "user", "content": REPHRASE.format(
                         skill=self.state["skill"], diagnosis=diagnosis)}],
@@ -708,6 +729,126 @@ class AutoLoop:
             if len(text) > 40:
                 cands.append(text)
         return cands
+
+    # ---------- SIPDO mode: per-round weakness-targeted synthesis ----------
+    def synthesize_items(self, n: int, diagnosis: str) -> list[dict]:
+        """Generate new items from the frontier agent, grounded in real
+        examples and aimed at the current diagnosis. Generic: the agent is
+        responsible for emitting only items it has verified; a solver-side
+        probe gate (seed/direct) then drops items no probe can solve
+        (indistinguishable from wrong ground truth)."""
+        from prompt2skill.agents.tools import _rightmost_json
+        pool = (self.state["train"][-200:] or self.state["frozen_val"])
+        rng = random.Random(1000 + len(self.state["history"]))
+        ground = rng.sample(pool, min(6, len(pool)))
+        examples = "\n\n".join(
+            f"EXAMPLE {i + 1}\nINPUT: {g['input'][:800]}\n"
+            f"ANSWER: {g['answers'][0]}" for i, g in enumerate(ground))
+        seen = {_norm(i["input"])[:120] for i in
+                self.state["train"] + self.state["frozen_val"]
+                + self.state.get("synth", [])}
+        out: list[dict] = []
+        for attempt in range(3):
+            if len(out) >= n:
+                break
+            try:
+                text = self.reflect_bridge.chat_text(
+                    [{"role": "user", "content": SYNTH.format(
+                        prompt=self.prompt,
+                        task=self.state["spec"]["task_description"],
+                        examples=examples,
+                        diagnosis=diagnosis or "(no diagnosis yet - target "
+                        "generally challenging variations of the examples)",
+                        n=min(30, n - len(out)))}],
+                    kind="operator_llm", temperature=1.0,
+                    seed=attempt + len(self.state["history"]) * 10,
+                    max_tokens=12000)
+            except Exception as e:
+                print(f"[sipdo] synth call failed: {str(e)[:120]}",
+                      flush=True)
+                continue
+            try:
+                rows = json.loads(_rightmost_json(text) or "[]")
+            except (json.JSONDecodeError, TypeError):
+                continue
+            for r in rows if isinstance(rows, list) else []:
+                inp = str(r.get("input", "")).strip()[:5000]
+                ans = [str(a).strip() for a in (r.get("answers") or [])
+                       if str(a).strip()][:6]
+                ni = _norm(inp)
+                if not inp or not ans or ni[:120] in seen:
+                    continue
+                if any(q and q in ni for q in self.exclude_questions):
+                    continue
+                seen.add(ni[:120])
+                out.append({"input": inp, "answers": ans, "synth": True})
+        if not out:
+            return []
+        seed_sk = self.state["spec"]["seed_skill"]
+        with ThreadPoolExecutor(self.conc) as ex:
+            s_ok = list(ex.map(lambda it: self.solve(seed_sk, it)[0], out))
+        valid = [it for it, ok in zip(out, s_ok) if ok]
+        rest = [it for it, ok in zip(out, s_ok) if not ok]
+        if rest:
+            with ThreadPoolExecutor(self.conc) as ex:
+                d_ok = list(ex.map(lambda it: self.solve(
+                    self.DIRECT_PROBE, it)[0], rest))
+            valid += [it for it, ok in zip(rest, d_ok) if ok]
+        print(f"[sipdo] synthesized {len(out)}, probe-validated "
+              f"{len(valid)}", flush=True)
+        return valid
+
+    def sipdo_round(self, rnd: int, n_cands: int) -> dict:
+        """Plain v2 round + always-on weakness-targeted synthesis: the
+        reflector sees failures from the natural real mix PLUS generated
+        items aimed at the last diagnosis; acceptance stays anchored on
+        fresh REAL items so synthesis cannot skew the gate."""
+        st = self.state
+        if not st["frozen_val"]:
+            items = self.clean_fetch(400)
+            random.Random(0).shuffle(items)
+            st["frozen_val"] = items[:150]
+            st["train"] = items[150:]
+            self.save()
+        if rnd > 0:
+            st["train"].extend(self.clean_fetch(150))
+            self.save()
+        synth = self.synthesize_items(45, st.get("last_diagnosis", ""))
+        st.setdefault("synth", []).extend(synth)
+        self.save()
+        train = st["train"][-260:] + st["synth"][-90:]
+        res = self.eval_on(st["skill"], train)
+        fails = [dict(it, got=g) for it, (ok, g) in zip(train, res)
+                 if not ok]
+        score = 1 - len(fails) / max(1, len(train))
+        cands = self.reflect_candidates(fails, score, n_cands, rnd)
+        fresh = self.clean_fetch(120)
+        inc = self.eval_on(st["skill"], fresh)
+        best, best_stat = None, (0, 0.0)
+        for c in cands:
+            cr = self.eval_on(c, fresh)
+            w = sum(1 for (a, _), (b, _) in zip(cr, inc) if a and not b)
+            l = sum(1 for (a, _), (b, _) in zip(cr, inc) if b and not a)
+            z = (abs(w - l) - 1) / math.sqrt(w + l) if w + l else 0.0
+            if w - l > best_stat[0] and w > l and z >= 1.0:
+                best, best_stat = c, (w - l, z)
+        accepted = best is not None
+        if accepted:
+            st["accepted"].append({"round": rnd, "skill": best,
+                                   "margin": best_stat[0],
+                                   "z": round(best_stat[1], 2)})
+            st["skill"] = best
+        rec = {"round": rnd, "train": len(train), "n_synth": len(synth),
+               "train_score": round(score, 4), "n_cands": len(cands),
+               "accepted": accepted, "margin": best_stat[0],
+               "z": round(best_stat[1], 2)}
+        st["history"].append(rec)
+        st["round"] = rnd + 1
+        self.save()
+        print(f"[sipdo r{rnd}] train={len(train)} (+{len(synth)} synth) "
+              f"score={score:.3f} cands={len(cands)} accepted={accepted} "
+              f"margin=+{best_stat[0]} z={best_stat[1]:.2f}", flush=True)
+        return rec
 
     def round(self, rnd: int, n_cands: int) -> dict:
         st = self.state
@@ -786,6 +927,7 @@ def main() -> None:
     ap.add_argument("--diagnose-mode", action="store_true")
     ap.add_argument("--difficulty-filter", action="store_true")
     ap.add_argument("--curriculum", action="store_true")
+    ap.add_argument("--sipdo", action="store_true")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
@@ -804,12 +946,15 @@ def main() -> None:
     loop.diagnose_mode = args.diagnose_mode
     loop.difficulty_filter = args.difficulty_filter
     loop.curriculum = args.curriculum
+    loop.sipdo = args.sipdo
     loop.derive_spec()
     loop.discover_banks()
     no_accept = 0
     while loop.state["round"] < args.rounds:
         if loop.curriculum:
             rec = loop.curriculum_round(loop.state["round"], args.cands)
+        elif loop.sipdo:
+            rec = loop.sipdo_round(loop.state["round"], args.cands)
         else:
             rec = loop.round(loop.state["round"], args.cands)
         no_accept = 0 if rec["accepted"] else no_accept + 1
