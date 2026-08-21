@@ -23,6 +23,7 @@ import argparse
 import ast
 import json
 import math
+import os
 import random
 import re
 import sys
@@ -657,7 +658,8 @@ class AutoLoop:
                 [{"role": "system", "content": skill},
                  {"role": "user", "content": it["input"]}],
                 kind="rollout", temperature=0.0, seed=0,
-                max_tokens=7000 if mode == "numeric" else 1200)
+                max_tokens=int(os.environ.get("P2S_ROLLOUT_MAXTOK", 0))
+                or (7000 if mode == "numeric" else 1200))
         except Exception as e:
             if "content filter" in str(e).lower() or "400" in str(e)[:40]:
                 return False, "[blocked]"
