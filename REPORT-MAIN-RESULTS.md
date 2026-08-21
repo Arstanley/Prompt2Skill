@@ -243,6 +243,49 @@ construction (its lesson is thrift). A clean curriculum rerun would need
 16k rollouts inside the loop so the hard band shows genuine reasoning
 failures to the reflector.
 
+### Ablation F cont. — 16k re-tests, SQuAD curriculum, and generative
+### (SIPDO-faithful) synthesis (2026-08-20/21)
+
+16k-budget re-tests of all five math skills (both solvers, both
+benchmarks): AIME lifts a few points for verbose skills (32B seed 0.225 →
+0.267, now the best 32B AIME number of any arm at any budget; 8B direct
+0.200 → 0.233, best 8B number) while every evolved skill converges to
+~0.225 at 32B; LiveBench barely moves (32B loop 0.188 → 0.172 — the
+transfer win is real, not a truncation artifact; hard-only-8B stays
+cratered at 0.068 — skill damage, not budget). Sharpened law: on
+capability-walled tasks, skill text has a SIGN, not just a magnitude —
+minimal prompts win once the budget confound is removed; the 7k AIME gaps
+between arms were mostly budget artifacts (28% test-call truncation).
+
+SQuAD filtering-curriculum (16k rollouts): 8B DRY-FAILS (0 accepts, ships
+seed, 0.662) — the frontier band (~5% of items; at r0 by construction
+"items where the seed's own phrasing hurts") starves a solver whose
+rephrase fidelity is weak. 32B: 0.836 — ties the saturated top cluster
+(unfiltered 0.820 / diagnose 0.845 / self 0.852), no win, no starvation.
+
+Generative version (--sipdo; faithful to SIPDO's mechanism per the user's
+correction — GENERATION every round, not hard-item selection): the
+frontier agent synthesizes ~45 new items per round targeted at the
+current diagnosis, self-verifying answers (generic instruction, agent
+decides how); solver-side probe gate drops unverifiable items; reflection
+sees natural real mix + synth; acceptance and frozen val stay ALL-REAL
+(anti-skew anchor). Machinery validated: 41–45/45 items probe-validate
+per round; 32B accepted r0 (+9.3pp frozen) and reached the plateau in 1
+accept. Results: 32B 0.834 (= the same 0.83–0.85 saturation band); 8B
+0.664 (one accept, correctly rejected by frozen val; ships seed).
+
+Program verdict (filtering AND generation, both scales, math and SQuAD):
+no data policy beats the plain unfiltered loop anywhere, because the two
+failure regimes are exactly the ones data cannot fix — capability walls
+(AIME; 8B rephrase fidelity on precise conventions) and convention
+ceilings the unfiltered loop already reaches (SQuAD-32B ~0.84). The
+curriculum's guards and the synthesis pipeline are validated components
+(no-regress held everywhere; generation+verification yield is high), but
+skill-space optimization saturates too fast for difficulty scheduling to
+have room to pay off. Data policy is not the binding constraint of the
+closed loop; reflection authorship (Ablation A/B) and solver capability
+are.
+
 ## Superseded/legacy rows (appendix)
 Sonnet SearchQA (self-reflection era): direct 0.894 / seed 0.905 / loop
 0.905. NQ-open row (32B): 0.167/0.170/0.169. DocVQA-2026: VL-32B 0.130,
