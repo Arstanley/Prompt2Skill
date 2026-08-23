@@ -289,7 +289,7 @@ class SBLoop:
         ex = T2SLocalExecutor(self.ledger, self.bridge,
                               t2s_repo=ROOT / "third_party/Trace2Skill",
                               adapter=adapter,
-                              max_concurrent=6 if self.local_solver else 3,
+                              max_concurrent=6,
                               max_turns=40,
                               work_root=self.wd / "scratch" / tag)
 
