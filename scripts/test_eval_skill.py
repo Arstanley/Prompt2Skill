@@ -33,10 +33,16 @@ async def main() -> None:
     out_dir = run_dir / "test_eval"
     ledger = BudgetLedger(out_dir / f"{label}-budget.jsonl")
     import os
-    llm_cfg = LLMConfig(base_url=os.environ.get("P2S_LLM_BASE_URL",
-                                                LLMConfig.base_url),
+    _base = os.environ.get("P2S_LLM_BASE_URL", LLMConfig.base_url)
+    _local = "127.0.0.1" in _base or "localhost" in _base
+    llm_cfg = LLMConfig(base_url=_base,
                         model=os.environ.get("P2S_LLM_MODEL",
-                                             LLMConfig.model))
+                                             LLMConfig.model),
+                        api_key="EMPTY" if _local else (
+                            os.environ.get("P2S_AGENT_API_KEY")
+                            or os.environ.get("P2S_DATA_AGENT_API_KEY")
+                            or "EMPTY"),
+                        vllm_extras=_local)
     concurrency = int(os.environ.get("P2S_EVAL_CONCURRENCY", "3"))
     bridge = LLMBridge(llm_cfg, ledger)
     ex = T2SLocalExecutor(ledger, bridge, t2s_repo=T2S, adapter=adapter,

@@ -123,13 +123,28 @@ def _normalize_sb_item(d: Path, it: dict, nid: str) -> dict | None:
 
 
 class SBLoop:
-    def __init__(self, wd: Path):
+    def __init__(self, wd: Path, reflector_base_url: str = "",
+                 reflector_model: str = "",
+                 solver_base_url: str = "http://127.0.0.1:8000/v1",
+                 solver_model: str = "Qwen/Qwen3-32B"):
+        sys.path[:0] = [str(ROOT / "scripts")]
+        from closedloop_qa_v2 import solver_config
         self.wd = wd
         wd.mkdir(parents=True, exist_ok=True)
         self.pool = wd / "pool"
         (self.pool / "files").mkdir(parents=True, exist_ok=True)
         self.ledger = BudgetLedger(wd / "budget.jsonl")
-        self.bridge = LLMBridge(LLMConfig(), self.ledger)  # :8000 Qwen-32B
+        cfg = solver_config(solver_base_url, solver_model)
+        self.local_solver = cfg.vllm_extras
+        self.bridge = LLMBridge(cfg, self.ledger)
+        # candidate authoring on the (stronger) reflector; rollouts and
+        # acceptance stay on the solver
+        self.reflect_bridge = self.bridge
+        if reflector_base_url or reflector_model:
+            rcfg = solver_config(reflector_base_url or solver_base_url,
+                                 reflector_model or solver_model)
+            self.reflect_bridge = LLMBridge(rcfg, self.ledger)
+            print(f"[sb] reflector = {rcfg.model}", flush=True)
         sp = wd / "state.json"
         self.state = (json.loads(sp.read_text()) if sp.exists() else
                       {"round": 0, "skill": None, "frozen_val": [],
@@ -273,7 +288,9 @@ class SBLoop:
         tasks = {t.task_id: t for t in adapter.discover()}
         ex = T2SLocalExecutor(self.ledger, self.bridge,
                               t2s_repo=ROOT / "third_party/Trace2Skill",
-                              adapter=adapter, max_concurrent=6, max_turns=40,
+                              adapter=adapter,
+                              max_concurrent=6 if self.local_solver else 3,
+                              max_turns=40,
                               work_root=self.wd / "scratch" / tag)
 
         async def go():
@@ -324,12 +341,12 @@ class SBLoop:
                               random.Random(rnd * 10 + j).sample(
                                   st["failures"],
                                   min(6, len(st["failures"]))) ) or "(none)"
-            text = self.bridge.chat_text(
+            text = self.reflect_bridge.chat_text(
                 [{"role": "user", "content": REFLECT.format(
                     task=PROMPT, skill=st["skill"], score=score,
                     failures=shown)}],
                 kind="operator_llm", temperature=0.9, seed=rnd * 10 + j,
-                max_tokens=4000).strip()
+                max_tokens=6000).strip()
             if len(text) > 100:
                 cands.append(text)
         # acceptance on a FRESH generated batch
@@ -390,8 +407,16 @@ def main() -> None:
     ap.add_argument("workdir")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--cands", type=int, default=3)
+    ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
+    ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
+    ap.add_argument("--reflector-base-url", default="")
+    ap.add_argument("--reflector-model", default="")
     args = ap.parse_args()
-    loop = SBLoop(Path(args.workdir))
+    loop = SBLoop(Path(args.workdir),
+                  reflector_base_url=args.reflector_base_url,
+                  reflector_model=args.reflector_model,
+                  solver_base_url=args.solver_base_url,
+                  solver_model=args.solver_model)
     while loop.state["round"] < args.rounds:
         loop.round(loop.state["round"], args.cands)
     loop.finalize()
