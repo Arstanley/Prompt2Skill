@@ -41,8 +41,13 @@ draft, loop candidates all honestly rejected at 32B):**
 |---|---|---|---|
 | Qwen3-8B | 0.043 | 0.061 | **0.090** |
 | Qwen3-32B | 0.125 | 0.233 | **0.255** (z=4.4 vs direct) |
-| Claude Haiku 4.5 / GPT-5.5 | — | — | pending (cost gate: each proxy
-loop ≈ SkillOpt's entire SB training budget) |
+| Claude Haiku 4.5 | 0.290 | 0.315 | 0.269 (loop honestly rejects all;
+ships seed — the 0.315 vs 0.269 pair is an identical-skill eval replicate
+bounding SB harness noise at ±4–5pp) |
+| GPT-5.5 | 0.258 | 0.315 | 0.261 (loop accepted r0/r1 on fresh batches,
+but the 12-item frozen val picked r0 on a one-item margin — below seed on
+test; SB's rollout cost pushed val size under the reliable-selection
+threshold) |
 
 **DROP EM (n=1000; added 08-13 — new benchmark, diagnose-mode loops):**
 | solver | direct | seed | system |

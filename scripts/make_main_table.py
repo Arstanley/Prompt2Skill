@@ -66,7 +66,8 @@ ROWS = [
         (SQ, tri("squad-autoloop-haiku-rgpt")),
         (MA, tri("math-direct-haiku")), (MA, tri("math-seed-haiku")),
         (MA, tri("math-autoloop-haiku-rgpt")),
-        None,
+        (SB, tri("sb-direct-haiku")), (SB, tri("sb-seed-haiku")),
+        (SB, tri("sb-loop-haiku")),
     ]),
     ("GPT-5.5", [
         (QA, tri("qonly-gpt55-direct")), (QA, tri("qonly-gpt55-seed")),
@@ -75,7 +76,8 @@ ROWS = [
         (SQ, tri("squad-autoloop-gpt55-rgpt")),
         (MA, tri("math-direct-gpt55")), (MA, tri("math-seed-gpt55")),
         (MA, tri("math-autoloop-gpt55-rgpt")),
-        None,
+        (SB, tri("sb-direct-gpt55")), (SB, tri("sb-seed-gpt55")),
+        (SB, tri("sb-loop-gpt55")),
     ]),
 ]
 
@@ -117,8 +119,10 @@ print(r"""\bottomrule
 rejected at 32B.
 \item[p] Replication in progress; value is the mean of completed runs
 (final $\pm$ std lands when all 3 seeds finish).
-\item[f] Pending due to the cost gate: each proxy SB loop costs roughly
-SkillOpt's entire SpreadsheetBench training budget.
+\item[f] Proxy-solver SB cells are single runs (cost gate); system = what
+final selection shipped (GPT-5.5: an accepted round-0 candidate; Haiku:
+seed, all loop candidates rejected). An identical-skill eval replicate
+(Haiku seed 0.315 vs 0.269) bounds harness noise at $\pm$4--5pp.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}""")
