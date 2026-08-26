@@ -75,10 +75,9 @@ def main() -> None:
             p = norm_txt(preds.get(str(r["id"]), ""))
             got = None
             m = re.search(r"[012]", p)
-            if p in names:
-                got = names[p]
-            elif any(k in p for k in names):
-                got = next(v for k, v in names.items() if k in p)
+            stems = (("entail", 0), ("neutral", 1), ("contradict", 2))
+            if any(k in p for k, _ in stems):
+                got = next(v for k, v in stems if k in p)
             elif m:
                 got = int(m.group(0))
             ok += got == r["label"]

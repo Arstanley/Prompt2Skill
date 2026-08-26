@@ -85,7 +85,8 @@ def main() -> None:
                 raise
         m = re.findall(r"<answer>(.*?)</answer>", resp, flags=re.S)
         pred = (m[-1] if m else resp).strip().lower()
-        got = next((v for k, v in CLASSES.items() if k in pred), -1)
+        got = next((v for k, v in (("entail", 0), ("neutral", 1),
+                                   ("contradict", 2)) if k in pred), -1)
         ok = got == r["label"]
         with lock:
             with open(rec_path, "a", encoding="utf-8") as f:
