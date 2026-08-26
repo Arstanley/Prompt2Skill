@@ -370,7 +370,10 @@ class AutoLoop:
                 print(f"[auto banks] {did}: sample validation failed "
                       f"({len(good)}/8 usable)", flush=True)
         if not banks:
-            raise RuntimeError("no usable dataset found for the task")
+            print("[auto banks] no usable dataset found -> SYNTHESIS mode "
+              "(router: generate branch)", flush=True)
+        self.state["banks"] = []
+        self.save()
         self.state["banks"] = banks
         self.save()
 
@@ -739,10 +742,13 @@ class AutoLoop:
         (indistinguishable from wrong ground truth)."""
         pool = (self.state["train"][-200:] or self.state["frozen_val"])
         rng = random.Random(1000 + len(self.state["history"]))
-        ground = rng.sample(pool, min(6, len(pool)))
-        examples = "\n\n".join(
+        ground = rng.sample(pool, min(6, len(pool))) if pool else []
+        examples = ("\n\n".join(
             f"EXAMPLE {i + 1}\nINPUT: {g['input'][:800]}\n"
             f"ANSWER: {g['answers'][0]}" for i, g in enumerate(ground))
+            or "(no examples available - invent representative items that "
+               "faithfully match the task description, varied in topic, "
+               "phrasing, and difficulty)")
         seen = {_norm(i["input"])[:120] for i in
                 self.state["train"] + self.state["frozen_val"]
                 + self.state.get("synth", [])}
@@ -811,16 +817,21 @@ class AutoLoop:
         items aimed at the last diagnosis; acceptance stays anchored on
         fresh REAL items so synthesis cannot skew the gate."""
         st = self.state
+        no_banks = not st["banks"]
         if not st["frozen_val"]:
-            items = self.clean_fetch(400)
+            if no_banks:
+                items = self.synthesize_items(180, "")
+            else:
+                items = self.clean_fetch(400)
             random.Random(0).shuffle(items)
             st["frozen_val"] = items[:150]
             st["train"] = items[150:]
             self.save()
-        if rnd > 0:
+        if rnd > 0 and not no_banks:
             st["train"].extend(self.clean_fetch(150))
             self.save()
-        synth = self.synthesize_items(45, st.get("last_diagnosis", ""))
+        synth = self.synthesize_items(90 if no_banks else 45,
+                                      st.get("last_diagnosis", ""))
         st.setdefault("synth", []).extend(synth)
         self.save()
         train = st["train"][-260:] + st["synth"][-90:]
@@ -829,7 +840,8 @@ class AutoLoop:
                  if not ok]
         score = 1 - len(fails) / max(1, len(train))
         cands = self.reflect_candidates(fails, score, n_cands, rnd)
-        fresh = self.clean_fetch(120)
+        fresh = (self.synthesize_items(120, st.get("last_diagnosis", ""))
+                 if no_banks else self.clean_fetch(120))
         inc = self.eval_on(st["skill"], fresh)
         best, best_stat = None, (0, 0.0)
         for c in cands:
@@ -957,6 +969,9 @@ def main() -> None:
     loop.derive_spec()
     loop.discover_banks()
     no_accept = 0
+    if not loop.state["banks"]:
+        print("[auto] no banks -> forcing synthesis (sipdo) mode", flush=True)
+        loop.sipdo = True
     while loop.state["round"] < args.rounds:
         if loop.curriculum:
             rec = loop.curriculum_round(loop.state["round"], args.cands)
