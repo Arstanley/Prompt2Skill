@@ -915,7 +915,13 @@ class AutoLoop:
 
     def finalize(self) -> None:
         st = self.state
-        cands = {"seed": st["spec"]["seed_skill"], "final": st["skill"]}
+        # the user's own prompt is always a candidate: the system's floor is
+        # the prompt itself (derived seeds can be WORSE than the user's words
+        # - measured: entailment seed 0.221 vs prompt-as-skill 0.82)
+        prompt_skill = (self.prompt.strip() + " Put the final answer inside "
+                        "<answer></answer> tags.")
+        cands = {"prompt": prompt_skill,
+                 "seed": st["spec"]["seed_skill"], "final": st["skill"]}
         for a in st["accepted"]:
             cands[f"r{a['round']}"] = a["skill"]
         scores = {}
@@ -924,7 +930,9 @@ class AutoLoop:
             scores[name] = sum(ok for ok, _ in res) / len(res)
             print(f"[auto final-select] {name}: {scores[name]:.3f} on frozen "
                   f"val ({len(st['frozen_val'])})", flush=True)
-        winner = max(scores, key=lambda k: (scores[k], k == "seed"))
+        # ties break toward the least-fabricated candidate: prompt, then seed
+        winner = max(scores, key=lambda k: (scores[k], k == "prompt",
+                                            k == "seed"))
         out = self.wd / "final_skill"
         out.mkdir(exist_ok=True)
         (out / "SKILL.md").write_text(
