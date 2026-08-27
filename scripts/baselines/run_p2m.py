@@ -137,8 +137,10 @@ def main() -> None:
     print(f"[p2m] generated {len(dataset)} examples", flush=True)
 
     import datasets as hfds
-    d = dataset.train_test_split(test_size=0.1, seed=0)
-    train_ds, val_ds = d["train"], d["test"]
+    dataset = dataset.filter(
+        lambda r: r["input_col"] not in ("N/A", "", None)
+        and r["output_col"] not in ("N/A", "", None))
+    print(f"[p2m] {len(dataset)} usable examples", flush=True)
 
     from prompt2model.model_trainer.generate import GenerationModelTrainer
     trainer = GenerationModelTrainer(
@@ -150,8 +152,8 @@ def main() -> None:
         {"output_dir": str(args_output), "num_train_epochs": 3,
          "per_device_train_batch_size": 16, "evaluation_strategy": "no"},
         training_datasets=[hfds.Dataset.from_dict(
-            {"model_input": train_ds["model_input"],
-             "model_output": train_ds["model_output"]})],
+            {"model_input": dataset["input_col"],
+             "model_output": dataset["output_col"]})],
     )
     trained_model.save_pretrained(out_dir / "final_model")
     trained_tokenizer.save_pretrained(out_dir / "final_model")
