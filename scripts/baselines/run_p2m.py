@@ -119,15 +119,21 @@ def main() -> None:
     prompt_spec.parse_from_prompt(cfg["prompt"])
     print("[p2m] instruction:", prompt_spec.instruction[:200], flush=True)
 
-    from prompt2model.dataset_generator.base import DatasetSplit
-    from prompt2model.dataset_generator.prompt_based import (
-        PromptBasedDatasetGenerator)
-    generator = PromptBasedDatasetGenerator(
-        initial_temperature=0.4, max_temperature=1.4,
-        responses_per_request=3)
-    dataset = generator.generate_dataset_split(
-        prompt_spec, 1000, split=DatasetSplit.TRAIN)
-    dataset.save_to_disk(out_dir / "generated_dataset")
+    import datasets as _hf
+    gen_dir = out_dir / "generated_dataset"
+    if gen_dir.exists():
+        dataset = _hf.load_from_disk(str(gen_dir))
+        print(f"[p2m] resumed {len(dataset)} generated examples", flush=True)
+    else:
+        from prompt2model.dataset_generator.base import DatasetSplit
+        from prompt2model.dataset_generator.prompt_based import (
+            PromptBasedDatasetGenerator)
+        generator = PromptBasedDatasetGenerator(
+            initial_temperature=0.4, max_temperature=1.4,
+            responses_per_request=3)
+        dataset = generator.generate_dataset_split(
+            prompt_spec, 1000, split=DatasetSplit.TRAIN)
+        dataset.save_to_disk(gen_dir)
     print(f"[p2m] generated {len(dataset)} examples", flush=True)
 
     import datasets as hfds
