@@ -91,11 +91,18 @@ def main() -> None:
             pass
         return resp
 
+    def _nothink(k):
+        msgs = k.get("messages")
+        if msgs and isinstance(msgs[-1].get("content"), str) \
+                and msgs[-1].get("role") == "user":
+            msgs[-1]["content"] = msgs[-1]["content"] + " /no_think"
+        return k
+
     def _comp(*a, **k):
-        return _strip(_oc(*a, **k))
+        return _strip(_oc(*a, **_nothink(k)))
 
     async def _acomp(*a, **k):
-        return _strip(await _oa(*a, **k))
+        return _strip(await _oa(*a, **_nothink(k)))
 
     litellm.completion, litellm.acompletion = _comp, _acomp
 
@@ -119,7 +126,7 @@ def main() -> None:
         initial_temperature=0.4, max_temperature=1.4,
         responses_per_request=3)
     dataset = generator.generate_dataset_split(
-        prompt_spec, 3000, split=DatasetSplit.TRAIN)
+        prompt_spec, 1000, split=DatasetSplit.TRAIN)
     dataset.save_to_disk(out_dir / "generated_dataset")
     print(f"[p2m] generated {len(dataset)} examples", flush=True)
 
