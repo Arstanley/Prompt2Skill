@@ -72,6 +72,33 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     cfg = TASKS[task]
 
+    # Qwen3 emits <think>...</think> reasoning blocks that Prompt2Model's
+    # parsers reject; strip them at the litellm layer (backend shim, not a
+    # baseline modification) BEFORE prompt2model binds completion fns.
+    import re as _re
+
+    import litellm
+    _oc, _oa = litellm.completion, litellm.acompletion
+
+    def _strip(resp):
+        try:
+            for ch in resp.choices:
+                c = ch.message.content
+                if c:
+                    ch.message.content = _re.sub(
+                        r"<think>.*?</think>", "", c, flags=_re.S).strip()
+        except Exception:
+            pass
+        return resp
+
+    def _comp(*a, **k):
+        return _strip(_oc(*a, **k))
+
+    async def _acomp(*a, **k):
+        return _strip(await _oa(*a, **k))
+
+    litellm.completion, litellm.acompletion = _comp, _acomp
+
     from prompt2model.utils import api_tools
     from prompt2model.utils.api_tools import APIAgent
     api_tools.default_api_agent = APIAgent(
