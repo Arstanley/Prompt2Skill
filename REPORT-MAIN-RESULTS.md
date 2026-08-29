@@ -291,6 +291,69 @@ have room to pay off. Data policy is not the binding constraint of the
 closed loop; reflection authorship (Ablation A/B) and solver capability
 are.
 
+## Baseline skills — existing general prompts, adapted variants
+## (reviewer-proofing the direct-vs-system comparison; 2026-08-27/28)
+
+Conditions: CoT = zero-shot CoT (Kojima et al. 2022) verbatim; PS+ =
+Plan-and-Solve+ (Wang et al., ACL 2023) verbatim; PS+A = PS+ with ONE
+task-naming sentence prepended (the "trivially adapt a general file"
+move). Note: Anthropic's public skill library contains no applicable
+general problem-solving skill (all tool/domain-bound) — the literature
+prompts ARE the existing general skills.
+
+| 32B | direct | CoT | PS+ | PS+A | P2S system |
+|---|---|---|---|---|---|
+| SearchQA | 0.613 | 0.693 | 0.698 | 0.737 | **0.777 ± 0.019** |
+| SQuAD | 0.695 | 0.615 | 0.640 | 0.657 | **0.820** |
+| AIME | 0.217 | 0.217 | 0.233 | 0.208 | 0.242 (n.s.) |
+
+| 8B | direct | CoT | PS+ | PS+A | P2S system |
+|---|---|---|---|---|---|
+| SearchQA | 0.433 | 0.569 | 0.571 | 0.645 | 0.640 ± 0.020 (TIE) |
+| SQuAD | 0.737 | 0.697 | 0.647 | 0.672 | **0.825** |
+| AIME | 0.200 | 0.192 | 0.175 | 0.175 | 0.175 |
+
+Readings: general prompts help SearchQA (reasoning scaffold + domain
+naming buys +8-12pp) but plateau — P2S beats the best general condition
+by +4.0pp at 32B (z≈2.4, n=1400); at 8B PS+A ties P2S (honest cell).
+On SQuAD every general skill lands BELOW direct at both scales (span
+conventions are in no general file; P2S +16pp over the best general).
+AIME: capability wall, all conditions within noise. One-shot generated
+skills (Ryan's condition) = Ablation C (≈direct or worse) — appendix.
+
+## Prompt2Skill vs Prompt2Model — same-dataset cross-table (2026-08-27)
+
+Input = the identical NL prompt for both systems (prompt-only, no
+examples); both powered by local Qwen3-32B end to end; identical test
+sets and metric code. P2M rerun = their open-source pipeline
+(generation-only: dataset-retrieval dep unbuildable, and on SQuAD it
+would retrieve the eval set itself; 1000-example cap; flan-t5-base).
+
+| dataset (metric) | P2S system | P2M rerun | P2M paper* |
+|---|---|---|---|
+| SQuAD (EM) | **0.820** | 0.171 | 0.615 |
+| MCoNaLa-ja (ChrF++) | **30.6** | 11.4 | 13.1 |
+| Temporal (ChrF++) | **25.7** | 15.1 | 55.2 |
+| Ecommerce Text (acc) | **0.877** | 0.787 | — |
+| Textual Entailment (acc) | **0.837** | 0.637 | — |
+
+*paper numbers use gpt-3.5 generation + dataset/model retrieval +
+few-shot examples in the prompt. Matched-condition: P2S 5/5. Vs their
+published numbers: P2S wins SQuAD +20.5pp and MCoNaLa 2.3x; Temporal is
+their one win (55.2), attributable to few-shot format access — the
+identical Qwen scores 69.8 the moment one sentence specifies the target
+format, and prompt-only synthesis invented a DIFFERENT format (loop
+accepted it at z=4.9; zero exact-format matches on test). Lesson pair:
+(a) only real data carries real conventions; (b) P2M's published wins
+ride on example-carrying prompts (P+E), which is the input-parity rerun
+to add if contested.
+
+Framework changes shipped during this program: router generate-branch
+(discovery failure -> synthesis-mode training), prompt-as-floor final
+selection (user prompt always a candidate; ties break toward it), stem-
+match entailment scoring (verb-form answers), Qwen think-block/format
+shims for the P2M baseline harness.
+
 ## Superseded/legacy rows (appendix)
 Sonnet SearchQA (self-reflection era): direct 0.894 / seed 0.905 / loop
 0.905. NQ-open row (32B): 0.167/0.170/0.169. DocVQA-2026: VL-32B 0.130,
