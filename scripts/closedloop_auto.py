@@ -924,6 +924,18 @@ class AutoLoop:
                  "seed": st["spec"]["seed_skill"], "final": st["skill"]}
         for a in st["accepted"]:
             cands[f"r{a['round']}"] = a["skill"]
+        if not st["frozen_val"]:
+            # nothing to select on (e.g. synthesis yielded no validated
+            # items): ship the least-fabricated candidate — the prompt
+            print("[auto final-select] empty frozen val -> ship prompt",
+                  flush=True)
+            out = self.wd / "final_skill"
+            out.mkdir(exist_ok=True)
+            (out / "SKILL.md").write_text(
+                "---\nname: skill\ndescription: closed-loop auto skill\n"
+                "---\n" + prompt_skill, encoding="utf-8")
+            print(f"FINAL = prompt (no val) at {out}", flush=True)
+            return
         scores = {}
         for name, skill in cands.items():
             res = self.eval_on(skill, st["frozen_val"])
