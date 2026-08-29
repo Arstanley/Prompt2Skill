@@ -337,6 +337,14 @@ would retrieve the eval set itself; 1000-example cap; flan-t5-base).
 | Ecommerce Text (acc) | **0.877** | 0.787 | — |
 | Textual Entailment (acc) | **0.837** | 0.637 | — |
 
+**P+E arm (input parity with P2M's protocol — same prompt + 3
+exemplars, exemplars leakage-clean):** MCoNaLa 39.1 ChrF++ (exemplar-
+excluded n=207: see note; beats gpt-3.5's 37.3 and is 3x their 13.1);
+Temporal **68.8** ChrF++ / 0.69 EM (vs their 55.2 — the last losing row
+FLIPS once the input carries the format their protocol always had; the
+shipped artifact is the prompt-with-examples floor candidate). With P+E,
+P2S beats P2M's published numbers on all three of their tasks.
+
 *paper numbers use gpt-3.5 generation + dataset/model retrieval +
 few-shot examples in the prompt. Matched-condition: P2S 5/5. Vs their
 published numbers: P2S wins SQuAD +20.5pp and MCoNaLa 2.3x; Temporal is
