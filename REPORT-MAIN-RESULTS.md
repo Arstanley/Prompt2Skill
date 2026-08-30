@@ -52,7 +52,7 @@ threshold) |
 **DROP EM (n=1000; added 08-13 — new benchmark, diagnose-mode loops):**
 | solver | direct | seed | system |
 |---|---|---|---|
-| Qwen3-8B | 0.538 | 0.616 | **0.693** (spec-derived seed wins; loop adds 0 — honest) |
+| Qwen3-8B | 0.540 ± 0.003 (3) | 0.616 | **0.692 ± 0.003 (3)** (spec-derived seed wins; loop adds 0 — honest) |
 | Qwen3-32B | 0.600 | 0.610 | 0.585 (evolved skill; pool-channel gap) |
 
 DROP notes: the mixed span+number task initially mis-derived as pure-math
