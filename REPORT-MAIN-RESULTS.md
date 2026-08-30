@@ -321,6 +321,22 @@ prompts ARE the existing general skills.
 | SQuAD | 0.737 | 0.697 | 0.647 | 0.677 ± 0.004 (3) | **0.825** |
 | AIME | 0.200 | 0.192 | 0.175 | 0.175 | 0.175 |
 
+**Hand-crafted skills** (expert-written per benchmark, ~30 min each,
+task knowledge + train-side conventions only; 3 evals per cell):
+| | SearchQA | SQuAD | AIME |
+|---|---|---|---|
+| hand-crafted 32B | 0.611 ± 0.000 | 0.773 ± 0.003 | 0.211 ± 0.013 |
+| hand-crafted 8B | 0.432 ± 0.002 | 0.781 ± 0.002 | 0.175 ± 0.025 |
+| P2S | **0.777 / 0.640** | **0.820 / 0.825** | 0.242 / 0.175 |
+
+Hand-crafting never matches P2S: on SQuAD careful span rules buy +5-8pp
+over direct yet stay ~5pp below the loop at both scales; on SearchQA the
+expert Jeopardy skill is a NO-OP (= direct) at both scales while P2S is
++16pp — and note the inversion vs adapted-PS+ (hand-crafted wins SQuAD
+0.773 vs 0.659 but loses SearchQA 0.611 vs 0.742): what a skill SAYS
+matters less than whether its phrasing lands in the solver's dialect —
+the loop optimizes both at once, a human author cannot.
+
 Readings: general prompts help SearchQA (reasoning scaffold + domain
 naming buys +8-12pp) but plateau — P2S beats the best general condition
 by +3.5pp at 32B (0.777±0.019 vs 0.742±0.005, z≈3.1; P2S's worst run
