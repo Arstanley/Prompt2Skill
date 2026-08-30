@@ -311,19 +311,21 @@ prompts ARE the existing general skills.
 
 | 32B | direct | CoT | PS+ | PS+A | P2S system |
 |---|---|---|---|---|---|
-| SearchQA | 0.613 | 0.693 | 0.698 | 0.737 | **0.777 ± 0.019** |
-| SQuAD | 0.695 | 0.615 | 0.640 | 0.657 | **0.820** |
+| SearchQA | 0.613 | 0.693 | 0.698 | 0.742 ± 0.005 (3) | **0.777 ± 0.019** |
+| SQuAD | 0.695 | 0.615 | 0.640 | 0.659 ± 0.003 (3) | **0.820** |
 | AIME | 0.217 | 0.217 | 0.233 | 0.208 | 0.242 (n.s.) |
 
 | 8B | direct | CoT | PS+ | PS+A | P2S system |
 |---|---|---|---|---|---|
-| SearchQA | 0.433 | 0.569 | 0.571 | 0.645 | 0.640 ± 0.020 (TIE) |
-| SQuAD | 0.737 | 0.697 | 0.647 | 0.672 | **0.825** |
+| SearchQA | 0.433 | 0.569 | 0.571 | 0.642 ± 0.003 (3) | 0.640 ± 0.020 (TIE) |
+| SQuAD | 0.737 | 0.697 | 0.647 | 0.677 ± 0.004 (3) | **0.825** |
 | AIME | 0.200 | 0.192 | 0.175 | 0.175 | 0.175 |
 
 Readings: general prompts help SearchQA (reasoning scaffold + domain
 naming buys +8-12pp) but plateau — P2S beats the best general condition
-by +4.0pp at 32B (z≈2.4, n=1400); at 8B PS+A ties P2S (honest cell).
+by +3.5pp at 32B (0.777±0.019 vs 0.742±0.005, z≈3.1; P2S's worst run
+exceeds PS+A's best); at 8B PS+A ties P2S (0.642±0.003 vs 0.640±0.020 —
+honest cell).
 On SQuAD every general skill lands BELOW direct at both scales (span
 conventions are in no general file; P2S +16pp over the best general).
 AIME: capability wall, all conditions within noise. One-shot generated
