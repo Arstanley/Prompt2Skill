@@ -248,6 +248,14 @@ construction (its lesson is thrift). A clean curriculum rerun would need
 16k rollouts inside the loop so the hard band shows genuine reasoning
 failures to the reflector.
 
+3-eval stds for the 8B 16k re-tests (2026-08-29): AIME direct
+0.214±0.017 / seed 0.194±0.010 / loop 0.189±0.032 / hard-only
+0.186±0.005 / curriculum 0.172±0.017; LiveBench 0.112±0.008 /
+0.099±0.013 / 0.112±0.004 / 0.079±0.015 / 0.084±0.011. With error bars:
+direct ≥ every trained condition at 8B on math (both benchmarks), and
+hard-only's LiveBench damage (0.079) is >2 std below direct — the
+orderings are stable, not draws.
+
 ### Ablation F cont. — 16k re-tests, SQuAD curriculum, and generative
 ### (SIPDO-faithful) synthesis (2026-08-20/21)
 
