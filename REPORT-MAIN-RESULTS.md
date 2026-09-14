@@ -321,8 +321,10 @@ prompts ARE the existing general skills.
 | SQuAD | 0.737 | 0.697 | 0.647 | 0.677 ± 0.004 (3) | **0.825** |
 | AIME | 0.200 | 0.192 | 0.175 | 0.175 | 0.175 |
 
-**Hand-crafted skills** (expert-written per benchmark, ~30 min each,
-task knowledge + train-side conventions only; 3 evals per cell):
+**Task-crafted skills** (authored by the assisting LLM from task
+knowledge + train-side conventions, ~30 min each; honestly labeled: NOT
+human-written — for genuinely human-written skills found online see the
+SkillOpt-skills rows below; 3 evals per cell):
 | | SearchQA | SQuAD | AIME |
 |---|---|---|---|
 | hand-crafted 32B | 0.611 ± 0.000 | 0.773 ± 0.003 | 0.211 ± 0.013 |
@@ -336,6 +338,16 @@ expert Jeopardy skill is a NO-OP (= direct) at both scales while P2S is
 0.773 vs 0.659 but loses SearchQA 0.611 vs 0.742): what a skill SAYS
 matters less than whether its phrasing lands in the solver's dialect —
 the loop optimizes both at once, a human author cannot.
+
+**SkillOpt's published skills on our harness** (verbatim from
+microsoft/SkillOpt; only the answer-tag harness sentence appended):
+their human-written SearchQA initial skill is an EMPTY placeholder ("No
+learned rules yet") — documenting that even SkillOpt's authors start
+from nothing on this task; their human-written LiveMath heuristics and
+SB skill are real. We evaluate the initials AND their gpt5.5-trained
+checkpoints (ckpt-qa 9.9KB, ckpt-math 3.3KB) at both scales — the
+trained-artifact-vs-trained-artifact comparison. Results pending
+(labels qonly-hw/ckpt-*, lm-hw/ckpt-*).
 
 Readings: general prompts help SearchQA (reasoning scaffold + domain
 naming buys +8-12pp) but plateau — P2S beats the best general condition
