@@ -1,0 +1,228 @@
+{
+  "repository": "https://github.com/microsoft/SkillOpt",
+  "tag": "v0.2.0",
+  "commit": "e4ea6a6771e797ef820cdd8bfea64c57e0481065",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "LICENSE.md",
+      "upstream_path": "LICENSE",
+      "sha256": "9515a04280cf50ce154eb3ab8fa375c7cc5e6b45ea5cb23b7ff3830737020c15"
+    },
+    {
+      "path": "envs/docvqa/prompts/analyst_error.md",
+      "upstream_path": "skillopt/envs/docvqa/prompts/analyst_error.md",
+      "sha256": "29ff71f094b66472b015a4dabc68a3d5d77e9e72a086f9e09b74643c237bdb54"
+    },
+    {
+      "path": "envs/docvqa/prompts/analyst_success.md",
+      "upstream_path": "skillopt/envs/docvqa/prompts/analyst_success.md",
+      "sha256": "71052e02f76ad03b3e1755c88dfb2932fd69fe27326be0afd5e09c2cf1d2654b"
+    },
+    {
+      "path": "envs/docvqa/prompts/rollout_system.md",
+      "upstream_path": "skillopt/envs/docvqa/prompts/rollout_system.md",
+      "sha256": "f6484254d7e4a8bc8504caab5090937e650c4ffda1baa233d5be65202560ffd9"
+    },
+    {
+      "path": "envs/docvqa/skills/initial.md",
+      "upstream_path": "skillopt/envs/docvqa/skills/initial.md",
+      "sha256": "60fa9bae90590a50970c9d5d33d92eaa412bf1fa380bd00c8343430202795d97"
+    },
+    {
+      "path": "envs/livemathematicianbench/prompts/analyst_error.md",
+      "upstream_path": "skillopt/envs/livemathematicianbench/prompts/analyst_error.md",
+      "sha256": "9cd5e3449b9013fb67b6dec930486bd8c23c7128f2746f97a1ca29b07b178150"
+    },
+    {
+      "path": "envs/livemathematicianbench/prompts/analyst_success.md",
+      "upstream_path": "skillopt/envs/livemathematicianbench/prompts/analyst_success.md",
+      "sha256": "42619d41000d16b7e5194e5dd09ba67fcd65d1c5ae8b04b4097c38e45a02750d"
+    },
+    {
+      "path": "envs/livemathematicianbench/prompts/rollout_system.md",
+      "upstream_path": "skillopt/envs/livemathematicianbench/prompts/rollout_system.md",
+      "sha256": "506702528eabd178a7f4e3f4a44339175a712cec8d6d68e4c3c7032e9f6c3df6"
+    },
+    {
+      "path": "envs/livemathematicianbench/skills/initial.md",
+      "upstream_path": "skillopt/envs/livemathematicianbench/skills/initial.md",
+      "sha256": "84d545e168a047349fe4f6851708c6e34a7fc755c6ae3804775cbc671a8aab3f"
+    },
+    {
+      "path": "envs/officeqa/prompts/analyst_error.md",
+      "upstream_path": "skillopt/envs/officeqa/prompts/analyst_error.md",
+      "sha256": "7e29d2009757776fe02e1d5278bd4f3aae541e15af47bbaadf71d34bfe92073e"
+    },
+    {
+      "path": "envs/officeqa/prompts/analyst_success.md",
+      "upstream_path": "skillopt/envs/officeqa/prompts/analyst_success.md",
+      "sha256": "5569d91461e70e04eaa9e362b6cd0de1f95294b0cbf1f0ef00f923d2c9143195"
+    },
+    {
+      "path": "envs/officeqa/prompts/rollout_system.md",
+      "upstream_path": "skillopt/envs/officeqa/prompts/rollout_system.md",
+      "sha256": "dccf88db96ad91011c1ffd49339b3312db30c7e5f26d92dd2123f81cd5ba49f0"
+    },
+    {
+      "path": "envs/officeqa/skills/initial.md",
+      "upstream_path": "skillopt/envs/officeqa/skills/initial.md",
+      "sha256": "9d377d1c2906981be23fef1ce93e349f2b63f8f49a40d9368f191d95987b20ab"
+    },
+    {
+      "path": "envs/searchqa/prompts/analyst_error.md",
+      "upstream_path": "skillopt/envs/searchqa/prompts/analyst_error.md",
+      "sha256": "ac58184f03e2198244ace28a9339674256061a62433787aed358954e6a031a19"
+    },
+    {
+      "path": "envs/searchqa/prompts/analyst_success.md",
+      "upstream_path": "skillopt/envs/searchqa/prompts/analyst_success.md",
+      "sha256": "0a169f33a141ed544b460d3f800f9dd2da28450d42b93556a3656cf8a45f0322"
+    },
+    {
+      "path": "envs/searchqa/prompts/rollout_system.md",
+      "upstream_path": "skillopt/envs/searchqa/prompts/rollout_system.md",
+      "sha256": "080659db39377c7cb5673063466e16c51446397d09aa3f0382152cea3ca1abbe"
+    },
+    {
+      "path": "envs/searchqa/skills/initial.md",
+      "upstream_path": "skillopt/envs/searchqa/skills/initial.md",
+      "sha256": "d3ed21de4a5216da7c3cd63acc2330dc78227524753c9d29573e6692f48d6709"
+    },
+    {
+      "path": "envs/spreadsheetbench/prompts/analyst_error.md",
+      "upstream_path": "skillopt/envs/spreadsheetbench/prompts/analyst_error.md",
+      "sha256": "2e5aeb30856529ff39e40c84483a55971744f9c97fdb679b98e07bcebd668839"
+    },
+    {
+      "path": "envs/spreadsheetbench/prompts/analyst_success.md",
+      "upstream_path": "skillopt/envs/spreadsheetbench/prompts/analyst_success.md",
+      "sha256": "6c71d691286275f8cf775a5517e16d705bd31d2b4bce6b4136b59a7a9ba3abf2"
+    },
+    {
+      "path": "envs/spreadsheetbench/prompts/codegen_system.md",
+      "upstream_path": "skillopt/envs/spreadsheetbench/prompts/codegen_system.md",
+      "sha256": "a8b561ebd38fc384035cd7e9210ad679e6f84ad581233f0d51a2086e96f690b4"
+    },
+    {
+      "path": "envs/spreadsheetbench/prompts/critical_rules.md",
+      "upstream_path": "skillopt/envs/spreadsheetbench/prompts/critical_rules.md",
+      "sha256": "47a0c80e670adbfe7dbe585fd1f2db8f7e5af999f274e3644c5fc80ad92ff8e2"
+    },
+    {
+      "path": "envs/spreadsheetbench/prompts/react_system.md",
+      "upstream_path": "skillopt/envs/spreadsheetbench/prompts/react_system.md",
+      "sha256": "907cb385ea2f7a82877e0c058d880dd610de2bd7c0161f0df2920568660456af"
+    },
+    {
+      "path": "envs/spreadsheetbench/skills/initial.md",
+      "upstream_path": "skillopt/envs/spreadsheetbench/skills/initial.md",
+      "sha256": "5c49d03008aea2c7151b134da20f2258a746c7323b76f0e49ec2c1ea8c131f26"
+    },
+    {
+      "path": "prompts/analyst_error.md",
+      "upstream_path": "skillopt/prompts/analyst_error.md",
+      "sha256": "40eaf561c7fdbdfc1c7a1febd9f7c3540270ca6d5e7e0a8798c7c90b8d303200"
+    },
+    {
+      "path": "prompts/analyst_error_full_rewrite.md",
+      "upstream_path": "skillopt/prompts/analyst_error_full_rewrite.md",
+      "sha256": "a81389ca63e75f13d6aca4d2f01cd6825a364e9cca833f316de125014a2f7365"
+    },
+    {
+      "path": "prompts/analyst_error_rewrite.md",
+      "upstream_path": "skillopt/prompts/analyst_error_rewrite.md",
+      "sha256": "c393358b2be63d49bc8400944f17bcfb45f58aed5959cf6a46c2e1c1caefcd1b"
+    },
+    {
+      "path": "prompts/analyst_success.md",
+      "upstream_path": "skillopt/prompts/analyst_success.md",
+      "sha256": "0ffc8f85e13af2b14e1b9f3307a44d30ecf60e9d803ccb9190fdd9785e43fabc"
+    },
+    {
+      "path": "prompts/analyst_success_full_rewrite.md",
+      "upstream_path": "skillopt/prompts/analyst_success_full_rewrite.md",
+      "sha256": "359a7481e348a89d51e5c7ee60a3d4d1d7a5ce7fdd8193d490c64f2667aeec55"
+    },
+    {
+      "path": "prompts/analyst_success_rewrite.md",
+      "upstream_path": "skillopt/prompts/analyst_success_rewrite.md",
+      "sha256": "758bfe107d15ba1b5318f7191ea9e965fb09982b12599d62fee9db0d823f22f0"
+    },
+    {
+      "path": "prompts/lr_autonomous.md",
+      "upstream_path": "skillopt/prompts/lr_autonomous.md",
+      "sha256": "667c78c7873a28fae0e6f47c5c6ed556d76dfe337c74da986757c9e4fadb1f0e"
+    },
+    {
+      "path": "prompts/merge_failure.md",
+      "upstream_path": "skillopt/prompts/merge_failure.md",
+      "sha256": "071313895da226840164ccda6e7f01d5f849ea128037d3f337cddab66ae799db"
+    },
+    {
+      "path": "prompts/merge_failure_full_rewrite.md",
+      "upstream_path": "skillopt/prompts/merge_failure_full_rewrite.md",
+      "sha256": "adef4b6e8f0b1d7cf992e4bd9a34f633375b122cc054477c305a228627ec79ae"
+    },
+    {
+      "path": "prompts/merge_failure_rewrite.md",
+      "upstream_path": "skillopt/prompts/merge_failure_rewrite.md",
+      "sha256": "e9cd2289d8515bca4561e52d3c8da14a2fe97d1b2e77d50f0d34f2fb257326c1"
+    },
+    {
+      "path": "prompts/merge_final.md",
+      "upstream_path": "skillopt/prompts/merge_final.md",
+      "sha256": "b2c7b452032fbbe3b223e877b766ea6202775d685c3b32e68956a402e775b84b"
+    },
+    {
+      "path": "prompts/merge_final_full_rewrite.md",
+      "upstream_path": "skillopt/prompts/merge_final_full_rewrite.md",
+      "sha256": "21ee282d5720dd07dcea9ddd3cce2de893adeeed51518a0c241590130f1635bd"
+    },
+    {
+      "path": "prompts/merge_final_rewrite.md",
+      "upstream_path": "skillopt/prompts/merge_final_rewrite.md",
+      "sha256": "6a79e19eebe2fbbe20f93a6b864c7c157388bbae168980154c0cdac452bbdfe4"
+    },
+    {
+      "path": "prompts/merge_success.md",
+      "upstream_path": "skillopt/prompts/merge_success.md",
+      "sha256": "6b816bcf5526d31164b779921f3c8c847541bf92fbe26c6a38b555eb3b753712"
+    },
+    {
+      "path": "prompts/merge_success_full_rewrite.md",
+      "upstream_path": "skillopt/prompts/merge_success_full_rewrite.md",
+      "sha256": "8f1339cd57ed41af82f8ac7675891a9a58412b5c7ef4e6762a12ad8caad347ca"
+    },
+    {
+      "path": "prompts/merge_success_rewrite.md",
+      "upstream_path": "skillopt/prompts/merge_success_rewrite.md",
+      "sha256": "2b293d9a16da199cade8bdade560b12553577ad66aacb0f9de3ae979aa150ab7"
+    },
+    {
+      "path": "prompts/meta_skill.md",
+      "upstream_path": "skillopt/prompts/meta_skill.md",
+      "sha256": "b2bab7f7635cd2a94348de6adf15ceaa247ddabd0a2a8bb7c53eab5cfca7deba"
+    },
+    {
+      "path": "prompts/ranking.md",
+      "upstream_path": "skillopt/prompts/ranking.md",
+      "sha256": "8bf37725b7b328d8d54af7a8fb173179bdd0f02b57399ed2cc7a5b5d25edea8a"
+    },
+    {
+      "path": "prompts/ranking_rewrite.md",
+      "upstream_path": "skillopt/prompts/ranking_rewrite.md",
+      "sha256": "2ff8c755188704352cb7dd5c57bbce66c506145a5a5cd212b8881bd09d608031"
+    },
+    {
+      "path": "prompts/rewrite_skill.md",
+      "upstream_path": "skillopt/prompts/rewrite_skill.md",
+      "sha256": "2da412ee1d92ab32e59f8a33e2816a2c315edef5e2906d7628d8d093ae0dc68a"
+    },
+    {
+      "path": "prompts/slow_update.md",
+      "upstream_path": "skillopt/prompts/slow_update.md",
+      "sha256": "7f6f97d2283a370ad072a91ad61e152551f4f4eb4f519c9a1c5c60679b4782f2"
+    }
+  ]
+}

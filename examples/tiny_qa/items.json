@@ -1,0 +1,22 @@
+[
+  {
+    "id": "toy-0",
+    "input": "What is 2 + 3?",
+    "reference_output": "5"
+  },
+  {
+    "id": "toy-1",
+    "input": "What is 4 + 4?",
+    "reference_output": "8"
+  },
+  {
+    "id": "toy-2",
+    "input": "What is 6 - 2?",
+    "reference_output": "4"
+  },
+  {
+    "id": "toy-3",
+    "input": "What is 3 + 6?",
+    "reference_output": "9"
+  }
+]

@@ -1,0 +1,44 @@
+[project]
+name = "prompt2skill"
+version = "0.1.0"
+description = "Build and refine reusable skills from natural-language task requests"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.40,<3",
+    "smolagents>=1.26,<2",
+    "datasets>=3,<6",
+    "huggingface-hub>=0.24,<2",
+    "wikipedia>=1.4,<2",
+    "ddgs>=9,<10",
+    "openpyxl>=3.1,<4",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "gepa==0.1.4"]
+optimizers = ["gepa==0.1.4", "skillopt==0.2.0"]
+claude = ["claude-agent-sdk==0.2.125"]
+
+[project.urls]
+Repository = "https://github.com/Arstanley/Prompt2Skill"
+
+[project.scripts]
+p2s = "prompt2skill.cli:main"
+p2s-auto = "prompt2skill.auto:main"
+p2s-harness = "prompt2skill.harness.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["prompt2skill*"]
+
+[tool.setuptools.package-data]
+prompt2skill = ["harness/agents/*.md", "harness/skills/*/*.md", "resources/**/*.md", "resources/**/*.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
