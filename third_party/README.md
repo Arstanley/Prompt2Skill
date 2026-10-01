@@ -1,6 +1,8 @@
 # Optional integrations
 
-The automatic text loop works without these checkouts. No benchmark datasets
+The public paper workflow and portable agent skill work without these checkouts.
+These integrations belong to the retained research components described in
+[the migration guide](../docs/research.md). No benchmark datasets
 or model weights are included in this release.
 
 ## GEPA and SkillOpt

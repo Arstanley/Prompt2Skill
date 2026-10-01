@@ -1,3 +1,3 @@
-"""Prompt2Skill: graph search over real skill optimizers for agent skills."""
+"""Prompt2Skill: learn reusable skills from natural-language instructions."""
 
 __version__ = "0.1.0"

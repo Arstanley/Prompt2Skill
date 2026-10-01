@@ -1,122 +1,187 @@
+<div align="center">
+
 # Prompt2Skill
 
-Prompt2Skill builds a reusable `SKILL.md` from a natural-language task request.
-It discovers or generates practice data, evaluates a target model, proposes
-instruction changes, and selects a skill using held-out validation examples.
-A separate author model can write the skill while the target model performs
-rollouts and determines whether an edit is accepted.
+### Unsupervised Skill Optimization From Natural Language Instructions
 
-## Install
+**Describe a task. Build practice data. Learn a reusable skill.**
 
-Python 3.10+ on Linux is supported. Start in a fresh virtual environment:
+[![arXiv](https://img.shields.io/badge/arXiv-2609.38593-b31b1b)](https://arxiv.org/abs/2609.38593)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
+[![Tests](https://github.com/Arstanley/Prompt2Skill/actions/workflows/tests.yml/badge.svg)](https://github.com/Arstanley/Prompt2Skill/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Claude_Code_%26_Codex-555)](#use-in-claude-code-or-codex)
+
+[Paper](https://arxiv.org/abs/2609.38593) · [Quick start](#quick-start) · [Agent skill](#use-in-claude-code-or-codex) · [How it works](#how-it-works) · [Citation](#citation)
+
+<img src="docs/assets/teaser.png" alt="Paper teaser comparing direct prompting with Prompt2Skill: a Data Agent acquires practice data and a Skill Agent learns reusable instructions through reflective optimization." width="100%">
+
+</div>
+
+Prompt2Skill turns a natural-language task description into a reusable
+`SKILL.md`, tailored to a target model through execution feedback. A **Data
+Agent** discovers or synthesizes practice items. A **Skill Agent** proposes
+instruction edits, tests them against the incumbent, and selects the final
+skill on a frozen validation set. No model weight updates or user-curated
+training dataset are required.
+
+The [paper](https://arxiv.org/abs/2609.38593) studies question answering, reading comprehension, spreadsheet
+manipulation, and mathematical reasoning, reporting an average gain of
+**10.8 percentage points** over direct prompting. These are paper results,
+not a guarantee for new tasks; see [implementation scope](docs/paper-workflow.md).
+
+## Quick start
+
+The reference implementation supports objectively scored text tasks on Python
+3.10+. Linux is the CI platform. Use an existing OpenAI-compatible target model
+endpoint; Prompt2Skill does not start a model server or require a local GPU.
 
 ```bash
+git clone https://github.com/Arstanley/Prompt2Skill.git
+cd Prompt2Skill
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
-p2s-auto --help
-pytest -q
-```
+python -m pip install -e .
 
-The automatic text workflow does not require a GPU in this process. Point it
-at an existing OpenAI-compatible model server, such as a separately running
-vLLM server. Remote endpoints work through the same interface.
-
-## Build a text skill
-
-```bash
-p2s-auto runs/my-skill \
-  --prompt "Answer short factual questions with a concise answer." \
+p2s runs/my-skill \
+  --prompt "Read a passage and answer its question with a concise answer." \
   --solver-base-url http://127.0.0.1:8000/v1 \
   --solver-model Qwen/Qwen3-8B \
   --rounds 3 --cands 3
 ```
 
-The output is `runs/my-skill/final_skill/SKILL.md`. The directory also contains
-setup decisions, optimization state, candidate skills, and token accounting.
-Repeat the command with the same arguments to resume. Use a new directory
-when changing the task or initialization.
+Your learned instructions are saved to **`runs/my-skill/final_skill/SKILL.md`**.
+The run also retains its task specification, candidate history, and token ledger.
+Use `p2s --help` for options. `p2s-auto` is a compatibility alias for the same
+implementation.
 
-To use a separate author, export `P2S_AGENT_MODEL`, `P2S_AGENT_BASE_URL`, and
-`P2S_AGENT_API_KEY`. For a remote solver, set `P2S_SOLVER_API_KEY` and pass its
-URL and model via the solver flags. Credentials stay in environment variables;
-`.env.example` lists the available settings and is not loaded automatically.
-The author defaults to the solver when no separate author is configured.
+For a remote target, export `P2S_SOLVER_API_KEY` and pass its URL and model. To
+use a separate model for authoring, set `P2S_AGENT_MODEL`, `P2S_AGENT_BASE_URL`,
+and `P2S_AGENT_API_KEY`. Otherwise, the target also authors the skill. See
+[configuration and run artifacts](docs/paper-workflow.md) and [`.env.example`](.env.example).
 
-To initialize from an existing skill, add `--seed-skill path/to/SKILL.md`.
-Its bytes are archived and checked on resume; the original seed remains a
-candidate during final selection.
+## Use in Claude Code or Codex
 
-## How the text workflow works
+Prompt2Skill is also a **skill that builds skills**. The coding agent performs
+data collection, target execution, reflection, and selection using its own tools.
+A small standard-library helper checks data splits and computes the paper's
+acceptance rule. This does not require installing the Python package above.
 
-1. Derive a task specification and seed from the request, then review their
-   consistency against a shared answer-format contract.
-2. Search public Hugging Face datasets, broaden empty descriptive queries to
-   keywords, and validate schema, task compatibility, and answerability.
-3. Bootstrap 400 practice items, reserving 150 for final skill selection. If
-   retrieval fails, use bounded generation and solver-side probe validation.
-4. Reflect on failures, evaluate candidate edits on fresh acceptance examples,
-   and accept an edit only when its paired improvement clears the gate.
-5. Stop after the round limit or three rounds without an accepted edit; select
-   the final skill on the reserved examples.
-
-Framework instruction templates are shared across tasks. Generated task
-specifications and learned skills are expected to differ by task. The text
-workflow supports exact short-answer, numeric, and containment scoring; it is
-not a general semantic grader for arbitrary long-form outputs. Its current
-normalization is primarily suited to English and numeric answers.
-
-`--exclude-datasets` and `--exclude-questions` allow an evaluation harness to
-exclude known held-out sources and questions during construction. No
-benchmark datasets or benchmark-specific prompting scripts are included in
-this release. Historical paper experiments may use older protocols; see
-[the release notes](docs/release-notes.md).
-
-## Graph optimizers and agent harness
-
-The repository also includes the graph engine, task-package data agent,
-markdown agent harness, and GEPA, SkillOpt, and Trace2Skill integrations:
+From a clone of this repository, install the same skill bundle into either host:
 
 ```bash
-python -m pip install -e ".[optimizers]"
-p2s --help
-p2s-harness --help
-p2s --llm-base-url http://127.0.0.1:8000/v1 --llm-model Qwen/Qwen3-8B \
-  skill --prompt "Answer short factual questions." --out runs/graph-skill \
-  --n-items 200 --budget 400 --max-steps 10
+# Choose your host; --user makes the skill available across your projects.
+python scripts/install_skill.py --agent claude --user
+python scripts/install_skill.py --agent codex --user
 ```
 
-This `p2s skill` command uses the task-package/graph workflow; `p2s-auto` uses
-the shared text loop described above. They are separate research workflows,
-not interchangeable experiment protocols. External integrations and dataset
-setup are described in [third_party/README.md](third_party/README.md).
-Use `p2s analyze RUN_DIR` to inspect graph runs.
+For a project-local installation, replace `--user` with `--project /path/to/project`.
+The installer refuses to overwrite an existing skill. Open a new agent session,
+then invoke it:
 
-The offline example in `examples/tiny_qa/` illustrates a task package without
-requiring network access. Run `python examples/check_package.py` to check its
-verifier and disjoint splits.
+**Claude Code**
 
-## Runtime and costs
+```text
+/prompt2skill Build a skill for extracting invoice fields as JSON.
+Use Claude Code as the target, evaluate with an exact-field checker,
+and limit refinement to 3 rounds with 2 candidates per round.
+```
 
-Model calls can incur provider charges. Round/candidate limits bound the text
-loop; graph runs additionally support rollout limits. The token ledger records
-usage, but OpenAI-compatible calls are currently recorded with zero dollar
-cost: a configured dollar budget is not a reliable provider spending cap.
-Set spending limits at your provider when using paid APIs.
+**Codex**
 
-Data agents and file-mode verifiers can execute generated Python and shell
-commands. Subprocesses are not an OS security sandbox. Run these workflows in
-an isolated container or machine with only the files and credentials required
-for the task.
+```text
+Use $prompt2skill to build a skill for fixing small Python bugs.
+Use Codex as the target and unit tests as the evaluator.
+Limit refinement to 3 rounds with 2 candidates per round.
+```
 
-## Repository layout
+The agent needs a runnable target and a reliable verifier to measure improvement.
+If either is unavailable, it returns an explicitly unevaluated draft. This
+integration is **experimental**; host compatibility and offline protocol tests
+do not establish benchmark performance. See [the agent guide](docs/agent-skill.md).
 
-- `prompt2skill/auto.py`: shared automatic text workflow.
-- `prompt2skill/agents/`: task setup, data retrieval, and data-agent tools.
-- `prompt2skill/engine.py`, `graph/`, `policy/`, `operators/`: graph optimization.
-- `prompt2skill/harness/`: packaged agent definitions and optimizer skill docs.
-- `prompt2skill/bench/`, `rollout/`: benchmark and execution adapters.
-- `tests/`: offline regression tests; optional external integrations skip when absent.
+## How it works
 
-Experiment outputs, API keys, datasets, model weights, and machine-specific
-launchers are excluded from this source release.
+<p align="center">
+  <img src="docs/assets/framework.png" alt="Prompt2Skill method: task setup, Data Agent acquisition and validation, Skill Agent rollouts and reflective edits, paired acceptance, and frozen-set final selection." width="900">
+</p>
+
+1. **Define the task.** Infer the input/output contract and evaluator, then write
+   a seed skill before observing acquired data or model failures.
+2. **Build practice data.** Retrieve, adapt, or synthesize task-matched items;
+   validate references and remove duplicates.
+3. **Refine through execution.** Diagnose failures and propose reusable
+   instruction changes. Test every candidate and the incumbent on the same
+   fresh acceptance batch.
+4. **Accept measured gains.** Require more paired wins than losses and the
+   paper's acceptance statistic `z ≥ 1`; retain accepted checkpoints.
+5. **Select and export.** Compare initial and accepted skills on a frozen set
+   in one terminal selection stage. Export the winner as `SKILL.md`.
+
+The frozen set is reserved for final selection, never for writing candidate
+edits. The Python CLI and the native agent skill share this protocol; their
+execution environments and data-acquisition schedules differ.
+
+## Documentation
+
+| Guide | Contents |
+| --- | --- |
+| [Paper workflow](docs/paper-workflow.md) | Configuration, scoring, data roles, artifacts, and scope |
+| [Claude Code and Codex](docs/agent-skill.md) | Installation, target execution, evaluation, and limitations |
+| [Migration and research code](docs/research.md) | Retired entry points and retained optimizer integrations |
+| [Release notes](docs/release-notes.md) | Release history and validation boundaries |
+| [Third-party integrations](third_party/README.md) | Upstream resources, provenance, and optional adapters |
+
+## Development
+
+```bash
+python -m pip install -e ".[dev]" build
+pytest -q
+python examples/check_package.py
+python -m build
+```
+
+The tests use offline fixtures; optional benchmark integrations skip when their
+external data/checkouts are absent. Contributions that improve task-independent
+data validation, evaluation, agent portability, or reproducibility are welcome.
+Include a minimal reproducer and relevant tests with behavior changes.
+
+```text
+prompt2skill/auto.py       Paper workflow reference implementation
+prompt2skill/agents/       Task setup and data acquisition
+skills/prompt2skill/       Portable skill for Claude Code and Codex
+scripts/install_skill.py  Host-specific installation of the shared bundle
+docs/                     Usage, protocol, and migration notes
+tests/                    Offline regression tests
+```
+
+Model calls use your configured provider or agent account and may incur charges.
+Round/candidate limits bound refinement; the token ledger is not a provider
+spending cap. Generated code and verifiers need an isolated execution environment;
+a subprocess alone is not a security sandbox.
+
+## Citation
+
+If you use Prompt2Skill in your research, please cite our paper:
+
+```bibtex
+@misc{ni2026prompt2skill,
+  title         = {Prompt2Skill: Unsupervised Skill Optimization From Natural Language Instructions},
+  author        = {Bo Ni and Li Li and Ryan A. Rossi and Franck Dernoncourt and Tyler Derr},
+  year          = {2026},
+  eprint        = {2609.38593},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2609.38593}
+}
+```
+
+## License
+
+Original project code, documentation, and the Prompt2Skill agent skill are
+licensed under [Apache-2.0](LICENSE), unless otherwise indicated.
+See [NOTICE](NOTICE) for attribution and third-party licensing.
+
+Bundled third-party files retain their own license notices. The figures are
+reproduced unchanged from [the paper](https://arxiv.org/abs/2609.38593) by Bo Ni
+et al., published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

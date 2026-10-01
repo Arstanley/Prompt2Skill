@@ -3,6 +3,8 @@ name = "prompt2skill"
 version = "0.1.0"
 description = "Build and refine reusable skills from natural-language task requests"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "prompt2skill/resources/skillopt/LICENSE.md"]
 requires-python = ">=3.10"
 dependencies = [
     "openai>=1.40,<3",
@@ -23,14 +25,14 @@ claude = ["claude-agent-sdk==0.2.125"]
 
 [project.urls]
 Repository = "https://github.com/Arstanley/Prompt2Skill"
+Paper = "https://arxiv.org/abs/2609.38593"
 
 [project.scripts]
 p2s = "prompt2skill.cli:main"
 p2s-auto = "prompt2skill.auto:main"
-p2s-harness = "prompt2skill.harness.cli:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

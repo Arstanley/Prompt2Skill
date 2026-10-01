@@ -80,7 +80,8 @@ def cmd_auto(args) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="p2s-harness")
+    ap = argparse.ArgumentParser(prog="python -m prompt2skill.harness.cli",
+                                 description="Legacy markdown-agent harness; use p2s for the paper workflow.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn, needs_prompt in (("data", cmd_data, True),
                                    ("model", cmd_model, False),

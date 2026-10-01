@@ -15,7 +15,7 @@ Layout (user design, 2026-08-03):
                      (smolagents backend today; the .md format is
                      runtime-agnostic so a Claude Agent SDK backend can slot
                      in — the proxy speaks /v1/messages).
-  cli.py             p2s-harness: prompt -> dataset -> skill, end to end.
+  cli.py             legacy harness CLI, available as a Python module.
 
 Test evaluation stays OUTSIDE the harness: agents see train/val only.
 """

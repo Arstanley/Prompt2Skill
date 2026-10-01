@@ -167,7 +167,7 @@ def run_optimizer(optimizer: str, pool_dir: str, run_name: str,
     cfg_path.write_text(yaml.safe_dump(cfg, sort_keys=False))
     target_url = os.environ.get("P2S_TARGET_LLM_BASE_URL",
                                 "http://127.0.0.1:8000/v1")
-    cmd = [sys.executable, "-m", "prompt2skill.cli",
+    cmd = [sys.executable, "-m", "prompt2skill.research_cli",
            "--llm-base-url", target_url,
            "run", "-c", str(cfg_path), "--run-dir", str(run_dir),
            "--max-steps", str(int(max_steps))]

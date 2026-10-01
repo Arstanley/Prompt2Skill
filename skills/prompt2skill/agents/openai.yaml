@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt2Skill"
+  short_description: "Learn reusable skills through execution feedback"
+  default_prompt: "Use $prompt2skill to turn my task description into an evaluated, reusable skill."

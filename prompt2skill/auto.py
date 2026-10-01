@@ -13,7 +13,7 @@ Benchmark-specific code lives ONLY in evaluation adapters; the two
 has no test set to protect), not task knowledge.
 
 Usage:
-  closedloop_auto.py <workdir> --prompt "I want a model that ..."
+  p2s <workdir> --prompt "I want a model that ..."
       [--exclude-datasets id1,id2] [--exclude-questions test.json]
       [--rounds 5] [--cands 5]
 """
@@ -1026,7 +1026,7 @@ class AutoLoop(_AutoLoop):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="p2s-auto", description="Build a text skill from a task request.")
+    ap = argparse.ArgumentParser(prog="p2s", description="Build a text skill with the Prompt2Skill paper workflow.")
     ap.add_argument("workdir")
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--exclude-datasets", default="")
@@ -1035,14 +1035,14 @@ def main() -> None:
     ap.add_argument("--cands", type=int, default=5)
     ap.add_argument("--solver-base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
-    ap.add_argument("--diagnose-mode", action="store_true")
-    ap.add_argument("--difficulty-filter", action="store_true")
-    ap.add_argument("--curriculum", action="store_true")
-    ap.add_argument("--sipdo", action="store_true")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
     ap.add_argument("--seed-skill", type=Path, help="Frozen skill file/directory used to initialize a fresh run")
     args = ap.parse_args()
+    if args.rounds < 1 or args.cands < 1:
+        ap.error("--rounds and --cands must be positive")
+    if not args.prompt.strip():
+        ap.error("--prompt must not be empty")
     os.environ["P2S_TARGET_LLM_BASE_URL"] = args.solver_base_url
     os.environ["P2S_TARGET_MODEL"] = args.solver_model
     excl_q: set[str] = set()
@@ -1057,10 +1057,7 @@ def main() -> None:
                     args.exclude_datasets.split(","), excl_q,
                     reflector_base_url=args.reflector_base_url,
                     reflector_model=args.reflector_model)
-    loop.diagnose_mode = args.diagnose_mode
-    loop.difficulty_filter = args.difficulty_filter
-    loop.curriculum = args.curriculum
-    loop.sipdo = args.sipdo
+    loop.sipdo = False
     loop.derive_spec()
     from prompt2skill.seed_initialization import initialize_external_seed
     if initialize_external_seed(loop.state, loop.wd, args.seed_skill):
@@ -1081,9 +1078,7 @@ def main() -> None:
             loop.state["train"] = items[150:]
             loop.save()
     while loop.state["round"] < args.rounds and no_accept < 3:
-        if loop.curriculum:
-            rec = loop.curriculum_round(loop.state["round"], args.cands)
-        elif loop.sipdo:
+        if loop.sipdo:
             rec = loop.sipdo_round(loop.state["round"], args.cands)
         else:
             rec = loop.round(loop.state["round"], args.cands)

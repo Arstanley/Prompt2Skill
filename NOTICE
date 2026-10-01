@@ -1,0 +1,17 @@
+Prompt2Skill
+Copyright 2026 Prompt2Skill contributors.
+https://github.com/Arstanley/Prompt2Skill
+
+Original project code, documentation, and the Prompt2Skill agent skill are
+licensed under the Apache License, Version 2.0, unless otherwise indicated.
+
+Bundled SkillOpt resources in prompt2skill/resources/skillopt/ retain their
+MIT license and Copyright (c) 2026 Microsoft Corporation notice. See that
+directory's LICENSE.md and UPSTREAM.json for licensing and provenance.
+
+The figures in docs/assets/ are reproduced unchanged from:
+Prompt2Skill: Unsupervised Skill Optimization From Natural Language Instructions
+Bo Ni, Li Li, Ryan A. Rossi, Franck Dernoncourt, and Tyler Derr (2026).
+https://arxiv.org/abs/2609.38593
+The paper and its figures are licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
