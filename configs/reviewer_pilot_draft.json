@@ -1,0 +1,88 @@
+{
+  "status": "superseded_by_frozen_reviewer_pilot",
+  "purpose": "Separate answer-format, author strength, data-use, and optimizer effects",
+  "solver": "Qwen/Qwen3-8B",
+  "editor_and_one_shot_author": "gpt-5.5",
+  "tasks": [
+    "searchqa",
+    "squad"
+  ],
+  "replicates": 1,
+  "seed": 0,
+  "arms": [
+    {
+      "name": "format_only_direct",
+      "data": "none",
+      "optimization": "none"
+    },
+    {
+      "name": "gpt55_one_shot",
+      "data": "none",
+      "optimization": "one author call with task and output contract"
+    },
+    {
+      "name": "proxy_fewshot_4",
+      "data": "four frozen examples from the shared proxy reflection partition",
+      "optimization": "none"
+    },
+    {
+      "name": "p2s_proxy",
+      "data": "audited proxy partitions",
+      "optimization": "shared P2S recipe"
+    },
+    {
+      "name": "gepa_proxy",
+      "data": "identical audited proxy partitions",
+      "optimization": "pinned official GEPA"
+    },
+    {
+      "name": "p2s_benchmark_train",
+      "data": "benchmark training partition, with target question/passage exclusion",
+      "optimization": "same P2S recipe"
+    }
+  ],
+  "format_contracts": {
+    "searchqa": "Answer the supplied question with a concise answer, without explanation, inside <answer></answer> tags.",
+    "squad": "Answer the supplied question using the passage. Return only the supported answer span, without explanation, inside <answer></answer> tags."
+  },
+  "one_shot_author_prompt": "Write one reusable skill for the frozen target solver. Use only the supplied task description, input/output contract, and tool specification. The output contract is authoritative and may be restated in the skill. You have no demonstration examples, execution feedback, or test data. Return one self-contained skill; do not offer alternatives. Use the same skill-length and generation-token limits as the P2S initializer. Do not assume facts about an unseen benchmark.",
+  "optimization_budget": {
+    "p2s_rounds": 5,
+    "p2s_proposals_per_round": 5,
+    "initial_reflection_items": 250,
+    "reflection_growth_per_round": 150,
+    "acceptance_items_per_round": 120,
+    "final_selection_items": 150,
+    "score_based_early_stopping": false,
+    "gepa_solver_rollout_cap": null,
+    "gepa_budget_note": "Set from the frozen P2S counting convention before launch; count candidate, incumbent, and final-selection rollouts, and record actual editor tokens separately."
+  },
+  "test": {
+    "searchqa": {
+      "n": 1400,
+      "max_output_tokens": 300,
+      "metric": "question-only containment EM"
+    },
+    "squad": {
+      "n": 1000,
+      "max_output_tokens": 600,
+      "metrics": [
+        "EM",
+        "token F1"
+      ]
+    }
+  },
+  "release_conditions": [
+    "Resolve incremental spend limit and verify unreserved headroom under the shared account cap",
+    "Freeze shared framework template hashes, initializer limits, solver revision, and official GEPA revision",
+    "Freeze proxy and benchmark-training manifests with all split/source/overlap records",
+    "Specify GEPA rollout counting and final-selection policy without inspecting test outcomes",
+    "Freeze four proxy examples using seed 0 before evaluating any pilot test condition"
+  ],
+  "new_target_evaluations": 12,
+  "new_optimization_runs": 6,
+  "incremental_proxy_budget_usd": null,
+  "paid_calls_authorized_by_this_file": false,
+  "executable_protocol": "configs/reviewer_pilot.json",
+  "note": "Original draft retained for provenance. User authorized the bounded pilot on September 25; use the frozen campaign configuration."
+}

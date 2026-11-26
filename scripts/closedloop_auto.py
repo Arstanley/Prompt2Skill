@@ -211,6 +211,8 @@ class AutoLoop:
         import os
         self.diagnose_mode = False
         self.difficulty_filter = False
+        self.difficulty_gate = False
+        self.difficulty_min = 3
         self.curriculum = False
         self.reflect_bridge = self.bridge
         if not (reflector_base_url or reflector_model):
@@ -359,6 +361,9 @@ class AutoLoop:
                           f"rejected (solver 0/{len(res)} with seed skill)",
                           flush=True)
                     good = []
+            if len(good) >= 4 and self.difficulty_gate and \
+                    not self.difficulty_fits(did, good):
+                good = []
             if len(good) >= 4:
                 banks.append({"id": did, "config": cfg,
                               "input_columns": plan["input_columns"],
@@ -376,6 +381,38 @@ class AutoLoop:
         self.save()
         self.state["banks"] = banks
         self.save()
+
+    DIFFICULTY_GATE = """A user asked for a model with this request:
+"{prompt}"
+
+Candidate practice items (input and reference answer) from one data source:
+{items}
+
+Relative to the difficulty and reasoning depth the request implies, rate these
+items: 1 = far easier, 2 = easier, 3 = matched, 4 = harder, 5 = far harder.
+Judge the request's own wording (e.g. "olympiad", "multi-step"), not the
+items' topic. Reply with JSON only:
+{{"difficulty_alignment": <1-5>, "reason": "<one sentence>"}}"""
+
+    def difficulty_fits(self, did: str, sample: list[dict]) -> bool:
+        """Opt-in difficulty-alignment gate (--difficulty-gate): reject a bank
+        whose items are rated easier than the request implies. Uses only the
+        request and the candidate items (no target data); frontier judge."""
+        from prompt2skill.agents.tools import _llm, _rightmost_json
+        shown = "\n\n".join(
+            f"ITEM {i+1} input:\n{it['input'][:1500]}\n"
+            f"ITEM {i+1} reference answer: {it['answers'][0][:100]!r}"
+            for i, it in enumerate(sample[:8]))
+        out = _llm([{"role": "user", "content": self.DIFFICULTY_GATE.format(
+            prompt=self.prompt, items=shown)}], max_tokens=8000)
+        parsed = _rightmost_json(out) or {}
+        rating = parsed.get("difficulty_alignment")
+        ok = isinstance(rating, (int, float)) and rating >= self.difficulty_min
+        print(f"[auto banks] {did}: difficulty gate "
+              f"{'passed' if ok else 'rejected'} (alignment={rating}, "
+              f"min={self.difficulty_min}; "
+              f"{str(parsed.get('reason', ''))[:100]})", flush=True)
+        return ok
 
     def items_fit_task(self, did: str, sample: list[dict]) -> bool:
         """Item-level gate: would these ACTUAL items train the user's task?
@@ -914,6 +951,7 @@ class AutoLoop:
         return rec
 
     def finalize(self) -> None:
+        from prompt2skill.seed_initialization import initial_skill
         st = self.state
         # the user's own prompt is always a candidate: the system's floor is
         # the prompt itself (derived seeds can be WORSE than the user's words
@@ -921,20 +959,21 @@ class AutoLoop:
         prompt_skill = (self.prompt.strip() + " Put the final answer inside "
                         "<answer></answer> tags.")
         cands = {"prompt": prompt_skill,
-                 "seed": st["spec"]["seed_skill"], "final": st["skill"]}
+                 "seed": initial_skill(st, st["spec"]["seed_skill"]), "final": st["skill"]}
         for a in st["accepted"]:
             cands[f"r{a['round']}"] = a["skill"]
         if not st["frozen_val"]:
             # nothing to select on (e.g. synthesis yielded no validated
             # items): ship the least-fabricated candidate — the prompt
-            print("[auto final-select] empty frozen val -> ship prompt",
+            fallback = initial_skill(st, prompt_skill)
+            print("[auto final-select] empty frozen val -> ship initial fallback",
                   flush=True)
             out = self.wd / "final_skill"
             out.mkdir(exist_ok=True)
             (out / "SKILL.md").write_text(
                 "---\nname: skill\ndescription: closed-loop auto skill\n"
-                "---\n" + prompt_skill, encoding="utf-8")
-            print(f"FINAL = prompt (no val) at {out}", flush=True)
+                "---\n" + fallback, encoding="utf-8")
+            print(f"FINAL = initial fallback (no val) at {out}", flush=True)
             return
         scores = {}
         for name, skill in cands.items():
@@ -965,10 +1004,15 @@ def main() -> None:
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     ap.add_argument("--diagnose-mode", action="store_true")
     ap.add_argument("--difficulty-filter", action="store_true")
+    ap.add_argument("--difficulty-gate", action="store_true",
+                    help="reject banks rated easier than the request implies")
+    ap.add_argument("--difficulty-min", type=int, default=3,
+                    help="minimum difficulty-alignment rating (1-5) for --difficulty-gate")
     ap.add_argument("--curriculum", action="store_true")
     ap.add_argument("--sipdo", action="store_true")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
+    ap.add_argument("--seed-skill", type=Path, help="Frozen skill file/directory used to initialize a fresh run")
     args = ap.parse_args()
     excl_q: set[str] = set()
     if args.exclude_questions:
@@ -984,9 +1028,14 @@ def main() -> None:
                     reflector_model=args.reflector_model)
     loop.diagnose_mode = args.diagnose_mode
     loop.difficulty_filter = args.difficulty_filter
+    loop.difficulty_gate = args.difficulty_gate
+    loop.difficulty_min = args.difficulty_min
     loop.curriculum = args.curriculum
     loop.sipdo = args.sipdo
     loop.derive_spec()
+    from prompt2skill.seed_initialization import initialize_external_seed
+    if initialize_external_seed(loop.state, loop.wd, args.seed_skill):
+        loop.save()
     loop.discover_banks()
     no_accept = 0
     if not loop.state["banks"]:

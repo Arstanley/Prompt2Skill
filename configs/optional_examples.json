@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "tasks": [
+    "searchqa",
+    "squad"
+  ],
+  "seeds": [
+    0
+  ],
+  "solver_model": "Qwen/Qwen3-8B",
+  "solver_base_url": "http://127.0.0.1:8004/v1",
+  "reflector_model": "gpt-5.5",
+  "concurrency": 16,
+  "rounds": 5,
+  "candidates": 5,
+  "initial_train": 250,
+  "grow_train": 150,
+  "acceptance_size": 120,
+  "validation_size": 150,
+  "audit_size": 0,
+  "quality_audit_size": 0,
+  "threshold": 1.0,
+  "example_counts": [
+    0,
+    1,
+    4
+  ],
+  "max_sources": 24,
+  "max_rows_per_source": 4000,
+  "max_synthesis_calls": 200,
+  "proxy_spend_ceiling_usd": 1450.0,
+  "proxy_headroom_usd": 10.0,
+  "worker_python": "/mnt/localssd/bni-venv-serve/bin/python",
+  "tasks_config": {
+    "searchqa": {
+      "prompt": "I want a model for answering Jeopardy! questions.",
+      "test_n": 1400,
+      "test_max_tokens": 300,
+      "test_metric": "searchqa_containment",
+      "diagnose": true,
+      "exclude_datasets": [
+        "searchqa",
+        "search_qa"
+      ]
+    },
+    "squad": {
+      "prompt": "I want a model that reads a passage and answers questions about it.",
+      "test_n": 1000,
+      "test_max_tokens": 600,
+      "test_metric": "span_exact",
+      "diagnose": false,
+      "exclude_datasets": [
+        "squad",
+        "mrqa"
+      ]
+    }
+  },
+  "protocol": "optional-examples-single-run-v1",
+  "start_after_campaign": "runs/seed-initialization-qwen8b",
+  "proxy_ceiling_usd": 1450,
+  "proxy_total_budget_usd": 1500,
+  "models": [
+    {
+      "solver": "qwen8b",
+      "name": "Qwen3-8B",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    }
+  ],
+  "serving": {
+    "gpu": 0,
+    "port": 8004,
+    "max_model_len": 32768,
+    "max_num_seqs": 32,
+    "dtype": "bfloat16",
+    "gpu_memory_utilization": 0.9,
+    "enable_thinking": false,
+    "chat_template": "configs/qwen3_nothink.jinja"
+  },
+  "demonstrations": {
+    "searchqa": {
+      "path": "runs/paper-ablations-r2/artifacts/searchqa/rep0/demonstrations.json",
+      "sha256": "87d6aa64c2874aa691184d004abc767d4b145612a5137100a33e53e86cd13281",
+      "selection": "First four of the pre-existing randomly sampled rep0 training demonstrations; chosen before any target evaluations.",
+      "source_provenance": {
+        "source": "third_party/skillopt_data/searchqa_split/train/items.json",
+        "sha256": "0d0665bfc52a801ef5f30b464f59253e8cf5345dec610be710e4e3f4876bf8a6"
+      }
+    },
+    "squad": {
+      "path": "runs/paper-ablations-r2/artifacts/squad/rep0/demonstrations.json",
+      "sha256": "3a087ea21d0c6ee4b56aae7939bb8eb467e1e56aedf676c6f9960ef91d30d699",
+      "selection": "First four of the pre-existing randomly sampled rep0 training demonstrations; chosen before any target evaluations.",
+      "source_provenance": {
+        "source": "rajpurkar/squad/train",
+        "revision": "7b6d24c440a36b6815f21b70d25016731768db1f"
+      }
+    }
+  }
+}

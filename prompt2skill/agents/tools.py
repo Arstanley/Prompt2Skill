@@ -46,8 +46,8 @@ def search_hf_datasets(query: str) -> str:
     """
     from huggingface_hub import HfApi
     try:
-        rows = list(HfApi().list_datasets(search=query, limit=25))
-        rows.sort(key=lambda d: d.downloads or 0, reverse=True)
+        from .text_setup import search_dataset_candidates
+        rows = search_dataset_candidates(HfApi(), query)
         return "\n".join(f"{d.id} (downloads={d.downloads})"
                          for d in rows[:10])
     except Exception as e:
@@ -492,7 +492,7 @@ def _llm(messages: list, *, frontier: bool = True, temperature: float = 0.2,
         except Exception as e:
             s = str(e)
             # reasoning-model param quirks (mirrors LLMBridge stripping)
-            if "'temperature'" in s and "temperature" in kwargs:
+            if "temperature" in s and "temperature" in kwargs:
                 kwargs.pop("temperature"); continue
             if "max_tokens" in s and "max_tokens" in kwargs:
                 kwargs["extra_body"] = {

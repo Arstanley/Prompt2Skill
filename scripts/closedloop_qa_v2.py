@@ -39,6 +39,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "third_party/Trace2Skill"),
 
 from prompt2skill.budget import BudgetLedger  # noqa: E402
 from prompt2skill.llm_bridge import LLMBridge, LLMConfig  # noqa: E402
+from prompt2skill.seed_initialization import initialize_external_seed, initial_skill  # noqa: E402
 
 PROMPT = "I want a model for answering Jeopardy! questions."
 SEED_SKILL = ("Answer the Jeopardy! question. Reply with only the answer, "
@@ -419,7 +420,7 @@ class Loop:
     def finalize(self) -> None:
         st = self.state
         # final selection on the FROZEN val — its first and only use
-        cands = {"seed": SEED_SKILL, "final": st["skill"]}
+        cands = {"seed": initial_skill(st, SEED_SKILL), "final": st["skill"]}
         for a in st["accepted"]:
             cands[f"r{a['round']}"] = a["skill"]
         scores = {}
@@ -446,6 +447,7 @@ def main() -> None:
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
+    ap.add_argument("--seed-skill", type=Path, help="Frozen skill file/directory used to initialize a fresh run")
     ap.add_argument("--patch-mode", action="store_true",
                     help="SkillOpt-style minimal-edit reflection + "
                          "rejected-edit feedback buffer")
@@ -465,6 +467,8 @@ def main() -> None:
                 model=args.solver_model,
                 reflector_base_url=args.reflector_base_url,
                 reflector_model=args.reflector_model)
+    if initialize_external_seed(loop.state, loop.wd, args.seed_skill):
+        loop.save()
     loop.patch_mode = args.patch_mode
     loop.diagnose_mode = args.diagnose_mode
     loop.skillopt_mode = args.skillopt_mode

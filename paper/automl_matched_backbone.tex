@@ -1,0 +1,87 @@
+% Requires graphicx, wrapfig, natbib, and the manuscript's \method macro.
+% Add paper/automl_metric_reference.bib to the manuscript bibliography.
+\section{Application on NLP AutoML}
+\label{sec:nlp_automl}
+
+\begin{wrapfigure}{R}{0.5\columnwidth}
+    \centering
+    \vspace{-6pt}
+    \includegraphics[width=\linewidth]{images/automl_autoskill.png}
+    \vspace{4pt}
+    \caption{NLP AutoML performance measured by corpus ChrF++
+    (higher is better). P2S denotes \method; P2M denotes the
+    fixed-backbone Prompt2Model variant. Baseline is plain Qwen3-32B
+    with the same task description and demonstrations. P2S and P2M
+    bars average three adaptation seeds.}
+    \label{fig:automl_nlp}
+    \vspace{-6pt}
+\end{wrapfigure}
+
+Beyond reusable agent skills, \method{} offers an alternative approach to
+specializing language models for NLP tasks. Prompt2Model~\citep{viswanathan2023prompt2modelgeneratingdeployablemodels}
+converts natural-language task descriptions into task-specific models
+through data and model retrieval, synthetic data generation, and supervised
+fine-tuning. In contrast, \method{} learns a reusable skill that guides a
+frozen language model without updating its weights.
+
+We study Japanese-to-Python code generation (MCoNaLa-ja) and temporal
+expression normalization (Temporal). The latter identifies time expressions
+in a sentence and maps them to standardized dates or periods, using the
+document date to resolve relative expressions. For example,
+``June 30, 1990'' is normalized to \texttt{1990-06-30}.
+We evaluate on 207 MCoNaLa-ja examples and 400 Temporal examples using
+corpus ChrF++~\citep{popovic-2017-chrf}, an F-score combining precision
+and recall of character- and word-$n$-gram overlap between generated
+outputs and reference answers.
+Scores range from 0 to 100, with higher scores indicating closer textual
+agreement. We use SacreBLEU's character orders 1--6, word orders 1--2,
+and $\beta=2$, which weights recall more heavily. This metric gives
+partial credit for overlapping text;
+it does not directly measure code execution correctness or exact temporal
+normalization accuracy.
+
+To control for backbone strength, both methods use the same Qwen3-32B
+checkpoint. Our fixed-backbone Prompt2Model variant performs LoRA
+fine-tuning (rank 16, three epochs), whereas P2S uses frozen weights and a
+learned skill. Both receive the same task description, three demonstrations,
+and a shared pool of 1,000 Qwen3-32B-generated examples per task. Dataset
+retrieval was executed but retained no additional examples. For each of
+three adaptation seeds, 800 examples support adaptation and 200 support
+development selection; both methods use the same decoding settings.
+The baseline uses the task description and demonstrations without adaptation.
+
+Figure~\ref{fig:automl_nlp} shows that MCoNaLa-ja remains challenging under
+this protocol. Despite substantial gains on synthetic development data,
+Prompt2Model improves held-out ChrF++ only from 37.99 to 38.31, while P2S
+reaches 38.73. Thus, synthetic-data fine-tuning yields little benchmark
+improvement here, and P2S obtains a modest numerical gain without weight
+updates. These small differences do not establish statistical superiority
+or equivalence. Limited transfer from synthetic examples and the limitations
+of a text-overlap metric are possible explanations, rather than established
+causes. The pattern differs on Temporal: Prompt2Model reaches 81.71,
+compared with 76.12 for P2S and 69.51 for the baseline.
+
+Efficiency must also distinguish adaptation from deployment. On
+MCoNaLa-ja, recorded adaptation time, including development selection but
+excluding shared data preparation and model loading, averages 6.0 minutes
+for P2S and 31.2 minutes for Prompt2Model. These are implementation-specific
+measurements: P2S uses concurrent vLLM inference, while LoRA training and
+selection use Transformers. P2S consumes approximately 0.97 million
+input-plus-output tokens during optimization; LoRA processes 0.43 million
+training token positions plus 0.14 million development-inference tokens.
+These token counts are not compute-equivalent because training includes
+backpropagation and activation recomputation. Synthetic-data preparation
+is shared by both methods and cannot be charged only to Prompt2Model.
+At inference, both still require the 32B model, and P2S adds an average of
+158 input tokens per MCoNaLa-ja query and 364 per Temporal query.
+Consequently, avoiding weight updates does not by itself establish lower
+inference cost.
+
+These observations motivate studying whether skills learned for these
+tasks can be compressed, transferred, or optimized for smaller backbones,
+while jointly measuring task performance, adaptation cost, and deployment
+latency. Such gains remain a question for future work. This exploratory
+follow-up reuses and re-evaluates the previously frozen 32B skills; the
+three seeds share one discovery pool, and earlier benchmark results were
+seen before the follow-up was designed. All adapted artifacts were fixed
+before the current test evaluations.

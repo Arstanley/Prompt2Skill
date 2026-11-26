@@ -1,0 +1,83 @@
+{
+  "protocol": "domain-baselines-v1",
+  "selection_policy": "Select once for domain fit and harness compatibility before evaluating these sources; do not select or revise using benchmark results.",
+  "author_model": "Qwen/Qwen3-32B",
+  "author_condition": "One fresh, domain-only generation per domain, reused for all solvers; three evaluations of each fixed skill.",
+  "sources": {
+    "qa": {
+      "domain": "qa",
+      "repository": "ahoynodnarb/reasoning-based-skills",
+      "commit": "c7fc50a45bd3b8368ecd650eabb58ab37440e6de",
+      "upstream_directory": "general-reasoning",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "upstream_path": "general-reasoning/SKILL.md",
+          "sha256": "a153d5d1c9aecfda4488587bda60ec3bf65d39f2ccb6105d0238fb610d3c1c43",
+          "bytes": 7971
+        },
+        {
+          "path": "references/domain-tactics.md",
+          "upstream_path": "general-reasoning/references/domain-tactics.md",
+          "sha256": "49313aba852e5222e7eaf79eb0c5a246f8c07141fe5c3747ba954ce00268408b",
+          "bytes": 8978
+        }
+      ],
+      "selection_rationale": "General factual and academic question answering, ambiguity resolution, and answer verification. Shared unchanged by question-only QA and passage QA; all domain reference sections are inlined.",
+      "authorship": "off-the-shelf; human authorship not verified",
+      "license": "No license file found at pinned revision; retrieve from upstream, do not vendor in the tracked repository."
+    },
+    "math": {
+      "domain": "math",
+      "repository": "ahoynodnarb/reasoning-based-skills",
+      "commit": "c7fc50a45bd3b8368ecd650eabb58ab37440e6de",
+      "upstream_directory": "math-logic-reasoning",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "upstream_path": "math-logic-reasoning/SKILL.md",
+          "sha256": "bac17e863641756548eea3b67f35c169222d5f7804db72ce8a55688c70b840c8",
+          "bytes": 9386
+        },
+        {
+          "path": "references/competition-techniques.md",
+          "upstream_path": "math-logic-reasoning/references/competition-techniques.md",
+          "sha256": "11ba591312f150235a6dc95c85ea7c9a9066940da982528ccfe7a7f9776562b3",
+          "bytes": 6026
+        },
+        {
+          "path": "references/logic-patterns.md",
+          "upstream_path": "math-logic-reasoning/references/logic-patterns.md",
+          "sha256": "b478ae21e8aac5d154b651b2c220326812c740fdbd37ec2f7e99f83cb9024ea8",
+          "bytes": 6527
+        }
+      ],
+      "selection_rationale": "Broad mathematical and logical problem solving. Upstream mentions AIME/AMC as application examples and AIME problem difficulty, but contains no benchmark training loop or concrete AIME test question/answer. These mentions are retained and disclosed, not silently removed.",
+      "authorship": "off-the-shelf; human authorship not verified",
+      "license": "No license file found at pinned revision; retrieve from upstream, do not vendor in the tracked repository."
+    },
+    "spreadsheet": {
+      "domain": "spreadsheet",
+      "repository": "claude-office-skills/skills",
+      "commit": "9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11",
+      "upstream_directory": "xlsx-manipulation",
+      "files": [
+        {
+          "path": "LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "bdb849ebddad5579203d4a84fe8e15b865cd2e2991cab0c588a66a48a36d7398",
+          "bytes": 1090
+        },
+        {
+          "path": "SKILL.md",
+          "upstream_path": "xlsx-manipulation/SKILL.md",
+          "sha256": "754d8df9a75b287608503b9c25a2aa124ef6a3e9fa54d59a8cc63cb2e0acadd5",
+          "bytes": 11327
+        }
+      ],
+      "selection_rationale": "General Excel creation and manipulation with openpyxl; self-contained instructions with no required MCP calls in the skill body.",
+      "authorship": "off-the-shelf; human authorship not verified",
+      "license": "MIT"
+    }
+  }
+}

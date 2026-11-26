@@ -1,0 +1,30 @@
+\paragraph{Component ablations.}
+We evaluate six conditions with Qwen3-8B on 1,000 SQuAD test items
+(Table~\ref{tab:component_ablations}). All conditions share the task
+description, initial skill, and optimization budget: five rounds with five
+proposals per round, 120 acceptance items per round, and 150 items for terminal
+validation. The Data Agent comparison varies acquisition while retaining
+fresh batches and statistical acceptance. The acceptance comparison varies
+batch freshness and the acceptance rule while sharing a frozen retrieved
+pool. Full \method{} serves as the shared control. Each condition has one
+optimization run; we do not estimate across-run variation.
+
+\paragraph{Data Agent.}
+The full retrieved-pool condition achieves 71.1\% exact match, compared with
+70.5\% without the task-conformance gate and 75.7\% with description-only
+synthesis. Removing the gate reduces accuracy by 0.6 percentage points,
+whereas replacing retrieval with synthesis increases it by 4.6 points.
+This single-run comparison favors description-only synthesis and does not
+establish a general advantage for retrieval.
+
+\paragraph{Acceptance.}
+All four acceptance conditions achieve 71.1\% exact match because terminal
+validation selects the common seed skill in every case. Their optimization
+trajectories nevertheless differ. Fresh/statistical, fresh/gain-only,
+reused/statistical, and reused/gain-only acceptance select 1, 4, 1, and 3
+edits, respectively, from 25 proposals each. On an independent 300-item proxy
+audit performed after optimization, 0, 2, 1, and 1 of these accepted edits
+have negative measured gains (Figure~\ref{fig:acceptance_audit}). These are
+finite-sample audit reversals rather than established false positives.
+The comparison shows different edit-selection behavior, while final test
+accuracy is unchanged in this run.

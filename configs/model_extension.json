@@ -1,0 +1,26 @@
+{
+  "protocol": "model-extension-v1",
+  "models": [
+    {"solver": "llama1b", "name": "Llama-3.2-1B-Instruct", "model": "meta-llama/Llama-3.2-1B-Instruct", "revision": "9213176726f574b556790deb65791e0c5aa438b6"},
+    {"solver": "llama3b", "name": "Llama-3.2-3B-Instruct", "model": "meta-llama/Llama-3.2-3B-Instruct", "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95"},
+    {"solver": "gemma4e4b", "name": "Gemma-4-E4B-it", "model": "google/gemma-4-E4B-it", "revision": "ee0ef6023621cff504d758262d4e04895a5af4a2"},
+    {"solver": "gemma412b", "name": "Gemma-4-12B-it", "model": "google/gemma-4-12B-it", "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7"},
+    {"solver": "gemma431b", "name": "Gemma-4-31B-it", "model": "google/gemma-4-31B-it", "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"}
+  ],
+  "benchmarks": ["searchqa", "squad", "aime", "spreadsheet"],
+  "conditions": ["direct", "off-the-shelf", "llm-generated", "p2s"],
+  "repeats": 3,
+  "start_after": "all 96 current baseline cells validated and all current baseline workers exited",
+  "serving": {"gpu": 1, "port": 8002, "max_model_len": 32768, "max_num_seqs": 32, "dtype": "bfloat16", "gpu_memory_utilization": 0.90, "enable_thinking": false},
+  "text_concurrency": 16,
+  "spreadsheet_concurrency": 3,
+  "reflector_model": "gpt-5.5",
+  "proxy_ceiling_usd": 1450,
+  "proxy_total_budget_usd": 1500,
+  "p2s": {
+    "searchqa": {"script": "closedloop_qa_v2.py", "rounds": 6, "cands": 6, "diagnose_mode": true},
+    "squad": {"script": "closedloop_auto.py", "rounds": 5, "cands": 5, "seed_from": "work/loop-squad-auto", "prompt": "I want a model that reads a passage and answers questions about it.", "exclude_datasets": "rajpurkar/squad,squad,mrqa,squad_v2", "exclude_questions": "data/squad-test.json"},
+    "aime": {"script": "closedloop_auto.py", "rounds": 4, "cands": 5, "seed_from": "work/loop-math-rgpt", "prompt": "I want a model that answers math olympiad questions.", "exclude_datasets": "aime,aimo,math-ai,omni-math,olympiadbench", "exclude_questions": "data/aime-test.json"},
+    "spreadsheet": {"selected_artifact": "work/loop-sb0/skills/fsel-draft", "replication": "Three evaluations of the same data-informed P2S draft used for the Qwen spreadsheet rows; transfer to each new solver, not fresh optimization."}
+  }
+}

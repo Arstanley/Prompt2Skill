@@ -1,0 +1,17 @@
+% Requires \usepackage{graphicx}. Paths assume compilation from the repo root.
+% Regenerate with: python scripts/plot_optional_examples.py
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/optional_examples/example_count.pdf}
+    \caption{\textbf{Optional input--output examples with Qwen3-8B.}
+    Direct prompting receives demonstrations at inference; P2S receives the
+    same nested demonstrations during task specification and skill construction,
+    with no separate demonstration block at inference. Scores are SearchQA
+    question-only containment exact match ($n=1400$) and SQuAD exact match
+    ($n=1000$). Zero-example P2S bars show three-run mean scores from the main
+    table; their acquisition and optimization settings differ from this
+    ablation. All other bars show one run per condition.
+    The matched zero-example P2S runs failed during acquisition and have no
+    test score. No error bars are shown.}
+    \label{fig:optional_examples}
+\end{figure*}

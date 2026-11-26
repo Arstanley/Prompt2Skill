@@ -1,0 +1,44 @@
+{
+  "protocol": "acceptance-thresholds-20261110-v1",
+  "tasks": ["squad", "searchqa"],
+  "seeds": [0],
+  "arms": ["heuristic", "exact_005", "bonferroni"],
+  "source_campaign": "runs/reviewer-components-20261108",
+  "solver_model": "Qwen/Qwen3-32B",
+  "solver_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "solver_base_url": "http://127.0.0.1:8060/v1",
+  "serving_python": "/mnt/localssd/autoskill-threshold-serve-20261110/bin/python",
+  "tensor_parallel_size": 2,
+  "data_parallel_size": 4,
+  "max_model_len": 16384,
+  "reflector_model": "gpt-5.5",
+  "concurrency": 24,
+  "rounds": 5,
+  "candidates": 5,
+  "initial_train": 250,
+  "grow_train": 150,
+  "acceptance_size": 120,
+  "validation_size": 150,
+  "audit_size": 0,
+  "threshold": 1.0,
+  "family_alpha": 0.05,
+  "proxy_spend_ceiling_usd": 1450.0,
+  "proxy_headroom_usd": 10.0,
+  "campaign_allowance_usd": null,
+  "tasks_config": {
+    "squad": {
+      "prompt": "I want a model that reads a passage and answers questions about it.",
+      "test_n": 1000,
+      "test_max_tokens": 600,
+      "test_metric": "span_exact",
+      "diagnose": false
+    },
+    "searchqa": {
+      "prompt": "I want a model for answering Jeopardy! questions.",
+      "test_n": 1400,
+      "test_max_tokens": 300,
+      "test_metric": "searchqa_containment",
+      "diagnose": true
+    }
+  }
+}

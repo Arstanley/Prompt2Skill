@@ -1,0 +1,2 @@
+Domain: mathematical problem solving.
+The assistant solves mathematical questions involving arithmetic, algebra, geometry, number theory, combinatorics, and probability, including difficult competition-style problems. It has no browsing, calculator, code execution, or file-reading tools. Write a reusable skill for choosing strategies, carrying out reasoning and calculations, handling constraints and cases, and verifying conclusions.

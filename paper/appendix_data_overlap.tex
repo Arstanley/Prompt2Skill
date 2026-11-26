@@ -1,0 +1,74 @@
+% Requires booktabs, array, tabularx, and url (or hyperref).
+% Sources: retrieval_overlap_audit.md, spreadsheet_overlap_audit.md,
+% and runs/paper-evidence-audit/{retrieval_overlap,spreadsheet_overlap}.json.
+\subsection{Data Sources and Test-Overlap Audit}
+\label{app:data_overlap}
+
+\method{} requires no user-supplied training set, but permits automatically
+acquired labeled supervision. We retrospectively screen the saved training,
+frozen-selection, and replay items against the held-out target inputs.
+The audit covers 57 distinct run directories associated with 66 completed
+P2S evaluations, including model-extension experiments. Repeated evaluations
+can reuse the same run directory and are not independent data-construction runs.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Recorded proxy sources and retrospective overlap findings.
+Dataset identifiers refer to Hugging Face repositories. Text flags are
+exact, containment, or near-text matches under the checks described below.
+Workbook matches use two SHA-256 checks; a dash denotes not applicable.
+Zero detected matches apply only to the audited artifacts.}
+\label{tab:data_overlap_summary}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+Task & Recorded sources & \shortstack{Text\\flags} & \shortstack{Workbook\\matches} \\
+\midrule
+SearchQA & \nolinkurl{openaccess-ai-collective/jeopardy} & 0 & --- \\
+SQuAD & \nolinkurl{allenai/sciq}; \nolinkurl{hotpotqa/hotpot_qa} & 0 & --- \\
+AIME & \nolinkurl{nvidia/OpenMathInstruct-2}; \nolinkurl{SuperSecureHuman/competition_math_hf_dataset} & 0 & --- \\
+SpreadsheetBench & Generated workbook tasks & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Source records.}
+Table~\ref{tab:data_overlap_summary} lists configured or discovered source
+banks, not verified item-level attribution. The historical SearchQA runner
+used a fixed Jeopardy source. For SQuAD, HotpotQA was recorded but had no
+bulk-fetch progress in most runs. Source cursors indicate attempted fetching;
+they do not identify how many items from each source were retained.
+
+\paragraph{Text checks.}
+We normalize text using HTML unescaping, Unicode NFKC normalization,
+case folding, and word-token extraction. We check exact questions and
+full-question containment, with a minimum of four tokens and 20 characters
+for containment. For questions of at least eight tokens, near-text checks
+use five-token-shingle Jaccard similarity of at least $0.8$, or a
+\texttt{SequenceMatcher} character ratio of at least $0.9$; the latter
+also requires a length ratio of at least $0.8$. Near-question comparisons are
+restricted to pairs sharing a three-token shingle with the stored input.
+For passages of at least 20 tokens, we check full containment or coverage
+of at least $80\%$ of the target passage's five-token shingles.
+Matching answers alone does not trigger a flag. No audited input was flagged.
+
+\paragraph{Workbook checks.}
+The separate spreadsheet audit covers all 945 items in four archived
+generation pools, including the initial 40-item draft-construction pool.
+It compares 1,884 proxy workbook files with 560 target files from 280 held-out
+tasks, using whole-file SHA-256 and a second SHA-256 over sorted workbook
+XML and relationship files under \texttt{xl/}. The second check ignores
+ZIP metadata and document properties, but not XML serialization differences.
+No instruction flags or workbook-hash matches were found. Three manifest
+items have no declared workbook files and receive text checks only.
+
+\paragraph{Coverage limits.}
+Historical acceptance batches and discovery previews are not fully archived,
+and dataset revisions and item-level source identifiers were not retained.
+The checks do not rule out semantic paraphrases, edited workbook copies,
+or exposure through model pretraining. Consequently, these findings do not
+establish zero contamination or complete historical data-access separation.
+Automatically acquired related-domain supervision should be distinguished
+from access to held-out target-test examples.

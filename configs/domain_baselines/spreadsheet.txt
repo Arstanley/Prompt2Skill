@@ -1,0 +1,2 @@
+Domain: spreadsheet creation, inspection, and editing.
+The assistant works on local Excel workbooks and tabular files in response to user instructions. It can use a shell and Python with openpyxl and pandas. Write a reusable skill for inspecting workbook structure, reading and transforming data, working with formulas and formatting, preserving unrelated workbook contents, saving the requested output, and verifying the result. It has no browsing or external spreadsheet service.

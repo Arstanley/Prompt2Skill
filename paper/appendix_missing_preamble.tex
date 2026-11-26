@@ -1,0 +1,49 @@
+% Load in the manuscript preamble; supports pdfLaTeX, XeLaTeX, and LuaLaTeX.
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{float}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \newcommand{\pTwoSPromptFont}{\ttfamily}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{DejaVu Sans Mono}{%
+    \newfontfamily\pTwoSPromptFont{DejaVu Sans Mono}[Scale=0.88]
+  }{%
+    \newfontfamily\pTwoSPromptFont{Latin Modern Mono}[Scale=0.88]
+  }
+\fi
+% If the manuscript wants tcolorbox package options (e.g. [most]), load
+% that package before this file. Otherwise this file supplies the libraries
+% needed by both the appendix prompt boxes and the manuscript abstract box.
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fvextra}
+\usepackage{hyperref}
+
+% Keep the manuscript's main fonts unchanged.
+\definecolor{PTwoSPromptBlue}{HTML}{315C82}
+\newtcolorbox{PTwoSPrompt}[1]{%
+  enhanced,breakable,
+  colback=PTwoSPromptBlue!3!white,colframe=PTwoSPromptBlue,
+  colbacktitle=PTwoSPromptBlue,coltitle=white,
+  title={#1},title after break={#1\ (continued)},
+  fonttitle=\sffamily\bfseries\small,
+  boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=10pt,pad at break=2mm,
+  before upper={\fvset{formatcom=\pTwoSPromptFont,
+    breaksymbolleft={},breaksymbolright={}}}%
+}
+
+% Reuse an existing algorithm environment if the manuscript defines one.
+\makeatletter
+\@ifundefined{algorithm}{%
+  \floatstyle{ruled}
+  \newfloat{algorithm}{tbp}{loa}
+  \floatname{algorithm}{Algorithm}
+  \floatstyle{plain}
+}{}
+\makeatother

@@ -1,0 +1,4 @@
+{
+  "max_replicate": 1,
+  "reason": "User requested a single run per seed/benchmark for the ablation on 2026-09-20. Finish Qwen3-32B repetition 1; cancel repetitions 2 and 3 to save cost."
+}

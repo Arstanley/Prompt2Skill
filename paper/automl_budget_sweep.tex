@@ -1,0 +1,14 @@
+% Requires graphicx. Compile from the repository root.
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/automl_budget/training_data_sweep.pdf}
+    \caption{NLP AutoML performance versus labeled adaptation-data budget.
+    Both methods receive the same demonstrations and nested synthetic-data
+    subsets; budgets include adaptation and development examples. P2S uses
+    a frozen Qwen3-8B model, while the modified Prompt2Model baseline
+    fine-tunes Flan-T5-base from its original checkpoint at each budget.
+    Each point is one run, with artifact selection completed before test
+    evaluation. Higher corpus ChrF++ is better. This comparison measures
+    data efficiency rather than equal compute; model backbones differ.}
+    \label{fig:automl_data_budget}
+\end{figure*}

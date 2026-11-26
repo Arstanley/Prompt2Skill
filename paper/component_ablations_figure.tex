@@ -1,0 +1,25 @@
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=.48\linewidth]{figures/component_ablations/data-agent.pdf}
+    \hfill
+    \includegraphics[width=.48\linewidth]{figures/component_ablations/acceptance.pdf}
+    \caption{Component ablations on SQuAD with Qwen3-8B, measured by exact match
+    on 1,000 test items. Left: Data Agent variants with fresh batches and
+    statistical acceptance. Right: acceptance variants sharing the same
+    retrieved pool. Full P2S is the shared control, giving six distinct
+    optimization runs in total. Each point represents one run; no across-run
+    uncertainty is estimated.}
+    \label{fig:component_ablations}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/component_ablations/acceptance-audit-squad.pdf}
+    \caption{Acceptance-batch gain versus gain on an independent 300-item
+    proxy audit set. Each point is a proposed edit relative to its incumbent;
+    diamonds mark accepted edits. Both axes show percentage-point differences
+    in proxy accuracy. The audit is performed after all optimization ends.
+    Negative audit gains are empirical reversals on a finite sample, rather
+    than established false positives.}
+    \label{fig:acceptance_audit}
+\end{figure*}

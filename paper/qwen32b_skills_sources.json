@@ -1,0 +1,406 @@
+{
+  "solver": "Qwen/Qwen3-32B",
+  "selection_basis": "Exact artifacts referenced by the Qwen3-32B main-table evaluation labels.",
+  "text_p2s_repetitions": 3,
+  "spreadsheet_p2s": "One effective skill body, three evaluations; run-1 source YAML differs only in packaging.",
+  "presentation": "Verbatim bodies; packaging metadata removed as in evaluation; line endings and terminal blank lines normalized.",
+  "entries": [
+    {
+      "id": "searchqa-direct-1",
+      "dataset": "searchqa",
+      "condition": "direct",
+      "title": "SearchQA --- Direct",
+      "source": "scripts/test_eval_qa_qonly.py",
+      "source_sha256": "74dc0db988451df2fe22af20541f30c6d0faecd62d9d99db407f15db88500aa1",
+      "body_sha256": "ca27e98ad02b6e1ac54c8538cd051f525068c5fd780e080eba2b4e280176e660",
+      "body_characters": 79,
+      "display_sha256": "c98636138aee7a5f0013a48d1616819755a26015c8f0aed03cd32f591f2cd727",
+      "evaluation_labels": [
+        "qonly-direct",
+        "qonly-direct-r2",
+        "qonly-direct-r3"
+      ],
+      "extraction": "Literal evaluator instruction (no additional skill).",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "searchqa-off-the-shelf-2",
+      "dataset": "searchqa",
+      "condition": "off-the-shelf",
+      "title": "SearchQA --- Off-the-shelf",
+      "source": "runs/domain-baselines/skills/off-the-shelf/qa/SKILL.md",
+      "source_sha256": "2da8ef1f90da6468d13d9b9ca56557c815b234c4f1aa30911bc4f0388ed5d9f2",
+      "body_sha256": "c029b86c1fb8a4e18f637a4b02d9404dd9c0f6f131261c0f7ee95c3095bfd08d",
+      "body_characters": 16552,
+      "display_sha256": "c029b86c1fb8a4e18f637a4b02d9404dd9c0f6f131261c0f7ee95c3095bfd08d",
+      "evaluation_labels": [
+        "qwen32b-off-the-shelf-r1",
+        "qwen32b-off-the-shelf-r2",
+        "qwen32b-off-the-shelf-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "searchqa-llm-generated-3",
+      "dataset": "searchqa",
+      "condition": "llm-generated",
+      "title": "SearchQA --- LLM-generated",
+      "source": "runs/domain-baselines/skills/llm-generated/qa/SKILL.md",
+      "source_sha256": "6d2bd0608cb5ff088fb4b60a3358fd7490748f363d1cdceedae483637fe67dd1",
+      "body_sha256": "f6ea8de0717056934b4859d2febc8a02a41dfc445fe0e9495722aee09735a642",
+      "body_characters": 5740,
+      "display_sha256": "f6ea8de0717056934b4859d2febc8a02a41dfc445fe0e9495722aee09735a642",
+      "evaluation_labels": [
+        "qwen32b-llm-generated-r1",
+        "qwen32b-llm-generated-r2",
+        "qwen32b-llm-generated-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "searchqa-p2s-4",
+      "dataset": "searchqa",
+      "condition": "p2s",
+      "title": "SearchQA --- P2S (run 1)",
+      "source": "work/loop-qa-32b-diag/final_skill/SKILL.md",
+      "source_sha256": "ced1527c6698a33a1c66fb4b1ff48346e2896cd15c62febcf25a6702b4bd2db2",
+      "body_sha256": "2a2b559509eb8699698129c2eb3be4847a38e166b2b62703e99b7f2860fa2d3a",
+      "body_characters": 865,
+      "display_sha256": "d75e8ac14d38f3200364dff6c6a568747cad46f4fe52ef9f5688b256eea08ae6",
+      "evaluation_labels": [
+        "qonly-32b-diag"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Matching evaluation/workspace labels and saved states; historical result JSONs contain no skill hash."
+    },
+    {
+      "id": "searchqa-p2s-5",
+      "dataset": "searchqa",
+      "condition": "p2s",
+      "title": "SearchQA --- P2S (run 2)",
+      "source": "work/loop-qa-32b-diag-rep2/final_skill/SKILL.md",
+      "source_sha256": "cc1974b5a50139211b767ab0af60d0ff5f2df07f75d947e99ec265295e851024",
+      "body_sha256": "007104d9ff9887cb150685d7c86b9b6e11348db6e4d2b57a2063035184d9c5be",
+      "body_characters": 745,
+      "display_sha256": "f445c0b8422e9e0752ab81bdf530f9bd4ae9eac7a4c5a8da8c4c09333faec612",
+      "evaluation_labels": [
+        "qonly-32b-diag-rep2"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Matching evaluation/workspace labels and saved states; historical result JSONs contain no skill hash."
+    },
+    {
+      "id": "searchqa-p2s-6",
+      "dataset": "searchqa",
+      "condition": "p2s",
+      "title": "SearchQA --- P2S (run 3)",
+      "source": "work/loop-qa-32b-diag-rep3/final_skill/SKILL.md",
+      "source_sha256": "718cbc74125436ae4fccee048e3cb0124ae03fe7b2edab050086c75d541d062d",
+      "body_sha256": "1f229add03eee6e2a0ec2a01c34e68067fe543b156968045f156542f94ce6ad4",
+      "body_characters": 838,
+      "display_sha256": "1067066f34d3269a4881c795b9bd189e4c44a9490689f788dcf5c4fe69973996",
+      "evaluation_labels": [
+        "qonly-32b-diag-rep3"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Matching evaluation/workspace labels and saved states; historical result JSONs contain no skill hash."
+    },
+    {
+      "id": "squad-direct-7",
+      "dataset": "squad",
+      "condition": "direct",
+      "title": "SQuAD --- Direct",
+      "source": "scripts/test_eval_squad.py",
+      "source_sha256": "7eb2d11b8d19bbfc504ba82e7d2db071c67bb7009c7f2d34cba186914c7d02cd",
+      "body_sha256": "ca27e98ad02b6e1ac54c8538cd051f525068c5fd780e080eba2b4e280176e660",
+      "body_characters": 79,
+      "display_sha256": "c98636138aee7a5f0013a48d1616819755a26015c8f0aed03cd32f591f2cd727",
+      "evaluation_labels": [
+        "squad-direct",
+        "squad-direct-r2",
+        "squad-direct-r3"
+      ],
+      "extraction": "Literal evaluator instruction (no additional skill).",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "squad-off-the-shelf-8",
+      "dataset": "squad",
+      "condition": "off-the-shelf",
+      "title": "SQuAD --- Off-the-shelf",
+      "source": "runs/domain-baselines/skills/off-the-shelf/qa/SKILL.md",
+      "source_sha256": "2da8ef1f90da6468d13d9b9ca56557c815b234c4f1aa30911bc4f0388ed5d9f2",
+      "body_sha256": "c029b86c1fb8a4e18f637a4b02d9404dd9c0f6f131261c0f7ee95c3095bfd08d",
+      "body_characters": 16552,
+      "display_sha256": "c029b86c1fb8a4e18f637a4b02d9404dd9c0f6f131261c0f7ee95c3095bfd08d",
+      "evaluation_labels": [
+        "qwen32b-off-the-shelf-r1",
+        "qwen32b-off-the-shelf-r2",
+        "qwen32b-off-the-shelf-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "squad-llm-generated-9",
+      "dataset": "squad",
+      "condition": "llm-generated",
+      "title": "SQuAD --- LLM-generated",
+      "source": "runs/domain-baselines/skills/llm-generated/qa/SKILL.md",
+      "source_sha256": "6d2bd0608cb5ff088fb4b60a3358fd7490748f363d1cdceedae483637fe67dd1",
+      "body_sha256": "f6ea8de0717056934b4859d2febc8a02a41dfc445fe0e9495722aee09735a642",
+      "body_characters": 5740,
+      "display_sha256": "f6ea8de0717056934b4859d2febc8a02a41dfc445fe0e9495722aee09735a642",
+      "evaluation_labels": [
+        "qwen32b-llm-generated-r1",
+        "qwen32b-llm-generated-r2",
+        "qwen32b-llm-generated-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "squad-p2s-10",
+      "dataset": "squad",
+      "condition": "p2s",
+      "title": "SQuAD --- P2S (run 1)",
+      "source": "work/loop-squad-32b-rgpt/final_skill/SKILL.md",
+      "source_sha256": "0d8dae8e5a63e95e5ade78f135446bd9475fbab9b678be2ca108b7775dfba6af",
+      "body_sha256": "de308a5996c77f1d9195131464987044879f42a8b1c0f3ff38aea472794e178e",
+      "body_characters": 1223,
+      "display_sha256": "07f5f446cdfa32dc844214b075ec795a82b8df63fb35e23819dcb5e068b0fc96",
+      "evaluation_labels": [
+        "squad-autoloop-32b-rgpt"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "squad-p2s-11",
+      "dataset": "squad",
+      "condition": "p2s",
+      "title": "SQuAD --- P2S (run 2)",
+      "source": "work/loop-squad-32b-rgpt-rep2/final_skill/SKILL.md",
+      "source_sha256": "3e0242da20b358b0aef506def195a2cdbfa2bc7f8e5004e20ddb19ca08ae280d",
+      "body_sha256": "64149f4a5002291fa5aa32066b7598d263d34ad712718dd4cb2becf83ca4dd51",
+      "body_characters": 3706,
+      "display_sha256": "45c9513ffd64980fef4e4ee86a8d15d90c19a11abd99eaee83870587503d5c39",
+      "evaluation_labels": [
+        "squad-autoloop-32b-rgpt-r2"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "squad-p2s-12",
+      "dataset": "squad",
+      "condition": "p2s",
+      "title": "SQuAD --- P2S (run 3)",
+      "source": "work/loop-squad-32b-rgpt-rep3/final_skill/SKILL.md",
+      "source_sha256": "773720809da83c8cd7e5c0b721f1493d8cbf33a7c0692e36f56bfa7162e4e807",
+      "body_sha256": "8e2785f9d59081728ef8c714c38ec1a9d105ec29a08a0c0e49d929a49a6fa2d2",
+      "body_characters": 1537,
+      "display_sha256": "6cdba3fa1a93ea10353fb7103c4645d6ff32d4fe501645649b86132a1c37aa6b",
+      "evaluation_labels": [
+        "squad-autoloop-32b-rgpt-r3"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "aime-direct-13",
+      "dataset": "aime",
+      "condition": "direct",
+      "title": "AIME --- Direct",
+      "source": "runs/math-evals/direct-skill/SKILL.md",
+      "source_sha256": "c15b0accd1de3fc5a88ceed26493ca03ab4b76e5194372ee64135ede197863f0",
+      "body_sha256": "0f5fecc3e1e6340f8e392fff2d2f1818f9208bcee7606525d45eaa6a20aa598e",
+      "body_characters": 68,
+      "display_sha256": "0f5fecc3e1e6340f8e392fff2d2f1818f9208bcee7606525d45eaa6a20aa598e",
+      "evaluation_labels": [
+        "math-direct",
+        "math-direct-r2",
+        "math-direct-r3"
+      ],
+      "extraction": "Actual Direct override artifact, with loader metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "aime-off-the-shelf-14",
+      "dataset": "aime",
+      "condition": "off-the-shelf",
+      "title": "AIME --- Off-the-shelf",
+      "source": "runs/domain-baselines/skills/off-the-shelf/math/SKILL.md",
+      "source_sha256": "3eb96bae78174aecfe7937dc5e273db5d73c4fdfa638f33b89aa21499b7dcaee",
+      "body_sha256": "05cc6a70c1ac57003527203a68b3606ad3f2718ead6d38bda2d4639482ec7dd6",
+      "body_characters": 21355,
+      "display_sha256": "05cc6a70c1ac57003527203a68b3606ad3f2718ead6d38bda2d4639482ec7dd6",
+      "evaluation_labels": [
+        "qwen32b-off-the-shelf-r1",
+        "qwen32b-off-the-shelf-r2",
+        "qwen32b-off-the-shelf-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "aime-llm-generated-15",
+      "dataset": "aime",
+      "condition": "llm-generated",
+      "title": "AIME --- LLM-generated",
+      "source": "runs/domain-baselines/skills/llm-generated/math/SKILL.md",
+      "source_sha256": "b0cdc190336e3e89b825aa8c57fbddd8d23179fe1ab23c67fc865ba6401f937f",
+      "body_sha256": "f96dc1e4a09eeb01d8567af2602bb841fc46f394c3e650be8b71ff7c0d82d2c1",
+      "body_characters": 5932,
+      "display_sha256": "f96dc1e4a09eeb01d8567af2602bb841fc46f394c3e650be8b71ff7c0d82d2c1",
+      "evaluation_labels": [
+        "qwen32b-llm-generated-r1",
+        "qwen32b-llm-generated-r2",
+        "qwen32b-llm-generated-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "aime-p2s-16",
+      "dataset": "aime",
+      "condition": "p2s",
+      "title": "AIME --- P2S (run 1)",
+      "source": "work/loop-math-rgpt/final_skill/SKILL.md",
+      "source_sha256": "b1b263265c8cb2d6763a145ed70d8c60c01af807eab63957a788c6328a731909",
+      "body_sha256": "df52d0e7315440e662c0b6bc8c0318bb2769fa0fff5c0e6fe20a9aa99987aae1",
+      "body_characters": 2182,
+      "display_sha256": "3c82a00a01f19942c88731354fd8859a8c741d4c014b7f74fb01cc7f8da26a6c",
+      "evaluation_labels": [
+        "math-autoloop-rgpt"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "aime-p2s-17",
+      "dataset": "aime",
+      "condition": "p2s",
+      "title": "AIME --- P2S (run 2)",
+      "source": "work/loop-math-rgpt-rep2/final_skill/SKILL.md",
+      "source_sha256": "56c682204d9e9d8fbe16cc36107f91e2a12ebc043841b899aa1b0cd5325acf75",
+      "body_sha256": "aa0cc492e655b84240c6047e34152da6617226681c6af47ed8c7bc926df1d520",
+      "body_characters": 258,
+      "display_sha256": "14d74bc1c59b95bd8fe7ef4c48d1b54e6fbbaa699f0b0b1686c83b786d66f0d6",
+      "evaluation_labels": [
+        "math-autoloop-rgpt-r2"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "aime-p2s-18",
+      "dataset": "aime",
+      "condition": "p2s",
+      "title": "AIME --- P2S (run 3)",
+      "source": "work/loop-math-rgpt-rep3/final_skill/SKILL.md",
+      "source_sha256": "17e42c81e7d622843e5bc7cd5a46b119eca1774604188ab28dd2e83fb2326c7d",
+      "body_sha256": "8fdca59b88c33c70e832ae426ada3abf760f6ef0e34ed68752e89fb0fcc28517",
+      "body_characters": 1750,
+      "display_sha256": "a8fa5c260cf5528516be918d64f95ba8a5903f08512e04b0f27b6241555467ae",
+      "evaluation_labels": [
+        "math-autoloop-rgpt-r3"
+      ],
+      "extraction": "Exported final skill; text evaluator metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "spreadsheet-direct-19",
+      "dataset": "spreadsheet",
+      "condition": "direct",
+      "title": "SpreadsheetBench --- Direct",
+      "source": "runs/sb-test-evals/direct-emptyskill/SKILL.md",
+      "source_sha256": "117ecc99821c79e06bfb7a31907bb571e07e1a32a653e5670405adcf329f2af9",
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_characters": 0,
+      "display_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evaluation_labels": [
+        "sb-direct",
+        "sb-direct-r2",
+        "sb-direct-r3"
+      ],
+      "extraction": "Actual Direct override artifact, with loader metadata removal.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "spreadsheet-off-the-shelf-20",
+      "dataset": "spreadsheet",
+      "condition": "off-the-shelf",
+      "title": "SpreadsheetBench --- Off-the-shelf",
+      "source": "runs/domain-baselines/skills/off-the-shelf/spreadsheet/SKILL.md",
+      "source_sha256": "ccab5a826ca8e7af1cf21797e2be0fb9e5f0aff5bb5d40fb2d6d602b3533a4ef",
+      "body_sha256": "0f45c56152436f92242fc8f6f420c6577cb08038adb36d964a5adf9fd32275cf",
+      "body_characters": 10007,
+      "display_sha256": "0f45c56152436f92242fc8f6f420c6577cb08038adb36d964a5adf9fd32275cf",
+      "evaluation_labels": [
+        "qwen32b-off-the-shelf-r1",
+        "qwen32b-off-the-shelf-r2",
+        "qwen32b-off-the-shelf-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "spreadsheet-llm-generated-21",
+      "dataset": "spreadsheet",
+      "condition": "llm-generated",
+      "title": "SpreadsheetBench --- LLM-generated",
+      "source": "runs/domain-baselines/skills/llm-generated/spreadsheet/SKILL.md",
+      "source_sha256": "7225f423d44f236954066d70edee131575e9616c1cf7864dc30c0ab67f00fb72",
+      "body_sha256": "386f5ec14b939739cf9c8a62102cf5f38fd3668a635e220e5f7ebdc070bfc623",
+      "body_characters": 4352,
+      "display_sha256": "386f5ec14b939739cf9c8a62102cf5f38fd3668a635e220e5f7ebdc070bfc623",
+      "evaluation_labels": [
+        "qwen32b-llm-generated-r1",
+        "qwen32b-llm-generated-r2",
+        "qwen32b-llm-generated-r3"
+      ],
+      "extraction": "Prepared evaluated artifact, metadata removed; adapters and bundled references retained.",
+      "mapping_basis": "Prepared artifact hashes verified against all three Qwen3-32B completion receipts."
+    },
+    {
+      "id": "spreadsheet-p2s-22",
+      "dataset": "spreadsheet",
+      "condition": "p2s",
+      "title": "SpreadsheetBench --- P2S (all three evaluations)",
+      "source": "work/loop-sb0/skills/fsel-draft/SKILL.md",
+      "source_sha256": "d0485f257ab53d508423c656d675e47c0030b193e14212f25544eaef1bea6fdb",
+      "body_sha256": "010d940db575e3dcaa0382ccbcd67478f21e323a91437de8a75589fb3fabc999",
+      "body_characters": 3196,
+      "display_sha256": "010d940db575e3dcaa0382ccbcd67478f21e323a91437de8a75589fb3fabc999",
+      "evaluation_labels": [
+        "sb-draft",
+        "sb-draft-r2",
+        "sb-draft-r3"
+      ],
+      "extraction": "Main-table data-informed draft; metadata removed by spreadsheet loader.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    },
+    {
+      "id": "spreadsheet-shared-harness-23",
+      "dataset": "spreadsheet",
+      "condition": "shared-harness",
+      "title": "SpreadsheetBench --- shared execution-prompt template",
+      "source": "third_party/Trace2Skill/spreadsheet_agent/system_prompt/cli_skill_preloaded_full_system_v1.txt",
+      "source_sha256": "0a67b0d11b69f808fcecd09548868ccf9eb6f42ba9d3d646d6bac44735dc654c",
+      "body_sha256": "80af1faa90f21cee57a156e8cac075309bae53de88722cb106bebeeecef66414",
+      "body_characters": 4851,
+      "display_sha256": "80af1faa90f21cee57a156e8cac075309bae53de88722cb106bebeeecef66414",
+      "evaluation_labels": [],
+      "extraction": "Unrendered shared runtime template; placeholders retained.",
+      "mapping_basis": "Evaluation scripts, launchers, and saved exported artifacts."
+    }
+  ],
+  "spreadsheet_first_run_source": {
+    "source": "runs/xlsx-f0-xgepa/graph/nodes/n0000-02a198/skill/SKILL.md",
+    "source_sha256": "ff3575bc58c4036e3965873f4e33dad93fc905fbbdfb04fba60672d492576e35",
+    "equivalent_instruction_body_to": "work/loop-sb0/skills/fsel-draft/SKILL.md"
+  }
+}

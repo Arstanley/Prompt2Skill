@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3-32B",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Write a reusable domain skill for a language-model assistant from the domain brief alone.\nReturn only a complete SKILL.md file with YAML frontmatter containing name and description, followed by practical instructions.\nThe skill must be self-contained in this one file. Do not require other skills, reference files, browsing, external services, or tools beyond those specified in the brief.\nGive broadly useful domain procedures, checks, and pitfalls. Do not mention datasets, benchmarks, evaluation metrics, model identities, or particular test conventions. Do not include example questions, worked examples, or example answers. Do not prescribe an answer schema; the calling application supplies its output-format requirements.\nAim for 600 to 1000 words. Produce one finished skill; do not describe alternatives or a revision process.\n"
+    },
+    {
+      "role": "user",
+      "content": "Domain: spreadsheet creation, inspection, and editing.\nThe assistant works on local Excel workbooks and tabular files in response to user instructions. It can use a shell and Python with openpyxl and pandas. Write a reusable skill for inspecting workbook structure, reading and transforming data, working with formulas and formatting, preserving unrelated workbook contents, saving the requested output, and verifying the result. It has no browsing or external spreadsheet service.\n"
+    }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 6000,
+  "seed": 0
+}

@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-32B",
+  "request_sha256": "5c7e19862a010fc879e89a62d66b7343db7be9dc9e52d83b4a6a8fd9445ab6ed",
+  "skill_sha256": "384515949e9ab3456827eef94c37d4a583b34c469633793b1e30145d1b940fe5",
+  "created_at": "2026-09-17T20:30:54Z",
+  "authorship": "LLM-generated in a fresh request containing only the frozen domain brief",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "usage": {
+    "prompt_tokens": 249,
+    "completion_tokens": 1181
+  },
+  "format_normalization": "yaml-fence-to-frontmatter"
+}

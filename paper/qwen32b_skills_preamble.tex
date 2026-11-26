@@ -1,0 +1,51 @@
+% Load this file in the manuscript preamble (before \begin{document}).
+% Requires XeLaTeX or LuaLaTeX for the original Unicode skill text.
+\usepackage{fontspec}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage{fvextra}
+
+% Most math and box-drawing symbols use the main monospace font.
+\newfontfamily\pTwoSSkillFont{DejaVu Sans Mono}[Scale=0.88]
+% Two symbols absent from that font use a bundled, OFL-licensed subset.
+\IfFileExists{paper/fonts/P2SSkillSymbols.otf}{%
+    \newfontfamily\pTwoSSymbolFont{P2SSkillSymbols.otf}[Path=paper/fonts/]
+}{%
+    \newfontfamily\pTwoSSymbolFont{P2SSkillSymbols.otf}[Path=fonts/]
+}
+\begingroup
+\catcode`✅=\active
+\catcode`∤=\active
+\gdef\pTwoSSymbolDefinitions{%
+    \def✅{{\pTwoSSymbolFont\char"2705}}%
+    \def∤{{\pTwoSSymbolFont\char"2224}}%
+}
+\endgroup
+\newcommand{\pTwoSSkillSetSymbols}{%
+    \fvset{%
+        codes={\catcode`✅=\active\catcode`∤=\active},%
+        defineactive=\pTwoSSymbolDefinitions
+    }%
+}
+
+\definecolor{PtwoSDirect}{HTML}{526173}
+\definecolor{PtwoSOffShelf}{HTML}{246399}
+\definecolor{PtwoSGenerated}{HTML}{77539B}
+\definecolor{PtwoSP2S}{HTML}{237B57}
+
+\newtcolorbox{pTwoSSkillBox}[2]{%
+    enhanced,
+    breakable,
+    colback=#1!3!white,
+    colframe=#1,
+    colbacktitle=#1,
+    coltitle=white,
+    title={#2},
+    title after break={#2\ (continued)},
+    fonttitle=\sffamily\bfseries\small,
+    before upper={\pTwoSSkillSetSymbols},
+    boxrule=0.6pt,
+    arc=2pt,
+    left=7pt,right=7pt,top=5pt,bottom=5pt,
+    before skip=10pt,after skip=12pt,
+    pad at break=2mm
+}

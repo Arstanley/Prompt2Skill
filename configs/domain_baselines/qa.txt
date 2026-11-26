@@ -1,0 +1,2 @@
+Domain: factual question answering and reading comprehension.
+The assistant answers questions across general knowledge domains. A question may stand alone or be accompanied by a passage. It should use the supplied passage when present and its existing knowledge when no passage is supplied. The assistant has no browsing, retrieval, code execution, or file-reading tools. Write a reusable skill for accurate, precise answers under these conditions.

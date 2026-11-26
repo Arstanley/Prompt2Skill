@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lc}
+\toprule
+Condition & SQuAD \\
+\midrule
+\multicolumn{2}{l}{\textit{Data Agent}} \\
+Full P2S & 71.1 (n=1) \\
+Without conformance gate & 70.5 (n=1) \\
+Synthesis from description & 75.7 (n=1) \\
+\midrule
+\multicolumn{2}{l}{\textit{Acceptance}} \\
+Full P2S & 71.1 (n=1) \\
+Fresh + gain only & 71.1 (n=1) \\
+Reused + statistical & 71.1 (n=1) \\
+Reused + gain only & 71.1 (n=1) \\
+\bottomrule
+\end{tabular}
+\caption{Component ablations with Qwen3-8B on SQuAD (exact match, 1,000 test items). Scores are percentages; one optimization-and-test run per condition, without across-run error bars. Full P2S is a shared control.}
+\label{tab:component_ablations}
+\end{table}

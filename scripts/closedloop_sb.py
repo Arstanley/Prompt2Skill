@@ -34,6 +34,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "third_party/Trace2Skill"),
 
 from prompt2skill.budget import BudgetLedger  # noqa: E402
 from prompt2skill.llm_bridge import LLMBridge, LLMConfig  # noqa: E402
+from prompt2skill.seed_initialization import initialize_external_seed, initial_skill  # noqa: E402
 
 PROMPT = ("Develop a model that performs edits on Excel spreadsheets according "
           "to natural-language instructions. The input is an Excel file plus a "
@@ -126,7 +127,8 @@ class SBLoop:
     def __init__(self, wd: Path, reflector_base_url: str = "",
                  reflector_model: str = "",
                  solver_base_url: str = "http://127.0.0.1:8000/v1",
-                 solver_model: str = "Qwen/Qwen3-32B"):
+                 solver_model: str = "Qwen/Qwen3-32B",
+                 seed_skill: Path | None = None):
         sys.path[:0] = [str(ROOT / "scripts")]
         from closedloop_qa_v2 import solver_config
         self.wd = wd
@@ -150,11 +152,14 @@ class SBLoop:
                       {"round": 0, "skill": None, "frozen_val": [],
                        "train": [], "accepted": [], "session": 0,
                        "failures": [], "history": []})
+        initialized = initialize_external_seed(self.state, wd, seed_skill)
         if self.state["skill"] is None:
             from prompt2skill.operators.gepa_op import _split_frontmatter
             _, body = _split_frontmatter(
                 (DRAFT_SKILL_DIR / "SKILL.md").read_text(encoding="utf-8"))
             self.state["skill"] = body
+            self.save()
+        elif initialized:
             self.save()
 
     def save(self) -> None:
@@ -381,8 +386,11 @@ class SBLoop:
     def finalize(self) -> None:
         st = self.state
         from prompt2skill.operators.gepa_op import _split_frontmatter
-        _, draft_body = _split_frontmatter(
-            (DRAFT_SKILL_DIR / "SKILL.md").read_text(encoding="utf-8"))
+        if st.get("external_seed"):
+            draft_body = initial_skill(st, "")
+        else:
+            _, draft_body = _split_frontmatter(
+                (DRAFT_SKILL_DIR / "SKILL.md").read_text(encoding="utf-8"))
         cands = {"seed": SEED_SKILL, "draft": draft_body,
                  "final": st["skill"]}
         for a in st["accepted"]:
@@ -411,12 +419,13 @@ def main() -> None:
     ap.add_argument("--solver-model", default="Qwen/Qwen3-32B")
     ap.add_argument("--reflector-base-url", default="")
     ap.add_argument("--reflector-model", default="")
+    ap.add_argument("--seed-skill", type=Path, help="Frozen skill file/directory used to initialize a fresh run")
     args = ap.parse_args()
     loop = SBLoop(Path(args.workdir),
                   reflector_base_url=args.reflector_base_url,
                   reflector_model=args.reflector_model,
                   solver_base_url=args.solver_base_url,
-                  solver_model=args.solver_model)
+                  solver_model=args.solver_model, seed_skill=args.seed_skill)
     while loop.state["round"] < args.rounds:
         loop.round(loop.state["round"], args.cands)
     loop.finalize()

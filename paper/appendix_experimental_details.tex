@@ -1,0 +1,376 @@
+% Experimental details for prompt2skill-3.pdf.
+% Requires booktabs, array, amsmath, and hyperref (or url).
+% Evidence and remaining provenance qualifications:
+% paper/appendix_experiments_sources.md.
+
+\section{Experimental Details}
+\label{app:datasets}
+
+\subsection{Benchmark Inputs and Evaluation}
+\label{app:benchmark_metrics}
+
+The main experiments construct skills from task descriptions with
+$\mathcal{E}=\varnothing$: the user supplies no training examples.
+The construction pipeline nevertheless uses automatically acquired labeled
+data for reflection, acceptance, and final selection. This is not a
+data-free or supervision-free setting. We evaluate the resulting skills
+on the fixed target subsets below. Input-overlap filtering and the
+retrospective audit described below provide partial evidence of separation;
+the incomplete historical exposure records do not establish that every
+model-exposed proxy item was independent of the target benchmarks.
+
+\paragraph{SearchQA.}
+We use the 1,400-item test partition of the materialized SearchQA split
+distributed with the SkillOpt evaluation setup. The input contains the
+question alone; the search snippets provided by the original benchmark
+are omitted to match the request for a Jeopardy-question answerer.
+We extract the last \texttt{<answer>} block, or use the complete response
+when that block is absent. Answers are lowercased, stripped of articles
+and punctuation, and whitespace-normalized. An item passes if any
+nonempty normalized reference occurs in the normalized prediction.
+Thus, the reported metric is question-only \emph{containment} exact
+match, rather than exact string equality or the original
+context-conditioned SearchQA evaluation.
+
+\paragraph{SQuAD v1.1.}
+We evaluate 1,000 validation examples from \path{rajpurkar/squad}.
+We shuffle example indices with seed~0 and
+retain the first 1,000, caching this subset for every method.
+Each input contains the full passage followed by its question.
+The extracted answer is compared with every accepted reference span.
+Our scorer lowercases text, removes articles, replaces non-alphanumeric
+characters with spaces, and collapses whitespace; an item passes if
+the resulting prediction equals at least one normalized reference.
+Exact match is the main-table metric. We additionally recover token F1
+from the saved per-item scores, computed before prediction strings were
+truncated in the logs. For the original four solvers, mean Direct/P2S F1
+is 86.54/87.92 for Qwen3-8B, 83.80/92.70 for Qwen3-32B,
+63.62/90.72 for Haiku~4.5, and 84.60/94.60 for GPT-5.5 (\%).
+F1 improvements do not isolate procedural reasoning: removing extraneous
+answer text can improve both F1 and exact match.
+% Full per-model/per-condition EM/F1 table and standard deviations:
+% paper/squad_em_f1.tex (standalone longtable; requires longtable).
+
+\paragraph{AIME.}
+We use 90 problems from \path{AI-MO/aimo-validation-aime} and 30 from
+\path{math-ai/aime25}. All 120 are reserved for target evaluation,
+irrespective of the upstream partition names.
+The input is the problem statement. We extract the last
+\texttt{<answer>} block, falling back to the last
+\texttt{\textbackslash boxed\{\}} expression or the final response line.
+The scorer removes whitespace, currency delimiters, commas, and leading
+zeros before comparing the prediction with the reference. It also
+accepts numerically equivalent representations within $10^{-6}$.
+We report the fraction of correctly answered problems.
+
+\paragraph{SpreadsheetBench.}
+We use the 280-task held-out partition of the verified-400 collection
+in the Trace2Skill harness; its other partitions contain 80 and 40 tasks.
+Each evaluation supplies an editing instruction and an input workbook.
+The agent operates through the shared command-line execution tools,
+and the harness compares its output workbook with the reference at the
+specified answer locations. The score is the proportion of scorable
+tasks that pass this comparison.
+The fixed off-the-shelf and LLM-generated evaluations exclude task
+\texttt{130-9}, because the comparator incorrectly parses commas within
+its quoted worksheet name. They therefore use 279 tasks.
+Most legacy evaluations also have 279 scorable tasks, although some
+summaries use 280; the main table consequently reports
+$n\approx280$. A verified rejection caused by exceeding the fixed
+context capacity is counted as incorrect, whereas an unfinished
+evaluation or an infrastructure failure is not treated as an accuracy
+measurement.
+
+\paragraph{Overlap filtering.}
+The acquisition pipelines use benchmark input text for exclusion
+checks. SearchQA removes normalized question overlaps, using a
+100-character suffix-containment check against target questions.
+The generic text pipeline excludes named benchmark-related sources
+and rejects adapted inputs containing a normalized target question or
+problem. The SQuAD source denylist includes SQuAD and MRQA identifiers;
+the AIME denylist includes AIME, AIMO, Math-AI, Omni-MATH, and
+OlympiadBench identifiers. Within the proxy pool, normalized input
+prefixes are also used for deduplication. These are heuristic overlap
+checks, not a guarantee against all paraphrases or pretraining
+contamination. Target references and target scores do not guide skill
+edits or automatic terminal selection; the exclusion procedure does,
+however, inspect target inputs.
+
+\paragraph{Retrieved sources and retrospective audit.}
+Historical SearchQA runs used the fixed
+\path{openaccess-ai-collective/jeopardy} bank, which shares the benchmark's
+Jeopardy source domain. Recorded SQuAD banks were \path{allenai/sciq} and
+\path{hotpotqa/hotpot_qa}; the latter's presence in the bank list does not
+establish that its items were retained. AIME banks were
+\path{nvidia/OpenMathInstruct-2} and
+\path{SuperSecureHuman/competition_math_hf_dataset}.
+The saved training, selection, and replay inputs from 57 checkpoint/task
+pairs, associated with 66 completed target evaluations, yielded no flags
+under our retrospective exact/near-question and passage-overlap screen.
+Discovery previews and acceptance batches were not all archived, and
+legacy records did not preserve source revisions or per-item source IDs.
+Consequently, this screen does not certify absence of contamination.
+Retrieval of related labeled data remains part of the method's data access,
+even when no exact overlap is found. Separate workbook-hash checks likewise
+cannot detect arbitrary semantic or edited copies.
+% Per-run sources, coverage, thresholds, and checkpoint hashes:
+% paper/retrieval_overlap_audit.tex and runs/paper-evidence-audit/.
+
+\subsection{Models, Inference, and Refinement Budgets}
+\label{app:implementation}
+
+\paragraph{Model roles.}
+The target solvers are Qwen3-8B, Qwen3-32B,
+Llama-3.2-1B-Instruct, Claude Haiku~4.5, and GPT-5.5.
+The target solver executes candidates and supplies the outcomes used
+for acceptance and selection. GPT-5.5 supplies reflective feedback in
+the reported optimization runs. The Qwen and Llama SearchQA runs use
+a diagnosis followed by a target-model rewrite; the commercial
+SearchQA runs and the standard SQuAD/AIME runs use direct reflective
+rewriting. These authoring procedures share the same subsequent
+acceptance rule. All model parameters remain fixed.
+The local inference configurations use a 32,768-token context and
+disable Qwen's thinking mode. Commercial endpoints are identified by
+the model names used in the requests.
+
+\paragraph{Decoding and tools.}
+For the three text benchmarks, the skill body is placed in the system
+message and the task input in the user message. YAML packaging
+metadata is removed. Test-time output limits are 300 tokens for
+SearchQA, 600 for SQuAD, and 7,000 for AIME.
+Text evaluations request temperature~0 and local sampling seed~0.
+The client omits unsupported decoding arguments when required by a
+commercial endpoint; requesting temperature~0 does not imply identical
+outputs across repeated evaluations.
+Proxy rollouts have separate limits: 600 tokens in the SearchQA loop,
+and, by default, 1,200 for nonnumeric tasks or 7,000 for numeric tasks
+in the generic text loop. Reflective calls request temperature~0.9
+and up to 6,000 output tokens; target-model rephrasing in diagnosis
+mode has a 1,500-token limit.
+Spreadsheet methods share the same tools, preloaded-skill interface,
+40-turn interaction budget, and a requested temperature of~0.7.
+The bridge's default per-turn output limit is 8,192 tokens.
+Instruction lengths and construction costs are not equalized across
+methods.
+
+\paragraph{Proxy batch schedule.}
+The standard text loops request 400 initial proxy items, shuffle them
+with seed~0, reserve 150 for terminal selection, and use the remaining
+250 for reflection. Each subsequent round requests 150 additional
+reflection items. Each candidate is compared with the incumbent on
+the same newly acquired acceptance batch of 120 items.
+These are requested sizes: source exhaustion and filtering can reduce
+the realized batch size. The spreadsheet loop instead requests 22
+initial generated tasks, reserves 12 for selection, and requests eight
+new reflection tasks and ten acceptance tasks per round.
+Generation sessions may yield more tasks than requested, and the
+implementation retains that full yield. Thus, the spreadsheet batch
+sizes are targets rather than exact counts.
+
+\paragraph{Search budget and stopping.}
+Historical main-table runs use task- and solver-specific limits.
+The saved SearchQA launch recipes allow five or six rounds and five
+or six candidate-generation calls per round. The reported Qwen
+diagnosis runs retain five usable proposals per completed round;
+the Qwen3-32B runs complete six, five, and six rounds, and the
+Qwen3-8B runs complete four rounds each.
+SQuAD uses five rounds and five proposal calls for the Qwen and
+Llama recipes, and four rounds with five calls for the commercial
+recipes. AIME uses four rounds with five calls for the open-weight
+recipes, and three rounds with four calls for the commercial recipes.
+Short or invalid proposal responses can reduce the number of
+evaluated candidates. The standard text runners terminate after three
+consecutive rounds without an accepted edit, or when their round
+limit is reached. Spreadsheet refinement uses three rounds and three
+proposal calls per round.
+Across these loops, acceptance requires positive paired net gain and
+the screening threshold $\kappa=1$ defined in the method section.
+This is a per-comparison screening rule, not a claim of a
+multiple-comparison-adjusted significance level.
+
+\paragraph{Final selection and replication.}
+The frozen proxy set scores the retained initial options and previously
+accepted skills after refinement. These scores are not used to propose
+further edits. Text P2S repetitions run separate optimization
+trajectories, but repeated SQuAD/AIME runs reuse the original task
+specification, initial skill, and discovered source banks while
+resetting the optimization history and data cursors. They are
+therefore not independent repetitions of the entire data-acquisition
+pipeline.
+The spreadsheet main-table entries evaluate fixed selected artifacts:
+the data-informed draft for both Qwen solvers, the selected seed for
+Haiku, and a selected refined skill for GPT-5.5.
+Their repetitions measure evaluation variability for those artifacts,
+rather than rerunning spreadsheet skill construction.
+Likewise, Direct, Off-the-shelf, and LLM-generated repetitions
+reevaluate fixed instructions. Reported sample standard deviations describe
+the available repeated scores on the same target subset; they are not
+confidence intervals over new target examples.
+
+\subsection{Baseline Construction}
+\label{app:baselines}
+
+\paragraph{Direct.}
+The text baseline supplies a minimal task instruction and the required
+answer-tag interface. SearchQA and SQuAD use
+``Answer the question. Reply with only the answer, inside
+\texttt{<answer></answer>} tags.''
+The reported AIME Direct condition uses
+``Give the final answer to the problem inside
+\texttt{<answer></answer>} tags.''
+For spreadsheets, the additional skill body is empty and the common
+execution harness remains in place. Thus, Direct retains the
+application's input, output, and tool instructions.
+
+\paragraph{Off-the-shelf.}
+We select externally published skills for domain relevance and harness
+compatibility before evaluating them. SearchQA and SQuAD share the
+\texttt{general-reasoning} skill, and AIME uses
+\texttt{math-logic-reasoning}, both from
+\href{https://github.com/ahoynodnarb/reasoning-based-skills/tree/c7fc50a45bd3b8368ecd650eabb58ab37440e6de}{\nolinkurl{ahoynodnarb/reasoning-based-skills}}
+at revision \texttt{c7fc50a45bd3}.
+SpreadsheetBench uses \texttt{xlsx-manipulation} from
+\href{https://github.com/claude-office-skills/skills/tree/9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11}{\nolinkurl{claude-office-skills/skills}}
+at revision \texttt{9c4c7d5cd281}.
+Referenced Markdown guidance is included in full because the text
+solver cannot open additional files. The source instruction bodies
+are preserved. The math source includes general references to
+AIME/AMC, which are retained. Its original development data and human
+authorship have not been independently established.
+
+\paragraph{LLM-generated.}
+Qwen3-32B authors one skill per domain from a frozen domain brief,
+without demonstrations, benchmark names, execution feedback,
+off-the-shelf skill text, or iterative selection.
+The three domains are factual question answering and reading
+comprehension, mathematical reasoning, and spreadsheet manipulation.
+Each authoring request asks for one self-contained \texttt{SKILL.md}
+of approximately 600--1,000 words and uses temperature~0, seed~0,
+and a 6,000-token output limit. The same generated artifacts are
+reused across target models, with the QA artifact shared by SearchQA
+and SQuAD. Mechanical normalization removes packaging fences where
+necessary; no model-based revision is performed.
+Both fixed text-skill baselines receive the same application-level
+answer-tag instruction before and after their skill body.
+Their authoring prompts and the framework's task prompts are provided
+in Appendix~\ref{app:prompts}.
+
+\paragraph{Scope of the comparison.}
+The methods share target evaluation subsets, scorers, and per-task
+output or tool budgets, subject to the spreadsheet denominator
+qualification above. They do not share an equal construction budget
+or an equal authoring model: the generated baseline uses Qwen3-32B
+once, whereas P2S uses iterative execution feedback and GPT-5.5
+reflection. The main table compares complete systems; it does not
+isolate the causal contribution of any individual component.
+
+\subsection{Ablation Protocols}
+\label{app:ablations}
+
+\paragraph{Initialization.}
+Figure~3(a) compares the usual initialization with the frozen
+off-the-shelf QA skill on SearchQA and SQuAD for Qwen3-8B,
+Qwen3-32B, and GPT-5.5. Each condition has one optimization-and-test
+run. The paired conditions share solver, reflector, test subset,
+acquisition policy, and maximum search budget. SearchQA allows six
+rounds with six proposals per round; SQuAD allows five rounds with
+five proposals. The standard no-acceptance stopping rule remains
+active. SQuAD reuses the same specification and discovered source
+banks, with fresh histories and cursors. Adaptive acquisition may
+subsequently differ across initializations. The starting skill remains
+eligible for terminal selection. This experiment evaluates
+initialization of the adaptive system; it does not hold every
+realized proxy item or input-token cost fixed, and a single run does
+not estimate across-run variability.
+
+\paragraph{Optional examples.}
+Figure~3(b) uses Qwen3-8B on SearchQA and SQuAD with
+$k\in\{0,1,4\}$ examples. The $k=1$ and $k=4$ conditions use
+nested prefixes of four demonstrations selected before target
+evaluation from the SearchQA training partition or the SQuAD training
+partition. The SQuAD source revision is
+\texttt{7b6d24c440a36b6815f21b70d25016731768db1f}.
+Demonstrations contain complete input--reference pairs, including
+the passage for SQuAD. Duplicate and target-overlap checks are
+applied, and all four demonstrations are excluded from every proxy
+pool, including the zero-example condition.
+P2S receives the examples during specification and initial-skill
+construction; no additional demonstration block is attached at target
+inference. Direct receives the task description, the same
+answer-format instruction across $k$, and alternating
+user/assistant demonstration messages at inference.
+Consequently, this Direct prompt differs from the main-table minimal
+Direct instruction even when $k=0$.
+
+The focused example-count runs request five rounds with five
+proposals per round, 250 initial reflection items, 150 additional
+reflection items per subsequent round, 120 acceptance items per
+round, and 150 terminal-selection items. They use $\kappa=1$ and
+disable score-based early stopping. Acquisition limits are fixed
+across $k$: at most 24 sources, 4,000 rows per source, and 200
+synthesis calls. Sources and retained items may differ because the
+examples influence the task specification.
+Each completed condition has one run.
+Both matched P2S zero-example runs failed during acquisition and
+produced no target score. The zero-example P2S points plotted in
+Figure~3(b), 64.0\% for SearchQA and 76.8\% for SQuAD, are instead
+the three-run means from the main table and serve only as historical
+references. They are not matched controls for the example-count
+experiment. This distinction limits conclusions about the change
+from zero to one example; the one-versus-four-example comparisons
+use the focused protocol above.
+
+\subsection{Aggregation of Results}
+\label{app:aggregation}
+
+Let $p_{m,b}^{A}$ denote the reported mean score for method $A$,
+target model $m$, and benchmark $b$. For model $m$, the main table
+reports the arithmetic mean of relative changes over its available
+benchmarks $\mathcal{B}_m$:
+\begin{equation}
+ \operatorname{Avg}\Delta_m(A)
+ = \frac{100}{|\mathcal{B}_m|}
+   \sum_{b\in\mathcal{B}_m}
+   \frac{p_{m,b}^{A}-p_{m,b}^{\mathrm{Direct}}}
+        {p_{m,b}^{\mathrm{Direct}}}.
+ \label{eq:appendix_model_relative_gain}
+\end{equation}
+There are four benchmarks for each model except Llama-3.2-1B,
+whose average covers the three reported text benchmarks.
+For the aggregate improvement over comparator $A$ in the conclusion,
+we give equal weight to the 19 available model--benchmark pairs
+$\mathcal{C}$:
+\begin{equation}
+ \operatorname{Gain}(A)
+ = \frac{100}{|\mathcal{C}|}
+   \sum_{(m,b)\in\mathcal{C}}
+   \frac{p_{m,b}^{\mathrm{P2S}}-p_{m,b}^{A}}
+        {p_{m,b}^{A}}.
+ \label{eq:appendix_overall_relative_gain}
+\end{equation}
+Using the displayed table means gives 36.1\% over Direct and
+83.0\% over Off-the-shelf. These are averages of relative changes,
+not percentage-point accuracy gains or relative changes in a pooled
+accuracy. Equal weighting also means that a pair with a small
+baseline score can contribute a large relative change.
+
+\subsection{Scoring the Exploratory AutoML Comparison}
+\label{app:automl_scoring}
+
+The exploratory MCoNaLa-ja and Temporal comparison uses corpus
+ChrF++ computed with SacreBLEU~2.6.0: one reference, mixed case,
+effective-order computation, character order~6, word order~2, and
+whitespace excluded from character n-grams.
+MCoNaLa-ja contains 207 evaluation items after removing the three
+demonstration identifiers \texttt{mc-25263-1},
+\texttt{mc-28178-2}, and \texttt{mc-37146-0} from all conditions.
+Temporal uses the same cached 400-item subset for both methods.
+The reported P2S results aggregate three historical runs with
+demonstrations; their configurations differ, so their sample standard
+deviation describes observed spread rather than repetition under a
+fixed configuration. The modified Prompt2Model baseline has one run.
+These scores were checked by rescoring archived predictions without
+new inference. None of the archived predictions in the reported
+example-conditioned P2S runs reaches the evaluator's legacy
+character-storage cap. Other archived conditions do contain outputs
+at those caps and are not substituted for the reported runs.

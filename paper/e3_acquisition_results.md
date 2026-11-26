@@ -1,0 +1,257 @@
+# E3: P2S's own data acquisition on few-demonstration tasks
+
+Qwen3-8B solver, GPT-5.5 reflector, main-table P2S recipe (5 rounds x 5 candidates). Each request contains the task instruction and the benchmark's demonstrations only. Benchmark-family datasets are blocked from acquisition and all test inputs are excluded. Direct uses the same request as its system prompt. One optimization run per task; CIs are paired bootstrap over test items.
+
+| Task | n | Metric | Direct | P2S | Δ [95% CI] | Acquisition | Banks | Saved items (generated) | Accepted edits | Selected |
+|---|---:|---|---:|---:|---|---|---|---|---:|---|
+| temporal | 400 | ChrF++ | 45.93 | 46.28 | +0.35 [-0.39, +1.46] | synthesis | — | 13 (13) | 0 | prompt |
+| mconala | 207 | ChrF++ (n=207) | 35.93 | 35.64 | -0.29 [-0.80, +0.01] | synthesis | — | 1 (1) | 0 | prompt |
+| canada_tax_court_outcomes | 244 | balanced acc. | 98.17 | 95.29 | -2.88 [-9.33, +1.00] | synthesis | — | 284 (284) | 0 | seed |
+| function_of_decision_section | 367 | balanced acc. | 42.73 | 37.65 | -5.08 [-8.82, -1.26] | synthesis | — | 325 (325) | 0 | seed |
+| definition_extraction | 687 | stemmed-match acc. | 82.68 | 82.97 | +0.29 [-1.60, +2.33] | synthesis | — | 358 (358) | 0 | seed |
+
+## Acquisition decisions
+
+**temporal** — spec {'match_mode': 'span_exact', 'task_type': 'reading-comprehension', 'expected_answer_style': 'short-text'}; candidate outcomes {'excluded': 8, 'verdict': 21, 'item-level gate': 0, 'answerability': 0, 'sample validation': 0, 'skipped': 16, 'accepted': 0}
+- `[auto banks] aps/super_glue: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] eriktks/conll2003: skipped (error: RuntimeError: Dataset scripts are no longer supported, but found conll2003.py)`
+- `[auto banks] NTU-NLP-sg/xCodeEval: skipped (error: RuntimeError: Dataset scripts are no longer supported, but found xCodeEval.py)`
+- `[auto banks] google/frames-benchmark: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] google/xtreme: skipped (error: ValueError: Bad split: train. Available splits: ['test', 'validation'])`
+- `[auto banks] tasksource/tasksource-jev-typed-decisions: verdict=irrelevant (The dataset contains general decision/classification examples such as NLI questions with l)`
+- `[auto banks] unimelb-nlp/wikiann: verdict=irrelevant (The dataset is WikiAnn named-entity recognition with token lists, NER tags, language codes)`
+- `[auto banks] amirveyseh/acronym_identification: verdict=irrelevant (The dataset is for acronym identification, with tokenized text and sequence labels marking)`
+- `[auto banks] AuthenticIlm/Shamela4_Full_DB: skipped (error: TypeError: struct() takes exactly 1 positional argument (0 given))`
+- `[auto banks] Open-Orca/OpenOrca: verdict=irrelevant (The dataset is a broad instruction-following collection with heterogeneous tasks such as R)`
+- `[auto banks] de-Rodrigo/merit: verdict=irrelevant (The dataset contains images of academic records and ground-truth parsed subjects/grades by)`
+- `[auto banks] DFKI-SLT/few-nerd: verdict=irrelevant (The dataset is a named-entity recognition dataset with tokenized sentences and entity tag )`
+- `[auto banks] xuejun72/HR-VILAGE-3K3M: verdict=irrelevant (The dataset contains biomedical study metadata such as study ID, platform, pathogen, vacci)`
+- `[auto banks] scholarweave/Jobs-Dataset-v2: skipped (error: ValueError: Bad split: train. Available splits: ['active'])`
+- `[auto banks] tensorshield/reddit_dataset_157: verdict=irrelevant (The dataset contains Reddit post text and metadata such as subreddit label and posting dat)`
+- `[auto banks] tempora-lab/sn38-submission: verdict=irrelevant (The sample contains only a single field named "2010" with a repository/model identifier va)`
+- `[auto banks] tempora-lab/sn38-submission-2: verdict=irrelevant (The sample only shows a column named "2010" containing an identifier/path-like string, not)`
+- `[auto banks] dghadiya/T2AV_TemporalConstraint: excluded (eval leakage)`
+- `[auto banks] ShantanuD/Temporal_Awareness_Node_Scores: excluded (eval leakage)`
+- `[auto banks] tweettemposhift/tweet_temporal_shift: excluded (eval leakage)`
+- `[auto banks] CodeReclaimers/spar-planning-temporal-manifolds-activations: excluded (eval leakage)`
+- `[auto banks] Ahmed-Nasri/tivtv-frames-temporalbench: excluded (eval leakage)`
+- `[auto banks] deepguess/tornet-temporal: excluded (eval leakage)`
+- `[auto banks] Ardea/NEXUS-temporal_hierarchical_multi-modal: excluded (eval leakage)`
+- `[auto banks] wayneworkman2012/ww2-temporal-reasoning: excluded (eval leakage)`
+- `[auto banks] eturok/zerobench-annotated: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects and no sentence te)`
+- `[auto banks] skycn110/pico-robotics-annotated: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'skycn110/pico-robotics-annotated' is a gat)`
+- `[auto banks] obadx/muaalem-annotated-v3: skipped (error: Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, pyarrow.lib, nu)`
+- `[auto banks] AI4Manufacturing/192-single-annotated: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'AI4Manufacturing/192-single-annotated' is )`
+- `[auto banks] sam-paech/wildchat_creative_writing_annotated_10k: verdict=irrelevant (The dataset contains chat conversation metadata and creative-writing prompts/responses, wi)`
+- `[auto banks] laion/laion-tts-annotated-v1: verdict=irrelevant (The dataset is a TTS/audio annotation dataset with speech text and voice/acoustic metadata)`
+- `[auto banks] laion/laion-voice-profiles-annotated: verdict=irrelevant (The task requires sentences with a document date and annotated normalized time expressions)`
+- `[auto banks] marin-community/open-thoughts-4-30k-math-qwen3-32b-annotated-32768-tokens-n8-reformatted-selfconsistency: verdict=irrelevant (The dataset contains math problem prompts and generated solution text, not senten`
+- `[auto banks] nihermann/annotated-3DGS-artifacts: verdict=irrelevant (The task requires text sentences with document dates and time expressions to normalize. Th)`
+- `[auto banks] Voxel51/dronescapes2_annotated_train_set: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects. The task requires)`
+- `[auto banks] noctuashap/openvid-wantrack-tracks: verdict=irrelevant (The sample rows contain only an npz field with numeric track coordinate arrays for video/o)`
+- `[auto banks] noctuashap/openvid-wantrack-clips: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] yyymh/wan_towel_0803_lb_gbs64_lr3e-5_hq_15k: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/wantrack-synth-toy-720p: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/openvid-wantrack-processed-v2: verdict=irrelevant (The dataset contains only video-related identifiers and binary VAE latent bytes, with no s)`
+- `[auto banks] jkdkr2439/what-if-AI-wants-to-destroy-humanity: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in jkdkr2439/what)`
+- `[auto banks] noctuashap/wantrack_synth_toy: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects and no sentence te)`
+- `[auto banks] datesetvideo4554785/wants: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'datesetvideo4554785/wants' is a gated data)`
+- `[auto banks] wantobcm/so101_box2bowl: verdict=irrelevant (The task requires text sentences with a document date and annotated normalized time expres)`
+- `[auto banks] wantobcm/so101_orange_pick_gr00tn1.5: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] no usable dataset found -> SYNTHESIS mode (router: generate branch)`
+
+**mconala** — spec {'match_mode': 'span_exact', 'task_type': 'coding', 'expected_answer_style': 'code'}; candidate outcomes {'excluded': 0, 'verdict': 16, 'item-level gate': 0, 'answerability': 0, 'sample validation': 0, 'skipped': 17, 'accepted': 0}
+- `[auto banks] hivemind-research/code-layerB-final: verdict=irrelevant (The task requires an input column containing a Japanese programming instruction and a sing)`
+- `[auto banks] hivemind-research/code-layerC-final: verdict=irrelevant (The shown dataset contains English competitive-programming problem statements in `input_te)`
+- `[auto banks] hivemind-research/code-layerA-final: verdict=irrelevant (The task requires Japanese programming instructions as input and a short Python code snipp)`
+- `[auto banks] japanese-asr/whisper_transcriptions.reazon_speech_all: skipped (error: Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, pyarrow.lib, nu)`
+- `[auto banks] japanese-asr/whisper_transcriptions.reazon_speech_all.wer_10.0.vectorized: verdict=irrelevant (The dataset contains vectorized Japanese ASR/transcription data, English translations, Whi)`
+- `[auto banks] japanese-asr/whisper_transcriptions.mls.wer_10.0.vectorized: verdict=irrelevant (The dataset contains vectorized speech transcription/token sequence columns such as transc)`
+- `[auto banks] japanese-asr/whisper_transcriptions.mls.wer_10.0: skipped (error:   <no Python frame>)`
+- `[auto banks] Isamu136/Japanese-Political-Money-OCR-with-Qwen: skipped (error: peek timed out)`
+- `[auto banks] hotchpotch/fineweb-2-edu-japanese: verdict=irrelevant (The dataset contains a single free-form Japanese web text column, not paired examples of J)`
+- `[auto banks] japanese-asr/ja_asr.reazon_speech_all: skipped (error:   <no Python frame>)`
+- `[auto banks] japanese-asr/whisper_transcriptions.reazonspeech.all: skipped (error:   <no Python frame>)`
+- `[auto banks] VoiceOfML/Japanese-Materials: skipped (error: ImportError: To support decoding pdfs, please install 'pdfplumber'.)`
+- `[auto banks] joujiboi/japanese-anime-speech-v2: skipped (error: ValueError: Bad split: train. Available splits: ['sfw', 'nsfw'])`
+- `[auto banks] model-metadata/code_python_files: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in model-metadata)`
+- `[auto banks] iamtarun/python_code_instructions_18k_alpaca: verdict=irrelevant (The dataset contains English programming instructions (with optional English input context)`
+- `[auto banks] MIT-OL-AI-D/cifar-10-python: skipped (error: ValueError: The TAR archives of the dataset should be in WebDataset format, but the files in )`
+- `[auto banks] simmo/python-fim: verdict=irrelevant (The dataset appears to contain Python fill-in-the-middle code examples encoded in base64, )`
+- `[auto banks] xingslong/cifar-100-python: verdict=irrelevant (The dataset appears to be CIFAR-100-related archive metadata with columns like __key__, __)`
+- `[auto banks] flytech/python-codes-25k: verdict=irrelevant (The dataset is for generating Python code snippets, and the output column contains Python )`
+- `[auto banks] andito/qwentts-cpp-python-wheels: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in andito/qwentts)`
+- `[auto banks] ml6team/the-stack-smol-python: verdict=irrelevant (The dataset contains only a single `content` column with raw Python source files or fragme)`
+- `[auto banks] kth8/python-toolcalls: verdict=irrelevant (The dataset samples contain Python code snippets and sometimes stdout, but no Japanese ins)`
+- `[auto banks] datablations/python-megatron: skipped (error: ImportError: To support encoding audio data, please install 'torchcodec'.)`
+- `[auto banks] noctuashap/openvid-wantrack-tracks: verdict=irrelevant (The dataset contains video tracking data/coordinate arrays in an npz.tracks field, not Jap)`
+- `[auto banks] noctuashap/openvid-wantrack-clips: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] yyymh/wan_towel_0803_lb_gbs64_lr3e-5_hq_15k: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/wantrack-synth-toy-720p: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/openvid-wantrack-processed-v2: verdict=irrelevant (The dataset contains video-related identifiers and VAE latent byte data, not Japanese prog)`
+- `[auto banks] jkdkr2439/what-if-AI-wants-to-destroy-humanity: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in jkdkr2439/what)`
+- `[auto banks] noctuashap/wantrack_synth_toy: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects. The task requires)`
+- `[auto banks] datesetvideo4554785/wants: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'datesetvideo4554785/wants' is a gated data)`
+- `[auto banks] wantobcm/so101_box2bowl: verdict=irrelevant (The dataset contains robotic control/state time-series columns such as action, observation)`
+- `[auto banks] wantobcm/so101_orange_pick_gr00tn1.5: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] no usable dataset found -> SYNTHESIS mode (router: generate branch)`
+
+**canada_tax_court_outcomes** — spec {'match_mode': 'span_exact', 'task_type': 'classification', 'expected_answer_style': 'option-letter'}; candidate outcomes {'excluded': 3, 'verdict': 31, 'item-level gate': 0, 'answerability': 0, 'sample validation': 0, 'skipped': 11, 'accepted': 0}
+- `[auto banks] m-a-p/FineFineWeb: verdict=irrelevant (The dataset is a general web crawl sample with metadata and free-form web text, not a stru)`
+- `[auto banks] nyu-mll/glue: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] ksolovev/fine-news: verdict=irrelevant (The dataset sample contains Albanian news article text in a single column `text`, not Tax )`
+- `[auto banks] open-index/hacker-news: verdict=irrelevant (The dataset contains Hacker News items with fields such as title, url, text, score, author)`
+- `[auto banks] eddmpython/dartlab-data: verdict=irrelevant (The dataset contains Korean corporate disclosure filings from DART, with company identifie)`
+- `[auto banks] aps/super_glue: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] OmniAICreator/RoyalRoad-1.61M: skipped (error: peek timed out)`
+- `[auto banks] stanfordnlp/imdb: verdict=irrelevant (The dataset contains IMDb movie review text and sentiment labels, not Tax Court of Canada )`
+- `[auto banks] fancyzhx/ag_news: verdict=irrelevant (The dataset contains general news article text and topic labels from AG News, not Tax Cour)`
+- `[auto banks] ceval/ceval-exam: skipped (error: ValueError: Bad split: train. Available splits: ['test', 'val', 'dev'])`
+- `[auto banks] google-research-datasets/paws: verdict=irrelevant (The dataset contains pairs of general-domain sentences with a paraphrase/non-paraphrase la)`
+- `[auto banks] google/boolq: verdict=irrelevant (The dataset is BoolQ, containing general-domain passages, yes/no questions, and boolean an)`
+- `[auto banks] einrafh/hnm-fashion-recommendations-data: verdict=irrelevant (The dataset contains H&M fashion product metadata such as article IDs, product names, colo)`
+- `[auto banks] ruggsea/infini-news-corpus: verdict=irrelevant (The dataset is a general news corpus with URL, web crawl metadata, publication metadata, t)`
+- `[auto banks] cornell-movie-review-data/rotten_tomatoes: verdict=irrelevant (The dataset contains movie review text and sentiment labels, not Tax Court of Canada judgm)`
+- `[auto banks] EssentialAI/eai-taxonomy-code-w-dclm: verdict=irrelevant (The dataset contains general web text with only an id and text column, and the sample rows)`
+- `[auto banks] osieosie/tmax-tasks-skill-taxonomy-20260506-legacy10k-new5k-rl: verdict=irrelevant (The dataset contains task taxonomy and programming/data task metadata such as task_id, dom)`
+- `[auto banks] osieosie/tmax-tasks-skill-taxonomy-20260401-10k: verdict=irrelevant (The dataset contains task taxonomy records for technical/data/system administration tasks )`
+- `[auto banks] osieosie/tmax-tasks-skill-taxonomy-20260401-10k-verified: verdict=irrelevant (The dataset contains task taxonomy records such as domain, skill type, scenario, and task )`
+- `[auto banks] osieosie/tmax-tasks-skill-taxonomy-20260324-1k: verdict=irrelevant (The dataset contains software/task taxonomy records (e.g., domain, skill_type, primitive_s)`
+- `[auto banks] EssentialAI/eai-taxonomy-stem-w-dclm: verdict=irrelevant (The dataset contains generic web/text documents with columns like id and text, but the sam)`
+- `[auto banks] osieosie/tmax-tasks-skill-taxonomy-20260324-1k-verified: verdict=irrelevant (The dataset contains task taxonomy and software/debugging/scientific-computing task descri)`
+- `[auto banks] nlile/eai-taxonomy-math-w-fm-classify-behaviors: verdict=irrelevant (The dataset contains general web/math-related text snippets with columns like id and text,)`
+- `[auto banks] osieosie/tmax-tasks-skill-taxonomy-20260320-v2: verdict=irrelevant (The dataset contains task taxonomy records for software/debugging scenarios, with columns )`
+- `[auto banks] TaxonomyProject/SimulationImage: verdict=irrelevant (The task requires a text judgment excerpt from a Tax Court of Canada decision as input and)`
+- `[auto banks] a2aj/canadian-case-law: excluded (eval leakage)`
+- `[auto banks] bioscan-ml/CanadianInvertebrates-ML: skipped (error: RuntimeError: Dataset scripts are no longer supported, but found CanadianInvertebrates-ML.py)`
+- `[auto banks] irf23/canadian-parliamentary-expenditures: verdict=irrelevant (The dataset contains Canadian parliamentary expenditure records (member, party, category, )`
+- `[auto banks] a2aj/canadian-laws: excluded (eval leakage)`
+- `[auto banks] refugee-law-lab/canadian-legal-data: excluded (eval leakage)`
+- `[auto banks] canada-guesser/Canadian-streetview-cities: verdict=irrelevant (The task requires a text excerpt from a Tax Court of Canada judgment as input and a legal )`
+- `[auto banks] PeppX/veritas-fdpo-v0-canadian-legal: verdict=irrelevant (The dataset is preference/instruction data for citing cases and returning neutral citation)`
+- `[auto banks] UniDataPro/synthetic-printed-canadian-passports: verdict=irrelevant (The task requires text excerpts from Tax Court of Canada decisions and a label indicating )`
+- `[auto banks] alvanlii/reddit-comments-CanadianInvestor: verdict=irrelevant (The dataset contains Reddit comments from r/CanadianInvestor with metadata such as score, )`
+- `[auto banks] alvanlii/reddit-CanadianInvestor: verdict=irrelevant (The dataset contains Reddit posts from r/CanadianInvestor with fields such as content, tit)`
+- `[auto banks] noctuashap/openvid-wantrack-tracks: verdict=irrelevant (The dataset contains NPZ track coordinate arrays for video/object tracking, not judgment e)`
+- `[auto banks] noctuashap/openvid-wantrack-clips: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] yyymh/wan_towel_0803_lb_gbs64_lr3e-5_hq_15k: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/wantrack-synth-toy-720p: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/openvid-wantrack-processed-v2: verdict=irrelevant (The dataset contains video-related identifiers and VAE latent byte data, not Tax Court jud)`
+- `[auto banks] jkdkr2439/what-if-AI-wants-to-destroy-humanity: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in jkdkr2439/what)`
+- `[auto banks] noctuashap/wantrack_synth_toy: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects and no judgment ex)`
+- `[auto banks] datesetvideo4554785/wants: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'datesetvideo4554785/wants' is a gated data)`
+- `[auto banks] wantobcm/so101_box2bowl: verdict=irrelevant (The dataset contains robotic control/time-series fields such as action, observation.state,)`
+- `[auto banks] wantobcm/so101_orange_pick_gr00tn1.5: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] no usable dataset found -> SYNTHESIS mode (router: generate branch)`
+
+**function_of_decision_section** — spec {'match_mode': 'span_exact', 'task_type': 'classification', 'expected_answer_style': 'option-letter'}; candidate outcomes {'excluded': 3, 'verdict': 24, 'item-level gate': 0, 'answerability': 0, 'sample validation': 0, 'skipped': 18, 'accepted': 0}
+- `[auto banks] m-a-p/FineFineWeb: verdict=irrelevant (The dataset is a general web crawl corpus with metadata and raw web text. Although the `te)`
+- `[auto banks] nyu-mll/glue: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] ksolovev/fine-news: verdict=irrelevant (The dataset contains Albanian news article text in a single 'text' column and does not pro)`
+- `[auto banks] open-index/hacker-news: verdict=irrelevant (The dataset contains Hacker News items with metadata such as title, URL, author, score, co)`
+- `[auto banks] eddmpython/dartlab-data: verdict=irrelevant (The dataset contains Korean corporate disclosure metadata and raw HTML filings (e.g., corp)`
+- `[auto banks] aps/super_glue: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] OmniAICreator/RoyalRoad-1.61M: skipped (error: peek timed out)`
+- `[auto banks] stanfordnlp/imdb: verdict=irrelevant (The dataset contains IMDB movie review text and sentiment labels, not legal paragraphs lab)`
+- `[auto banks] fancyzhx/ag_news: verdict=irrelevant (The dataset contains news article snippets from AG News with topic labels, not paragraphs )`
+- `[auto banks] ceval/ceval-exam: skipped (error: ValueError: Bad split: train. Available splits: ['test', 'val', 'dev'])`
+- `[auto banks] google-research-datasets/paws: verdict=irrelevant (The dataset contains pairs of general-domain sentences with a binary paraphrase label, not)`
+- `[auto banks] google/boolq: verdict=irrelevant (The dataset is for Boolean question answering with columns question, passage, and answer. )`
+- `[auto banks] einrafh/hnm-fashion-recommendations-data: verdict=irrelevant (The dataset contains fashion product metadata (article IDs, product names, garment types, )`
+- `[auto banks] ruggsea/infini-news-corpus: verdict=irrelevant (The dataset is a general news web crawl corpus with fields such as URL, hostname, WARC met)`
+- `[auto banks] cornell-movie-review-data/rotten_tomatoes: verdict=irrelevant (The dataset contains movie review snippets with binary sentiment labels, not paragraphs of)`
+- `[auto banks] nguha/legalbench: excluded (eval leakage)`
+- `[auto banks] Azzindani/Legal_Corpus_QA_SynDeepThink: verdict=irrelevant (The dataset consists of legal question-answer pairs in Indonesian, with columns such as 'q)`
+- `[auto banks] awinml/legalbench-rag: excluded (eval leakage)`
+- `[auto banks] joelniklaus/Multi_Legal_Pile: skipped (error: RuntimeError: Dataset scripts are no longer supported, but found Multi_Legal_Pile.py)`
+- `[auto banks] TryDotAtwo/legal-corpus-raw-batches: skipped (error: because column names don't match)`
+- `[auto banks] Azzindani/ID_Legal_QA_SynDeepThink: verdict=irrelevant (The dataset contains legal QA-style fields such as topic, question, and thinking, but it d)`
+- `[auto banks] lianghsun/tw-legal-oa-corpus: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'lianghsun/tw-legal-oa-corpus' is a gated d)`
+- `[auto banks] isaacus/open-australian-legal-corpus: skipped (error: ValueError: Bad split: train. Available splits: ['corpus'])`
+- `[auto banks] Azzindani/ID_Legal_QA_SynThink: verdict=irrelevant (The dataset contains legal QA-style fields such as topic, question, and thinking, where th)`
+- `[auto banks] ProbativeGrowth/legal-marketing-data: verdict=irrelevant (The dataset contains legal marketing/regulatory summaries by state and topic (e.g., filing)`
+- `[auto banks] SalahALHaismawi/uae-laws-irac: verdict=irrelevant (The task requires a legal paragraph as input and a single category label as output, chosen)`
+- `[auto banks] narcolepticchicken/legalbench-irac-sft-v2: excluded (eval leakage)`
+- `[auto banks] SuperMust/irac-harmony-fr: verdict=irrelevant (The dataset is a chat-style legal IRAC generation dataset with a single `messages` column )`
+- `[auto banks] SuperMust/irac-thinking: verdict=irrelevant (The dataset contains chat-style legal assistant conversations for generating IRAC-style le)`
+- `[auto banks] arahmoun-ethz/legal-irac-index-combined: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in arahmoun-ethz/)`
+- `[auto banks] arahmoun-ethz/legal-irac-data-combined: verdict=irrelevant (The dataset sample contains prompts for answering legal multiple-choice questions using th)`
+- `[auto banks] arahmoun-ethz/legal-irac-index-barexam-train: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in arahmoun-ethz/)`
+- `[auto banks] arahmoun-ethz/legal-irac-index-barexam-test: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in arahmoun-ethz/)`
+- `[auto banks] Curious-PM/lexwell-contract-irac: verdict=irrelevant (The dataset is a chat/instruction-following contract-review dataset with system/user promp)`
+- `[auto banks] anivcsh/supreme-court-data: skipped (error: ImportError: To support decoding pdfs, please install 'pdfplumber'.)`
+- `[auto banks] noctuashap/openvid-wantrack-tracks: verdict=irrelevant (The dataset contains NPZ track coordinate arrays for video/object tracking, not paragraphs)`
+- `[auto banks] noctuashap/openvid-wantrack-clips: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] yyymh/wan_towel_0803_lb_gbs64_lr3e-5_hq_15k: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/wantrack-synth-toy-720p: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/openvid-wantrack-processed-v2: verdict=irrelevant (The dataset contains video-related identifiers and VAE latent byte data, not legal text pa)`
+- `[auto banks] jkdkr2439/what-if-AI-wants-to-destroy-humanity: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in jkdkr2439/what)`
+- `[auto banks] noctuashap/wantrack_synth_toy: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects and no legal text )`
+- `[auto banks] datesetvideo4554785/wants: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'datesetvideo4554785/wants' is a gated data)`
+- `[auto banks] wantobcm/so101_box2bowl: verdict=irrelevant (The dataset contains robotic/control time-series fields such as action, observation.state,)`
+- `[auto banks] wantobcm/so101_orange_pick_gr00tn1.5: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] no usable dataset found -> SYNTHESIS mode (router: generate branch)`
+
+**definition_extraction** — spec {'match_mode': 'span_exact', 'task_type': 'factual-recall', 'expected_answer_style': 'short-text'}; candidate outcomes {'excluded': 2, 'verdict': 27, 'item-level gate': 0, 'answerability': 0, 'sample validation': 0, 'skipped': 30, 'accepted': 0}
+- `[auto banks] allenai/ai2_arc: verdict=irrelevant (The dataset contains grade-school science multiple-choice questions with answer keys, not )`
+- `[auto banks] cais/mmlu: skipped (error: ValueError: Bad split: train. Available splits: ['test', 'validation', 'dev'])`
+- `[auto banks] open-index/hacker-news: verdict=irrelevant (The dataset contains Hacker News posts with metadata such as title, URL, author, score, an)`
+- `[auto banks] TIGER-Lab/MMLU-Pro: skipped (error: ValueError: Bad split: train. Available splits: ['test', 'validation'])`
+- `[auto banks] aps/super_glue: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] jat-project/jat-dataset: verdict=irrelevant (The sample rows contain image observations (PIL image frames), not legal text sentences or)`
+- `[auto banks] allenai/openbookqa: verdict=irrelevant (The dataset contains elementary science multiple-choice questions with answer keys, not le)`
+- `[auto banks] rajpurkar/squad: verdict=irrelevant (The dataset is SQuAD-style general question answering with columns such as context, questi)`
+- `[auto banks] allenai/sciq: verdict=irrelevant (The dataset is a science question-answering dataset with questions, multiple-choice distra)`
+- `[auto banks] ibrahimhamamci/CT-RATE: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'ibrahimhamamci/CT-RATE' is a gated dataset)`
+- `[auto banks] truthfulqa/truthful_qa: skipped (error: ValueError: Bad split: train. Available splits: ['validation'])`
+- `[auto banks] zai-org/RPC-Bench: verdict=irrelevant (The dataset sample contains only an image column with PIL image objects and no textual leg)`
+- `[auto banks] Forithmus/MR-RATE: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'Forithmus/MR-RATE' is a gated dataset on t)`
+- `[auto banks] AmazonScience/document-haystack: verdict=irrelevant (The task requires textual legal sentences as input and a term being defined as the output.)`
+- `[auto banks] tau/commonsense_qa: verdict=irrelevant (The dataset contains commonsense multiple-choice questions with answer labels, not legal s)`
+- `[auto banks] Oitaaa/GDP.pdf: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] hashmortar/spreadsheet-bench-v2-modified: skipped (error: ValueError: Bad split: train. Available splits: ['benchmark'])`
+- `[auto banks] princeton-nlp/CharXiv: skipped (error: ValueError: Bad split: train. Available splits: ['validation', 'test'])`
+- `[auto banks] Eioss/CC-OCR-V2: verdict=irrelevant (The dataset sample contains only OCR/text fragments such as JSON-like date fields and does)`
+- `[auto banks] drew-ipp/invoice-extraction-benchmark: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] gtfintechlab/ipo-text: verdict=irrelevant (The dataset contains IPO/SEC filing metadata and paths to parsed filing sections (e.g., pr)`
+- `[auto banks] vidore/esg_reports_v2: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] vidore/colpali_train_set: verdict=irrelevant (The dataset contains multimodal document/image question-answering examples with columns su)`
+- `[auto banks] sleepyheeler/GDP.pdf: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] amazon/ConfBench: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] vidore/economics_reports_v2: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] vidore/biomedical_lectures_v2: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] vidore/esg_reports_human_labeled_v2: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] Extend-AI/RealDoc-Bench: skipped (error: ValueError: Bad split: train. Available splits: ['test'])`
+- `[auto banks] nguha/legalbench: excluded (eval leakage)`
+- `[auto banks] Azzindani/Legal_Corpus_QA_SynDeepThink: verdict=irrelevant (The dataset contains Indonesian legal question-answer pairs about case facts and legal iss)`
+- `[auto banks] awinml/legalbench-rag: excluded (eval leakage)`
+- `[auto banks] joelniklaus/Multi_Legal_Pile: skipped (error: RuntimeError: Dataset scripts are no longer supported, but found Multi_Legal_Pile.py)`
+- `[auto banks] TryDotAtwo/legal-corpus-raw-batches: skipped (error: because column names don't match)`
+- `[auto banks] Azzindani/ID_Legal_QA_SynDeepThink: verdict=irrelevant (The dataset contains Indonesian legal QA prompts with topics, broad legal questions, and r)`
+- `[auto banks] lianghsun/tw-legal-oa-corpus: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'lianghsun/tw-legal-oa-corpus' is a gated d)`
+- `[auto banks] isaacus/open-australian-legal-corpus: skipped (error: ValueError: Bad split: train. Available splits: ['corpus'])`
+- `[auto banks] Azzindani/ID_Legal_QA_SynThink: verdict=irrelevant (The task requires examples where the input is a legal sentence defining a term and the out)`
+- `[auto banks] ProbativeGrowth/legal-marketing-data: verdict=irrelevant (The dataset contains state-by-state legal marketing/advertising rule summaries with metada)`
+- `[auto banks] endomorphosis/world_municipal_law: verdict=irrelevant (The dataset contains municipal law document metadata and raw HTML/document text, but it do)`
+- `[auto banks] open-law-data-thailand/soc-ratchakitcha: verdict=irrelevant (The dataset contains metadata about Thai Royal Gazette documents (document title, IDs, dat)`
+- `[auto banks] endomorphosis/american_municipal_law: skipped (error: ValueError: Dataset has several default configs: 'american_law_data' and 'default'.)`
+- `[auto banks] BAAI/IndustryCorpus_law: verdict=irrelevant (The dataset contains only document identifiers and raw legal text excerpts, not labeled ex)`
+- `[auto banks] pile-of-law/pile-of-law: skipped (error: RuntimeError: Dataset scripts are no longer supported, but found pile-of-law.py)`
+- `[auto banks] endomorphosis/world_national_law: verdict=irrelevant (The dataset contains document metadata and large HTML chunks from official gazettes, not i)`
+- `[auto banks] justicedao/world_national_law_norm: verdict=irrelevant (The dataset contains general national law/statute metadata and full legal text, but it doe)`
+- `[auto banks] endomorphosis/ipfs_korea_municipal_laws: verdict=irrelevant (The dataset contains Korean municipal law documents with columns like id, title, and full )`
+- `[auto banks] justicedao/ipfs_american_municipal_law_normalized_graphrag: verdict=irrelevant (The task requires a legal sentence containing a definition as input and the defined term a)`
+- `[auto banks] endomorphosis/ipfs_sweden_municipal_laws: skipped (error: ValueError: Bad split: train. Available splits: ['validation'])`
+- `[auto banks] noctuashap/openvid-wantrack-tracks: verdict=irrelevant (The dataset contains NPZ track data with numeric coordinate arrays for video/object tracki)`
+- `[auto banks] noctuashap/openvid-wantrack-clips: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] yyymh/wan_towel_0803_lb_gbs64_lr3e-5_hq_15k: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/wantrack-synth-toy-720p: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] FastVideo/openvid-wantrack-processed-v2: verdict=irrelevant (The task requires text legal sentences as input and the defined legal term as output. This)`
+- `[auto banks] jkdkr2439/what-if-AI-wants-to-destroy-humanity: skipped (error: datasets.exceptions.DataFilesNotFoundError: No (supported) data files found in jkdkr2439/what)`
+- `[auto banks] noctuashap/wantrack_synth_toy: verdict=irrelevant (The dataset sample contains only an image column with PIL PNG images and no legal sentence)`
+- `[auto banks] datesetvideo4554785/wants: skipped (error: datasets.exceptions.DatasetNotFoundError: Dataset 'datesetvideo4554785/wants' is a gated data)`
+- `[auto banks] wantobcm/so101_box2bowl: verdict=irrelevant (The dataset contains robotic control/time-series fields such as action, observation.state,)`
+- `[auto banks] wantobcm/so101_orange_pick_gr00tn1.5: skipped (error: ImportError: To support decoding videos, please install 'torchcodec'.)`
+- `[auto banks] no usable dataset found -> SYNTHESIS mode (router: generate branch)`
+
+Regenerate with `.venv/bin/python scripts/e3_report.py`.

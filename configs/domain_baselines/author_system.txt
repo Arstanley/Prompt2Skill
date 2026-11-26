@@ -1,0 +1,5 @@
+Write a reusable domain skill for a language-model assistant from the domain brief alone.
+Return only a complete SKILL.md file with YAML frontmatter containing name and description, followed by practical instructions.
+The skill must be self-contained in this one file. Do not require other skills, reference files, browsing, external services, or tools beyond those specified in the brief.
+Give broadly useful domain procedures, checks, and pitfalls. Do not mention datasets, benchmarks, evaluation metrics, model identities, or particular test conventions. Do not include example questions, worked examples, or example answers. Do not prescribe an answer schema; the calling application supplies its output-format requirements.
+Aim for 600 to 1000 words. Produce one finished skill; do not describe alternatives or a revision process.

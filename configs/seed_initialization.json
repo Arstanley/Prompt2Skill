@@ -1,0 +1,22 @@
+{
+  "protocol": "off-the-shelf-initialization-v1",
+  "models": [{"solver": "qwen32b", "name": "Qwen3-32B", "model": "Qwen/Qwen3-32B", "revision": null, "endpoint_verified_model_id_only": true}],
+  "benchmarks": ["searchqa", "squad", "aime", "spreadsheet"],
+  "conditions": ["p2s"],
+  "arms": ["usual-seed", "off-the-shelf-seed"],
+  "repeats": 3,
+  "start_after": "all 96 current baseline cells validated and all current baseline workers exited",
+  "serving": {"gpu": 0, "port": 8000, "max_model_len": 32768, "max_num_seqs": 32, "dtype": "bfloat16", "gpu_memory_utilization": 0.90, "enable_thinking": false},
+  "reuse_existing_server": true,
+  "text_concurrency": 16,
+  "spreadsheet_concurrency": 3,
+  "reflector_model": "gpt-5.5",
+  "proxy_ceiling_usd": 1450,
+  "proxy_total_budget_usd": 1500,
+  "p2s": {
+    "searchqa": {"script": "closedloop_qa_v2.py", "rounds": 6, "cands": 6, "diagnose_mode": true},
+    "squad": {"script": "closedloop_auto.py", "rounds": 5, "cands": 5, "seed_from": "work/loop-squad-auto", "prompt": "I want a model that reads a passage and answers questions about it.", "exclude_datasets": "rajpurkar/squad,squad,mrqa,squad_v2", "exclude_questions": "data/squad-test.json"},
+    "aime": {"script": "closedloop_auto.py", "rounds": 4, "cands": 5, "seed_from": "work/loop-math-rgpt", "prompt": "I want a model that answers math olympiad questions.", "exclude_datasets": "aime,aimo,math-ai,omni-math,olympiadbench", "exclude_questions": "data/aime-test.json"},
+    "spreadsheet": {"script": "closedloop_sb.py", "rounds": 3, "cands": 3}
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "model": "Qwen3-8B",
+  "metric": {
+    "searchqa": "Question-only containment EM",
+    "squad": "Exact match"
+  },
+  "results": [
+    {
+      "benchmark": "searchqa",
+      "examples": 0,
+      "method": "Direct",
+      "score": 0.6085714285714285,
+      "n": 1400,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/fewshot/searchqa/rep0/k0.json",
+        "sha256": "de10b15ec091c3f939c37fc3ab078ac54dd422b5b1862827d982edcf44fef860"
+      }
+    },
+    {
+      "benchmark": "searchqa",
+      "examples": 0,
+      "method": "P2S",
+      "score": null,
+      "n": 1400,
+      "replicates": 1,
+      "status": "failed",
+      "reason": "searchqa/0/0/full: 0 of 1600 items",
+      "source": {
+        "path": "runs/optional-examples/failures/searchqa-k0.json",
+        "sha256": "27f7eae71db1977dffeb2d4cc006e91540e2a2c936bf9b1ed7808eef5503aeb4"
+      }
+    },
+    {
+      "benchmark": "searchqa",
+      "examples": 1,
+      "method": "Direct",
+      "score": 0.5064285714285715,
+      "n": 1400,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/fewshot/searchqa/rep0/k1.json",
+        "sha256": "c3f368dd2ee2915cf58d52e140f7d5a47e6a2075b996de36c4e8a3ff7eb62de7"
+      }
+    },
+    {
+      "benchmark": "searchqa",
+      "examples": 1,
+      "method": "P2S",
+      "score": 0.6114285714285714,
+      "n": 1400,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/runs/searchqa/rep0/examples_1/evaluation.json",
+        "sha256": "86afbde1cda70d63cc715f0443ac992b0eb1a0f3a4df901efb0aab20b90a413c"
+      }
+    },
+    {
+      "benchmark": "searchqa",
+      "examples": 4,
+      "method": "Direct",
+      "score": 0.5207142857142857,
+      "n": 1400,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/fewshot/searchqa/rep0/k4.json",
+        "sha256": "bbf0387fdb1efd15e7239ebe139e435376b6ff55fe0f9cf563444073c55330c6"
+      }
+    },
+    {
+      "benchmark": "searchqa",
+      "examples": 4,
+      "method": "P2S",
+      "score": 0.6092857142857143,
+      "n": 1400,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/runs/searchqa/rep0/examples_4/evaluation.json",
+        "sha256": "02992c34e7d666c8ec9430102af3a43997c9c08395c27dea4e12439b4d9a0050"
+      }
+    },
+    {
+      "benchmark": "squad",
+      "examples": 0,
+      "method": "Direct",
+      "score": 0.705,
+      "n": 1000,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/fewshot/squad/rep0/k0.json",
+        "sha256": "ae106f8b9c01f4080222add90ba984a711a78a9a95d728c49b040a9963af8274"
+      }
+    },
+    {
+      "benchmark": "squad",
+      "examples": 0,
+      "method": "P2S",
+      "score": null,
+      "n": 1000,
+      "replicates": 1,
+      "status": "failed",
+      "reason": "squad/0/0/full: 0 of 1600 items",
+      "source": {
+        "path": "runs/optional-examples/failures/squad-k0.json",
+        "sha256": "4852795eed9576bf093e311a4dfe4a6b505d21cd6128418637dffa6420c9d39a"
+      }
+    },
+    {
+      "benchmark": "squad",
+      "examples": 1,
+      "method": "Direct",
+      "score": 0.746,
+      "n": 1000,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/fewshot/squad/rep0/k1.json",
+        "sha256": "94eba68412a2009cb881907d874f056f2523f35b1196bbd126011ab133b33999"
+      }
+    },
+    {
+      "benchmark": "squad",
+      "examples": 1,
+      "method": "P2S",
+      "score": 0.8,
+      "n": 1000,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/runs/squad/rep0/examples_1/evaluation.json",
+        "sha256": "7419a31ce5ba788d0023d6bb908c94086bb2c82dab0673e6d460cba2499197d0"
+      }
+    },
+    {
+      "benchmark": "squad",
+      "examples": 4,
+      "method": "Direct",
+      "score": 0.79,
+      "n": 1000,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/fewshot/squad/rep0/k4.json",
+        "sha256": "45f5b95e9e62f07a5970e79842a662774ec44c0c8923f8f5be779fc2e511cfd9"
+      }
+    },
+    {
+      "benchmark": "squad",
+      "examples": 4,
+      "method": "P2S",
+      "score": 0.703,
+      "n": 1000,
+      "replicates": 1,
+      "status": "completed",
+      "source": {
+        "path": "runs/optional-examples/runs/squad/rep0/examples_4/evaluation.json",
+        "sha256": "0f41c566d51dd494ca89ae64a0d7884a394a4073812fdef6d89d5b9f1a68fc99"
+      }
+    }
+  ],
+  "historical_references": [
+    {
+      "benchmark": "searchqa",
+      "examples": 0,
+      "method": "P2S",
+      "score": 0.6395238095238095,
+      "n": 1400,
+      "replicates": 3,
+      "std": 0.01929012295288486,
+      "role": "Main-table reference; different optimization and acquisition settings",
+      "sources": [
+        {
+          "path": "runs/qa-qonly-evals/qonly-8b-diag.json",
+          "sha256": "3b0d567414caa5ce9d4ef55f959a95f197ead46fbe6d1d62a9158ce7dea59489"
+        },
+        {
+          "path": "runs/qa-qonly-evals/qonly-8b-diag-rep2.json",
+          "sha256": "f305b1cb2610c5f000ad36cb36dbec9cd40e401bbf98a1eb253f3dce1fabfa12"
+        },
+        {
+          "path": "runs/qa-qonly-evals/qonly-8b-diag-rep3.json",
+          "sha256": "0135dd3e07e8a6004f433dfd07ec3f77ca5441081b2bece9589c01aee838a734"
+        }
+      ]
+    },
+    {
+      "benchmark": "squad",
+      "examples": 0,
+      "method": "P2S",
+      "score": 0.768,
+      "n": 1000,
+      "replicates": 3,
+      "std": 0.09699999999999996,
+      "role": "Main-table reference; different optimization and acquisition settings",
+      "sources": [
+        {
+          "path": "runs/squad-evals/squad-autoloop-8b-rgpt.json",
+          "sha256": "bfb6f3969e1a8f54e2d9b04157423626ac004a2928f33694fe21c2da7aae7326"
+        },
+        {
+          "path": "runs/squad-evals/squad-autoloop-8b-rgpt-r2.json",
+          "sha256": "b58dd18e6d913c00772cef35695f9d85e89d4abb390c8899150473f828d58349"
+        },
+        {
+          "path": "runs/squad-evals/squad-autoloop-8b-rgpt-r3.json",
+          "sha256": "fe3529280b64da381478ad5eb684350d386479aba2417823964d455aa621d43b"
+        }
+      ]
+    }
+  ],
+  "interpretation": "All bars use solid fills. Zero-example P2S bars show three-run main-table means with different acquisition and optimization settings; other bars show one run per condition. Missing matched evaluations remain missing in the source results. No error bars are shown."
+}

@@ -1,0 +1,57 @@
+% Requires \usepackage{booktabs}.
+% Scores: runs/automl-appendix-audit-20260923/results.json.
+% P2S aggregates the three example-conditioned historical runs, using
+% unrounded ChrF++ scores and sample standard deviation (ddof=1).
+\subsection{Application on NLP AutoML}
+\label{sec:nlp_automl}
+
+In addition to creating reusable agent skills, Prompt2Skill can be viewed
+as an alternative approach to task specialization in NLP AutoML.
+Prior work~\cite{viswanathan2023prompt2modelgeneratingdeployablemodels}
+introduced Prompt2Model, which converts natural-language task descriptions
+into task-specific models through dataset and model retrieval, synthetic
+data generation, and supervised fine-tuning. Prompt2Skill instead produces
+a reusable skill that guides a frozen language model, enabling task
+adaptation without updating its weights.
+
+We explore this application on Japanese-to-Python code generation
+(MCoNaLa-ja) and temporal expression normalization (Temporal).
+We compare P2S with a modified Prompt2Model baseline that generates up to
+1,000 training examples and fine-tunes a fixed Flan-T5-base model, omitting
+dataset and model retrieval. P2S uses Qwen3-32B and receives a task
+description with three demonstrations, whereas the modified baseline
+receives the task description without demonstrations. Both methods are
+scored on the same evaluation items: 207 MCoNaLa-ja examples after removing
+the three demonstrations, and a 400-example Temporal subset.
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Method & MCoNaLa-ja & Temporal \\
+        \midrule
+        Prompt2Model (modified) & $11.39$ & $15.06$ \\
+        P2S & $37.01 \pm 3.20$ & $54.37 \pm 25.07$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Exploratory NLP AutoML results measured by corpus ChrF++
+    (higher is better). P2S reports the mean and sample standard deviation
+    across three historical runs with demonstrations; the modified
+    Prompt2Model baseline has one run. P2S configurations differ across
+    runs, so the standard deviation describes their observed spread,
+    rather than variability under a fixed configuration. The methods
+    also differ in backbone and demonstration access.}
+    \label{tab:nlp_automl}
+\end{table}
+
+Table~\ref{tab:nlp_automl} shows higher mean scores for P2S in this
+exploratory comparison, with substantial variation on Temporal.
+The system may select the original prompt with demonstrations as a
+fallback, as recorded for the first Temporal run; its performance
+therefore need not reflect an improvement from skill optimization.
+These results illustrate the potential of skill-based task adaptation,
+but the differences in model size, demonstration access, and run
+configuration prevent a controlled claim that learned skills match or
+outperform fine-tuning.

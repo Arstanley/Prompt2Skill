@@ -1,0 +1,20 @@
+% Requires \usepackage{graphicx}. Paths assume compilation from the repo root.
+% This is an endpoint diagnostic, not the requested two-method budget sweep.
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/automl_budget/observed_endpoints.pdf}
+    \caption{Recorded P2S rollout usage and final NLP AutoML performance.
+    Each blue point represents one of the three historical P2S runs with
+    demonstrations; the runs have different configurations and are not
+    intermediate checkpoints of a common optimization trajectory.
+    The horizontal axis counts logged solver rollouts during construction,
+    including probing and selection, but excludes operator calls and
+    separately logged benchmark inference. Dashed lines show the modified
+    Prompt2Model baseline's final score as a reference, not its performance
+    across rollout budgets. Its comparable rollout cost was not recorded,
+    and fine-tuning compute is not represented on this axis. MCoNaLa-ja
+    uses 207 evaluation examples after demonstration exclusion; Temporal
+    uses 400. These observations do not establish a budget--performance
+    scaling relationship.}
+    \label{fig:automl_budget_endpoints}
+\end{figure*}

@@ -1,0 +1,17 @@
+% Requires \usepackage{graphicx}. Paths assume compilation from the repo root.
+% Regenerate with: python scripts/plot_p2s_vs_skillopt.py
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/p2s_vs_skillopt.pdf}
+    \caption{\textbf{P2S and SkillOpt with matched solver-evaluation limits.}
+    Both use Qwen3-8B, a GPT-5.5 editor, the same initial skill and proxy pool,
+    and a maximum of 7,400 adaptation solver evaluations per task.
+    We report question-only containment EM on SearchQA ($n=1400$) and
+    normalized EM on SQuAD ($n=1000$).
+    SkillOpt uses its native checkpoint selection.
+    P2S uses the standalone driver's tie-breaking order, replayed post hoc
+    on frozen validation scores. There is one optimization run per method and task,
+    so across-run uncertainty is not estimated. Editor cost is reported
+    separately from the solver-evaluation limit.}
+    \label{fig:p2s_vs_skillopt}
+\end{figure}

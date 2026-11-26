@@ -1,0 +1,18 @@
+% Insert after the existing proof and NLP AutoML appendix sections.
+% Load appendix_missing_preamble.tex before \begin{document}.
+% This file does not issue \appendix, so the manuscript controls numbering.
+\IfFileExists{Sections/appendix/appendix_algorithm.tex}{%
+  \input{Sections/appendix/appendix_algorithm}
+  \input{Sections/appendix/appendix_experimental_details}
+  \input{Sections/appendix/appendix_prompts}
+}{%
+  \IfFileExists{paper/appendix_algorithm.tex}{%
+    \input{paper/appendix_algorithm}
+    \input{paper/appendix_experimental_details}
+    \input{paper/appendix_prompts}
+  }{%
+    \input{appendix_algorithm}
+    \input{appendix_experimental_details}
+    \input{appendix_prompts}
+  }
+}

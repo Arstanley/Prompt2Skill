@@ -1,0 +1,15 @@
+% Requires \usepackage{booktabs,wrapfig} and the bibliography entry skillOpt.
+% Paths assume compilation from the repo root. Place the wraptable immediately
+% before the paragraph so the text flows around it.
+\input{paper/p2s_vs_skillopt_table}
+
+\paragraph{Comparing to Skill Optimization}
+In order to assess whether the gains extend beyond proxy-data acquisition,
+we compare \method{} with SkillOpt~\cite{skillOpt} using the same proxy data
+and initial skill. Both methods use Qwen3-8B as the solver and GPT-5.5 as
+the editor, with a cap of 7,400 solver evaluations per task.
+As shown in Table~\ref{tab:skillopt_comparison}, \method{} improves SearchQA
+EM by 2.93 percentage points and SQuAD EM/F1 by 1.20/0.61 points.
+These results support the overall optimization and selection procedure
+when the target distribution is unknown; isolating the contribution of
+its statistical gate requires a separate ablation.

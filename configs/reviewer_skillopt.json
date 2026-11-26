@@ -1,0 +1,70 @@
+{
+  "scope": "reviewer-comparisons-v1",
+  "protocol": "official-skillopt-matched-solver-budget-v1",
+  "tasks": [
+    "searchqa",
+    "squad"
+  ],
+  "seed": 0,
+  "solver_model": "Qwen/Qwen3-8B",
+  "solver_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "solver_url": "http://127.0.0.1:8036/v1",
+  "author_model": "gpt-5.5",
+  "concurrency": 8,
+  "rounds": 5,
+  "candidates": 5,
+  "initial_train": 250,
+  "grow_train": 150,
+  "acceptance_size": 120,
+  "validation_size": 150,
+  "source_fetch_items": 12000,
+  "reflect_prompt": "You are refining the SYSTEM PROMPT (skill) of a model.\nTask: {prompt}\n{input_desc}\n\nCURRENT SKILL:\n---\n{skill}\n---\nScore of the current skill on held-out real examples: {score:.0%}.\n\nFailures of the CURRENT skill (input excerpt, correct answer, model's wrong\nanswer):\n{failures}\n\nWrite an IMPROVED complete skill. STRICT RULES for what a skill may contain:\n- Allowed: PROCESS instructions — how to read and decompose the input, how\n  to derive candidate answers, how to verify them against every constraint\n  in the input, how to choose the expected answer GRANULARITY and exact\n  wording/format, when to re-check or restart, how to format output.\n  Reasoning before answering is allowed if the final answer is inside\n  <answer></answer> tags.\n- FORBIDDEN: any rule naming specific topics, entities, domains, or\n  categories; any rule of the form \"when the input is about X, do Y\"; rules\n  must plausibly help THOUSANDS of unseen inputs, not fix the examples\n  above.\nKeep it under 40 lines. Output ONLY the new skill text.",
+  "one_shot_prompt": "Write one reusable skill (system prompt) for Qwen3-8B. Use only the task description and input/output contract below. The output contract is authoritative and may be restated in the skill. You have no demonstrations, execution feedback, or test data. Return one self-contained skill, no alternatives or preamble, under 40 lines. Do not assume facts about an unseen benchmark. Describe general procedures, not specific answers or entities. Put the final answer inside <answer></answer> tags.",
+  "proxy_sources": {
+    "searchqa": {
+      "dataset": "openaccess-ai-collective/jeopardy",
+      "selection": "Reused source identified in prior automatic search; runs/searchqa-shared-prompts/qwen8b/loop/state.json banks[1]"
+    },
+    "squad": {
+      "dataset": "allenai/sciq",
+      "selection": "Reused source selected by the original SQuAD data agent; historical main-table state banks"
+    }
+  },
+  "tasks_config": {
+    "searchqa": {
+      "prompt": "I want a model for answering Jeopardy! questions.",
+      "contract": "Answer the supplied Jeopardy! question with a concise answer, without explanation, inside <answer></answer> tags.",
+      "test_n": 1400,
+      "test_max_tokens": 300
+    },
+    "squad": {
+      "prompt": "I want a model that reads a passage and answers questions about it.",
+      "contract": "Answer the supplied question using the passage. Return only the supported answer span, without explanation, inside <answer></answer> tags.",
+      "test_n": 1000,
+      "test_max_tokens": 600
+    }
+  },
+  "gepa": {
+    "version": "0.1.4",
+    "wheel_sha256": "12b971039599625c156d2231f6d72a29c31a22e9c237689459b5f1a3c353f532",
+    "max_optimization_rollouts": 7400,
+    "max_iterations": 25,
+    "reflection_minibatch_size": 8,
+    "candidate_selection": "pareto",
+    "merge": false,
+    "final_selection": "official GEPAResult.best_candidate; no external terminal selection",
+    "development_pool": "600 acceptance items plus the 150 items reserved for P2S terminal selection",
+    "development_items": 750,
+    "external_selection_rollouts": 0
+  },
+  "budget_note": "Pilot guard uses a conservative $100 total account delta including concurrent work, and five-dollar in-flight headroom. The preexisting campaign remains independently authorized.",
+  "max_hours": 3,
+  "oracle_sources": {
+    "searchqa": "lucadiliello/searchqa",
+    "squad": "rajpurkar/squad"
+  },
+  "max_solver_evaluations": 7400,
+  "skillopt_version": "0.2.0",
+  "upstream_commit": "e4ea6a6771e797ef820cdd8bfea64c57e0481065",
+  "budget_matching": "7,400 solver evaluations per task; editor tokens and dollars reported separately"
+}

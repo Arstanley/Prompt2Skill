@@ -30,7 +30,7 @@ COL_INK2 = "#52514e"
 
 mean = lambda a: sum(a) / len(a)
 
-fig, ax = plt.subplots(figsize=(6.4, 4.0), dpi=300)
+fig, ax = plt.subplots(figsize=(5, 4.0), dpi=300)
 bar_w, gap = 0.32, 0.04
 for gi, (label, direct, p2s) in enumerate(DATA):
     md, mp = mean(direct), mean(p2s)
@@ -45,16 +45,19 @@ for gi, (label, direct, p2s) in enumerate(DATA):
             color=COL_DELTA, fontweight="bold")
 
 ax.set_xticks(range(len(DATA)))
-ax.set_xticklabels([d[0] for d in DATA], fontsize=10)
+ax.set_xticklabels([d[0] for d in DATA], fontsize=12, fontweight='bold')
 ax.set_ylabel("Test performance", fontsize=12, fontweight='bold')
 ax.set_ylim(0, 1.0)
 ax.yaxis.set_ticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
-ax.tick_params(axis="y", labelsize=8.5)
+for label in ax.get_yticklabels():
+    label.set_fontweight('bold')
+ax.tick_params(axis="y", labelsize=10)
 ax.grid(axis="y", color="#e5e4e0", linewidth=0.8, zorder=0)
 for spine in ("top", "right", "left"):
     ax.spines[spine].set_visible(False)
 ax.spines["bottom"].set_color("#c9c8c3")
-ax.legend(["Direct prompting", "Prompt2Skill"], frameon=False, fontsize=9,
+ax.legend(["Direct prompting", "Prompt2Skill"], frameon=False,
+          prop={'weight': 'bold', 'size': 11},
           loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
 fig.tight_layout()
 

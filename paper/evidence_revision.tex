@@ -1,0 +1,54 @@
+% Suggested replacement/addition text; integrate with the main manuscript.
+% Tables: paper/retrieval_overlap_audit.tex and paper/squad_em_f1.tex.
+
+\paragraph{Data access and overlap screening.}
+Our setting assumes that the user supplies a task description without a
+training set. It does not assume the absence of labeled data: the acquisition
+stage retrieves or generates labeled proxy examples for skill optimization.
+The archived source banks comprise a Jeopardy collection for SearchQA,
+SciQ and HotpotQA for SQuAD, and two mathematical problem collections for
+AIME; spreadsheet proxy tasks are generated. We provide the per-run source
+inventory and retrospective overlap screen in
+Table~\ref{tab:retrieval_overlap}. The screen found no lexical matches under
+the stated exact, containment, and near-duplicate criteria in the saved
+training, final-selection, and replay inputs of 57 checkpoints associated
+with 66 completed evaluations. This finding is limited to those artifacts:
+historical acceptance batches and discovery previews are not fully archived,
+dataset revisions and per-item source IDs were not retained. A separate
+spreadsheet audit found no instruction or workbook-digest matches in four
+archived proxy pools, including the initial draft pool, against the 280 target
+instructions and 560 target workbooks. The workbook check covers 1,884
+declared proxy files; three pool entries without declared workbooks receive
+only instruction checks. These file and workbook-XML digests do not detect
+arbitrary edited copies.
+We therefore do not claim that these checks establish the absence of all
+contamination. Related-domain supervision and shared upstream sources are
+also distinct from exact test-item overlap. The exclusion procedure inspects
+target inputs, but target reference answers are not supplied to skill editing.
+
+\paragraph{Answer formatting and token-level performance.}
+Table~\ref{tab:squad_em_f1} reports SQuAD token F1 alongside exact match,
+using the same saved predictions. For Qwen3-8B, Qwen3-32B, Claude Haiku~4.5,
+and GPT-5.5, mean F1 increases from 86.54, 83.80, 63.62, and 84.60 to
+87.92, 92.70, 90.72, and 94.60, respectively. Thus, the observed improvements
+are not confined to exact string equality. Nevertheless, both metrics reward
+appropriate answer spans, and these results alone do not distinguish better
+task reasoning from improved output formatting. SearchQA additionally uses
+containment exact match, rather than strict normalized equality. We treat
+format compliance as one possible mechanism of improvement, and the mixed
+results on mathematical and spreadsheet tasks limit broader claims about
+procedural learning.
+
+\paragraph{Relationship to prior approaches.}
+Our work builds on automatic data acquisition from task descriptions and
+feedback-driven optimization of textual instructions. These components are
+established in prior approaches: Prompt2Model retrieves and generates data
+to train a deployable model, while GEPA, SkillOpt, and Trace2Skill improve
+prompts or skills using execution feedback. Our focus is the setting in
+which optimization supervision must itself be acquired from a task
+description, and the deployed artifact is a reusable skill for a frozen
+solver. The contribution is this end-to-end formulation and its empirical
+study; we do not claim that retrieval, synthesis, or reflective editing
+individually constitute new optimization primitives. Comparisons that hold
+the acquired data and authoring model fixed are needed to attribute gains
+to the skill-optimization procedure specifically.

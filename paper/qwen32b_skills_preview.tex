@@ -1,0 +1,21 @@
+% Standalone preview: compile from this directory or the repository root.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=21mm]{geometry}
+\IfFileExists{paper/qwen32b_skills_preamble.tex}{%
+    \input{paper/qwen32b_skills_preamble}
+}{%
+    \input{qwen32b_skills_preamble}
+}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\appendix
+\IfFileExists{paper/qwen32b_skills_appendix.tex}{%
+    \input{paper/qwen32b_skills_appendix}
+}{%
+    \input{qwen32b_skills_appendix}
+}
+\end{document}

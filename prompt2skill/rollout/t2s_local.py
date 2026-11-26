@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+import os
 import shutil
 import sys
 import threading
@@ -70,7 +71,8 @@ class T2SLocalExecutor:
                  temperature: float = 0.7, bash_timeout_s: int = 120,
                  rollout_timeout_s: int = 1800,
                  work_root: Path = Path("scratch/rollouts"),
-                 keep_workdirs: bool = False):
+                 keep_workdirs: bool = False,
+                 task_note: str = ""):
         bootstrap_t2s(t2s_repo)
         self.ledger = ledger
         self.bridge = bridge
@@ -82,6 +84,9 @@ class T2SLocalExecutor:
         self.rollout_timeout_s = rollout_timeout_s
         self.work_root = Path(work_root)
         self.keep_workdirs = keep_workdirs
+        # Harness-level text appended to every task prompt, identical for all
+        # skills (including the empty direct skill); empty = stock prompt.
+        self.task_note = task_note.strip()
         self._sem = asyncio.Semaphore(max_concurrent)
         self._instances: dict[str, object] = {}
         self._instances_lock = threading.Lock()
@@ -137,7 +142,22 @@ class T2SLocalExecutor:
         passed: bool | None = None
         verifier_msg = ""
         try:
-            agent = CLISkillPreloadedAgent(
+            agent_cls = CLISkillPreloadedAgent
+            if self.task_note:
+                note = self.task_note
+
+                class NotedAgent(CLISkillPreloadedAgent):
+                    def build_task_prompt(self, context) -> str:
+                        working_dir = os.path.abspath(context.working_dir)
+                        output_file = os.path.abspath(context.output_file)
+                        return (super().build_task_prompt(context) + "\n\n"
+                                + note.replace("{working_dir}", working_dir)
+                                .replace("{output_path}", output_file)
+                                .replace("{output_name}",
+                                         os.path.basename(output_file)))
+
+                agent_cls = NotedAgent
+            agent = agent_cls(
                 client=client, skills_dir=str(rdir / "skills"),
                 max_turns=self.max_turns, temperature=self.temperature,
                 verbose=False, timeout=self.bash_timeout_s,

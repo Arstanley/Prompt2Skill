@@ -1,0 +1,324 @@
+{
+  "scope": "data-study-20261112-v1",
+  "protocol": "data-study-v1",
+  "solver_model": "Qwen/Qwen3-32B",
+  "solver_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "solver_url": "http://127.0.0.1:8070/v1",
+  "serving_python": "/mnt/localssd/autoskill-threshold-serve-20261110/bin/python",
+  "tensor_parallel_size": 2,
+  "data_parallel_size": 4,
+  "max_model_len": 16384,
+  "author_model": "gpt-5.5",
+  "campaign_allowance_usd": 500,
+  "account_ceiling_usd": 1450.0,
+  "concurrency": 64,
+  "rounds": 5,
+  "candidates": 5,
+  "initial_train": 200,
+  "grow_train": 75,
+  "acceptance_size": 70,
+  "validation_size": 150,
+  "pool_size": 1000,
+  "candidate_cap": 6000,
+  "reflect_prompt": "You are refining the SYSTEM PROMPT (skill) of a model.\nTask: {prompt}\n{input_desc}\n\nCURRENT SKILL:\n---\n{skill}\n---\nScore of the current skill on held-out real examples: {score:.0%}.\n\nFailures of the CURRENT skill (input excerpt, correct answer, model's wrong\nanswer):\n{failures}\n\nWrite an IMPROVED complete skill. STRICT RULES for what a skill may contain:\n- Allowed: PROCESS instructions \u2014 how to read and decompose the input, how\n  to derive candidate answers, how to verify them against every constraint\n  in the input, how to choose the expected answer GRANULARITY and exact\n  wording/format, when to re-check or restart, how to format output.\n  Reasoning before answering is allowed if the final answer is inside\n  <answer></answer> tags.\n- FORBIDDEN: any rule naming specific topics, entities, domains, or\n  categories; any rule of the form \"when the input is about X, do Y\"; rules\n  must plausibly help THOUSANDS of unseen inputs, not fix the examples\n  above.\nKeep it under 40 lines. Output ONLY the new skill text.",
+  "one_shot_prompt": "Write one reusable skill (system prompt) for Qwen3-32B. Use only the task description and input/output contract below. The output contract is authoritative and may be restated in the skill. You have no demonstrations, execution feedback, or test data. Return one self-contained skill, no alternatives or preamble, under 40 lines. Do not assume facts about an unseen benchmark. Describe general procedures, not specific answers or entities. The skill must instruct the model to put its final answer inside <answer></answer> tags. Reply with the skill text itself as plain text: do not wrap your reply in tags or code fences and do not escape characters.",
+  "tasks": {
+    "aime": {
+      "prompt": "I want a model that answers math olympiad questions.",
+      "contract": "Solve the supplied math problem. Reason as needed, then give only the final numerical answer inside <answer></answer> tags.",
+      "max_tokens": 7000,
+      "test_file": "data/aime-test.json",
+      "test_n": 120,
+      "exclude_dataset_terms": [
+        "aime",
+        "aimo",
+        "math-ai",
+        "omni-math",
+        "olympiadbench"
+      ]
+    },
+    "drop": {
+      "prompt": "I want a model that reads a passage and answers questions that may require counting, arithmetic, sorting, or comparing dates and numbers in it.",
+      "contract": "Answer the supplied question using the passage. Reason as needed, then give only the short final answer (a number, date, or text span) inside <answer></answer> tags.",
+      "max_tokens": 1200,
+      "test_file": "data/drop-test.json",
+      "test_n": 1000,
+      "exclude_dataset_terms": [
+        "drop"
+      ]
+    },
+    "squad": {
+      "prompt": "I want a model that reads a passage and answers questions about it.",
+      "contract": "Answer the supplied question using the passage. Return only the supported answer span, with no explanation, inside <answer></answer> tags.",
+      "max_tokens": 600,
+      "test_file": "data/squad-test.json",
+      "test_n": 1000,
+      "exclude_dataset_terms": [
+        "squad"
+      ]
+    }
+  },
+  "arms": [
+    {
+      "study": "D1-math",
+      "task": "aime",
+      "arm": "gsm8k",
+      "mix": {
+        "gsm8k": 1000
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "study": "D1-math",
+      "task": "aime",
+      "arm": "gsm8k_hard",
+      "mix": {
+        "gsm8k": 1000
+      },
+      "hard": true,
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D1-math",
+      "task": "aime",
+      "arm": "math_l12",
+      "mix": {
+        "math_l12": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D1-math",
+      "task": "aime",
+      "arm": "original_banks",
+      "mix": {
+        "omi2": 500,
+        "comp_math": 500
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D1-math",
+      "task": "aime",
+      "arm": "math_l5",
+      "mix": {
+        "math_l5": 1000
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "study": "D1-math",
+      "task": "aime",
+      "arm": "olympiad",
+      "mix": {
+        "olympiad": 1000
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "study": "D1-rc",
+      "task": "drop",
+      "arm": "squad",
+      "mix": {
+        "squad_train": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D1-rc",
+      "task": "drop",
+      "arm": "squad_sciq",
+      "mix": {
+        "squad_train": 500,
+        "sciq": 500
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D1-rc",
+      "task": "drop",
+      "arm": "squad_hard",
+      "mix": {
+        "squad_train": 1000
+      },
+      "hard": true,
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D1-rc",
+      "task": "drop",
+      "arm": "drop_train",
+      "mix": {
+        "drop_train": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_HotpotQA",
+      "mix": {
+        "mrqa:HotpotQA": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_NaturalQuestionsShort",
+      "mix": {
+        "mrqa:NaturalQuestionsShort": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_NewsQA",
+      "mix": {
+        "mrqa:NewsQA": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_SearchQA",
+      "mix": {
+        "mrqa:SearchQA": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_TriviaQA-web",
+      "mix": {
+        "mrqa:TriviaQA-web": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_BioASQ",
+      "mix": {
+        "mrqa:BioASQ": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_DROP",
+      "mix": {
+        "mrqa:DROP": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_DuoRC.ParaphraseRC",
+      "mix": {
+        "mrqa:DuoRC.ParaphraseRC": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_RelationExtraction",
+      "mix": {
+        "mrqa:RelationExtraction": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "single_TextbookQA",
+      "mix": {
+        "mrqa:TextbookQA": 1000
+      },
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "study": "D2",
+      "task": "squad",
+      "arm": "all10",
+      "mix": {
+        "mrqa:HotpotQA": 100,
+        "mrqa:NaturalQuestionsShort": 100,
+        "mrqa:NewsQA": 100,
+        "mrqa:SearchQA": 100,
+        "mrqa:TriviaQA-web": 100,
+        "mrqa:BioASQ": 100,
+        "mrqa:DROP": 100,
+        "mrqa:DuoRC.ParaphraseRC": 100,
+        "mrqa:RelationExtraction": 100,
+        "mrqa:TextbookQA": 100
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "d2_pairs": {
+    "count": 5,
+    "seed": 20261112,
+    "per_source": 500
+  },
+  "candidate_cap_overrides": {
+    "gsm8k": 100000,
+    "squad_train": 15000
+  }
+}

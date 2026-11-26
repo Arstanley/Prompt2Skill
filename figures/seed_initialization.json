@@ -1,0 +1,142 @@
+{
+  "source": "Validated saved seed-initialization evaluations, replicate 1",
+  "metric": {
+    "searchqa": "Question-only containment EM",
+    "squad": "Exact match"
+  },
+  "error_bars": "Not estimated: one optimization-and-test run per condition",
+  "results": [
+    {
+      "model": "Qwen3-8B",
+      "solver": "qwen8b",
+      "benchmark": "searchqa",
+      "initialization": "usual-seed",
+      "replicate": 1,
+      "score": 0.6642857142857143,
+      "n": 1400,
+      "summary_path": "runs/seed-initialization-qwen8b/usual-seed/evals/searchqa/qwen8b-p2s-r1.json",
+      "summary_sha256": "7deca8d9fbfd5721f70eb2db4964e10e2be42244d160f9b2a274bf911b2dcb7d"
+    },
+    {
+      "model": "Qwen3-8B",
+      "solver": "qwen8b",
+      "benchmark": "searchqa",
+      "initialization": "off-the-shelf-seed",
+      "replicate": 1,
+      "score": 0.6507142857142857,
+      "n": 1400,
+      "summary_path": "runs/seed-initialization-qwen8b/off-the-shelf-seed/evals/searchqa/qwen8b-p2s-r1.json",
+      "summary_sha256": "8ef39cec6c6e4c7e17d2e0437a28c558750300f653fdead20a664df281dd3e94"
+    },
+    {
+      "model": "Qwen3-8B",
+      "solver": "qwen8b",
+      "benchmark": "squad",
+      "initialization": "usual-seed",
+      "replicate": 1,
+      "score": 0.779,
+      "n": 1000,
+      "summary_path": "runs/seed-initialization-qwen8b/usual-seed/evals/squad/qwen8b-p2s-r1.json",
+      "summary_sha256": "9928811267fd8d399ddced4fd9f1c20cae39244fee4486eb401acd800124e41f"
+    },
+    {
+      "model": "Qwen3-8B",
+      "solver": "qwen8b",
+      "benchmark": "squad",
+      "initialization": "off-the-shelf-seed",
+      "replicate": 1,
+      "score": 0.821,
+      "n": 1000,
+      "summary_path": "runs/seed-initialization-qwen8b/off-the-shelf-seed/evals/squad/qwen8b-p2s-r1.json",
+      "summary_sha256": "bc6696c8ab6cfab722504dc55fcafc5c42d1c55d15e576dd7cb6399dd3d32f7c"
+    },
+    {
+      "model": "Qwen3-32B",
+      "solver": "qwen32b",
+      "benchmark": "searchqa",
+      "initialization": "usual-seed",
+      "replicate": 1,
+      "score": 0.7457142857142857,
+      "n": 1400,
+      "summary_path": "runs/seed-initialization/usual-seed/evals/searchqa/qwen32b-p2s-r1.json",
+      "summary_sha256": "e9eb89f1c8e1fd2b542b56a657e4ab55f6b53d5464737287913bb66061d5dc03"
+    },
+    {
+      "model": "Qwen3-32B",
+      "solver": "qwen32b",
+      "benchmark": "searchqa",
+      "initialization": "off-the-shelf-seed",
+      "replicate": 1,
+      "score": 0.7821428571428571,
+      "n": 1400,
+      "summary_path": "runs/seed-initialization/off-the-shelf-seed/evals/searchqa/qwen32b-p2s-r1.json",
+      "summary_sha256": "5982cb8c67e2628c5f42eaa952a8c037e420882e34e61dfadf5c5bd13814f66f"
+    },
+    {
+      "model": "Qwen3-32B",
+      "solver": "qwen32b",
+      "benchmark": "squad",
+      "initialization": "usual-seed",
+      "replicate": 1,
+      "score": 0.836,
+      "n": 1000,
+      "summary_path": "runs/seed-initialization/usual-seed/evals/squad/qwen32b-p2s-r1.json",
+      "summary_sha256": "e904ad37e6aa51034ab3711ebbc6fee0c7c56e1834dc12a1ed7de7c8d0ab6a4e"
+    },
+    {
+      "model": "Qwen3-32B",
+      "solver": "qwen32b",
+      "benchmark": "squad",
+      "initialization": "off-the-shelf-seed",
+      "replicate": 1,
+      "score": 0.815,
+      "n": 1000,
+      "summary_path": "runs/seed-initialization/off-the-shelf-seed/evals/squad/qwen32b-p2s-r1.json",
+      "summary_sha256": "4503c5863a614bd7f8b10b2f70aa250162b79be892c221a7709c245096290d51"
+    },
+    {
+      "model": "GPT-5.5",
+      "solver": "gpt55",
+      "benchmark": "searchqa",
+      "initialization": "usual-seed",
+      "replicate": 1,
+      "score": 0.8492857142857143,
+      "n": 1400,
+      "summary_path": "runs/seed-initialization-gpt55/usual-seed/evals/searchqa/gpt55-p2s-r1.json",
+      "summary_sha256": "c8cb01d75838941c83068e67ddc7ca8d813f15cd6dcb2bd76cc9c427a67f2f8b"
+    },
+    {
+      "model": "GPT-5.5",
+      "solver": "gpt55",
+      "benchmark": "searchqa",
+      "initialization": "off-the-shelf-seed",
+      "replicate": 1,
+      "score": 0.8471428571428572,
+      "n": 1400,
+      "summary_path": "runs/seed-initialization-gpt55/off-the-shelf-seed/evals/searchqa/gpt55-p2s-r1.json",
+      "summary_sha256": "66fa06b24e8caf6666bdd3abb047f32b1870ea987821f7989327d67250be64ca"
+    },
+    {
+      "model": "GPT-5.5",
+      "solver": "gpt55",
+      "benchmark": "squad",
+      "initialization": "usual-seed",
+      "replicate": 1,
+      "score": 0.853,
+      "n": 1000,
+      "summary_path": "runs/seed-initialization-gpt55/usual-seed/evals/squad/gpt55-p2s-r1.json",
+      "summary_sha256": "d242f897142a22b9203d4e3f0deb94e60ef2f098b187d3cca3100c22aadf1f22"
+    },
+    {
+      "model": "GPT-5.5",
+      "solver": "gpt55",
+      "benchmark": "squad",
+      "initialization": "off-the-shelf-seed",
+      "replicate": 1,
+      "score": 0.802,
+      "n": 1000,
+      "summary_path": "runs/seed-initialization-gpt55/off-the-shelf-seed/evals/squad/gpt55-p2s-r1.json",
+      "summary_sha256": "fdc011aff8482cf2da9cca04f698c41507323906f5d549212b888a474ffb3cf9"
+    }
+  ]
+}

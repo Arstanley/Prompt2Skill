@@ -31,3 +31,23 @@ def test_rollout_cap(tmp_path):
     assert not led.exhausted
     led.record("rollout", "b", 0.0)
     assert led.exhausted
+
+
+def test_bridge_restart_records_new_billed_calls(tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from prompt2skill.llm_bridge import LLMBridge, LLMConfig
+
+    response = SimpleNamespace(
+        usage=SimpleNamespace(prompt_tokens=11, completion_tokens=7),
+        choices=[SimpleNamespace(message=SimpleNamespace(content="answer"))])
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(
+        create=lambda **kwargs: response)))
+    monkeypatch.setitem(sys.modules, 'openai', SimpleNamespace(OpenAI=lambda **kwargs: client))
+    path = tmp_path / 'budget.jsonl'
+    first = LLMBridge(LLMConfig(), BudgetLedger(path))
+    first.chat([{'role': 'user', 'content': 'first'}])
+    resumed = LLMBridge(LLMConfig(), BudgetLedger(path))
+    resumed.chat([{'role': 'user', 'content': 'second'}])
+    assert BudgetLedger(path).view().spent_tokens == 36
+    assert len(path.read_text().splitlines()) == 2

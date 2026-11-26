@@ -1,0 +1,79 @@
+{
+  "solver": "Qwen3-8B",
+  "editor": "GPT-5.5",
+  "adaptation_evaluation_cap_per_task": 7400,
+  "metric": {
+    "searchqa": "Question-only containment EM",
+    "squad": "Normalized exact match"
+  },
+  "dimensions_inches": [
+    7.6,
+    3.65
+  ],
+  "scorer_sha256": "7eb2d11b8d19bbfc504ba82e7d2db071c67bb7009c7f2d34cba186914c7d02cd",
+  "error_bars": "Not estimated: one optimization run per method and task",
+  "selection_control": "Post-hoc replay with the standalone driver's tie order on frozen validation scores; not a separate optimization run. SearchQA reuses unchanged predictions; SQuAD evaluates the changed selection.",
+  "budget_note": "Maximum solver evaluation allocation is matched; realized usage can differ. Editor tokens and cost are reported separately in paper/reviewer_skillopt.md.",
+  "results": [
+    {
+      "arm": "p2s_control",
+      "label": "P2S",
+      "task": "searchqa",
+      "n": 1400,
+      "correct": 682,
+      "em": 0.48714285714285716,
+      "f1": 0.47836384104617197,
+      "evaluation": "runs/reviewer-seed-envelope-repair/evaluations/searchqa/p2s_proxy.json",
+      "evaluation_sha256": "3d0007f402211280b61a667b3346057bd879642d348ceb4452015242f0768565",
+      "skill": "runs/reviewer-tie-order-control/skills/searchqa/p2s_proxy.json",
+      "skill_sha256": "74e0769cc71f92c8fab245d2d54d12eb2d8b01eddb120af23b085d3a3c6961cc",
+      "test_sha256": "28dc13a57d12e8773402260595431b41d688468aa0ae267adb30a1b56f2a7eea",
+      "per_item_scores_verified": true
+    },
+    {
+      "arm": "skillopt",
+      "label": "SkillOpt",
+      "task": "searchqa",
+      "n": 1400,
+      "correct": 641,
+      "em": 0.45785714285714285,
+      "f1": 0.4565252485609629,
+      "evaluation": "runs/reviewer-skillopt/evaluations/searchqa/skillopt_proxy.json",
+      "evaluation_sha256": "a69710393c8badbdeb037edd081453a5c46fccbf1f93b0351382bd2e86e99ebe",
+      "skill": "runs/reviewer-skillopt/skills/searchqa/skillopt_proxy.json",
+      "skill_sha256": "8341c6e19772b1aa79c1a3ab620e0fab80813654cf3cf6b5358733bed73d1191",
+      "test_sha256": "28dc13a57d12e8773402260595431b41d688468aa0ae267adb30a1b56f2a7eea",
+      "per_item_scores_verified": true
+    },
+    {
+      "arm": "p2s_control",
+      "label": "P2S",
+      "task": "squad",
+      "n": 1000,
+      "correct": 825,
+      "em": 0.825,
+      "f1": 0.9111090911610734,
+      "evaluation": "runs/reviewer-tie-order-control/evaluations/squad/p2s_proxy.json",
+      "evaluation_sha256": "e43632baa591479e1603185de74f65260f33d0f29c65e96fdc63d8f614b5aced",
+      "skill": "runs/reviewer-tie-order-control/skills/squad/p2s_proxy.json",
+      "skill_sha256": "67f369872fc666eb48f40251a0b0eaf301104cf4baf9bd5280e4faafd831b316",
+      "test_sha256": "7af7dfc672ac42fca93e8d42871c89d7d6b8366766ba7afd23edcec5fb854648",
+      "per_item_scores_verified": true
+    },
+    {
+      "arm": "skillopt",
+      "label": "SkillOpt",
+      "task": "squad",
+      "n": 1000,
+      "correct": 813,
+      "em": 0.813,
+      "f1": 0.9049619226952732,
+      "evaluation": "runs/reviewer-skillopt/evaluations/squad/skillopt_proxy.json",
+      "evaluation_sha256": "3333b9a6a42d3423345ce0afd2725b863f21ae23f3a6b07103cbabd7f52a0ee4",
+      "skill": "runs/reviewer-skillopt/skills/squad/skillopt_proxy.json",
+      "skill_sha256": "2371e4e8be2b7a2ddcdff72b9decb54abd1de36327fd4a29053a80e472785a39",
+      "test_sha256": "7af7dfc672ac42fca93e8d42871c89d7d6b8366766ba7afd23edcec5fb854648",
+      "per_item_scores_verified": true
+    }
+  ]
+}

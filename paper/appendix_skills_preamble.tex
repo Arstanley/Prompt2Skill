@@ -1,0 +1,50 @@
+% Load after appendix_missing_preamble.tex, before \begin{document}.
+% The complete skill texts contain Unicode mathematical and emoji symbols.
+% Select XeLaTeX or LuaLaTeX in the manuscript compiler settings.
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{Prompt2Skill appendix}{Select XeLaTeX or LuaLaTeX}{%
+    The full skill listings preserve Unicode math and emoji characters.
+    Change the compiler to XeLaTeX or LuaLaTeX.}
+\else
+  \usepackage{fontspec}
+  \newfontfamily\pTwoSArtifactFont{DejaVu Sans Mono}[Scale=0.88]
+  \IfFileExists{Sections/appendix/fonts/P2SSkillSymbols.otf}{%
+    \newfontfamily\pTwoSArtifactSymbolFont{P2SSkillSymbols.otf}[Path=Sections/appendix/fonts/]
+  }{%
+    \IfFileExists{paper/fonts/P2SSkillSymbols.otf}{%
+      \newfontfamily\pTwoSArtifactSymbolFont{P2SSkillSymbols.otf}[Path=paper/fonts/]
+    }{%
+      \newfontfamily\pTwoSArtifactSymbolFont{P2SSkillSymbols.otf}[Path=fonts/]
+    }
+  }
+  \begingroup
+  \catcode`✅=\active
+  \catcode`∤=\active
+  \gdef\pTwoSArtifactSymbolDefinitions{%
+    \def✅{{\pTwoSArtifactSymbolFont\char"2705}}%
+    \def∤{{\pTwoSArtifactSymbolFont\char"2224}}%
+  }
+  \endgroup
+  \newcommand{\pTwoSArtifactSetSymbols}{%
+    \fvset{codes={\catcode`✅=\active\catcode`∤=\active},%
+      defineactive=\pTwoSArtifactSymbolDefinitions}%
+  }
+\fi
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fvextra}
+\definecolor{PTwoSSkillBlue}{HTML}{315C82}
+\definecolor{PTwoSSkillGreen}{HTML}{237B57}
+\newtcolorbox{PTwoSSkill}[2]{%
+  enhanced,breakable,
+  colback=#1!3!white,colframe=#1,colbacktitle=#1,coltitle=white,
+  title={#2},title after break={#2\ (continued)},
+  fonttitle=\sffamily\bfseries\small,
+  boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=10pt,pad at break=2mm,
+  before upper={\pTwoSArtifactSetSymbols
+    \fvset{formatcom=\pTwoSArtifactFont,
+      breaksymbolleft={},breaksymbolright={}}}%
+}

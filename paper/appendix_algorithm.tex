@@ -1,0 +1,152 @@
+% Requires amsmath, amssymb, booktabs, and an `algorithm' float.
+% The companion appendix preamble defines that float without algorithmicx.
+\section{Framework Algorithm}
+\label{app:algorithm}
+
+Algorithm~\ref{alg:framework} summarizes the control flow shared by the
+text and spreadsheet implementations. Acquisition, initialization, and
+batch sizes follow the task-specific rules below. Throughout the procedure,
+the target model's parameters remain fixed.
+
+\begin{algorithm}[htbp]
+\small
+\caption{Prompt-to-skill construction and refinement.}
+\label{alg:framework}
+\textbf{Input:} Task description $d$, optional examples $\mathcal E$,
+target model $M$, acquisition tools, and refinement budget.\\
+\textbf{Output:} A skill artifact $\hat s$.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item Establish the task specification $\tau$ and proxy evaluator
+$\widehat\mu_\tau$. Choose an initial incumbent $s$ and retain the
+eligible initial skills $\mathcal S_{\mathrm{init}}$.
+\item Retrieve or generate task items, adapt their representations, and
+apply the applicable validation and duplicate checks. Establish the
+frozen selection set $\mathcal V$ and the initial reflection pool.
+Set $\mathcal S_{\mathrm{acc}}\leftarrow\varnothing$.
+\item For each permitted refinement round $t$:
+  \begin{enumerate}
+  \setlength{\itemsep}{1pt}
+  \item Acquire additional reflection items as required by the task driver
+  and form $\mathcal T_t$, excluding selection items.
+  \item Execute $M_s$ on $\mathcal T_t$ and compute its proxy score and
+  failure feedback $\mathcal F_t$.
+  \item Propose the ordered candidates
+  $\mathcal S_t=(s'_{t,1},\ldots,s'_{t,K_t})$ using reflective editing.
+  \item Acquire a fresh acceptance batch $\mathcal B_t$, excluding
+  current reflection and selection items under the driver's item keys.
+  Evaluate the incumbent once on $\mathcal B_t$.
+  \item Evaluate every candidate on the same $\mathcal B_t$.
+  Compute paired wins $w_{t,j}$, losses $\ell_{t,j}$, and the statistic
+  $z_{t,j}$ in Eq.~\eqref{eq:appendix_acceptance}.
+  \item Among candidates with $w_{t,j}>\ell_{t,j}$ and $z_{t,j}\geq1$,
+  select the first candidate attaining the largest net gain
+  $w_{t,j}-\ell_{t,j}$. If one exists, replace $s$ with its text and
+  retain that text in $\mathcal S_{\mathrm{acc}}$; otherwise retain $s$.
+  \item Record the round outcome and apply the driver's stopping rule.
+  \end{enumerate}
+\item When $\mathcal V$ is nonempty, evaluate the eligible initial skills,
+the incumbent, and previously accepted skills on $\mathcal V$.
+Select the highest-scoring entry using the driver's tie rule.
+\item Export the selected text as \texttt{SKILL.md}.
+\end{enumerate}
+\end{algorithm}
+
+\paragraph{Paired acceptance.}
+Write $r_{t,i}$ for the incumbent's binary outcome and $r'_{t,j,i}$ for
+candidate $j$'s outcome on acceptance item $i$. The implemented rule is
+\begin{equation}
+\begin{aligned}
+w_{t,j}&=\sum_{i=1}^{|\mathcal B_t|}r'_{t,j,i}(1-r_{t,i}),
+&\ell_{t,j}&=\sum_{i=1}^{|\mathcal B_t|}r_{t,i}(1-r'_{t,j,i}),\\
+z_{t,j}&=
+\begin{cases}
+\dfrac{|w_{t,j}-\ell_{t,j}|-1}{\sqrt{w_{t,j}+\ell_{t,j}}},
+&w_{t,j}+\ell_{t,j}>0,\\[3pt]
+0,&\text{otherwise}.
+\end{cases}
+\end{aligned}
+\label{eq:appendix_acceptance}
+\end{equation}
+The threshold $1$ is a per-candidate screening criterion. It is not a
+claim of a conventional $5\%$ significance level, and the implementation
+does not correct for comparisons across candidates or rounds.
+The strict improvement check against the best net gain encountered so
+far breaks equal-gain ties in candidate-generation order.
+
+\paragraph{Initialization and final selection.}
+The automatic text driver derives a seed from the request. Its final
+comparison includes the request itself with an answer-format instruction,
+the initial seed, the final incumbent, and every previously accepted skill.
+The request is preferred in score ties, followed by the initial seed.
+The SearchQA driver uses a fixed task-specific seed, retaining that seed,
+the final incumbent, and previously accepted skills; ties favor the seed.
+The spreadsheet driver starts from a data-informed draft and retains both
+that draft and a minimal task instruction as initial alternatives, alongside
+the final incumbent and previously accepted skills. Its tie rule favors
+these initial alternatives, with the minimal instruction encountered first.
+An externally supplied seed can replace the corresponding initial skill in
+the initialization ablation. Candidate entries are stored by role or round;
+identical skill text can therefore be evaluated under more than one label.
+For the automatic text driver, an empty selection set triggers export of
+the external seed, if supplied, or the request with the answer-format
+instruction. This fallback is not a validated selection result.
+
+\paragraph{Pool sizes and stopping.}
+Table~\ref{tab:appendix_driver_defaults} records the defaults in the
+standalone drivers. These are acquisition targets: filtering, exhausted
+sources, or failed generation can reduce the available count. Spreadsheet
+generation retains a complete session's usable output and can exceed its
+requested count. Experiment
+launches can override the round and candidate budgets; the experiment
+settings should be used when reproducing a particular reported run.
+The ordinary text loops evaluate the entire accumulated reflection pool.
+The spreadsheet loop evaluates the newly generated reflection items and
+retains at most 24 recent failure instructions as reflection memory.
+After a spreadsheet acceptance comparison, its items are added to the
+nonselection pool. Both text drivers stop after three consecutive rounds
+without an accepted update or after reaching their round limit. The
+spreadsheet driver uses its round limit without this rejection-based
+early stopping rule.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Standalone driver defaults, before experiment-specific overrides.
+Text bootstrap targets are 400 items, including 150 selection items.
+The spreadsheet bootstrap target is 22 items, including 12 selection items.
+Growth is per round, starting after round 1 for text and at round 1 for
+spreadsheets.}
+\label{tab:appendix_driver_defaults}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Driver & Rounds & Candidates/round & Acceptance & Growth \\
+\midrule
+Automatic text & 5 & 5 & 120 & 150 \\
+SearchQA & 6 & 6 & 120 & 150 \\
+Spreadsheet & 3 & 3 & 10 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Freshness and the frozen set.}
+Text retrieval advances source cursors and rejects input keys found in the
+stored reflection and selection pools. Its duplicate key is the first
+120 characters of the normalized input. Spreadsheet acquisition uses
+item identifiers and excludes the current nonselection pool and frozen set
+when forming an acceptance batch. These checks support comparisons on
+newly acquired items; they do not establish independence of all examples
+or semantic uniqueness across rounds. In particular, the ordinary text
+drivers do not maintain a separate permanent registry of all past
+acceptance inputs.
+
+The frozen set's membership is retained for terminal scoring, and those
+scores do not guide subsequent edits. There is one implementation
+qualification: when synthesis has no stored reflection examples, the
+automatic text driver can use frozen items as generation context.
+Consequently, a run taking this fallback does not satisfy independence
+between candidate construction and the frozen sample. The selection
+theorem applies only under its stated independence and sampling
+assumptions; these are not guaranteed by freezing set membership alone.

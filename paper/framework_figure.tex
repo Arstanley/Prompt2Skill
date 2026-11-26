@@ -1,0 +1,19 @@
+% Requires \usepackage{graphicx}. Paths below assume compilation from the repo
+% root. If your main .tex lives in paper/, change figures/ to ../figures/.
+% Use figure* instead of figure if the manuscript uses a two-column layout.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/prompt2skill_framework.pdf}
+    \caption{\textbf{Prompt2Skill framework.}
+    A task description, optionally accompanied by examples, specifies the task
+    and an initial skill. The data agent acquires task-matched data and checks
+    format, references, and duplication. During refinement, target-solver
+    feedback guides process-level skill edits. Candidates and the incumbent
+    are evaluated on the same fresh acceptance batch; an edit qualifies when
+    paired wins exceed losses ($w>l$) and the comparison statistic meets the
+    threshold ($z\geq\kappa$). Accepted edits update the skill; otherwise the
+    incumbent is retained. After refinement, a separate frozen set selects
+    among initial skills and accepted checkpoints. The selected skill is
+    exported as \texttt{SKILL.md}; target-solver weights remain fixed.}
+    \label{fig:framework}
+\end{figure}

@@ -45,9 +45,16 @@ async def main() -> None:
                         vllm_extras=_local)
     concurrency = int(os.environ.get("P2S_EVAL_CONCURRENCY", "3"))
     bridge = LLMBridge(llm_cfg, ledger)
+    if not _local:
+        from proxy_rate import limited
+        completions = bridge._client.chat.completions
+        completions.create = limited(completions.create)
+    # optional harness-level note appended to every task prompt (all skills)
+    note_path = os.environ.get("P2S_SB_TASK_NOTE", "")
+    task_note = Path(note_path).read_text(encoding="utf-8") if note_path else ""
     ex = T2SLocalExecutor(ledger, bridge, t2s_repo=T2S, adapter=adapter,
                           max_concurrent=concurrency, max_turns=40,
-                          work_root=out_dir / "rollouts")
+                          work_root=out_dir / "rollouts", task_note=task_note)
     records_path = out_dir / f"{label}-records.jsonl"
     # single-writer guard: two concurrent evals with the same label race on
     # per-rollout workdirs and corrupt each other's outputs (seen on dev3-graph)
@@ -95,6 +102,10 @@ async def main() -> None:
     out = {"label": label, "test_pass_rate": passes / len(valid) if valid else None,
            "n": len(valid), "wilson90": [round(lo, 3), round(hi, 3)],
            "errors": len(rows) - len(valid)}
+    if task_note:
+        import hashlib
+        out["task_note"] = {"path": note_path,
+                            "sha256": hashlib.sha256(task_note.encode()).hexdigest()}
     (out_dir / f"{label}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out))
 

@@ -1,0 +1,1 @@
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.

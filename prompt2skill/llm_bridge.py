@@ -14,10 +14,33 @@ functions return, not here.
 from __future__ import annotations
 
 import itertools
+import json
+import math
+import os
 import threading
+import uuid
 from dataclasses import dataclass
 
 from .budget import BudgetLedger
+
+SAMPLING_ENV = "P2S_VLLM_SAMPLING_JSON"
+
+
+def sampling_overrides(env=None) -> dict:
+    """Explicit vLLM sampling parameters, independent of server defaults."""
+    raw = (os.environ if env is None else env).get(SAMPLING_ENV, "")
+    if not raw:
+        return {}
+    value = json.loads(raw)
+    if not isinstance(value, dict) or not value or set(value) - {"top_k", "top_p"}:
+        raise ValueError(f"{SAMPLING_ENV} accepts only top_k and top_p")
+    top_k, top_p = value.get("top_k", -1), value.get("top_p", 1.0)
+    if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k == 0 or top_k < -1:
+        raise ValueError("top_k must be -1 or a positive integer")
+    if (isinstance(top_p, bool) or not isinstance(top_p, (int, float))
+            or not math.isfinite(top_p) or not 0 < top_p <= 1):
+        raise ValueError("top_p must be in (0, 1]")
+    return value
 
 
 @dataclass(frozen=True)
@@ -44,11 +67,15 @@ class LLMBridge:
         self._client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key,
                               timeout=cfg.timeout_s)
         self._counter = itertools.count()
+        # A resumed process makes new billed calls. Reusing its predecessor's
+        # references would make BudgetLedger silently discard those events.
+        self._session_id = uuid.uuid4().hex
         self._lock = threading.Lock()
+        self._sampling = sampling_overrides() if cfg.vllm_extras else {}
 
     def _next_ref(self, kind: str) -> str:
         with self._lock:
-            return f"{kind}-{self.tag}-{next(self._counter):06d}"
+            return f"{kind}-{self.tag}-{self._session_id}-{next(self._counter):06d}"
 
     def chat(self, messages: list[dict], *, kind: str = "operator_llm",
              max_tokens: int | None = None, temperature: float | None = None,
@@ -56,6 +83,7 @@ class LLMBridge:
         extra: dict = {}
         if self.cfg.vllm_extras:
             extra["chat_template_kwargs"] = {"enable_thinking": self.cfg.enable_thinking}
+            extra.update(self._sampling)
             if seed is not None:
                 extra["seed"] = seed
         # transient-error retries: remote endpoints (proxies) rate-limit and

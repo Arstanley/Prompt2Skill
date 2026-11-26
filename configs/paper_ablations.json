@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "tasks": ["searchqa", "squad"],
+  "seeds": [0, 1, 2],
+  "solver_model": "Qwen/Qwen3-8B",
+  "solver_base_url": "http://127.0.0.1:8001/v1",
+  "reflector_model": "gpt-5.5",
+  "concurrency": 4,
+  "rounds": 5,
+  "candidates": 5,
+  "initial_train": 250,
+  "grow_train": 150,
+  "acceptance_size": 120,
+  "validation_size": 150,
+  "audit_size": 300,
+  "quality_audit_size": 50,
+  "threshold": 1.0,
+  "example_counts": [0, 1, 4, 16],
+  "max_sources": 24,
+  "max_rows_per_source": 4000,
+  "max_synthesis_calls": 200,
+  "proxy_spend_ceiling_usd": 1450.0,
+  "proxy_headroom_usd": 10.0,
+  "worker_python": "/mnt/localssd/bni-venv-serve/bin/python",
+  "tasks_config": {
+    "searchqa": {
+      "prompt": "I want a model for answering Jeopardy! questions.",
+      "test_n": 1400,
+      "test_max_tokens": 300,
+      "test_metric": "searchqa_containment",
+      "diagnose": true,
+      "exclude_datasets": ["searchqa", "search_qa"]
+    },
+    "squad": {
+      "prompt": "I want a model that reads a passage and answers questions about it.",
+      "test_n": 1000,
+      "test_max_tokens": 600,
+      "test_metric": "span_exact",
+      "diagnose": false,
+      "exclude_datasets": ["squad", "mrqa"]
+    }
+  }
+}

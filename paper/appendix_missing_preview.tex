@@ -1,0 +1,23 @@
+% Standalone review copy of the new appendix material.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in]{geometry}
+\IfFileExists{paper/appendix_missing_preamble.tex}{%
+  \input{paper/appendix_missing_preamble}
+}{%
+  \input{appendix_missing_preamble}
+}
+\hypersetup{hidelinks}
+\providecommand{\method}{Prompt2Skill}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\appendix
+\IfFileExists{paper/appendix_missing.tex}{%
+  \input{paper/appendix_missing}
+}{%
+  \input{appendix_missing}
+}
+\end{document}

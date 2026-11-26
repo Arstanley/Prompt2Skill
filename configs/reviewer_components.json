@@ -1,0 +1,47 @@
+{
+  "protocol": "reviewer-components-20261108-v1",
+  "tasks": ["squad", "searchqa"],
+  "seeds": [0],
+  "solver_model": "Qwen/Qwen3-32B",
+  "solver_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "solver_base_url": "http://127.0.0.1:8040/v1",
+  "reflector_model": "gpt-5.5",
+  "concurrency": 16,
+  "rounds": 5,
+  "candidates": 5,
+  "initial_train": 250,
+  "grow_train": 150,
+  "acceptance_size": 120,
+  "validation_size": 150,
+  "audit_size": 0,
+  "threshold": 1.0,
+  "example_counts": [0],
+  "skill_examples": 10,
+  "max_sources": 24,
+  "max_rows_per_source": 4000,
+  "max_synthesis_calls": 160,
+  "proxy_spend_ceiling_usd": 1450.0,
+  "proxy_headroom_usd": 10.0,
+  "campaign_allowance_usd": 75.0,
+  "max_hours": 12,
+  "worker_python": "/usr/bin/python3",
+  "task_ports": {"squad": 8040, "searchqa": 8041},
+  "tasks_config": {
+    "squad": {
+      "prompt": "I want a model that reads a passage and answers questions about it.",
+      "test_n": 1000,
+      "test_max_tokens": 600,
+      "test_metric": "span_exact",
+      "diagnose": false,
+      "exclude_datasets": ["squad", "mrqa"]
+    },
+    "searchqa": {
+      "prompt": "I want a model for answering Jeopardy! questions.",
+      "test_n": 1400,
+      "test_max_tokens": 300,
+      "test_metric": "searchqa_containment",
+      "diagnose": true,
+      "exclude_datasets": ["searchqa", "search_qa"]
+    }
+  }
+}

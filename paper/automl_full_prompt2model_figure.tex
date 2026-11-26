@@ -1,0 +1,20 @@
+% Include only after runs/automl-full-prompt2model-minlength-correction/validation.json reports passed.
+% Requires \usepackage{graphicx}.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/automl_full_prompt2model_minlength_corrected/comparison.pdf}
+    \caption{NLP AutoML performance on MCoNaLa-ja (left) and Temporal
+    (right), measured by corpus ChrF++ (higher is better). Bars show
+    means across three adaptation seeds with a shared data-discovery run
+    per task. Both methods receive identical task descriptions,
+    demonstrations, and generated adaptation data. Dataset retrieval
+    is enabled but retains no additional examples in these runs.
+    Prompt2Model uses Qwen3-32B as its teacher and fine-tunes a retrieved
+    student model; P2S uses frozen Qwen3-32B for inference.
+    Dataset and model retrieval use a dated Hugging Face catalog; the
+    implementation includes the upstream repository's data transformation
+    extension. Matching the teacher does not match inference model size
+    or adaptation compute. Temporal uses the corrected decoding protocol
+    described in the text.}
+    \label{fig:nlp_automl_full}
+\end{figure}

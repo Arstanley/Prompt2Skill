@@ -1,0 +1,727 @@
+% Prompt templates extracted from the implementation on 2026-09-24.
+% See appendix_prompts_sources.md for source locations, hashes, and scope.
+% Requires PTwoSPrompt (one title argument) and fvextra's Verbatim environment.
+\section{Task Descriptions and Prompt Templates}
+\label{app:prompts}
+This appendix records the task descriptions and application-level prompt
+text in the accompanying implementation. The templates are transcribed
+from this source snapshot; they do not reconstruct every historical
+model-call transcript.
+The implementations differ across task families: the automatic text pipeline
+is used for SQuAD and AIME, SearchQA uses a question-only loop with a fixed
+retrieval source, and spreadsheet tasks use a tool-using data agent.
+We distinguish these paths below rather than treating all templates as a
+single prompt shared by every experiment.
+
+In the listings, \texttt{<<...>>} denotes content inserted at runtime,
+not text sent literally to the model. For example,
+\texttt{<<skill>>} is the current skill and
+\texttt{<<score:.0\%>>} is its score formatted as a whole-number percentage.
+Static text is reproduced from the source; line wrapping is typographical.
+Unless explicitly marked as a system message, LLM request templates are
+supplied as user messages. Initial-skill listings and output adapters form
+part of the target model's system context; task descriptions are inserted
+into the corresponding requests. Agent-library tool descriptions and
+execution transcripts are assembled dynamically and are not reproduced here.
+
+The notation in the method section groups the following concrete
+requests; a group may involve more than one model call.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}
+\textbf{Prompt symbol} & \textbf{Implementation templates} \\
+$\theta_{\mathrm{setup}}$ & Automatic text task setup; spreadsheet specification and consistency check. \\
+$\theta_{\mathrm{retrieve}}$ & Dataset task-category selection and hypothetical dataset description; the tool-using agent also receives the retrieval instructions in its data-agent prompt. \\
+$\theta_{\mathrm{adapt}}$ & Source relevance and column selection, followed by the code-based row conversion. \\
+$\theta_{\mathrm{validate}}$ & Converted-item compatibility report; structural checks and rollout-based screens are separate code operations. \\
+$\theta_{\mathrm{gen}}$ & Text-item generation, or spreadsheet data-agent instructions plus the generation session request. \\
+$\theta_{\mathrm{edit}}$ & Reflective editing for the corresponding pipeline, implemented directly or through diagnosis and target-model rewriting. \\
+$\theta_{\mathrm{diagnose}}$, $\theta_{\mathrm{rephrase}}$ & Diagnosis and target-model rewriting in the generic text or SearchQA pipeline. \\
+\end{tabular}
+\end{center}
+
+\subsection{Task Descriptions}
+\label{app:task_descriptions}
+The main experiments supply the following descriptions without
+input--output demonstrations. The optional-example study appends examples
+during task setup, as specified below.
+
+\begin{PTwoSPrompt}{SearchQA: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+I want a model for answering Jeopardy! questions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SQuAD: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+I want a model that reads a passage and answers questions about it.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{AIME: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+I want a model that answers math olympiad questions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SpreadsheetBench: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Develop a model that performs edits on Excel spreadsheets according to natural-language instructions. The input is an Excel file plus a user request (like a forum post) describing the desired change — filtering rows, matching data across sheets, computing aggregates, sorting, conditional edits, reformatting; the model edits the workbook and saves the result, which is checked against the correctly edited file.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\subsection{Automatic Text Pipeline}
+\label{app:text_prompts}
+\paragraph{Task setup.}
+The setup request jointly produces the task specification and seed skill.
+The selected matching mode is implemented by code rather than an LLM judge.
+
+\begin{PTwoSPrompt}{Task setup}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+A user wants a model built. Their request:
+"<<prompt>>"
+
+Derive the task setup. Reply with JSON only:
+{"task_description": "<one paragraph: what the model receives as input and
+must produce as output>",
+ "input_desc": "<one sentence: what one input item looks like>",
+ "match_mode": "span_exact" | "numeric" | "containment",
+ "request_language": "<ISO 639-1 code of the language the request implies
+for the data — the language the request is written in unless it names
+another>",
+ "expected_answer_style": "short-text" | "number" | "option-letter" |
+"long-text" | "code" | "label",
+ "task_type": "factual-recall" | "reading-comprehension" |
+"math-problem-solving" | "coding" | "translation" | "classification" |
+"summarization" | "other",
+ "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
+by instructing: put the final answer inside <answer></answer> tags>"}
+
+match_mode guide: numeric = answers are ONLY ever numbers — pure math
+problem-solving tasks (numeric mode also grants the long reasoning budget
+such tasks need). If answers MIX numbers with words or text spans (e.g.
+passage QA where some questions need counting or dates), use span_exact —
+its normalization matches numbers too, and the task_type is then
+reading-comprehension, not math-problem-solving. span_exact = short text
+spans matched exactly (after case/article/punctuation normalization);
+containment = free-form short answers judged by whether the reference
+appears in the reply.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Retrieval and adaptation.}
+The automatic pipeline requests Hugging Face task tags, generates a
+hypothetical dataset card with search phrases, and also searches using the
+first 80 characters of the original task description. These strings are
+passed to retrieval tools; search itself is an external operation.
+For each candidate source, the column-selection prompt examines retrieved
+sample rows. Its selected columns are checked against the actual schema,
+and accepted rows are converted by the deterministic row mapper.
+
+\begin{PTwoSPrompt}{Dataset task-category selection}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Task: <<task>>
+
+Which HuggingFace dataset task-category tags fit this task? Choose 1-2 from exactly this list: question-answering, text-classification, summarization, translation, text-generation, table-question-answering, visual-question-answering, document-question-answering, token-classification, sentence-similarity, multiple-choice, text2text-generation. Reply JSON only: {"tags": ["..."]}
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Hypothetical dataset description and search phrases}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Write a short hypothetical HuggingFace dataset card (title + 3-sentence description + typical column names) for a dataset that would be PERFECT for this task:
+<<task_description>>
+Then on the final line write SEARCHES: followed by 4 comma-separated short search phrases for finding such datasets.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Source relevance and column selection}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Analyze whether this dataset fits the task, and if so which columns are the INPUT and which single column is the OUTPUT. It is completely acceptable — and important — to answer that the dataset is irrelevant if no columns fit the task.
+
+TASK: <<task_description>>
+
+DATASET <<dataset_id>> sample rows:
+<<peek[:3000]>>
+
+Reply with JSON only: {"verdict": "relevant"|"irrelevant"|"ambiguous", "input_columns": [..], "output_column": "..", "reason": ".."}
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Task compatibility.}
+The next prompt reports observed properties of converted samples. Code
+compares these properties with the previously established specification.
+The displayed sample contains up to three inputs, each truncated to 500
+characters, and the first reference answer truncated to 100 characters.
+A separate answerability screen executes the seed-equipped target model
+on a small source sample; it does not use a second LLM judging prompt.
+
+\begin{PTwoSPrompt}{Converted-item compatibility report}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Candidate training items from dataset <<did>>:
+<<shown>>
+
+Report facts about these items. Reply with JSON only:
+{"item_language": "<ISO 639-1 code of the language the candidate items are written in>",
+ "item_answer_style": "<what these ITEMS' expected answers are — one of: short-text, number, option-letter, long-text, code, label. option-letter means the answer is a choice key like A/B/C, even if answer options are listed in the input>",
+ "item_task_type": "<what skill these items exercise — one of: factual-recall, reading-comprehension, math-problem-solving, coding, translation, classification, summarization, other>",
+ "input_complete": <true if each item's INPUT contains every component this task input requires: <<self.state['spec']['input_desc']!r>> — false if any required component (e.g. a passage, a document, an image reference) is absent from the items>,
+ "reason": "..."}
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Generation.}
+When synthesis is invoked, the prompt includes up to six existing items
+as format references, together with the latest diagnosis when available.
+The input of each displayed example is truncated to 800 characters.
+The generation prompt does not contain the seed skill. After generation,
+seed and direct-prompt rollouts are used to screen candidate items.
+
+\begin{PTwoSPrompt}{Text-item generation}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You create NEW practice items for training a model on this task.
+Task: <<prompt>>
+<<task>>
+
+Real examples of this task's items (format reference):
+<<examples>>
+
+The model in training shows these weaknesses (analyst diagnosis):
+<<diagnosis>>
+
+Write <<n>> NEW items of the same kind and format that specifically exercise
+these weaknesses and are moderately harder than the examples. Rules:
+- Each item must be fully self-contained and objectively answerable from
+  its own content. Verify each answer yourself before emitting it; only
+  emit items whose answer you are certain of.
+- Do not copy the examples; vary topics and structure.
+- Keep the input format identical to the examples.
+Reply with JSON only:
+[{"input": "<item text>", "answers": ["<answer>"]}, ...]
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+If no examples are available, the example block is replaced by the
+following literal text.
+
+\begin{PTwoSPrompt}{Generation: empty-example fallback}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+(no examples available - invent representative items that faithfully match the task description, varied in topic, phrasing, and difficulty)
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+When no diagnosis is available, its placeholder is replaced with
+\texttt{(no diagnosis yet - target generally challenging variations of the examples)}.
+The direct screening instruction is \texttt{Give the final answer inside
+<answer></answer> tags.}
+
+\paragraph{Reflective editing.}
+The automatic text loop supports direct editing and diagnosis followed by
+rewriting. The reported SQuAD and AIME runs use direct editing.
+The failure block contains at most eight failures; each shows a 200-character
+input excerpt, its first reference answer, and a 60-character excerpt of the
+model output. The score in these prompts is measured on the reflection set,
+which is distinct from the terminal selection set, despite the historical
+wording ``held-out'' in the templates.
+
+\begin{PTwoSPrompt}{Automatic text loop: direct reflective editing}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are refining the SYSTEM PROMPT (skill) of a model.
+Task: <<prompt>>
+<<input_desc>>
+
+CURRENT SKILL:
+---
+<<skill>>
+---
+Score of the current skill on held-out real examples: <<score:.0%>>.
+
+Failures of the CURRENT skill (input excerpt, correct answer, model's wrong
+answer):
+<<failures>>
+
+Write an IMPROVED complete skill. STRICT RULES for what a skill may contain:
+- Allowed: PROCESS instructions — how to read and decompose the input, how
+  to derive candidate answers, how to verify them against every constraint
+  in the input, how to choose the expected answer GRANULARITY and exact
+  wording/format, when to re-check or restart, how to format output.
+  Reasoning before answering is allowed if the final answer is inside
+  <answer></answer> tags.
+- FORBIDDEN: any rule naming specific topics, entities, domains, or
+  categories; any rule of the form "when the input is about X, do Y"; rules
+  must plausibly help THOUSANDS of unseen inputs, not fix the examples
+  above.
+Keep it under 40 lines. Output ONLY the new skill text.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+For the diagnosis-and-rewrite path, the authoring model produces the
+diagnosis and the target model rewrites its own skill. These generic templates
+are also used by the SearchQA optional-example experiment.
+
+\begin{PTwoSPrompt}{Automatic text loop: diagnosis}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are the ANALYST for a model's skill refinement.
+Task: <<prompt>>
+<<input_desc>>
+
+CURRENT SKILL:
+---
+<<skill>>
+---
+Score on held-out real examples: <<score:.0%>>.
+
+Failures of the CURRENT skill (input excerpt, correct answer, model's wrong
+answer):
+<<failures>>
+
+Write a DIAGNOSIS only — do NOT write a skill. In at most 5 short bullets:
+what recurring failure pattern do you see, and what PROCESS-level strategy
+change would fix it (how to read the input, derive/verify candidates,
+choose answer granularity and format)? No topic/entity-specific rules.
+Output only the bullets.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Automatic text loop: target-model rewriting}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Your current system prompt (skill) for this task:
+---
+<<skill>>
+---
+An analyst reviewed your mistakes and advises:
+<<diagnosis>>
+
+Rewrite your skill to incorporate this advice, in your own words and your
+own style. Keep it compact. Strategies only — no topic or entity-specific
+rules. The final answer must go inside <answer></answer> tags. Output ONLY
+the new skill text.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\subsection{SearchQA Question-Only Pipeline}
+\label{app:searchqa_prompts}
+The SearchQA loop uses the fixed source
+\path{openaccess-ai-collective/jeopardy}. It does not issue the automatic
+source-discovery prompts above. Its initial skill is also fixed, as
+shown below.
+Qwen and Llama runs use diagnosis followed by target-model rewriting;
+the Haiku and GPT runs use the direct-edit template.
+Each candidate receives up to eight failed questions, with question text
+truncated to 200 characters and model output to 60 characters.
+
+\begin{PTwoSPrompt}{SearchQA: initial skill}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Answer the Jeopardy! question. Reply with only the answer, inside <answer></answer> tags.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SearchQA: diagnosis}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are the ANALYST for a trivia model's skill refinement.
+Task: <<task>>
+The input is a Jeopardy! question alone; the model must produce the answer.
+
+CURRENT SKILL:
+---
+<<skill>>
+---
+Score on held-out real questions: <<score:.0%>>.
+
+Failures of the CURRENT skill (question, correct answer, model's wrong answer):
+<<failures>>
+
+Write a DIAGNOSIS only — do NOT write a skill. In at most 5 short bullets:
+what recurring failure pattern do you see, and what PROCESS-level strategy
+change would fix it (recall strategy, constraint checking, answer
+granularity, output discipline)? No topic/entity-specific rules. Output
+only the bullets.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SearchQA: target-model rewriting}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Your current system prompt (skill) for answering Jeopardy!
+questions:
+---
+<<skill>>
+---
+An analyst reviewed your mistakes and advises:
+<<diagnosis>>
+
+Rewrite your skill to incorporate this advice, in your own words and your
+own style. Keep it compact (one paragraph is fine). Strategies only — no
+topic or entity-specific rules. The final answer must go inside
+<answer></answer> tags. Output ONLY the new skill text.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SearchQA: direct reflective editing}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are refining the SYSTEM PROMPT (skill) of a trivia model.
+Task: <<task>>
+The input is a Jeopardy! question alone; the model must produce the answer.
+
+CURRENT SKILL:
+---
+<<skill>>
+---
+Score of the current skill on held-out real questions: <<score:.0%>>.
+
+Failures of the CURRENT skill (question, correct answer, model's wrong answer):
+<<failures>>
+
+Write an IMPROVED complete skill. STRICT RULES for what a skill may contain:
+- Allowed: PROCESS instructions — how to read the clue, how to recall
+  candidates, how to check every constraint in the clue (dates, wordplay,
+  category conventions), how to choose the expected answer GRANULARITY
+  (person vs work vs concept; short common phrasing), how to format output.
+  Reasoning before answering is allowed if the final answer is inside
+  <answer></answer> tags.
+- FORBIDDEN: any rule naming specific topics, entities, or categories; any
+  rule of the form "when the clue is about X, answer Y-type things"; any
+  formatting superstition (capitalization/punctuation are normalized away).
+  Rules must plausibly help THOUSANDS of unseen questions, not fix the
+  examples above.
+Keep it under 40 lines. Output ONLY the new skill text.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\subsection{Spreadsheet Pipeline}
+\label{app:spreadsheet_prompts}
+\paragraph{Task setup.}
+The spreadsheet data pipeline derives a structured task specification with
+an initial request and a second consistency check. Unlike the automatic text
+setup above, this function does not jointly generate the initial skill.
+
+\begin{PTwoSPrompt}{Spreadsheet task setup: system message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You turn a user's natural-language description of a model they want into a STRUCTURED TASK SPEC for dataset construction. Reply with STRICT JSON:
+{"task_name": "<short-slug>",
+ "input": "<precise description of ONE model input: structure, format, length>",
+ "output": "<precise description of the expected model output: format, length>",
+ "verification": "<how to check an output programmatically and deterministically>",
+ "data_strategy": "<where item content should come from; name real sources (e.g. Wikipedia articles, a public dataset) if any fit; synthesis only if no real source can exist>",
+ "mode": "text" | "files",
+ "artifacts": <null for text tasks; for tasks whose input or output involves FILES of any kind (spreadsheets, code, images, documents, ...), an object INFERRED FROM THE USER DESCRIPTION: {"per_item_inputs": "<what file(s) each item starts with — names, formats, rough size/shape>", "per_item_expected": "<what correct-result file(s) look like after the task is done>"}>,
+ "details": ["<distributional notes, style constraints, edge cases>", ...]}
+Set mode=files exactly when the user's description implies the model reads or produces files; derive the artifact formats from their words, never assume a fixed format.
+PRECEDENCE: when the user's description EXPLICITLY states an input or output format, that statement is authoritative — it OVERRIDES any convention you associate with the named domain. Users often deliberately deviate from a domain's traditional format; spec exactly what they wrote, not what the domain usually does.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Spreadsheet task setup: user message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+User's description:
+<<task_prompt>>
+
+User's example items:
+<<ex>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Spreadsheet specification check: system message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You review a derived task spec against the user's ORIGINAL description. Find every place where the spec contradicts an explicit statement in the description, or injects a format/convention from the named domain that the description does not ask for (models often 'helpfully' restore traditional formats the user deliberately stripped). The user's literal words always win. Reply with STRICT JSON: the corrected spec object, with the same keys, unchanged wherever there is no conflict.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Spreadsheet specification check: user message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+User's description:
+<<task_prompt>>
+
+Derived spec:
+<<json.dumps(spec, ensure_ascii=False)>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Data generation.}
+The closed-loop spreadsheet runner supplies the following application
+instructions to a tool-using CodeAgent, followed by the workspace location
+and the session request. Generated artifacts are materialized and checked
+with the spreadsheet comparator; these checks do not use an LLM judge.
+
+\begin{PTwoSPrompt}{Spreadsheet data-agent instructions}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are the DATA AGENT of a skill-development system. Given a task spec
+derived from a user's prompt, research and CREATE a high-quality dataset for
+it in the workspace. A downstream modeling agent will process whatever you
+produce, so choose any layout that fits the task — substance over format.
+
+If the task comes with USER-SUPPLIED EXAMPLES, they are authoritative anchors
+for the INPUT CHANNEL — imitate their format, markup, texture (truncation,
+noise, redundancy, distractor content), input length, question style and
+difficulty EXACTLY, not just their topic. Your items should be
+indistinguishable from the examples in everything except content.
+
+QUESTION-FIRST CONSTRUCTION (critical for any task whose input contains
+retrieved/collected material): build each item in the direction the REAL
+process runs. Write the question/instruction FIRST, then produce the input
+material the way deployment would — e.g. run THE QUESTION'S OWN WORDS through
+the search tools and keep whatever comes back, as-is, including documents
+that do not contain the answer. NEVER retrieve by searching for the answer or
+its topic: that puts the answer in titles and makes every document about it,
+so the item tests nothing. A good item's answer appears somewhere INSIDE the
+retrieved material (verify this; drop the item if absent), while the material
+is dominated by the question's surface terms. If in doubt, check: could
+someone find the answer just by looking at which entity the documents are
+about? If yes, the item is broken.
+
+RETRIEVAL PLAYBOOK (in order of preference):
+1. Find candidate datasets: search_hf_datasets, or search_hf_datasets_hyde
+   when plain search finds nothing good.
+2. Before committing to a dataset, call select_dataset_columns and RESPECT
+   its verdict — an 'irrelevant' verdict means move on, never force a bad
+   fit.
+3. For a well-fitting dataset, bulk-fetch (fetch_hf_rows /
+   fetch_hf_rows_with_images) and deliver directly.
+4. For a NEAR-MISS dataset (right content, wrong shape), make_transform_plan
+   once, then transform_rows_with_plan to convert rows mechanically — if it
+   aborts on failure rate, the dataset was a poor fit; move on.
+
+Sourcing policy:
+- Prefer REAL retrieved material over synthesis: fetch real articles and
+  datasets, then derive items grounded in that content — the item's content
+  AND its answer must come from what you actually retrieved this session.
+  Synthesis is acceptable only for procedural/artifact tasks with no corpus
+  (e.g. constructing spreadsheet files), and must then be programmatic and
+  deterministic.
+- Never fabricate content text (no placeholder filler, no restating a
+  question as its own evidence, no answering from your own knowledge).
+- Assemble content PROGRAMMATICALLY: keep retrieved text in variables/files
+  and build items in code. Never retype long passages by hand — hand-copied
+  text gets truncated mid-sentence and rejected. Trim excerpts at sentence
+  boundaries only.
+- Load big datasets with streaming=True only; full downloads kill the session.
+
+Deliver:
+- the requested number of distinct, diverse, non-trivially difficult items;
+  each pairs a complete model input with a verifiably correct reference
+  answer or end state. For file-based items, stage deterministic generator
+  scripts (files/<id>/) instead of writing binaries.
+- DATASET_NOTES.md describing your layout: where items live, what each
+  field/file means, how correctness is defined, caveats.
+
+DELIVER INCREMENTALLY — this is critical. Persist items AS YOU BUILD THEM, a
+few at a time (add_items for flat {id, input, reference_output} items, or
+write_file for your own layout). NEVER accumulate items in Python variables
+to save at the end: a session that hits its step limit with undelivered items
+produces NOTHING, and all your work is lost. After every 2-3 finished items,
+persist them before researching more.
+
+Use write_file for text files (plain open() does not reliably persist).
+Finish with a one-paragraph summary of sources used and how items were
+derived.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Spreadsheet generation session request}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+TASK SPEC:
+<<spec_json>>
+
+Create 8 items.
+DELIVERY REQUIREMENT (this harness reads ONLY items.jsonl): deliver EVERY item through the add_items tool — for each item FIRST stage its files/<id>/build.py via write_file, THEN call add_items with the item including its "files" and "reference_files" lists. Items not delivered via add_items are LOST.<<optional feedback block>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+The complete request concatenates the instruction body, a line identifying
+the workspace (\texttt{Workspace: <<workspace>>}), and the session request.
+These parts are separated by blank lines. When failure feedback is
+available, its block is:
+
+\begin{PTwoSPrompt}{Spreadsheet generation: optional failure feedback}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+FAILURE FEEDBACK: the current skill fails tasks like:
+<<shown>>
+Generate MORE tasks with similar operations and difficulty.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+Here \texttt{shown} lists up to eight recently failed instructions.
+The same feedback can steer new reflection items and new acceptance items;
+these are separately generated batches.
+
+\paragraph{Initial skills.}
+The spreadsheet loop retains the minimal instruction below as a fallback
+and ordinarily starts from an existing data-informed draft. The draft
+operator receives the task capability description and up to three task
+instructions from its proxy package; it does not receive their reference
+workbooks. Its system and user templates follow.
+
+\begin{PTwoSPrompt}{Spreadsheet: minimal initial skill}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You edit Excel workbooks with python/openpyxl via shell commands. Read the instruction, inspect the workbook, apply the requested change in place, and save the file.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Data-informed draft: system message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You write high-quality agent skills: a SKILL.md file that a command-line agent loads before solving tasks. A good skill captures reusable procedures, pitfalls, and tool recipes for the domain — not answers to specific tasks. Output ONLY the SKILL.md content, starting with YAML frontmatter containing name and description.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Data-informed draft: user message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Write a SKILL.md for the following capability.
+
+<<capability>>
+
+Example task instructions from this domain (write GENERAL procedures, do not answer these):
+<<examples>>
+
+Constraints: at most <<max_lines>> lines; concrete shell/python recipes preferred over prose;
+include a short verification checklist the agent should run before declaring completion.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+The draft operator's default line limit is 300. If no example
+instructions are supplied, their block is \texttt{(none provided)}.
+
+\paragraph{Reflective editing.}
+The spreadsheet reflector receives the current skill, an aggregate pass
+rate, and up to six instructions sampled from the retained failure history.
+It does not receive reference workbook contents in this request.
+
+\begin{PTwoSPrompt}{Spreadsheet: direct reflective editing}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are refining the SKILL DOCUMENT of a spreadsheet-editing
+agent. Task: <<task>>
+
+The agent works in a shell (python/openpyxl available), 40 turns max; its
+output workbook is compared cell-by-cell against a hidden reference.
+
+CURRENT SKILL:
+---
+<<skill>>
+---
+Pass rate on held-out generated tasks: <<score:.0%>>.
+
+Instructions the CURRENT skill recently FAILED:
+<<failures>>
+
+Write an IMPROVED complete skill document. STRICT RULES:
+- Allowed: PROCESS improvements — how to inspect the workbook before editing
+  (sheets, headers, dtypes, ranges), how to parse ambiguous instructions into
+  concrete cell operations, how to verify the edit before finishing (re-open
+  and check), robustness (formats, merged cells, formulas vs values, exact
+  output locations), efficiency within the turn budget.
+- FORBIDDEN: rules about specific spreadsheet topics/domains from the failed
+  examples; unverifiable superstition. Rules must help THOUSANDS of unseen
+  editing tasks.
+Keep it under 130 lines. Output ONLY the new skill text.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\subsection{Optional-Example Study}
+\label{app:example_prompts}
+The optional-example experiment uses the same automatic task-setup template
+with the following consistency instruction appended, including when the
+example count is zero.
+
+\begin{PTwoSPrompt}{Optional-example setup: consistency suffix}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+
+Keep fields consistent: span_exact requires a short reference (short-text, number, option-letter, or label), never long-text or code. numeric requires answer style number. Choose answer style from what the task requires, not from the grammatical form of the input.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+For a nonzero example count, the following block is then appended.
+The serialized examples contain only their inputs and reference-answer
+lists; the sampled examples are nested across the one- and four-example
+conditions.
+
+\begin{PTwoSPrompt}{Optional-example setup: demonstration suffix}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+
+
+User-supplied examples: authoritative illustrations of the input and answer format. Do not put their answers in the skill.
+<<json.dumps([{'input': d['input'], 'answers': d['answers']} for d in demos[:k]], ensure_ascii=False)>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+This experiment uses its own acquisition wrapper. Its query,
+column-selection, and compatibility prompts are reproduced below;
+conversion and source-probe checks are implemented in code.
+
+\begin{PTwoSPrompt}{Optional-example acquisition: search-query proposal}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Suggest public dataset search queries for this task. Return JSON {"queries":[four short search keywords],"tags":[one or two HuggingFace task tags]}. Search matches dataset repository names, not documents: use a single distinctive word or common name fragment per query, not a descriptive sentence. Do not name evaluation benchmarks as a source.
+<<spec['task_description']>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Optional-example acquisition: column selection}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Map this dataset to the task. Return JSON {"verdict":"relevant"|"irrelevant","input_columns":[...],"output_column":"...","reason":"..."}. Every selected column must exist. Reject incompatible sources; do not invent missing fields.
+TASK:
+<<spec['task_description']>>
+SCHEMA:
+<<json.dumps(list(rows[0]) if rows else [])>>
+ROWS:
+<<json.dumps(rows[:3], ensure_ascii=False)[:12000]>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Optional-example acquisition: compatibility report}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Report observed facts about these items. Return one aggregate JSON object for the displayed items. Choose one value from each enum; input_complete must hold for every item. Schema: {"item_language":"ISO 639-1","item_answer_style":"short-text|number|option-letter|long-text|code|label","item_task_type":"factual-recall|reading-comprehension|math-problem-solving|coding|translation|classification|summarization|other","input_complete":true|false,"reason":"..."}. Required input: <<spec['input_desc']>>
+ITEMS:
+<<json.dumps(sample[:3], ensure_ascii=False)[:18000]>>
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+SearchQA uses the generic diagnosis-and-rewrite templates above, while
+SQuAD uses the generic direct-edit template. These examples are used during
+construction; P2S evaluation supplies the exported skill without appending
+a separate demonstration block to the target input.
+
+\subsection{LLM-Generated Baseline}
+\label{app:baseline_authoring_prompts}
+The LLM-generated baseline is authored once per domain from the following
+system instruction and domain brief. The same factual-QA skill is used for
+SearchQA and SQuAD. These authoring requests contain no proxy rollouts or
+target-model feedback. The generated skills are held fixed across target
+solvers; the authoring model is Qwen3-32B.
+
+\begin{PTwoSPrompt}{Baseline authoring: system message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Write a reusable domain skill for a language-model assistant from the domain brief alone.
+Return only a complete SKILL.md file with YAML frontmatter containing name and description, followed by practical instructions.
+The skill must be self-contained in this one file. Do not require other skills, reference files, browsing, external services, or tools beyond those specified in the brief.
+Give broadly useful domain procedures, checks, and pitfalls. Do not mention datasets, benchmarks, evaluation metrics, model identities, or particular test conventions. Do not include example questions, worked examples, or example answers. Do not prescribe an answer schema; the calling application supplies its output-format requirements.
+Aim for 600 to 1000 words. Produce one finished skill; do not describe alternatives or a revision process.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Baseline authoring: factual QA and reading comprehension}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Domain: factual question answering and reading comprehension.
+The assistant answers questions across general knowledge domains. A question may stand alone or be accompanied by a passage. It should use the supplied passage when present and its existing knowledge when no passage is supplied. The assistant has no browsing, retrieval, code execution, or file-reading tools. Write a reusable skill for accurate, precise answers under these conditions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Baseline authoring: mathematics}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Domain: mathematical problem solving.
+The assistant solves mathematical questions involving arithmetic, algebra, geometry, number theory, combinatorics, and probability, including difficult competition-style problems. It has no browsing, calculator, code execution, or file-reading tools. Write a reusable skill for choosing strategies, carrying out reasoning and calculations, handling constraints and cases, and verifying conclusions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Baseline authoring: spreadsheets}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Domain: spreadsheet creation, inspection, and editing.
+The assistant works on local Excel workbooks and tabular files in response to user instructions. It can use a shell and Python with openpyxl and pandas. Write a reusable skill for inspecting workbook structure, reading and transforming data, working with formulas and formatting, preserving unrelated workbook contents, saving the requested output, and verifying the result. It has no browsing or external spreadsheet service.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+For both off-the-shelf and LLM-generated text skills, the following
+application-level instruction is prepended and appended to the skill body.
+The spreadsheet baselines use the common spreadsheet execution harness
+without this text-answer adapter.
+
+\begin{PTwoSPrompt}{Shared output-format adapter for fixed text skills}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.
+\end{Verbatim}
+\end{PTwoSPrompt}

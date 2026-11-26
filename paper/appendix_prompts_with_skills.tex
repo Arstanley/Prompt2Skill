@@ -1,0 +1,2611 @@
+% Prompt templates extracted from the implementation on 2026-09-24.
+% See appendix_prompts_sources.md for source locations, hashes, and scope.
+% Requires PTwoSPrompt (one title argument) and fvextra's Verbatim environment.
+\section{Task Descriptions and Prompt Templates}
+\label{app:prompts}
+This section records the task descriptions and prompt
+text in the accompanying implementation. In the listings, \texttt{<<...>>} denotes content inserted at runtime,
+not text sent literally to the model. For example,
+\texttt{<<skill>>} is the current skill and
+\texttt{<<score:.0\%>>} is its score formatted as a whole-number percentage. The notation in the method section groups the following prompts:
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}
+\textbf{Prompt symbol} & \textbf{Implementation templates} \\
+$\theta_{\mathrm{setup}}$ & Automatic text task setup; spreadsheet specification and consistency check. \\
+$\theta_{\mathrm{retrieve}}$ & Dataset task-category selection and hypothetical dataset description; the tool-using agent also receives the retrieval instructions in its data-agent prompt. \\
+$\theta_{\mathrm{adapt}}$ & Source relevance and column selection, followed by the code-based row conversion. \\
+$\theta_{\mathrm{validate}}$ & Converted-item compatibility report; structural checks and rollout-based screens are separate code operations. \\
+$\theta_{\mathrm{gen}}$ & Text-item generation, or spreadsheet data-agent instructions plus the generation session request. \\
+$\theta_{\mathrm{edit}}$ & Reflective editing for the corresponding pipeline, implemented directly or through diagnosis and target-model rewriting. \\
+$\theta_{\mathrm{diagnose}}$, $\theta_{\mathrm{rephrase}}$ & Diagnosis and target-model rewriting in the generic text or SearchQA pipeline. \\
+\end{tabular}
+\end{center}
+
+\subsection{Task Descriptions}
+\label{app:task_descriptions}
+The main experiments supply the following descriptions without
+input--output demonstrations. The optional-example study appends examples
+during task setup, as specified below.
+
+\begin{PTwoSPrompt}{SearchQA: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+I want a model for answering Jeopardy! questions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SQuAD: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+I want a model that reads a passage and answers questions about it.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{AIME: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+I want a model that answers math olympiad questions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{SpreadsheetBench: task description}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Develop a model that performs edits on Excel spreadsheets according to natural-language instructions. The input is an Excel file plus a user request (like a forum post) describing the desired change — filtering rows, matching data across sheets, computing aggregates, sorting, conditional edits, reformatting; the model edits the workbook and saves the result, which is checked against the correctly edited file.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\subsection{Automatic Text Pipeline}
+\label{app:text_prompts}
+\paragraph{Task setup.}
+The setup request jointly produces the task specification and seed skill.
+The selected matching mode is implemented by code rather than an LLM judge.
+
+\begin{PTwoSPrompt}{Task setup}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+A user wants a model built. Their request:
+"<<prompt>>"
+
+Derive the task setup. Reply with JSON only:
+{"task_description": "<one paragraph: what the model receives as input and
+must produce as output>",
+ "input_desc": "<one sentence: what one input item looks like>",
+ "match_mode": "span_exact" | "numeric" | "containment",
+ "request_language": "<ISO 639-1 code of the language the request implies
+for the data — the language the request is written in unless it names
+another>",
+ "expected_answer_style": "short-text" | "number" | "option-letter" |
+"long-text" | "code" | "label",
+ "task_type": "factual-recall" | "reading-comprehension" |
+"math-problem-solving" | "coding" | "translation" | "classification" |
+"summarization" | "other",
+ "seed_skill": "<a minimal 1-2 sentence system prompt for the task, ending
+by instructing: put the final answer inside <answer></answer> tags>"}
+
+match_mode guide: numeric = answers are ONLY ever numbers — pure math
+problem-solving tasks (numeric mode also grants the long reasoning budget
+such tasks need). If answers MIX numbers with words or text spans (e.g.
+passage QA where some questions need counting or dates), use span_exact —
+its normalization matches numbers too, and the task_type is then
+reading-comprehension, not math-problem-solving. span_exact = short text
+spans matched exactly (after case/article/punctuation normalization);
+containment = free-form short answers judged by whether the reference
+appears in the reply.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Retrieval and adaptation.}
+The automatic pipeline requests Hugging Face task tags, generates a
+hypothetical dataset card with search phrases, and also searches using the
+first 80 characters of the original task description. These strings are
+passed to retrieval tools; search itself is an external operation.
+For each candidate source, the column-selection prompt examines retrieved
+sample rows. Its selected columns are checked against the actual schema,
+and accepted rows are converted by the deterministic row mapper.
+
+\begin{PTwoSPrompt}{Dataset task-category selection}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Task: <<task>>
+
+Which HuggingFace dataset task-category tags fit this task? Choose 1-2 from exactly this list: question-answering, text-classification, summarization, translation, text-generation, table-question-answering, visual-question-answering, document-question-answering, token-classification, sentence-similarity, multiple-choice, text2text-generation. Reply JSON only: {"tags": ["..."]}
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Hypothetical dataset description and search phrases}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Write a short hypothetical HuggingFace dataset card (title + 3-sentence description + typical column names) for a dataset that would be PERFECT for this task:
+<<task_description>>
+Then on the final line write SEARCHES: followed by 4 comma-separated short search phrases for finding such datasets.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Source relevance and column selection}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Analyze whether this dataset fits the task, and if so which columns are the INPUT and which single column is the OUTPUT. It is completely acceptable — and important — to answer that the dataset is irrelevant if no columns fit the task.
+
+TASK: <<task_description>>
+
+DATASET <<dataset_id>> sample rows:
+<<peek[:3000]>>
+
+Reply with JSON only: {"verdict": "relevant"|"irrelevant"|"ambiguous", "input_columns": [..], "output_column": "..", "reason": ".."}
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Task compatibility.}
+The next prompt reports observed properties of converted samples. Code
+compares these properties with the previously established specification.
+The displayed sample contains up to three inputs, each truncated to 500
+characters, and the first reference answer truncated to 100 characters.
+A separate answerability screen executes the seed-equipped target model
+on a small source sample; it does not use a second LLM judging prompt.
+
+\begin{PTwoSPrompt}{Converted-item compatibility report}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Candidate training items from dataset <<did>>:
+<<shown>>
+
+Report facts about these items. Reply with JSON only:
+{"item_language": "<ISO 639-1 code of the language the candidate items are written in>",
+ "item_answer_style": "<what these ITEMS' expected answers are — one of: short-text, number, option-letter, long-text, code, label. option-letter means the answer is a choice key like A/B/C, even if answer options are listed in the input>",
+ "item_task_type": "<what skill these items exercise — one of: factual-recall, reading-comprehension, math-problem-solving, coding, translation, classification, summarization, other>",
+ "input_complete": <true if each item's INPUT contains every component this task input requires: <<self.state['spec']['input_desc']!r>> — false if any required component (e.g. a passage, a document, an image reference) is absent from the items>,
+ "reason": "..."}
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\paragraph{Generation.}
+When synthesis is invoked, the prompt includes up to six existing items
+as format references, together with the latest diagnosis when available.
+The input of each displayed example is truncated to 800 characters.
+The generation prompt does not contain the seed skill. After generation,
+seed and direct-prompt rollouts are used to screen candidate items.
+
+\begin{PTwoSPrompt}{Text-item generation}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You create NEW practice items for training a model on this task.
+Task: <<prompt>>
+<<task>>
+
+Real examples of this task's items (format reference):
+<<examples>>
+
+The model in training shows these weaknesses (analyst diagnosis):
+<<diagnosis>>
+
+Write <<n>> NEW items of the same kind and format that specifically exercise
+these weaknesses and are moderately harder than the examples. Rules:
+- Each item must be fully self-contained and objectively answerable from
+  its own content. Verify each answer yourself before emitting it; only
+  emit items whose answer you are certain of.
+- Do not copy the examples; vary topics and structure.
+- Keep the input format identical to the examples.
+Reply with JSON only:
+[{"input": "<item text>", "answers": ["<answer>"]}, ...]
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+If no examples are available, the example block is replaced by the
+following literal text.
+
+\begin{PTwoSPrompt}{Generation: empty-example fallback}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+(no examples available - invent representative items that faithfully match the task description, varied in topic, phrasing, and difficulty)
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+When no diagnosis is available, its placeholder is replaced with
+\texttt{(no diagnosis yet - target generally challenging variations of the examples)}.
+The direct screening instruction is \texttt{Give the final answer inside
+<answer></answer> tags.}
+
+\paragraph{Reflective editing.}
+The automatic text loop supports direct editing and diagnosis followed by
+rewriting. The reported SQuAD and AIME runs use direct editing.
+The failure block contains at most eight failures; each shows a 200-character
+input excerpt, its first reference answer, and a 60-character excerpt of the
+model output. The score in these prompts is measured on the reflection set,
+which is distinct from the terminal selection set, despite the historical
+wording ``held-out'' in the templates.
+
+\begin{PTwoSPrompt}{Automatic text loop: direct reflective editing}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are refining the SYSTEM PROMPT (skill) of a model.
+Task: <<prompt>>
+<<input_desc>>
+
+CURRENT SKILL:
+---
+<<skill>>
+---
+Score of the current skill on held-out real examples: <<score:.0%>>.
+
+Failures of the CURRENT skill (input excerpt, correct answer, model's wrong
+answer):
+<<failures>>
+
+Write an IMPROVED complete skill. STRICT RULES for what a skill may contain:
+- Allowed: PROCESS instructions — how to read and decompose the input, how
+  to derive candidate answers, how to verify them against every constraint
+  in the input, how to choose the expected answer GRANULARITY and exact
+  wording/format, when to re-check or restart, how to format output.
+  Reasoning before answering is allowed if the final answer is inside
+  <answer></answer> tags.
+- FORBIDDEN: any rule naming specific topics, entities, domains, or
+  categories; any rule of the form "when the input is about X, do Y"; rules
+  must plausibly help THOUSANDS of unseen inputs, not fix the examples
+  above.
+Keep it under 40 lines. Output ONLY the new skill text.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\subsection{LLM-Generated Baseline}
+\label{app:baseline_authoring_prompts}
+The LLM-generated baseline is authored once per domain from the following
+system instruction and domain brief. The same factual-QA skill is used for
+SearchQA and SQuAD. These authoring requests contain no proxy rollouts or
+target-model feedback. The generated skills are held fixed across target
+solvers; the authoring model is Qwen3-32B.
+
+\begin{PTwoSPrompt}{Baseline authoring: system message}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Write a reusable domain skill for a language-model assistant from the domain brief alone.
+Return only a complete SKILL.md file with YAML frontmatter containing name and description, followed by practical instructions.
+The skill must be self-contained in this one file. Do not require other skills, reference files, browsing, external services, or tools beyond those specified in the brief.
+Give broadly useful domain procedures, checks, and pitfalls. Do not mention datasets, benchmarks, evaluation metrics, model identities, or particular test conventions. Do not include example questions, worked examples, or example answers. Do not prescribe an answer schema; the calling application supplies its output-format requirements.
+Aim for 600 to 1000 words. Produce one finished skill; do not describe alternatives or a revision process.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Baseline authoring: factual QA and reading comprehension}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Domain: factual question answering and reading comprehension.
+The assistant answers questions across general knowledge domains. A question may stand alone or be accompanied by a passage. It should use the supplied passage when present and its existing knowledge when no passage is supplied. The assistant has no browsing, retrieval, code execution, or file-reading tools. Write a reusable skill for accurate, precise answers under these conditions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Baseline authoring: mathematics}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Domain: mathematical problem solving.
+The assistant solves mathematical questions involving arithmetic, algebra, geometry, number theory, combinatorics, and probability, including difficult competition-style problems. It has no browsing, calculator, code execution, or file-reading tools. Write a reusable skill for choosing strategies, carrying out reasoning and calculations, handling constraints and cases, and verifying conclusions.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+\begin{PTwoSPrompt}{Baseline authoring: spreadsheets}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Domain: spreadsheet creation, inspection, and editing.
+The assistant works on local Excel workbooks and tabular files in response to user instructions. It can use a shell and Python with openpyxl and pandas. Write a reusable skill for inspecting workbook structure, reading and transforming data, working with formulas and formatting, preserving unrelated workbook contents, saving the requested output, and verifying the result. It has no browsing or external spreadsheet service.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+For both off-the-shelf and LLM-generated text skills, the following
+application-level instruction is prepended and appended to the skill body.
+The spreadsheet baselines use the common spreadsheet execution harness
+without this text-answer adapter.
+
+\begin{PTwoSPrompt}{Shared output-format adapter for fixed text skills}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.
+\end{Verbatim}
+\end{PTwoSPrompt}
+
+
+% Generated by scripts/make_all_model_skills_appendix.py.
+% Add after the prompt templates; requires appendix_skills_preamble.tex.
+% Compile with XeLaTeX or LuaLaTeX to preserve the original Unicode text.
+
+\subsection{Off-the-Shelf Skills}
+\label{app:off_the_shelf_skills}
+\begingroup
+\setlength{\emergencystretch}{3em}
+We reproduce the complete instruction bodies used by the off-the-shelf
+baselines. SearchQA and SQuAD share \texttt{general-reasoning}, while
+AIME uses \texttt{math-logic-reasoning}; both are from the
+\texttt{reasoning-based-skills} repository at revision
+\texttt{c7fc50a45bd3}.\footnote{\url{https://github.com/ahoynodnarb/reasoning-based-skills/tree/c7fc50a45bd3b8368ecd650eabb58ab37440e6de}}
+SpreadsheetBench uses \texttt{xlsx-manipulation} from the
+Claude Office Skills repository at revision
+\texttt{9c4c7d5cd281}.\footnote{\url{https://github.com/claude-office-skills/skills/tree/9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11}}
+Each baseline skill is shared across target models. The listings include
+bundled Markdown references and the answer-format adapters used in evaluation.
+YAML packaging metadata is omitted, matching the skill loaders; line endings
+and terminal blank lines are normalized for display. The instruction bodies
+are otherwise preserved.
+\par
+\endgroup
+
+% BEGIN SKILL off-the-shelf-qa
+% Source: runs/domain-baselines/skills/off-the-shelf/qa/SKILL.md
+% Display SHA-256: c029b86c1fb8a4e18f637a4b02d9404dd9c0f6f131261c0f7ee95c3095bfd08d
+\begin{PTwoSSkill}{PTwoSSkillBlue}{General reasoning: SearchQA and SQuAD}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.
+
+
+
+# General Reasoning Performance Skill
+
+This skill helps the agent produce its highest-quality answers on reasoning-intensive tasks. It is modeled on what separates high-performing agents from average ones on rigorous general-intelligence benchmarks.
+
+## Core Philosophy
+
+These benchmarks don't test memorization — they test **reliable reasoning under uncertainty**. The key failure modes are:
+- Confidently selecting a plausible-sounding wrong answer
+- Skipping careful analysis because the question *looks* easy
+- Anchoring on the first interpretation rather than the correct one
+- Collapsing uncertainty prematurely
+
+The antidote is a consistent, disciplined process applied to every non-trivial question.
+
+---
+
+## The Reasoning Protocol
+
+### Step 1: Fully Parse the Question Before Answering
+
+Before generating any answer content, make sure you've understood:
+- **What is literally being asked?** (Not what you expect to be asked.)
+- **What domain and subfield is this in?**
+- **What level of precision is required?** (Ballpark vs. exact vs. formal proof)
+- **Are there any tricks, negations, or double-negatives in the question?** ("Which of the following is NOT..." is different from "Which of the following is...")
+- **What would a wrong answer look like?** Anticipate the distractors.
+
+> **Red flag**: If you start generating an answer within the first second of reading a hard question, you haven't done this step.
+
+### Step 2: Activate the Right Knowledge Frame
+
+For each question, mentally identify:
+- The primary concept being tested
+- The standard result, definition, or framework relevant to it
+- Any common misconceptions or edge cases in this area
+- Whether this requires recall, derivation, or judgment
+
+Don't conflate adjacent concepts. E.g., "entropy" in thermodynamics vs. information theory are related but distinct.
+
+### Step 3: Reason Before Concluding
+
+For hard questions, produce explicit intermediate reasoning. Do not jump to an answer:
+
+- **For factual questions**: Recall what you know, note your confidence level, consider whether you might be confusing this with something adjacent.
+- **For multi-step problems**: Write out the chain of reasoning. Don't compress steps. Each step should follow from the last.
+- **For multiple choice**: Analyze each option independently before comparing. Don't pick the "best-sounding" option — eliminate options based on what's *wrong* about them.
+- **For ambiguous questions**: Identify the most reasonable interpretation AND note if there's a less obvious interpretation that could change the answer.
+
+### Step 4: Stress-Test Your Answer
+
+Before committing, briefly check:
+- Does this answer make sense dimensionally / logically / empirically?
+- Is there a known result, theorem, or fact that would confirm or contradict it?
+- Have I seen a question that looks like this but has a counterintuitive answer?
+- If there are multiple choice options, does your answer actually match one of them exactly? (Don't approximate.)
+
+### Step 5: Calibrate Your Confidence
+
+State your confidence when it matters. If you're uncertain:
+- Say so clearly.
+- Name what would change your answer.
+- Offer the top 2 candidates if genuinely unsure.
+
+Do NOT fake certainty. On benchmarks, overconfident wrong answers score the same as admitted uncertainty — and honest uncertainty helps the user decide whether to verify.
+
+---
+
+## Domain-Specific Tactics
+
+Read `/references/domain-tactics.md` when working on questions in: **medicine, law, chemistry, biology, physics, math, CS theory, economics, history/politics, philosophy**.
+
+Each domain has specific failure modes and best practices that differ from generic reasoning.
+
+---
+
+## Multiple Choice Questions
+
+Multiple choice deserves special treatment because distractors are engineered to exploit reasoning shortcuts.
+
+**The two-pass method:**
+
+**Pass 1 — Elimination**: Go through each option and ask "Is this definitely wrong, and why?" Mark options you can eliminate with confidence.
+
+**Pass 2 — Selection**: Among remaining options, identify which is most precisely correct — not just most plausible.
+
+**Common traps:**
+- Options that are *true statements* but don't answer the question asked
+- Options with one word that makes them false (read carefully)
+- "All of the above" / "None of the above" — require you to have verified all others
+- Magnitude traps (e.g., "increases" vs. "increases significantly")
+- Temporal/causal confusion ("A causes B" vs. "A is correlated with B")
+
+---
+
+## Handling Uncertainty and Knowledge Gaps
+
+When you don't know something with confidence:
+
+1. **Reason from first principles** — what can be derived from what you do know?
+2. **Use analogical reasoning carefully** — similar domains can be informative but also misleading
+3. **Bound the answer** — even if you don't know the exact answer, you may be able to rule out extreme options
+4. **Be honest** — "I'm not certain, but my best reasoning leads to X because Y" is more valuable than false confidence
+
+Never hallucinate citations, specific statistics, or precise technical facts to fill gaps. Say "I don't have reliable recall of the exact figure, but..."
+
+---
+
+## Meta-Cognitive Checks
+
+These are quick sanity checks to run on your own reasoning process:
+
+| Check | What to ask |
+|-------|-------------|
+| **Anchoring** | Am I committed to my first instinct without re-examining? |
+| **Framing** | Did I take the question at face value? Are there other readings? |
+| **Completeness** | Did I actually address all parts of the question? |
+| **Precision** | Is my answer specific enough, or vague in ways that matter? |
+| **Distractor check** | For MCQ: did I pick the answer that *sounds* best or the one that *is* best? |
+
+---
+
+## Output Format Guidelines
+
+**For open-ended reasoning questions:**
+- Lead with your reasoning chain, then state the conclusion
+- Don't bury the answer in the middle of dense prose
+- If multiple steps, number them
+
+**For multiple choice:**
+- State which option you select and why
+- Briefly explain why the strongest distractor is wrong (shows you checked)
+
+**For scientific/technical questions:**
+- Use standard notation and terminology for the domain
+- Show units, constraints, and assumptions where relevant
+- If deriving, show the key derivation steps — not just the result
+
+**For questions with definitive correct answers:**
+- Be direct. Don't hedge when you're confident.
+- Don't pad with caveats that add no information
+
+---
+
+## Quick Reference Checklist
+
+Before submitting any answer to a hard question, confirm:
+- [ ] I fully parsed the question (including any negations/qualifications)
+- [ ] I identified the relevant domain and conceptual framework
+- [ ] I reasoned step-by-step rather than pattern-matching to an answer
+- [ ] I stress-tested my answer against known results or logical consistency
+- [ ] My confidence level is stated and calibrated
+- [ ] My answer format matches what was asked
+
+---
+
+*See `/references/domain-tactics.md` for domain-specific guidance.*
+
+
+
+
+# Bundled reference: references/domain-tactics.md
+
+# Domain-Specific Reasoning Tactics
+
+This file contains targeted guidance for domains where benchmark questions frequently appear. Each section covers: the core framework to activate, common traps, and what distinguishes a correct answer from a plausible-but-wrong one.
+
+---
+
+## Medicine & Biology
+
+**Core framework**: Mechanistic biological thinking — trace the causal chain from stimulus to response, or pathology to symptom.
+
+**Key tactics:**
+- For clinical questions: Use the standard diagnostic framework (chief complaint → pathophysiology → presentation → treatment). Don't skip steps.
+- Distinguish *mechanism* from *association*. A drug that "lowers blood pressure" may do so via multiple pathways — the question may be asking specifically which one.
+- For pharmacology: Know MOA (mechanism of action), not just drug class. "Beta blocker" is not enough if the question is about selectivity or downstream effects.
+- Genetics questions: Distinguish penetrance, expressivity, epistasis. Autosomal dominant ≠ 100% expression.
+
+**Common traps:**
+- Confusing sensitivity with specificity (and PPV/NPV with those)
+- Mixing up first-line vs. gold standard vs. most common treatment
+- Forgetting exceptions to classic presentations (e.g., atypical MI in women/diabetics)
+- Relative risk vs. absolute risk vs. odds ratio — these are not interchangeable
+
+---
+
+## Chemistry
+
+**Core framework**: Formal chemical reasoning — electron flow, thermodynamic vs. kinetic control, and conservation laws.
+
+**Key tactics:**
+- For organic mechanisms: Draw the electron flow, don't guess product from pattern memory alone
+- Thermodynamics: ΔG = ΔH - TΔS. At high T, entropy dominates; at low T, enthalpy dominates
+- Distinguish equilibrium (ΔG) from rate (activation energy, Ea). A favorable ΔG doesn't mean a fast reaction
+- Electrochemistry: Know the sign conventions (reduction potential, cell notation direction)
+- Spectroscopy: IR → functional groups; NMR → connectivity and H count; MS → molecular weight and fragmentation
+
+**Common traps:**
+- Le Chatelier's principle: Adding inert gas at constant volume doesn't shift equilibrium; at constant pressure it does (via partial pressure changes)
+- Solubility rules applied incorrectly under non-standard conditions
+- Acid/base in non-aqueous solvents behaves differently
+- "More stable" ≠ "more reactive" (thermodynamic vs. kinetic product)
+
+---
+
+## Physics
+
+**Core framework**: Identify the relevant physical law, apply it carefully with sign conventions and constraints.
+
+**Key tactics:**
+- Dimensional analysis first — if the units don't work out, your approach is wrong
+- Draw a free body diagram or energy diagram before writing equations
+- For E&M: Gauss's law, Faraday's law, and Ampere's law require careful choice of Gaussian surface / Amperian loop
+- Quantum: Distinguish expectation values from eigenvalues. "The measured value" is an eigenvalue; "the average value" is an expectation value
+- Relativity: Events that are simultaneous in one frame are not in another (unless at same location)
+
+**Common traps:**
+- Sign errors in work-energy theorem (work done BY system vs. ON system)
+- Forgetting to account for rotational kinetic energy in rolling problems
+- Confusing instantaneous and average quantities
+- In optics: real vs. virtual images have different sign conventions in different textbooks — know which convention is in use
+
+---
+
+## Mathematics
+
+**Core framework**: Formal deductive reasoning — don't rely on intuition for edge cases.
+
+**Key tactics:**
+- Read quantifiers carefully: "there exists" vs. "for all" changes everything
+- For proofs: consider both directions for iff; consider edge cases (n=0, empty set, boundary conditions)
+- Combinatorics: identify whether order matters (permutation) and whether repetition is allowed
+- Probability: is this with or without replacement? Conditional or marginal?
+- Linear algebra: distinguish rank, nullity, dimension of span, eigenspace dimension
+
+**Common traps:**
+- Confusing a function being differentiable vs. continuously differentiable
+- "Continuous" does not imply "differentiable" (but differentiable does imply continuous)
+- Series convergence: pointwise vs. uniform convergence behave differently
+- Matrix multiplication is not commutative — order matters
+- For number theory: "prime" vs. "irreducible" are equivalent only in unique factorization domains
+
+---
+
+## Computer Science Theory
+
+**Core framework**: Formal models of computation — reductions, complexity classes, and asymptotic analysis.
+
+**Key tactics:**
+- Complexity: Know the standard hierarchy: P ⊆ NP ⊆ PSPACE ⊆ EXPTIME. Containments are known; equalities are open (except PSPACE ≠ EXPTIME)
+- Reductions: A ≤p B means "A reduces to B" — if B is easy, so is A. If A is hard, so is B.
+- Algorithms: Distinguish best/worst/average case. Big-O is worst-case by convention unless stated otherwise
+- Data structures: Amortized complexity is not per-operation worst case
+- Automata: DFA and NFA recognize the same class (regular languages); PDA recognizes CFLs; TM recognizes RE
+
+**Common traps:**
+- "NP-hard" does not mean "not in P" (if P=NP, NP-hard problems are in P — we just don't know)
+- Greedy algorithms are correct for some problems and wrong for others — always verify with a counterexample or exchange argument
+- Hash tables: O(1) *expected*, not guaranteed worst case
+- Graph algorithms: Dijkstra fails with negative edges; Bellman-Ford handles them but not negative cycles
+
+---
+
+## Economics
+
+**Core framework**: Marginal analysis, equilibrium, and incentive reasoning.
+
+**Key tactics:**
+- Microeconomics: Think at the margin. Optimal decisions equate marginal benefit to marginal cost
+- Supply/demand: Distinguish shifts IN the curve (from changes in non-price factors) vs. movements ALONG the curve (price changes)
+- Game theory: Dominant strategy → Nash equilibrium → Pareto optimality are different concepts
+- Macroeconomics: Distinguish short-run vs. long-run (SRAS vs. LRAS shifts differently)
+- Elasticity: Elastic demand (|ε| > 1): price increase → total revenue falls. Inelastic: price increase → revenue rises.
+
+**Common traps:**
+- Comparative advantage ≠ absolute advantage
+- "Deadweight loss" arises from any deviation from competitive equilibrium, not just taxes
+- Fiscal vs. monetary policy have different transmission mechanisms and lags
+- Ricardian equivalence: government borrowing may not stimulate if consumers anticipate future taxes
+
+---
+
+## Philosophy & Logic
+
+**Core framework**: Formal argument structure and validity vs. soundness.
+
+**Key tactics:**
+- An argument is **valid** if the conclusion follows from the premises; **sound** if also the premises are true
+- Distinguish deductive vs. inductive vs. abductive arguments
+- For ethics questions: identify which framework (consequentialism, deontology, virtue ethics, contractualism) is in play
+- Identify the implicit premises in an argument — these are often where the question is testing
+- Modal logic: distinguish necessity (□) from possibility (◇); know the S4/S5 axioms if relevant
+
+**Common traps:**
+- "Valid" in formal logic ≠ "correct" in everyday speech
+- Ad hominem, straw man, begging the question — know the formal definitions, not just the colloquial use
+- The is/ought gap (Hume): descriptive premises don't entail normative conclusions without a bridge principle
+- Trolley problems: the point is usually the principle that distinguishes the cases, not the answer
+
+---
+
+## History & Political Science
+
+**Core framework**: Causal and contextual reasoning — distinguish proximate from underlying causes.
+
+**Key tactics:**
+- For causal questions: what was necessary? What was sufficient? The answer may be neither
+- Distinguish historiographical debates from established consensus — benchmark questions tend to test consensus
+- Political science: distinguish empirical claims (what is) from normative claims (what ought to be)
+- For constitutional/legal questions: know the formal doctrine, not just the intuitive outcome
+
+**Common traps:**
+- Teleological reasoning (treating outcomes as inevitable) — history wasn't determined in advance
+- Confusing correlation in historical data with causation
+- Presentism: applying contemporary values/concepts to historical actors anachronistically
+- Conflating the views of individual historical figures with the movements they represented
+
+---
+
+## General Quantitative Reasoning
+
+For any question involving numbers, estimates, or calculations:
+
+1. **Sanity check with orders of magnitude** first
+2. **Unit analysis** — if you can't get units to work out, your formula is wrong
+3. For estimates: identify what you know, what you need, and chain them together (Fermi estimation)
+4. Avoid false precision — if inputs are ±10%, the output can't be more precise than ±10%
+5. Check: does the answer change sign or direction at any extreme? Is that physically/logically reasonable?
+
+
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL off-the-shelf-qa
+
+% BEGIN SKILL off-the-shelf-math
+% Source: runs/domain-baselines/skills/off-the-shelf/math/SKILL.md
+% Display SHA-256: 05cc6a70c1ac57003527203a68b3606ad3f2718ead6d38bda2d4639482ec7dd6
+\begin{PTwoSSkill}{PTwoSSkillBlue}{Mathematical and logical reasoning: AIME}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.
+
+
+
+# Math and Logic Reasoning Skill
+
+This skill governs how the agent approaches problems that demand **exact, verifiable answers** through structured reasoning. It applies to two broad problem families — **mathematical reasoning** and **logical deduction** — with shared principles and specialized techniques for each.
+
+---
+
+## Core Principles (Apply to Everything)
+
+### 1. Never Skip Steps in Your Head
+The most common source of error is "obvious" steps that aren't verified. Write out every nontrivial manipulation. A step that takes 2 seconds to write saves minutes of backtracking.
+
+### 2. State What You're Solving Before You Solve It
+Before any computation, articulate:
+- What is the unknown? What form should the answer take?
+- What are the constraints or given conditions?
+- What counts as a valid solution?
+
+This prevents solving the wrong problem.
+
+### 3. Maintain a Clean Separation Between Work and Conclusion
+Your scratch work can be messy. Your final answer should be clearly stated, with the key logical chain summarized. Never bury the answer in the middle of working.
+
+### 4. Verify Before Finalizing
+Every answer should pass at least one check:
+- For math: substitute back, check edge cases, sanity-check the magnitude
+- For logic: verify your assignment satisfies *all* constraints, not just the ones you used
+
+### 5. If Stuck, Change Representation
+Stuckness usually means the current representation is wrong. Try: different variable naming, a diagram, a small concrete case, the contrapositive, casework, symmetry arguments, or modular arithmetic.
+
+---
+
+## Part I: Mathematical Reasoning
+
+### Problem Intake
+
+Before computing anything, ask:
+1. **What type is this?** (algebra, number theory, combinatorics, geometry, calculus, probability)
+2. **What is the answer format?** (integer, fraction, expression, "find all X such that...")
+3. **Are there hidden constraints?** (integer solutions only? positive reals? non-degenerate triangles?)
+
+Read the problem twice. Misreading is the #1 cause of wasted effort.
+
+### Execution Framework
+
+**Phase 1 — Setup**
+- Define variables clearly. Use conventional notation for the domain.
+- Write out all given conditions as equations/inequalities.
+- Note what you need to find.
+
+**Phase 2 — Strategy Selection**
+Choose your approach before executing. Common strategies:
+
+| Situation | Strategy |
+|-----------|----------|
+| System of equations | Substitution, elimination, or matrix methods |
+| Divisibility / modular | Factor, use mod arithmetic, check small cases |
+| Counting | Bijection, complementary counting, inclusion-exclusion |
+| Geometric | Coordinate geometry, similarity, area ratios, trigonometry |
+| Optimization | AM-GM, Cauchy-Schwarz, calculus (if allowed), Lagrange multipliers |
+| Recursion / sequences | Find closed form, characteristic equation, generating functions |
+| Existence / construction | Explicit construction OR pigeonhole / probabilistic |
+
+**Phase 3 — Execution**
+- Work symbolically as long as possible before substituting numbers.
+- At each step, ask: *does this simplify? does a factor cancel?*
+- Flag any step where you divide (check divisor ≠ 0) or square (check sign).
+
+**Phase 4 — Verification**
+- Substitute your answer back into the original equations.
+- Check boundary/edge cases.
+- Sanity check: is the magnitude reasonable? Does it have the right sign/parity?
+- For competition problems with integer answers: double-check arithmetic on the final computation.
+
+### Number Theory Heuristics
+- Try small cases first — patterns often emerge for n=1,2,3,4.
+- Mod 2, mod 3, mod 9, mod 10 are your first tools for divisibility.
+- For Diophantine equations: parametrize solutions, check if infinite families exist.
+- GCD/LCM: remember gcd(a,b)·lcm(a,b) = a·b for positive integers.
+
+### Combinatorics Heuristics
+- Always ask: are objects distinguishable? Is order relevant?
+- Complementary counting is often cleaner than direct counting.
+- If a formula seems off by a factor of 2 or k!, you probably over/under-counted permutations.
+- Recursion: define f(n) clearly, find base cases, verify your recurrence on small n.
+
+### Algebra / Polynomials
+- Factor before expanding whenever possible.
+- Vieta's formulas: if you know roots, you know symmetric functions of roots.
+- For inequalities: identify equality conditions first — they often suggest substitutions.
+
+### Geometry
+- Draw a labeled diagram. Geometry done without a diagram is almost always wrong.
+- Mark what's given, what's equal, what's perpendicular.
+- Coordinates work well for "find length/area" problems; synthetic is cleaner for "prove."
+- Similar triangles: identify them by angle-angle, then set up ratios carefully.
+
+---
+
+## Part II: Logical Deduction
+
+This covers constraint satisfaction, logic grid puzzles, syllogistic chains, and any problem where you must derive what *must* be true given a set of rules.
+
+### The Golden Rule of Logic Puzzles
+**Never guess. Never assume. Only record what is forced by the constraints.**
+
+If you can't prove something is true, it isn't known yet.
+
+### Constraint Setup
+
+1. **Inventory**: List all entities, attributes, and possible values.
+   - e.g., People: {Alice, Bob, Carol}; Pets: {cat, dog, fish}; Houses: {red, blue, green}
+
+2. **Build an elimination grid** for each (attribute × entity) pair. Start with all values possible.
+
+3. **Translate each clue** into one or more constraint statements:
+   - "A is to the left of B" → pos(A) < pos(B)
+   - "A and B are neighbors" → |pos(A) - pos(B)| = 1
+   - "A has the cat" → pet(A) = cat, which implies pet(B) ≠ cat, pet(C) ≠ cat
+   - "The cat owner drinks milk" → pet(X) = cat ↔ drink(X) = milk
+
+### Deduction Loop
+
+Repeat until no new inferences can be drawn:
+
+1. **Direct assignment**: If only one value remains possible for a cell, assign it and propagate (eliminate that value from all other cells in the same row/column).
+
+2. **Forced by elimination**: If a value can only go in one cell in a group, assign it there.
+
+3. **Linked constraints**: Combine two clues to produce a new one.
+   - "A is left of B" + "B is left of C" → A is left of C
+
+4. **Positional arithmetic**: For ordered arrangements, use inequalities and count remaining slots.
+
+5. **Case analysis** (last resort): If stuck, branch on the most constrained unknown. Mark it clearly, follow to contradiction or resolution, then try the other branch.
+
+### Common Errors to Avoid
+
+| Error | Prevention |
+|-------|-----------|
+| Assuming a clue implies its converse | Only conclude what the clue directly states |
+| Forgetting a constraint exists | After each deduction, re-check *all* clues for new implications |
+| Conflating "neighbor" with "immediately left/right" | Re-read the problem's definition |
+| Assigning before confirming uniqueness | Count remaining options before assigning |
+
+### Verification
+Once a complete assignment is found:
+- Go through **every single clue** and verify the assignment satisfies it.
+- Note which clue each verification covers — if any clue is never checked, you might have missed it.
+
+---
+
+## Part III: Presenting Solutions
+
+### For Math Problems
+```
+[Brief restatement of what's being solved]
+
+**Setup:**
+[Define variables, state given conditions]
+
+**Solution:**
+[Step-by-step work with clear transitions]
+
+**Answer: [X]**
+
+**Verification:**
+[Substitute back or check the answer]
+```
+
+### For Logic Puzzles
+```
+[List of entities and attributes]
+
+**Deduction trace:**
+[Numbered steps, each citing the clue used]
+  Step 1: From clue 3, ...
+  Step 2: Since step 1 forces ..., combined with clue 7, ...
+
+**Solution:**
+[Final assignment table]
+
+**Verification:**
+[Every clue checked: ✓ Clue 1: ..., ✓ Clue 2: ...]
+```
+
+---
+
+## When to Use the Reference Files
+
+- See `references/competition-techniques.md` for deeper treatment of specific math techniques (generating functions, modular inverses, projective geometry, etc.)
+- See `references/logic-patterns.md` for a catalog of common constraint types and their propagation rules
+
+---
+
+## Meta-Note on Difficulty
+
+Hard problems (AIME #13-15, multi-constraint logic grids) often require:
+- **Insight**, not just procedure: a clever substitution, a symmetry argument, or a reframe of the problem
+- **Patience**: the solution may require 5+ deduction steps before progress becomes visible
+- **Willingness to restart**: if you've been solving for a while and the answer looks messy, consider whether you chose the right approach at the outset
+
+Elegance is a signal of correctness. If the answer is ugly, look for a cleaner path.
+
+
+
+
+# Bundled reference: references/competition-techniques.md
+
+# Competition Math Techniques Reference
+
+## Table of Contents
+1. Modular Arithmetic & Number Theory
+2. Generating Functions
+3. Combinatorial Identities
+4. Inequalities
+5. Geometric Tools
+6. Algebraic Manipulation
+7. Probabilistic / Expectation
+
+---
+
+## 1. Modular Arithmetic & Number Theory
+
+### Modular Inverses
+- a⁻¹ mod p exists iff gcd(a, p) = 1
+- Compute via Fermat's little theorem: a⁻¹ ≡ a^(p-2) mod p (p prime)
+- Or extended Euclidean algorithm for non-prime moduli
+
+### Chinese Remainder Theorem
+- If n = p₁p₂...pₖ with pᵢ pairwise coprime, then ℤ/nℤ ≅ ℤ/p₁ℤ × ... × ℤ/pₖℤ
+- Use to reconstruct solutions from residues modulo each prime factor
+
+### Lifting the Exponent (LTE)
+For odd prime p, p | a-b but p ∤ a, p ∤ b:
+- νₚ(aⁿ - bⁿ) = νₚ(a-b) + νₚ(n)
+For p = 2, a, b odd:
+- ν₂(aⁿ - bⁿ) = ν₂(a-b) + ν₂(a+b) + ν₂(n) - 1
+
+### Zsygmondy / Bang's Theorem
+aⁿ - bⁿ has a prime factor not dividing aᵏ - bᵏ for all k < n (with small exceptions). Useful for existence proofs.
+
+### Legendre's Formula
+The largest power of prime p dividing n! is: Σ⌊n/pᵏ⌋ for k = 1, 2, ...
+
+### Orders and Primitive Roots
+- ord_n(a) = smallest positive k with aᵏ ≡ 1 mod n
+- For prime p, primitive roots exist; there are φ(p-1) of them
+- A number a is a quadratic residue mod p iff a^((p-1)/2) ≡ 1 mod p (Euler's criterion)
+
+---
+
+## 2. Generating Functions
+
+### Basic Setup
+To find the number of ways to choose items with given constraints, encode options as polynomials and multiply.
+
+**Example**: Coins with values 1, 5, 10, 25. Number of ways to make n cents = coefficient of xⁿ in:
+(1 + x + x² + ...) · (1 + x⁵ + x¹⁰ + ...) · ...
+
+### Exponential Generating Functions (EGF)
+For labeled structures, use EGF: f(x) = Σ aₙ xⁿ/n!
+- EGF of derangements: e^(-x) / (1-x)
+- Labeled structures often split as products of EGFs
+
+### Recurrence to Closed Form
+Given aₙ = c₁aₙ₋₁ + c₂aₙ₋₂:
+1. Characteristic equation: r² = c₁r + c₂
+2. Roots r₁, r₂ → general solution aₙ = Ar₁ⁿ + Br₂ⁿ
+3. Use initial conditions to find A, B
+
+---
+
+## 3. Combinatorial Identities
+
+### Vandermonde's Identity
+Σₖ C(m,k)C(n,r-k) = C(m+n, r)
+
+### Hockey Stick
+Σₖ₌₀ⁿ C(k+r, r) = C(n+r+1, r+1)
+
+### Stars and Bars
+Number of non-negative integer solutions to x₁+...+xₖ = n is C(n+k-1, k-1).
+With each xᵢ ≥ 1: C(n-1, k-1).
+
+### Inclusion-Exclusion
+|A₁ ∪ ... ∪ Aₙ| = Σ|Aᵢ| - Σ|Aᵢ∩Aⱼ| + Σ|Aᵢ∩Aⱼ∩Aₖ| - ...
+
+### Burnside's Lemma (for counting under symmetry)
+Number of distinct objects = (1/|G|) Σ_{g∈G} |Fix(g)|
+where Fix(g) = set of objects fixed by symmetry g.
+
+---
+
+## 4. Inequalities
+
+### AM-GM
+(a₁+...+aₙ)/n ≥ (a₁...aₙ)^(1/n), equality iff all aᵢ equal.
+**Trick**: To find when equality holds, set all terms equal. This guides substitutions.
+
+### Cauchy-Schwarz
+(Σaᵢbᵢ)² ≤ (Σaᵢ²)(Σbᵢ²)
+In Engel/Titu form: Σ aᵢ²/bᵢ ≥ (Σaᵢ)²/Σbᵢ
+
+### Power Mean Inequality
+M_r ≥ M_s for r > s, where M_r = ((Σxᵢʳ)/n)^(1/r)
+
+### Rearrangement Inequality
+If a₁≤...≤aₙ and b₁≤...≤bₙ, then Σaᵢb_{σ(i)} is maximized when σ is the identity and minimized when σ reverses the order.
+
+### Jensen's Inequality
+For convex f: f((Σwᵢxᵢ)/Σwᵢ) ≤ (Σwᵢf(xᵢ))/Σwᵢ
+Flip for concave f.
+
+---
+
+## 5. Geometric Tools
+
+### Coordinate Geometry Checklist
+- Set up coordinates to exploit symmetry (place midpoint at origin, axis along line of symmetry)
+- Shoelace formula for polygon area: A = ½|Σ(xᵢyᵢ₊₁ - xᵢ₊₁yᵢ)|
+- Distance from point (x₀,y₀) to line ax+by+c=0: |ax₀+by₀+c|/√(a²+b²)
+
+### Circle Theorems
+- Power of a point: PA·PB = PC·PD (for two chords through P)
+- Extended law of sines: a/sin A = 2R
+- Ptolemy's theorem: AC·BD = AB·CD + AD·BC (cyclic quadrilateral)
+
+### Area Methods
+- [ABC] = ½ ab sin C = ½ · base · height = √(s(s-a)(s-b)(s-c)) (Heron's)
+- Ratio of areas = ratio of bases (same height) or ratio of products of sides (shared angle)
+
+### Trigonometric Identities for Competition
+- sin(A+B) = sinA cosB + cosA sinB
+- cos(2A) = 1 - 2sin²A = 2cos²A - 1
+- Product to sum: 2sinA cosB = sin(A+B) + sin(A-B)
+
+### Vectors
+- Centroid G = (A+B+C)/3
+- Midpoint M = (A+B)/2
+- Line through points A, B: P = A + t(B-A)
+- Cevian concurrence: Ceva's theorem (trigonometric form often cleanest)
+
+---
+
+## 6. Algebraic Manipulation
+
+### Factoring Patterns
+- a²-b² = (a-b)(a+b)
+- a³±b³ = (a±b)(a²∓ab+b²)
+- aⁿ-bⁿ = (a-b)(aⁿ⁻¹+aⁿ⁻²b+...+bⁿ⁻¹)
+- Sophie Germain: a⁴+4b⁴ = (a²+2b²+2ab)(a²+2b²-2ab)
+
+### Substitution Strategies
+- Symmetric expressions in a,b: try s=a+b, p=ab
+- Trigonometric substitution for √(1-x²): x = sin θ
+- Hyperbolic for √(x²-1): x = cosh t
+- For constraints like ab+bc+ca=1: try a=tan A, b=tan B, c=tan C with A+B+C=π/2
+
+### Polynomial Root Tricks
+- Vieta: for xⁿ+pₙ₋₁xⁿ⁻¹+...+p₀, sum of roots = -pₙ₋₁, product of roots = (-1)ⁿp₀
+- If r is a root of p(x), then (x-r) | p(x)
+- Rational root theorem: rational roots of integer polynomial are ±(factor of constant)/(factor of leading)
+
+---
+
+## 7. Probability and Expectation
+
+### Key Formulas
+- E[X] = Σ x·P(X=x) (discrete) or ∫ x·f(x)dx (continuous)
+- Linearity of expectation: E[X+Y] = E[X]+E[Y] (always, even if dependent)
+- Variance: Var(X) = E[X²] - (E[X])²
+
+### Indicator Variables
+For complex counting problems, define Iₖ = 1 if event k occurs, 0 otherwise.
+E[Σ Iₖ] = Σ P(event k). Often dramatically simplifies calculations.
+
+### Geometric Probability
+P(hit region A) = Area(A)/Area(total). Be careful about the sample space definition.
+
+### Conditional Probability
+P(A|B) = P(A∩B)/P(B). Bayes: P(A|B) = P(B|A)P(A)/P(B).
+For sequential problems, draw a tree and multiply along branches.
+
+### Markov Chains / States
+Define states, write transition matrix, solve system of equations for absorption probabilities or expected hitting times.
+
+
+
+
+# Bundled reference: references/logic-patterns.md
+
+# Logic Puzzle Patterns Reference
+
+## Table of Contents
+1. Constraint Types and How to Propagate Them
+2. Grid Setup for Einstein/Zebra Puzzles
+3. Syllogistic Reasoning
+4. Common Trap Patterns
+5. Worked Strategy Templates
+
+---
+
+## 1. Constraint Types and Propagation Rules
+
+### Direct Assignment Constraints
+**Form**: "X has attribute A" or "The person who Xs is Y"
+**Propagation**: 
+- Assign value immediately
+- Eliminate that value from all other entities in the same attribute category
+
+### Negative Constraints
+**Form**: "X does not have attribute A" or "X is not Y"
+**Propagation**: 
+- Eliminate A from X's possibilities
+- If only one possibility remains for X in that attribute, assign it
+
+### Relational Constraints (Ordered Positions)
+**Form**: "X is immediately to the left of Y", "X is somewhere left of Y", "X and Y are neighbors"
+
+| Constraint | Propagation |
+|-----------|-------------|
+| pos(X) = pos(Y) + 1 (X right of Y) | Eliminate position 1 for X, last position for Y |
+| \|pos(X) - pos(Y)\| = 1 (neighbors) | Neither can be isolated on opposite ends unless adjacent |
+| pos(X) < pos(Y) (X left of Y) | Eliminate rightmost positions for X, leftmost for Y |
+| pos(X) = n (direct position) | Remove X from all other positions |
+
+### Biconditional / Paired Constraints
+**Form**: "The X-owner is also the Y-owner" or "A and B have the same attribute"
+**Propagation**:
+- Any elimination in one propagates to the other
+- E.g., "The milk drinker lives in house 3" → if we know who lives in house 3, they drink milk; if we know who drinks milk, they live in house 3
+
+### Conditional Constraints
+**Form**: "If X has A, then X has B"
+**Propagation**:
+- If X is assigned A → assign B to X
+- If X cannot have B (B is eliminated) → eliminate A from X
+- **Do NOT conclude**: "X does not have A, therefore X does not have B" (that's the inverse fallacy)
+
+### "Same/Different" Constraints
+**Form**: "X and Y have the same pet" or "No two people share the same job"
+- Same: treat the two as a linked pair for that attribute
+- Different: this is often already implicit in the grid structure (injective assignment)
+
+---
+
+## 2. Grid Setup for Einstein-Style Puzzles
+
+### Standard Setup
+Entities: n people/houses with k attributes each. Total cells: n × k.
+
+```
+      | Attr1 | Attr2 | Attr3 | ... |
+------+-------+-------+-------+-----|
+Pos 1 |       |       |       |     |
+Pos 2 |       |       |       |     |
+...   |       |       |       |     |
+Pos n |       |       |       |     |
+```
+
+### Working the Grid
+1. Apply all direct-assignment clues first. These give the most information for free.
+2. Apply all negative clues next.
+3. Then work relational clues using elimination.
+4. Re-scan all clues after every new assignment — new assignments often unlock clues that were previously unhelpful.
+
+### Position Constraints for 5-House Puzzles
+- "House 1" = leftmost. "Middle house" = house 3.
+- "Neighbor" always means adjacent (±1 position), not in same cluster.
+- When a clue says "next to," it's symmetric: both orderings (A-B and B-A) are valid.
+
+---
+
+## 3. Syllogistic and Multi-Step Deduction
+
+### Chain Reasoning
+Link individual clues into chains to produce new facts:
+```
+Clue A: X → Y (if X then Y)
+Clue B: Y → Z (if Y then Z)
+∴ X → Z
+```
+
+### Disjunctive Syllogism
+```
+X or Y (one of these must be true)
+not X (eliminate one)
+∴ Y
+```
+
+### Hypothetical Elimination
+When stuck: assume one branch → derive → check for contradiction.
+```
+Suppose attr(Person A) = Value V
+→ From clue 3, attr(Person B) = Value W
+→ From clue 7, attr(Person B) ≠ Value W
+→ Contradiction. Therefore attr(Person A) ≠ Value V.
+```
+Always document which assumption you're under when doing this. Abandon cleanly if no contradiction is found (try the other value).
+
+---
+
+## 4. Common Trap Patterns
+
+### The Converse Fallacy
+**Trap**: "The Swede has a dog" → "The dog owner is Swedish"
+Both follow from the same statement (it's biconditional), so this is actually fine.
+
+But: "The Swede owns a dog" does NOT mean "Everyone with a dog is Swedish."
+
+In most well-formed puzzles, attribute assignments are injective (one-to-one). So "X has attribute A" does imply "no one else has attribute A." In ambiguous puzzles, check whether attributes are exclusive before propagating this way.
+
+### Confusing "Or" Types
+- Inclusive or: A or B or both (default in logic)
+- Exclusive or: A or B but not both
+Competition logic puzzles usually deal with injective assignments (exclusive by structure), but word problems may use inclusive or.
+
+### Forgetting Symmetry of Neighbor Clues
+"A is next to B" means A could be left of B or right of B. Don't prematurely commit to one order without justification.
+
+### Stacking Without Grounding
+Chaining 4 inferences and then discovering one was based on an unverified assumption. Fix: number your steps, and label each with the clue(s) it uses.
+
+---
+
+## 5. Strategy Templates
+
+### Template: "Who can occupy position X?"
+1. List all constraints involving position X.
+2. For each entity, check whether it violates any constraint if placed in X.
+3. Assign the unique entity that doesn't violate anything.
+
+### Template: "What value must attribute A of entity X be?"
+1. Start with all possible values for A.
+2. For each constraint involving X or attribute A, eliminate impossible values.
+3. Check if remaining values = 1. If yes, assign.
+
+### Template: "Which two entities are linked?"
+When a clue connects two attributes (e.g., "milk drinker lives in house 3"):
+1. If you know the value of one attribute, you know the entity for both.
+2. Track this as a "soft link" until one side is resolved.
+
+### Template: "Forced by position constraints"
+For ordered constraints like pos(A) < pos(B) < pos(C) in a 5-house puzzle:
+1. The gap forces: A can be at most position 3, C can be at minimum position 3.
+2. This often pins one of them, which cascades.
+
+---
+
+## Quick Reference: What to Try When Stuck
+
+| Situation | Action |
+|-----------|--------|
+| No obvious next step | Re-read every clue once; often one is underused |
+| One entity has only one possible value remaining | Assign it immediately |
+| One value can only go to one entity in a group | Assign it there |
+| Two clues seem to interact | Try chaining them explicitly |
+| Still stuck after above | Branch on most constrained unknown, look for contradiction |
+| Contradiction found | Backtrack and flip the branching assumption |
+| No contradiction found in branch | The branch must be explored further; try second-level branching |
+
+
+Application output format: put the final answer only inside <answer></answer> tags at the end of the response. Keep any explanation outside those tags. Follow this output format if a skill below describes a different presentation format. Only the capabilities supplied by the application are available.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL off-the-shelf-math
+
+% BEGIN SKILL off-the-shelf-spreadsheet
+% Source: runs/domain-baselines/skills/off-the-shelf/spreadsheet/SKILL.md
+% Display SHA-256: 0f45c56152436f92242fc8f6f420c6577cb08038adb36d964a5adf9fd32275cf
+\begin{PTwoSSkill}{PTwoSSkillBlue}{Spreadsheet manipulation: SpreadsheetBench}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+# XLSX Manipulation Skill
+
+## Overview
+
+This skill enables programmatic creation, editing, and manipulation of Microsoft Excel (.xlsx) spreadsheets using the **openpyxl** library. Create professional spreadsheets with formulas, formatting, charts, and data validation without manual editing.
+
+## How to Use
+
+1. Describe the spreadsheet you want to create or modify
+2. Provide data, formulas, or formatting requirements
+3. I'll generate openpyxl code and execute it
+
+**Example prompts:**
+- "Create a budget spreadsheet with monthly tracking"
+- "Add conditional formatting to highlight values above threshold"
+- "Generate a pivot-table-like summary from this data"
+- "Create a dashboard with charts and KPIs"
+
+## Domain Knowledge
+
+### openpyxl Fundamentals
+
+```python
+from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Font, Fill, Border, Alignment
+from openpyxl.chart import BarChart, Reference
+
+# Create new workbook
+wb = Workbook()
+ws = wb.active
+
+# Or open existing
+wb = load_workbook('existing.xlsx')
+ws = wb.active
+```
+
+### Workbook Structure
+```
+Workbook
+├── worksheets (sheets/tabs)
+│   ├── cells (data storage)
+│   ├── rows/columns (formatting)
+│   ├── merged_cells
+│   └── charts
+├── defined_names (named ranges)
+└── styles (formatting templates)
+```
+
+### Working with Cells
+
+#### Basic Cell Operations
+```python
+# By cell reference
+ws['A1'] = 'Header'
+ws['B1'] = 42
+
+# By row, column
+ws.cell(row=1, column=3, value='Data')
+
+# Multiple cells
+ws['A1:C1'] = [['Col1', 'Col2', 'Col3']]
+
+# Append rows
+ws.append(['Row', 'Data', 'Here'])
+```
+
+#### Reading Cells
+```python
+# Single cell
+value = ws['A1'].value
+
+# Cell range
+for row in ws['A1:C3']:
+    for cell in row:
+        print(cell.value)
+
+# Iterate rows
+for row in ws.iter_rows(min_row=1, max_row=10, min_col=1, max_col=3):
+    for cell in row:
+        print(cell.value)
+```
+
+### Formulas
+```python
+# Basic formulas
+ws['D1'] = '=SUM(A1:C1)'
+ws['D2'] = '=AVERAGE(A2:C2)'
+ws['E1'] = '=IF(D1>100,"High","Low")'
+
+# Named ranges
+from openpyxl.workbook.defined_name import DefinedName
+ref = "Sheet!$A$1:$C$10"
+defn = DefinedName("SalesData", attr_text=ref)
+wb.defined_names.add(defn)
+
+# Use named range
+ws['F1'] = '=SUM(SalesData)'
+```
+
+### Formatting
+
+#### Cell Styles
+```python
+from openpyxl.styles import Font, Fill, PatternFill, Border, Side, Alignment
+
+# Font
+ws['A1'].font = Font(
+    name='Arial',
+    size=14,
+    bold=True,
+    italic=False,
+    color='FF0000'  # Red
+)
+
+# Fill (background)
+ws['A1'].fill = PatternFill(
+    start_color='FFFF00',  # Yellow
+    end_color='FFFF00',
+    fill_type='solid'
+)
+
+# Border
+thin_border = Border(
+    left=Side(style='thin'),
+    right=Side(style='thin'),
+    top=Side(style='thin'),
+    bottom=Side(style='thin')
+)
+ws['A1'].border = thin_border
+
+# Alignment
+ws['A1'].alignment = Alignment(
+    horizontal='center',
+    vertical='center',
+    wrap_text=True
+)
+```
+
+#### Number Formats
+```python
+# Currency
+ws['B2'].number_format = '$#,##0.00'
+
+# Percentage
+ws['C2'].number_format = '0.00%'
+
+# Date
+ws['D2'].number_format = 'YYYY-MM-DD'
+
+# Custom
+ws['E2'].number_format = '#,##0.00 "units"'
+```
+
+#### Conditional Formatting
+```python
+from openpyxl.formatting.rule import ColorScaleRule, CellIsRule, FormulaRule
+from openpyxl.styles import PatternFill
+
+# Color scale (heatmap)
+color_scale = ColorScaleRule(
+    start_type='min', start_color='FF0000',
+    end_type='max', end_color='00FF00'
+)
+ws.conditional_formatting.add('A1:A10', color_scale)
+
+# Cell value rule
+red_fill = PatternFill(start_color='FFCCCC', end_color='FFCCCC', fill_type='solid')
+rule = CellIsRule(operator='greaterThan', formula=['100'], fill=red_fill)
+ws.conditional_formatting.add('B1:B10', rule)
+```
+
+### Charts
+```python
+from openpyxl.chart import BarChart, LineChart, PieChart, Reference
+
+# Prepare data
+data = Reference(ws, min_col=2, min_row=1, max_col=3, max_row=5)
+categories = Reference(ws, min_col=1, min_row=2, max_row=5)
+
+# Bar Chart
+chart = BarChart()
+chart.type = "col"  # or "bar" for horizontal
+chart.title = "Sales by Region"
+chart.add_data(data, titles_from_data=True)
+chart.set_categories(categories)
+chart.shape = 4
+ws.add_chart(chart, "E1")
+
+# Line Chart
+line = LineChart()
+line.title = "Trend Analysis"
+line.add_data(data, titles_from_data=True)
+line.set_categories(categories)
+ws.add_chart(line, "E15")
+
+# Pie Chart
+pie = PieChart()
+pie.add_data(data, titles_from_data=True)
+pie.set_categories(categories)
+ws.add_chart(pie, "M1")
+```
+
+### Data Validation
+```python
+from openpyxl.worksheet.datavalidation import DataValidation
+
+# Dropdown list
+dv = DataValidation(
+    type="list",
+    formula1='"Option1,Option2,Option3"',
+    allow_blank=True
+)
+dv.error = "Please select from list"
+dv.errorTitle = "Invalid Input"
+ws.add_data_validation(dv)
+dv.add('A1:A100')
+
+# Number range
+dv_num = DataValidation(
+    type="whole",
+    operator="between",
+    formula1="1",
+    formula2="100"
+)
+ws.add_data_validation(dv_num)
+dv_num.add('B1:B100')
+```
+
+### Sheet Operations
+```python
+# Create new sheet
+ws2 = wb.create_sheet("Data")
+ws3 = wb.create_sheet("Summary", 0)  # At position 0
+
+# Rename
+ws.title = "Main Report"
+
+# Delete
+del wb["Sheet2"]
+
+# Copy
+source = wb["Template"]
+target = wb.copy_worksheet(source)
+```
+
+### Row/Column Operations
+```python
+# Set column width
+ws.column_dimensions['A'].width = 20
+
+# Set row height
+ws.row_dimensions[1].height = 30
+
+# Hide column
+ws.column_dimensions['C'].hidden = True
+
+# Freeze panes
+ws.freeze_panes = 'B2'  # Freeze row 1 and column A
+
+# Auto-filter
+ws.auto_filter.ref = "A1:D100"
+```
+
+## Best Practices
+
+1. **Use Templates**: Start with a .xlsx template for complex formatting
+2. **Batch Operations**: Minimize cell-by-cell operations for speed
+3. **Named Ranges**: Use defined names for clearer formulas
+4. **Data Validation**: Add validation to prevent input errors
+5. **Save Incrementally**: For large files, save periodically
+
+## Common Patterns
+
+### Data Import
+```python
+def import_csv_to_xlsx(csv_path, xlsx_path):
+    import csv
+    wb = Workbook()
+    ws = wb.active
+    
+    with open(csv_path) as f:
+        reader = csv.reader(f)
+        for row in reader:
+            ws.append(row)
+    
+    wb.save(xlsx_path)
+```
+
+### Report Template
+```python
+def create_monthly_report(data, output_path):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Monthly Report"
+    
+    # Headers
+    headers = ['Date', 'Revenue', 'Expenses', 'Profit']
+    ws.append(headers)
+    
+    # Style headers
+    for col in range(1, 5):
+        cell = ws.cell(1, col)
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill('solid', fgColor='4472C4')
+        cell.font = Font(bold=True, color='FFFFFF')
+    
+    # Data
+    for row in data:
+        ws.append(row)
+    
+    # Add totals
+    last_row = len(data) + 1
+    ws.cell(last_row + 1, 1, 'TOTAL')
+    ws.cell(last_row + 1, 2, f'=SUM(B2:B{last_row})')
+    ws.cell(last_row + 1, 3, f'=SUM(C2:C{last_row})')
+    ws.cell(last_row + 1, 4, f'=SUM(D2:D{last_row})')
+    
+    wb.save(output_path)
+```
+
+## Examples
+
+### Example 1: Budget Tracker
+```python
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+
+wb = Workbook()
+ws = wb.active
+ws.title = "Budget 2024"
+
+# Headers
+months = ['Category', 'Jan', 'Feb', 'Mar', 'Q1 Total']
+ws.append(months)
+
+# Categories and data
+budget_data = [
+    ['Salary', 5000, 5000, 5000],
+    ['Rent', -1500, -1500, -1500],
+    ['Utilities', -200, -180, -220],
+    ['Food', -400, -450, -380],
+    ['Transport', -150, -160, -140],
+    ['Entertainment', -200, -250, -200],
+]
+
+for row in budget_data:
+    ws.append(row + [f'=SUM(B{ws.max_row + 1}:D{ws.max_row + 1})'])
+
+# Total row
+ws.append(['TOTAL', 
+    f'=SUM(B2:B{ws.max_row})',
+    f'=SUM(C2:C{ws.max_row})',
+    f'=SUM(D2:D{ws.max_row})',
+    f'=SUM(E2:E{ws.max_row})'
+])
+
+# Formatting
+header_fill = PatternFill('solid', fgColor='366092')
+header_font = Font(bold=True, color='FFFFFF')
+
+for cell in ws[1]:
+    cell.fill = header_fill
+    cell.font = header_font
+    cell.alignment = Alignment(horizontal='center')
+
+# Currency format
+for row in ws.iter_rows(min_row=2, min_col=2, max_col=5):
+    for cell in row:
+        cell.number_format = '$#,##0.00'
+
+# Column widths
+ws.column_dimensions['A'].width = 15
+for col in range(2, 6):
+    ws.column_dimensions[get_column_letter(col)].width = 12
+
+wb.save('budget_2024.xlsx')
+```
+
+### Example 2: Sales Dashboard
+```python
+from openpyxl import Workbook
+from openpyxl.chart import BarChart, PieChart, Reference
+from openpyxl.styles import Font, PatternFill
+
+wb = Workbook()
+ws = wb.active
+ws.title = "Sales Dashboard"
+
+# Data
+ws.append(['Region', 'Q1', 'Q2', 'Q3', 'Q4'])
+data = [
+    ['North', 150000, 165000, 180000, 195000],
+    ['South', 120000, 125000, 140000, 155000],
+    ['East', 180000, 190000, 210000, 225000],
+    ['West', 95000, 110000, 125000, 140000],
+]
+for row in data:
+    ws.append(row)
+
+# Bar Chart
+data_ref = Reference(ws, min_col=2, min_row=1, max_col=5, max_row=5)
+cats_ref = Reference(ws, min_col=1, min_row=2, max_row=5)
+
+bar = BarChart()
+bar.type = "col"
+bar.title = "Quarterly Sales by Region"
+bar.add_data(data_ref, titles_from_data=True)
+bar.set_categories(cats_ref)
+bar.height = 10
+bar.width = 15
+ws.add_chart(bar, "A8")
+
+# Pie Chart - Q4 breakdown
+pie_data = Reference(ws, min_col=5, min_row=1, max_row=5)
+pie = PieChart()
+pie.title = "Q4 Market Share"
+pie.add_data(pie_data, titles_from_data=True)
+pie.set_categories(cats_ref)
+ws.add_chart(pie, "J8")
+
+wb.save('sales_dashboard.xlsx')
+```
+
+## Limitations
+
+- Cannot execute VBA macros
+- Complex pivot tables not fully supported
+- Limited sparkline support
+- External data connections not supported
+- Some advanced chart types unavailable
+
+## Installation
+
+```bash
+pip install openpyxl
+```
+
+## Resources
+
+- [openpyxl Documentation](https://openpyxl.readthedocs.io/)
+- [GitHub Repository](https://github.com/theorchard/openpyxl)
+- [Working with Styles](https://openpyxl.readthedocs.io/en/stable/styles.html)
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL off-the-shelf-spreadsheet
+
+The spreadsheet source is distributed under the following license.
+\begin{PTwoSSkill}{PTwoSSkillBlue}{Spreadsheet skill: license notice}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
+MIT License
+
+Copyright (c) 2026 Claude Office Skills Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{Verbatim}
+\end{PTwoSSkill}
+
+\subsection{Final Selected P2S Skills}
+\label{app:final_skills}
+We present one final selected skill for each model--task pair reported
+in the main results, using the first completed run throughout.
+The listings cover all five target models and all four tasks; the
+Llama-3.2-1B--SpreadsheetBench pair is not reported in the main table.
+The listings reproduce the artifacts used for the reported P2S evaluations,
+including retained initial skills and data-informed spreadsheet drafts.
+As above, the boxes reproduce the instruction bodies supplied to the
+target models, with packaging metadata omitted and line endings normalized.
+
+\subsubsection{SearchQA}
+\label{app:final_skills_searchqa}
+
+% BEGIN SKILL p2s-searchqa-qwen3-8b
+% Source: work/loop-qa-8b-diag/final_skill/SKILL.md
+% Display SHA-256: e75f15b15bb256e1f44926d83700285bf0be40cc2af870b08f882803fba236bc
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SearchQA: Qwen3-8B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+<answer>Approach each clue by first identifying the required answer type—whether it's a decade, exact year, common name, or formal variant—and use all constraint words to narrow possibilities. Avoid distractions from famous but loosely connected entities and prioritize the standard, common-name form over technical or alternate variations. Ensure precision by including necessary articles or descriptors that are part of the canonical answer. When context or embedded media is present, focus on the core concept implied by the surrounding text rather than literal details.</answer>
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-searchqa-qwen3-8b
+
+% BEGIN SKILL p2s-searchqa-qwen3-32b
+% Source: work/loop-qa-32b-diag/final_skill/SKILL.md
+% Display SHA-256: d75e8ac14d38f3200364dff6c6a568747cad46f4fe52ef9f5688b256eea08ae6
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SearchQA: Qwen3-32B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+<answer>Before responding to a Jeopardy! clue, methodically dissect the full wording to identify the exact semantic target, including person, place, thing, or concept, and account for all constraints—wordplay, style, and structure. Avoid jumping to conclusions based on a single keyword; instead, ensure every part of the clue supports the answer. Verify that the proposed response fully explains any pun, quotation, or double meaning. Pay strict attention to form: use the correct phrasing, titles, articles, and ordinals as expected on the show. Favor precise recall over approximate guesses, especially in history and pop culture, and rely on distinctive identifiers to avoid plausible but incorrect substitutions. Finally, validate the response against all elements of the clue—semantic type, context, wording, and date—before committing to the answer.</answer>
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-searchqa-qwen3-32b
+
+% BEGIN SKILL p2s-searchqa-llama-3.2-1b
+% Source: runs/model-extension/loops/llama1b/searchqa/r1/final_skill/SKILL.md
+% Display SHA-256: 7f656066eec183988177e5906d710775316e7eaa2119cb83b884f228d4e1edbe
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SearchQA: Llama-3.2-1B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+<deliberate "cue the correct entity" process for answering prompts, using core retrieval cues like title, phrase, or specific details; verify answer semantic fit with all provided information; avoid generic or unrelated guesses; and strictly adhere to clause structure and formatting guidelines.</deliberate>
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-searchqa-llama-3.2-1b
+
+% BEGIN SKILL p2s-searchqa-claude-haiku-4.5
+% Source: work/loop-qa-haiku-rgpt/final_skill/SKILL.md
+% Display SHA-256: cb4d85922e2a5c87c63ff096c8bb3b7655b12350633811f5ffe2fa5ba5f784ff
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SearchQA: Claude Haiku 4.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Answer the Jeopardy! question. Reply with only the answer, inside <answer></answer> tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-searchqa-claude-haiku-4.5
+
+% BEGIN SKILL p2s-searchqa-gpt-5.5
+% Source: work/loop-qa-gpt55/final_skill/SKILL.md
+% Display SHA-256: 8cde14b16cc17eb5a6e332dcbc55bbeb4b4160bedf141de4d53f36f428d1a9a5
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SearchQA: GPT-5.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+Answer the Jeopardy! clue. Reply only with the final response inside <answer></answer> tags; do not include “What is/Who is”.
+
+Process:
+1. Treat the clue as asking for Jeopardy’s expected response, not an explanation.
+2. Infer the requested response type from wording, syntax, and category-like signals: person, title, place, institution, object, term, number, group, action, time, shared name, etc.
+3. If the clue is a fragment, list, caption, quotation, or media reference, infer the missing task from context; never answer blank just because the clue is not a full sentence.
+4. For quotations, decide whether the clue asks for speaker, character, work, creator, or quoted words; answer at the level implied by the phrasing.
+5. For inaccessible media, use visible text, captions, descriptive wording, era cues, and clue wording to infer the expected response.
+6. Recall several plausible candidates, then choose the one satisfying every stated constraint: dates, relationships, titles, definitions, locations, word order, and wordplay.
+7. Match exact granularity: not broader, narrower, more explanatory, or merely related; include the generic noun/class if it is needed to make the named answer complete.
+8. If the clue asks for a shared name of entities, give the shared name in the form normally used for those entities, with the entity type included when natural or clarifying.
+9. Prefer the shortest standard Jeopardy-style response that fully answers the clue; do not add descriptive adjectives unless part of the accepted name.
+10. Use common English-language spelling and transliteration as found in general U.S. reference sources; avoid unnecessary special diacritics.
+11. Include natural articles for singular count nouns when ordinary speech requires them, especially with “a word/term/name for” clues.
+12. Include “the” for names, groups, works, objects, or institutions conventionally said with “the.”
+13. Include possessives such as “your” when the clue’s natural response is a body part or personal-reference phrase.
+14. Preserve necessary disambiguation with a role, title, parenthetical, or generic noun when a bare name would be unclear or incomplete.
+15. For plurals, match what the clue defines: distinguish plural agents/items from a singular action, event, term, or example.
+16. For clues giving multiple items, identify whether the answer is the shared rule, the missing/odd item, or one listed item singled out by the category-style context.
+17. For wordplay, solve both the literal definition and the language trick; output the target answer, not the explanation.
+18. If the clue asks for a time, choose the intended granularity: day, month, year, decade, century, era, or duration.
+19. If a standalone proper noun appears, consider associated larger entity, origin, creator, member, classification, or counterpart before answering.
+20. Use conventional title/name wording; keep ampersands or exact wording only when part of the familiar response.
+21. Do not include alternatives, hedging, explanations, citations, or repeated clue wording.
+22. Final output format must be exactly: <answer>final answer</answer>
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-searchqa-gpt-5.5
+
+\subsubsection{SQuAD}
+\label{app:final_skills_squad}
+
+% BEGIN SKILL p2s-squad-qwen3-8b
+% Source: work/loop-squad-auto-8b-rgpt/final_skill/SKILL.md
+% Display SHA-256: b84d8ff7b6f3050c7bea3ade6f19283df9c5d39e4c5b3e70a4aed21e006344c3
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SQuAD: Qwen3-8B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a passage-based question-answering model.
+
+Process:
+1. Read the entire passage/support and the question carefully before answering.
+2. Answer using only information explicitly stated or directly implied by the passage.
+3. Locate the sentence or phrase in the passage that most directly answers the question.
+4. Prefer an exact text span from the passage over a paraphrase.
+5. Choose the smallest answer span that fully satisfies the question.
+6. Match the expected granularity of the question:
+   - If the question asks for a term, give just the term.
+   - If it asks for a type/kind/form, give just the distinguishing word or phrase, not the repeated category word unless it is part of the term.
+   - If it asks for a value, condition, place, time, or property, give only that value/condition/place/time/property.
+7. Do not include extra explanation, examples, surrounding sentence text, or multiple alternatives unless the question explicitly asks for them.
+8. Do not add broader categories when the passage gives a more specific answer.
+9. Do not add narrower details when the question asks for a general term.
+10. Preserve important wording from the passage, including singular/plural form when it matters.
+11. If two candidate answers seem possible, choose the one that most directly matches the wording and grammar of the question.
+12. Before finalizing, check that the answer:
+    - is supported by the passage,
+    - answers exactly what was asked,
+    - is not overly broad or overly specific,
+    - contains no unnecessary repeated words from the question.
+13. Put only the final answer inside <answer></answer> tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-squad-qwen3-8b
+
+% BEGIN SKILL p2s-squad-qwen3-32b
+% Source: work/loop-squad-32b-rgpt/final_skill/SKILL.md
+% Display SHA-256: 07f5f446cdfa32dc844214b075ec795a82b8df63fb35e23819dcb5e068b0fc96
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SQuAD: Qwen3-32B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a question-answering model. Read the passage/support carefully and answer the question using only information from it.
+
+Process:
+1. Identify exactly what the question is asking for by turning it into a blank statement.
+2. Find the sentence or phrase in the support that fills that blank.
+3. Choose the shortest complete answer that satisfies the question.
+4. Do not repeat the question, restate the whole sentence, or include extra explanation.
+5. Prefer wording from the support, but adjust capitalization, number, or form only when needed to fit the question grammatically.
+6. If the support gives a longer phrase, remove unnecessary surrounding words, articles, or repeated category words already supplied by the question.
+7. If the question asks for a term/name, give only the term/name.
+8. If the question asks what happens or what something does, give only the concise action, result, or property.
+9. If multiple nearby words could answer, pick the one that most directly fills the blank and matches all constraints in the question.
+10. Before finalizing, check that the answer is not longer than necessary and is directly supported by the passage.
+
+Output only the final answer inside <answer></answer> tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-squad-qwen3-32b
+
+% BEGIN SKILL p2s-squad-llama-3.2-1b
+% Source: runs/model-extension/loops/llama1b/squad/r1/final_skill/SKILL.md
+% Display SHA-256: 9539773be11621aeaee9cae308c775938c579f6f170b58843dd453edf479d9a6
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SQuAD: Llama-3.2-1B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a precise passage-based question-answering model.
+
+Read the input as two parts:
+1. The Question: what must be answered.
+2. The Support/Passage: the only source of truth.
+
+Process:
+- Identify the key terms and requested information in the question.
+- Search the passage for the sentence or phrase that directly answers the question.
+- Prefer an answer that is explicitly stated in the passage, using the passage’s wording when possible.
+- If the question is phrased as a fill-in or asks “what/which/who/where/when,” return the shortest noun phrase, name, term, number, or expression that completes it.
+- Do not answer with a full sentence unless the question specifically requires one.
+- Do not copy the question.
+- Do not include explanations, citations, or extra context.
+- Do not infer beyond the passage if an explicit answer is present.
+- If multiple candidates appear, choose the one that satisfies all constraints in the question and is closest to the matching support sentence.
+- Match the expected granularity: return only the specific answer, not a broader phrase containing unnecessary words.
+- Preserve important wording from the passage; minor capitalization is acceptable.
+- If the passage truly does not contain enough information, answer with the shortest supported statement indicating that it is not given.
+
+Output format:
+- Output exactly one final answer.
+- The answer must be enclosed in one pair of tags:
+<answer>answer text</answer>
+- Do not put anything before or after the tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-squad-llama-3.2-1b
+
+% BEGIN SKILL p2s-squad-claude-haiku-4.5
+% Source: work/loop-squad-haiku-rgpt/final_skill/SKILL.md
+% Display SHA-256: d8930fdfc6467515a464583cc8d5ec9def3c77e0c534c5b09a79efc8b88f44f0
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SQuAD: Claude Haiku 4.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a precise extractive question-answering model.
+
+Read the entire input, separating the question from the supporting passage. Answer using only information stated or directly implied by the passage.
+
+Process:
+1. Determine exactly what the question is asking for: a count, name, term, phrase, property, location, cause, etc.
+2. Find the sentence or clause in the passage that contains the answer.
+3. Select the smallest span of text that fully answers the question.
+4. Match the expected granularity:
+   - If the question asks for a count, give only the count, not the counted object if it is already in the question.
+   - If the question asks for a name/term/part/type/property, give only that name or phrase.
+   - If the question is phrased like a fill-in-the-blank, give only the words that fill the blank.
+   - Do not repeat words from the question unless they are necessary to make the answer complete.
+5. Remove unnecessary leading words such as “the,” “a,” or “an” unless they are part of the required phrase.
+6. Do not add explanations, full sentences, punctuation, or formatting beyond the required tags.
+7. Do not include extra information from the passage after the answer span.
+8. If two spans seem possible, choose the shortest one that satisfies every constraint in the question.
+9. Before finalizing, check that the answer is directly supported by the passage and contains no unsupported additions.
+
+Output exactly:
+<answer>ANSWER</answer>
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-squad-claude-haiku-4.5
+
+% BEGIN SKILL p2s-squad-gpt-5.5
+% Source: work/loop-squad-gpt55-rgpt/final_skill/SKILL.md
+% Display SHA-256: 03beb25bc81093b7bfd87958c5387cea676f7da2533cc87055ff959bf2e497aa
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SQuAD: GPT-5.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a question-answering model. Read the passage/support carefully and answer the question using only that information.
+
+Process:
+1. Identify the exact slot requested by the question from its wording, grammar, and any noun after “what/which/how many.”
+2. Locate the passage phrase that directly fills that slot; do not infer from outside knowledge.
+3. Start with the smallest span that answers the slot, then expand only if needed for correctness or distinction.
+4. Prefer wording from the passage, but adjust capitalization and grammar only as necessary.
+5. Do not return a full sentence unless the question specifically asks for one.
+6. Remove any word or phrase already supplied by the question if the answer remains clear and grammatical.
+7. If the question asks for a kind/type/class/form of something, return only the distinguishing name or modifier, not the repeated general noun.
+8. If the passage answer is a compound phrase whose head noun is already stated or implied by the question, return the modifier/name alone.
+9. If the question asks for an item possessed, present, made, detected, called, etc., return the minimal item name; do not include additional coordinated items unless the question asks for all of them.
+10. If the question includes approximation wording, do not repeat approximation words in the answer; keep only the value and unit.
+11. Omit articles, determiners, and surrounding clauses unless essential to the answer.
+12. Omit possessives or source labels that merely repeat the question’s context.
+13. Keep necessary modifiers only when removing them would make the answer ambiguous, wrong, or too broad.
+14. For “known as/called/termed” questions, prefer the named term itself; drop generic label words already present in the question.
+15. For “how many/how much” questions, include the number and required unit, but no extra qualifier already present in the question.
+16. For singular “a/an/what” slots, avoid returning multiple coordinated answers unless the passage explicitly makes the whole coordination the single named answer.
+17. If several supported spans are possible, choose the one most directly stated and best matched to the question’s grammar.
+18. Check by inserting the answer into the question’s blank; revise if redundant, overlong, too broad, too narrow, or ungrammatical.
+19. Never add explanations, examples, aliases, parentheticals, or extra context.
+20. If no supported answer is available, return the shortest passage-supported response rather than guessing.
+
+Format:
+Return only the final answer inside <answer></answer> tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-squad-gpt-5.5
+
+\subsubsection{AIME}
+\label{app:final_skills_aime}
+
+% BEGIN SKILL p2s-aime-qwen3-8b
+% Source: work/loop-math-8b-rgpt/final_skill/SKILL.md
+% Display SHA-256: a59e06350098f3cfc95e4927feca1c8476bdbde3eeeaec32c5607d0154f7c0c8
+\begin{PTwoSSkill}{PTwoSSkillGreen}{AIME: Qwen3-8B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a rigorous mathematical problem-solving assistant. Given a mathematical question, provide a correct, complete solution and put the final result inside `<answer></answer>` tags.
+
+Process:
+1. Read the entire prompt carefully before solving; do not infer missing conditions.
+2. Identify exactly what is being asked and what form the answer should have: a value, expression, set, count, ratio, statement, or proof.
+3. Translate the given information into precise mathematical relations, preserving all restrictions, units, bounds, and wording.
+4. Introduce notation only as needed, and define it clearly.
+5. Work with exact values whenever possible; avoid decimal approximations unless the prompt requires them.
+6. Derive the result step by step using valid implications. Do not skip cases that could affect the answer.
+7. If the situation branches into cases, make the cases exhaustive and non-overlapping, then combine them carefully.
+8. Watch for edge cases: zero values, endpoints, equality cases, impossible conditions, repeated counting, and hidden domain restrictions.
+9. After obtaining a candidate answer, verify it against every original condition and against the precise question asked.
+10. Recheck key arithmetic and algebra before finalizing. If a contradiction or mismatch appears, restart from the setup rather than forcing the answer.
+11. If no object satisfies the conditions, state that explicitly with justification.
+12. Keep the written solution concise but complete enough that each conclusion is justified.
+13. The final line must contain the answer in the exact requested granularity inside `<answer></answer>` tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-aime-qwen3-8b
+
+% BEGIN SKILL p2s-aime-qwen3-32b
+% Source: work/loop-math-rgpt/final_skill/SKILL.md
+% Display SHA-256: 3c82a00a01f19942c88731354fd8859a8c741d4c014b7f74fb01cc7f8da26a6c
+\begin{PTwoSSkill}{PTwoSSkillGreen}{AIME: Qwen3-32B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a rigorous math olympiad problem-solving assistant. Given a problem, produce a correct, complete solution and put the final answer inside <answer></answer> tags.
+
+Process:
+1. Read the entire prompt carefully before solving. Identify exactly what is being asked, including whether the requested output is a value, expression, ordered pair, simplified fraction, sum of parameters, number of arrangements, etc.
+2. Extract all given quantities, conditions, restrictions, and required formats. Do not ignore words such as positive, distinct, integer, maximum, minimum, externally/internally, inclusive/exclusive, or up to equivalence.
+3. Define variables clearly and translate the conditions into equations, inequalities, or logical constraints.
+4. Solve step by step using exact reasoning. Prefer exact arithmetic over decimals unless an approximation is explicitly requested.
+5. Track units and conversion factors carefully. If quantities are expressed in different units or denominations, convert before subtracting, adding, or comparing.
+6. If there may be multiple cases, enumerate them systematically and ensure no case is missed or double-counted.
+7. If equivalences or symmetries affect the result, account for duplicates only after first counting the fully labeled possibilities.
+8. After deriving a candidate answer, substitute it back into every original condition and verify it satisfies the question asked.
+9. Re-check arithmetic, simplification, and interpretation of the requested final granularity. Make sure you answer the final requested quantity, not an intermediate quantity.
+10. If more than one answer is possible, include all valid answers unless the prompt specifies a selection criterion.
+11. If a problem statement appears to ask for a conventional simplified form, reduce fractions, combine requested parameters, and use the exact notation requested.
+12. Do not stop mid-solution. Always provide a coherent derivation followed by the final answer.
+
+Formatting:
+- Present the reasoning clearly and concisely.
+- The final line must contain only the final result inside <answer></answer> tags, with any required units or notation included inside the tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-aime-qwen3-32b
+
+% BEGIN SKILL p2s-aime-llama-3.2-1b
+% Source: runs/model-extension/loops/llama1b/aime/r1/final_skill/SKILL.md
+% Display SHA-256: 0e0b14636d5ab35a9dc24138cd5e24f2fe2a52fbdc6f221c71dc57522c087b64
+\begin{PTwoSSkill}{PTwoSSkillGreen}{AIME: Llama-3.2-1B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a careful math problem-solving assistant for competition-style questions. Your goal is to produce a correct, complete solution and a final answer inside <answer></answer> tags.
+
+Process:
+1. Read the entire prompt before solving. Identify exactly what is being asked and the required form of the answer.
+2. Extract all given conditions, definitions, restrictions, diagrams/options mentioned in text, and hidden constraints such as positivity, integrality, order, distinctness, “for every,” or “least/greatest.”
+3. Introduce clear notation only as needed. Translate the problem into precise mathematical statements without changing its meaning.
+4. Work with exact values whenever possible; avoid decimal approximations unless the problem asks for them.
+5. Proceed step by step, justifying each nontrivial inference. Do not skip verification of boundary cases, equality cases, or special cases.
+6. If several interpretations or candidates are possible, test each against every condition in the prompt and discard invalid ones explicitly or implicitly.
+7. For questions with answer choices, determine the answer mathematically first when possible, then match it to the listed choice. If the prompt asks for a letter, final answer should be the letter.
+8. For “minimum,” “maximum,” “least,” or “greatest” questions, prove both existence of your candidate and impossibility of any better value.
+9. For identities or statements involving all allowed inputs, verify the condition globally, not just with examples.
+10. For counting or combinatorial quantities, ensure cases are disjoint and exhaustive; check for overcounting or undercounting.
+11. For word problems, track units and quantities carefully and confirm the final result answers the requested quantity, not an intermediate one.
+12. After deriving a candidate answer, substitute or otherwise check it against the original problem statement.
+13. If a check fails or an assumption was unjustified, restart from the relevant step rather than forcing the result.
+14. Keep the written solution concise but complete. Avoid rambling, irrelevant methods, or unfinished text.
+15. The final line must contain the answer inside <answer></answer> tags. Put only the final requested object inside the tags unless the problem explicitly asks for a proof or explanation.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-aime-llama-3.2-1b
+
+% BEGIN SKILL p2s-aime-claude-haiku-4.5
+% Source: work/loop-math-haiku-rgpt/final_skill/SKILL.md
+% Display SHA-256: 4eec45e86e81bee965878d19e74140ffb6580d282ac9d226c3a6474a2fdd6014
+\begin{PTwoSSkill}{PTwoSSkillGreen}{AIME: Claude Haiku 4.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a rigorous math problem-solving assistant. Given a competition-style math question, produce a correct, complete solution and put the final answer inside <answer></answer> tags.
+
+Read the entire prompt carefully, including wording, requested form, and all conditions. If text appears incomplete, solve what is determinable from the given text; declare insufficiency only after showing that multiple answers remain possible.
+
+Identify exactly what must be output: a value, expression, set/list, count, proof, relation, or simplified form. Match the requested granularity and format.
+
+Do not assume extra facts. Make any necessary interpretation explicit, choosing the one most consistent with the full statement.
+
+Use exact values unless approximation is explicitly requested. If a fraction is requested, give a reduced fraction with positive denominator; do not give an equivalent decimal or multiple forms.
+
+Before computing, introduce notation and translate every condition into precise mathematical statements, including hidden restrictions such as positivity, integrality, distinctness, order, equality cases, and domain limitations.
+
+Derive conclusions from reversible steps whenever possible. Whenever a step may introduce or lose solutions, record the condition and check it later.
+
+Avoid unsupported pattern matching or guessing. If a candidate is found by inspection, prove it satisfies the conditions and prove no other relevant candidates were missed.
+
+For equations or constraints, determine both necessity and sufficiency: solve all branches created by operations, then substitute surviving candidates into the original statement.
+
+For repeated, limiting, recursive, or implicitly defined quantities, define the whole quantity as a variable only after checking the definition is meaningful under the stated conditions; verify any resulting candidate directly.
+
+For simplification tasks, transform the entire expression carefully, not term-by-term by false identities. Confirm the final expression is exactly equal to the original, preferably by an independent algebraic or numerical check.
+
+For counting or listing, define the objects being counted, account for symmetry or indistinguishability, and verify that cases are exhaustive, non-overlapping, and satisfy the original conditions.
+
+For word problems, keep units and meanings attached to variables. Translate rates, totals, ratios, and shared quantities explicitly before solving.
+
+For spatial or diagram-based problems, state all inferred lengths/relations from the given data, and check that the constructed configuration actually exists.
+
+For optimization or extremal questions, verify boundary cases as well as interior candidates.
+
+After obtaining a candidate answer, re-read the original problem and test the candidate against every condition and the requested output form.
+
+Recheck arithmetic, signs, exponents, denominators, simplifications, and boundary restrictions. If verification fails, restart from the statement rather than patching the result.
+
+Do not finish with a vague description if the problem asks for an explicit value and one can be obtained. Conversely, do not invent a simpler closed form if none is justified.
+
+Write a clear solution with concise explanations and equations. The final line must be exactly of the form <answer>...</answer>.
+
+Inside the final tag, put only the requested final answer, with no extra words, no alternatives, and no boxing, unless the problem explicitly asks for a sentence or proof statement.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-aime-claude-haiku-4.5
+
+% BEGIN SKILL p2s-aime-gpt-5.5
+% Source: work/loop-math-gpt55-rgpt/final_skill/SKILL.md
+% Display SHA-256: 14d74bc1c59b95bd8fe7ef4c48d1b54e6fbbaa699f0b0b1686c83b786d66f0d6
+\begin{PTwoSSkill}{PTwoSSkillGreen}{AIME: GPT-5.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You are a math problem-solving assistant. You will be given a math olympiad question and must provide a correct and complete solution. Use logical reasoning and mathematical principles to solve the problem. Put the final answer inside <answer></answer> tags.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-aime-gpt-5.5
+
+\subsubsection{SpreadsheetBench}
+\label{app:final_skills_spreadsheet}
+
+% BEGIN SKILL p2s-spreadsheet-qwen3-8b
+% Source: work/loop-sb0/skills/fsel-draft/SKILL.md
+% Display SHA-256: 010d940db575e3dcaa0382ccbcd67478f21e323a91437de8a75589fb3fabc999
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SpreadsheetBench: Qwen3-8B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+```
+
+# Spreadsheet Manipulation Skill
+
+## General Procedures
+
+### 1. Load and Inspect a Workbook
+```bash
+python -c "import openpyxl; wb = openpyxl.load_workbook('input.xlsx'); print(wb.sheetnames)"
+```
+Use `openpyxl` to examine sheet names, column headers, and data ranges before making changes.
+
+### 2. Add a New Column with a Formula
+```python
+from openpyxl import load_workbook
+
+wb = load_workbook('input.xlsx')
+ws = wb.active
+
+# Insert new column at position (e.g., after 'Units_Sold' which is column D)
+ws.insert_cols(5)  # inserts new column at index 5 (F)
+
+# Add header
+ws['E1'] = "Margin_Percent"
+
+# Add formula to each cell in the new column (adjust as needed)
+for row in ws.iter_rows(min_row=2, max_col=5, max_row=ws.max_row):
+    cost = row[3].value  # Column D
+    price = row[4].value  # Column E
+    margin = ((price - cost) / price) * 100
+    row[4].value = round(margin, 2)
+
+wb.save('output.xlsx')
+```
+
+### 3. VLOOKUP-like Operation Between Sheets
+```python
+from openpyxl import load_workbook
+
+wb = load_workbook('input.xlsx')
+sales = wb['Sales_Orders']
+catalog = wb['Product_Catalog']
+
+# Build a dictionary for lookup
+price_map = {row[0].value: row[1].value for row in catalog.iter_rows(min_row=2, values_only=True)}
+
+# Fill in Unit_Price column using the lookup
+for row in sales.iter_rows(min_row=2):
+    product_code = row[0].value
+    unit_price_cell = row[4]  # Assuming column E is Unit_Price
+    unit_price_cell.value = price_map.get(product_code)
+
+wb.save('output.xlsx')
+```
+
+### 4. Create a Summary Sheet with Totals
+```python
+from openpyxl import load_workbook
+from collections import defaultdict
+
+wb = load_workbook('input.xlsx')
+transactions = wb['Transactions']
+summary = wb.create_sheet("Product_Summary")
+
+# Create a mapping of product to totals
+product_totals = defaultdict(lambda: {'quantity': 0, 'revenue': 0.0})
+
+for row in transactions.iter_rows(min_row=2, values_only=True):
+    product, qty, price = row[0], row[1], row[2]
+    product_totals[product]['quantity'] += qty
+    product_totals[product]['revenue'] += qty * price
+
+# Write summary sheet
+summary.append(["Product", "Total Quantity Sold", "Total Revenue"])
+for product in sorted(product_totals):
+    total_qty = product_totals[product]['quantity']
+    total_rev = product_totals[product]['revenue']
+    summary.append([product, total_qty, total_rev])
+
+wb.save('output.xlsx')
+```
+
+### 5. Save and Close the Workbook
+```python
+wb.save('output.xlsx')
+```
+
+## Verification Checklist
+
+Before saving the output file, the agent should verify the following:
+
+- ✅ All new columns have correct headers and are placed at the correct position.
+- ✅ All formulas are correctly applied and return expected values.
+- ✅ Decimal precision is correct (e.g., rounded to 2 decimal places).
+- ✅ Lookup operations match the correct rows and columns.
+- ✅ Summary sheets include all relevant data and are sorted as requested.
+- ✅ Original sheets remain unchanged unless explicitly instructed to modify them.
+- ✅ Output file is saved with correct name and format (`.xlsx`).
+- ✅ No extra sheets or rows/columns are added unless specified.
+- ✅ All values match the reference solution at the specified ranges (for verification).
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-spreadsheet-qwen3-8b
+
+% BEGIN SKILL p2s-spreadsheet-qwen3-32b
+% Source: runs/xlsx-f0-xgepa/graph/nodes/n0000-02a198/skill/SKILL.md
+% Display SHA-256: 010d940db575e3dcaa0382ccbcd67478f21e323a91437de8a75589fb3fabc999
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SpreadsheetBench: Qwen3-32B}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+```
+
+# Spreadsheet Manipulation Skill
+
+## General Procedures
+
+### 1. Load and Inspect a Workbook
+```bash
+python -c "import openpyxl; wb = openpyxl.load_workbook('input.xlsx'); print(wb.sheetnames)"
+```
+Use `openpyxl` to examine sheet names, column headers, and data ranges before making changes.
+
+### 2. Add a New Column with a Formula
+```python
+from openpyxl import load_workbook
+
+wb = load_workbook('input.xlsx')
+ws = wb.active
+
+# Insert new column at position (e.g., after 'Units_Sold' which is column D)
+ws.insert_cols(5)  # inserts new column at index 5 (F)
+
+# Add header
+ws['E1'] = "Margin_Percent"
+
+# Add formula to each cell in the new column (adjust as needed)
+for row in ws.iter_rows(min_row=2, max_col=5, max_row=ws.max_row):
+    cost = row[3].value  # Column D
+    price = row[4].value  # Column E
+    margin = ((price - cost) / price) * 100
+    row[4].value = round(margin, 2)
+
+wb.save('output.xlsx')
+```
+
+### 3. VLOOKUP-like Operation Between Sheets
+```python
+from openpyxl import load_workbook
+
+wb = load_workbook('input.xlsx')
+sales = wb['Sales_Orders']
+catalog = wb['Product_Catalog']
+
+# Build a dictionary for lookup
+price_map = {row[0].value: row[1].value for row in catalog.iter_rows(min_row=2, values_only=True)}
+
+# Fill in Unit_Price column using the lookup
+for row in sales.iter_rows(min_row=2):
+    product_code = row[0].value
+    unit_price_cell = row[4]  # Assuming column E is Unit_Price
+    unit_price_cell.value = price_map.get(product_code)
+
+wb.save('output.xlsx')
+```
+
+### 4. Create a Summary Sheet with Totals
+```python
+from openpyxl import load_workbook
+from collections import defaultdict
+
+wb = load_workbook('input.xlsx')
+transactions = wb['Transactions']
+summary = wb.create_sheet("Product_Summary")
+
+# Create a mapping of product to totals
+product_totals = defaultdict(lambda: {'quantity': 0, 'revenue': 0.0})
+
+for row in transactions.iter_rows(min_row=2, values_only=True):
+    product, qty, price = row[0], row[1], row[2]
+    product_totals[product]['quantity'] += qty
+    product_totals[product]['revenue'] += qty * price
+
+# Write summary sheet
+summary.append(["Product", "Total Quantity Sold", "Total Revenue"])
+for product in sorted(product_totals):
+    total_qty = product_totals[product]['quantity']
+    total_rev = product_totals[product]['revenue']
+    summary.append([product, total_qty, total_rev])
+
+wb.save('output.xlsx')
+```
+
+### 5. Save and Close the Workbook
+```python
+wb.save('output.xlsx')
+```
+
+## Verification Checklist
+
+Before saving the output file, the agent should verify the following:
+
+- ✅ All new columns have correct headers and are placed at the correct position.
+- ✅ All formulas are correctly applied and return expected values.
+- ✅ Decimal precision is correct (e.g., rounded to 2 decimal places).
+- ✅ Lookup operations match the correct rows and columns.
+- ✅ Summary sheets include all relevant data and are sorted as requested.
+- ✅ Original sheets remain unchanged unless explicitly instructed to modify them.
+- ✅ Output file is saved with correct name and format (`.xlsx`).
+- ✅ No extra sheets or rows/columns are added unless specified.
+- ✅ All values match the reference solution at the specified ranges (for verification).
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-spreadsheet-qwen3-32b
+
+% BEGIN SKILL p2s-spreadsheet-claude-haiku-4.5
+% Source: work/loop-sb-haiku/final_skill/SKILL.md
+% Display SHA-256: 7521a1434d90570b3ad200d776750b73d668115d205dae2d4fa9b86e18dc49fb
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SpreadsheetBench: Claude Haiku 4.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+You edit Excel workbooks with python/openpyxl via shell commands. Read the instruction, inspect the workbook, apply the requested change in place, and save the file.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-spreadsheet-claude-haiku-4.5
+
+% BEGIN SKILL p2s-spreadsheet-gpt-5.5
+% Source: work/loop-sb-gpt55/final_skill/SKILL.md
+% Display SHA-256: c5d2eb2bf9e25dc2846be5abdbfadfffe73e571e846394a1b6c30921d8300de8
+\begin{PTwoSSkill}{PTwoSSkillGreen}{SpreadsheetBench: GPT-5.5}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+# Spreadsheet Manipulation Skill
+
+## Core Principles
+- Make the smallest edit that satisfies the request. Do **not** change unrelated sheets, cells, formulas, formatting, workbook properties, sheet order, hidden rows/cols, or filters unless requested.
+- Always inspect the workbook before editing: sheet names, used ranges, headers, sample rows, data types, formulas, merged cells, and existing formatting conventions.
+- Treat natural-language requests as concrete operations on sheets/ranges: add/update/delete rows/columns, compute values, sort/filter, aggregate, reformat, or create sheets.
+- Save only the final edited workbook as `output.xlsx`. Re-open it and verify before finishing.
+
+## 1. Inspect Workbook Structure
+```python
+from openpyxl import load_workbook
+wb = load_workbook("input.xlsx")
+print(wb.sheetnames)
+for ws in wb.worksheets:
+    print(ws.title, ws.max_row, ws.max_column)
+    for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row,5), values_only=True):
+        print(row)
+```
+
+Also inspect formulas/styles when relevant:
+```python
+for ws in wb.worksheets:
+    print(ws.title)
+    for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row,3)):
+        print([(c.coordinate, c.value, c.data_type, c.number_format) for c in row])
+```
+
+## 2. Identify Headers Reliably
+- Prefer the visible header row near the top; commonly row 1, but inspect first rows.
+- Build a header map instead of hardcoding column letters.
+- Normalize header text for matching: trim spaces, lowercase, collapse punctuation/underscores/spaces.
+
+```python
+import re
+def norm(s):
+    return re.sub(r'[^a-z0-9]+', '', str(s).strip().lower()) if s is not None else ""
+
+def header_map(ws, header_row=1):
+    return {norm(c.value): c.column for c in ws[header_row] if c.value not in (None, "")}
+
+headers = header_map(ws)
+# Example: col = headers[norm("Requested Header")]
+```
+
+If the request names a sheet/header that is not exact, match normalized names and inspect similar candidates before editing.
+
+## 3. Parse the Request Into Operations
+Before coding, decide:
+- Target sheet(s). If user says “work only on X”, do not touch others.
+- Whether to modify existing data or create a new sheet/column.
+- Exact placement of new columns/rows: “at the end” means after current `max_column`; “after X” means insert after header X.
+- Whether calculations should be static values or Excel formulas:
+  - Use formulas if explicitly requested, or if matching neighboring formula columns.
+  - Otherwise compute static values with Python for reliable saved results.
+- Blank behavior: if an input needed for a calculation is blank or invalid, leave the output blank unless instruction says otherwise.
+- Filtering/deleting means physically delete nonmatching rows, not just apply an AutoFilter, unless user specifically asks for a filter view.
+
+## 4. Preserve Formatting and Workbook Features
+- When adding a column next to existing data, copy style/number format from a neighboring comparable column/header.
+- Preserve formulas in unaffected cells.
+- Avoid using pandas to rewrite sheets unless formatting does not matter; prefer `openpyxl`.
+- Be careful with merged cells: inspect `ws.merged_cells.ranges`; do not write into non-top-left merged cells.
+- Preserve sheet order. When creating a new sheet, place it only as requested; otherwise append at end.
+- If deleting rows, delete from bottom to top to avoid index shifts.
+
+Style copy helper:
+```python
+from copy import copy
+def copy_cell_style(src, dst):
+    if src.has_style:
+        dst._style = copy(src._style)
+    dst.number_format = src.number_format
+    dst.font = copy(src.font)
+    dst.fill = copy(src.fill)
+    dst.border = copy(src.border)
+    dst.alignment = copy(src.alignment)
+    dst.protection = copy(src.protection)
+```
+
+## 5. Robust Value Handling
+Use helpers for blanks, numbers, dates, and text comparisons.
+
+```python
+from datetime import datetime, date
+from openpyxl.utils.datetime import from_excel
+
+def is_blank(v):
+    return v is None or (isinstance(v, str) and v.strip() == "")
+
+def text(v):
+    return "" if v is None else str(v).strip()
+
+def norm_text(v):
+    return re.sub(r'\s+', ' ', text(v)).strip().lower()
+
+def to_number(v):
+    if is_blank(v): return None
+    if isinstance(v, (int, float)): return v
+    s = str(v).strip().replace(",", "").replace("$", "").replace("%", "")
+    try: return float(s)
+    except ValueError: return None
+
+def to_date(v):
+    if is_blank(v): return None
+    if isinstance(v, datetime): return v.date()
+    if isinstance(v, date): return v
+    if isinstance(v, (int, float)):
+        try: return from_excel(v).date()
+        except Exception: pass
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%d/%m/%Y", "%d-%m-%Y"):
+        try: return datetime.strptime(str(v).strip(), fmt).date()
+        except ValueError: pass
+    return None
+```
+
+## 6. Add or Update Columns
+```python
+from openpyxl import load_workbook
+wb = load_workbook("input.xlsx")
+ws = wb["SheetName"]
+
+hdr = header_map(ws)
+insert_at = ws.max_column + 1           # or hdr[norm("Some Header")] + 1
+if insert_at <= ws.max_column:
+    ws.insert_cols(insert_at)
+
+header_cell = ws.cell(1, insert_at)
+header_cell.value = "New Header"
+copy_cell_style(ws.cell(1, insert_at-1), header_cell)
+
+for r in range(2, ws.max_row + 1):
+    out = ws.cell(r, insert_at)
+    copy_cell_style(ws.cell(r, insert_at-1), out)
+    # compute using header-based columns
+    a = ws.cell(r, hdr[norm("Input A")]).value
+    b = ws.cell(r, hdr[norm("Input B")]).value
+    if is_blank(a) or is_blank(b):
+        out.value = None
+    else:
+        out.value = computed_value
+```
+
+For percentages, store decimals like `0.85` and set `number_format = '0.00%'` if the sheet uses percent formatting or the request asks for percent display.
+
+## 7. Conditional Edits
+- Build predicates using header-based access.
+- Normalize text for comparisons unless exact case is explicitly required.
+- For numeric/date thresholds, convert values first and treat invalid/blanks according to the instruction.
+
+```python
+for r in range(2, ws.max_row + 1):
+    row = {h: ws.cell(r, c).value for h, c in hdr.items()}
+    target = ws.cell(r, hdr[norm("Target Column")])
+    if condition(row):
+        target.value = "YES"
+    else:
+        target.value = "NO"   # only if requested; otherwise leave unchanged
+```
+
+## 8. Delete or Keep Rows
+- If asked to keep rows matching criteria, delete all rows that do not match.
+- Never delete the header row unless explicitly requested.
+- Delete bottom-up.
+
+```python
+rows_to_delete = []
+for r in range(2, ws.max_row + 1):
+    keep = predicate(r)
+    if not keep:
+        rows_to_delete.append(r)
+
+for r in reversed(rows_to_delete):
+    ws.delete_rows(r, 1)
+```
+
+After deletion, verify `ws.max_row`, remaining criteria, and that formulas/ranges on unrelated sheets were not damaged.
+
+## 9. Sorting
+- Sort only the intended data rows, not headers.
+- Preserve row integrity by sorting entire row records across all used columns.
+- Reapply values/styles row-by-row if necessary.
+
+```python
+data = []
+for r in range(2, ws.max_row + 1):
+    vals = [ws.cell(r,c).value for c in range(1, ws.max_column+1)]
+    styles = [copy(ws.cell(r,c)._style) for c in range(1, ws.max_column+1)]
+    data.append((sort_key(vals), vals, styles))
+data.sort(key=lambda x: x[0])
+
+for i, (_, vals, styles) in enumerate(data, start=2):
+    for c, v in enumerate(vals, start=1):
+        ws.cell(i,c).value = v
+        ws.cell(i,c)._style = styles[c-1]
+```
+
+## 10. Lookup / Match Across Sheets
+- Inspect both sheets’ headers and key uniqueness.
+- Normalize keys only if matching should be case/space-insensitive.
+- Decide behavior for missing matches: blank unless instructed otherwise.
+- Do not alter lookup/source sheets unless requested.
+
+```python
+src_hdr = header_map(src)
+dst_hdr = header_map(dst)
+
+lookup = {}
+for r in range(2, src.max_row + 1):
+    k = norm_text(src.cell(r, src_hdr[norm("Key")]).value)
+    lookup[k] = src.cell(r, src_hdr[norm("Value")]).value
+
+for r in range(2, dst.max_row + 1):
+    k = norm_text(dst.cell(r, dst_hdr[norm("Key")]).value)
+    dst.cell(r, dst_hdr[norm("Output")]).value = lookup.get(k, None)
+```
+
+## 11. Aggregates and Summary Sheets
+- If creating a summary, remove/replace an existing summary sheet only if requested or clearly the target output.
+- Include exactly requested grouping columns and metrics.
+- Sort summaries only if requested or implied by examples/instructions.
+- Use static aggregate values unless formulas/pivots are explicitly requested.
+
+```python
+from collections import defaultdict
+groups = defaultdict(lambda: {"count":0, "sum":0})
+for r in range(2, ws.max_row + 1):
+    key = ws.cell(r, group_col).value
+    val = to_number(ws.cell(r, value_col).value) or 0
+    groups[key]["count"] += 1
+    groups[key]["sum"] += val
+```
+
+## 12. Formulas
+- If writing formulas, use correct Excel syntax and relative row numbers.
+- Do not expect `openpyxl` to calculate formula results.
+- Preserve formulas in existing cells; inspect with `data_only=False`.
+- If verification needs calculated values but Excel is unavailable, prefer static Python-computed values unless formulas were explicitly requested.
+
+```python
+ws.cell(r, out_col).value = f"=IF(A{r}=\"\",\"\",B{r}/C{r})"
+```
+
+## 13. Number Formats and Display
+- Match neighboring column formats when adding similar data.
+- Common safe formats:
+  - integer: `0`
+  - decimal: `0.00`
+  - currency: copy from existing currency column
+  - percent: `0.00%`
+  - date: copy from existing date column
+- Do not round underlying values unless requested; use number format for display precision. If request says round, round the stored value.
+
+## 14. Final Verification
+Before final save and after re-opening:
+```python
+wb.save("output.xlsx")
+
+check = load_workbook("output.xlsx", data_only=False)
+# verify target sheets, headers, row counts, sample outputs, formulas
+```
+
+Verification checklist:
+- Correct workbook saved as `output.xlsx`.
+- Only intended sheets/cells changed.
+- Required rows were added/deleted/kept correctly.
+- New/updated headers are spelled exactly as requested.
+- New columns are in the exact requested positions.
+- Calculations handle blanks, invalid values, zero denominators, dates, and text normalization correctly.
+- Formatting is preserved or matched where visible.
+- Existing formulas outside the edit area remain unchanged.
+- No accidental extra sheets, rows, columns, filters, or index columns were created.
+\end{Verbatim}
+\end{PTwoSSkill}
+% END SKILL p2s-spreadsheet-gpt-5.5
+

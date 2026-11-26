@@ -1,0 +1,13 @@
+% Requires \usepackage{graphicx}. Paths assume compilation from the repo root.
+% Regenerate with: python scripts/plot_seed_initialization.py
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/seed_initialization.pdf}
+    \caption{\textbf{Effect of seed initialization.}
+    P2S starts from its usual seed or an off-the-shelf domain skill, using the
+    same optimization limits within each model--benchmark pair. We report
+    SearchQA question-only containment exact match ($n=1400$) and SQuAD exact
+    match ($n=1000$). Each bar is one independent optimization-and-test run;
+    no across-run uncertainty is estimated. Higher is better.}
+    \label{fig:seed_initialization}
+\end{figure*}

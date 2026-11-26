@@ -361,6 +361,15 @@ skills (Ryan's condition) = Ablation C (≈direct or worse) — appendix.
 
 ## Prompt2Skill vs Prompt2Model — same-dataset cross-table (2026-08-27)
 
+**September 23 audit correction:** The historical numbers and interpretations
+below are retained as notes, not a controlled comparison. Saved MCoNaLa
+summaries included all 210 examples, including three demonstrations; the
+38.78 ChrF++ corrected score on 207 items supersedes the 39.1 claim below.
+The corrected other example-conditioned runs score 33.31 and 38.93. See
+[the pilot audit](paper/automl_pilot_audit.md) for consistent rescoring and
+limitations, including different prompts/backbones and truncated predictions.
+No new Qwen3-8B/LoRA comparison has been run.
+
 Input = the identical NL prompt for both systems (prompt-only, no
 examples); both powered by local Qwen3-32B end to end; identical test
 sets and metric code. P2M rerun = their open-source pipeline
@@ -399,6 +408,110 @@ Framework changes shipped during this program: router generate-branch
 selection (user prompt always a candidate; ties break toward it), stem-
 match entailment scoring (verb-form answers), Qwen think-block/format
 shims for the P2M baseline harness.
+
+## tau2-bench retail — executable tool use (rebuttal, 2026-11-08/09)
+
+Added for the reviewer concern that 3/4 benchmarks evaluate text answers.
+tau2-bench retail (sierra-research/tau2-bench @033bf08): multi-turn customer
+service where the agent calls tools that mutate a store database; reward =
+final DB state match AND NL assertions (judge gpt-5.4-mini). Official split,
+74 train / 40 test, disjoint. User simulator gpt-5.5 for every arm. Skill
+appended to tau2's stock LLMAgent prompt as a `<skill>` block (direct =
+unmodified stock prompt). Test: 40 tasks × 2 trials, same trial seeds
+across arms. Scripts: `scripts/tau2_runner.py`, `scripts/tau2_closedloop.py`,
+`scripts/tau2_report.py`; runs under `runs/tau2-retail/`.
+
+Loop = diagnose mode (GPT-5.5 analyst, solver rephrases), data-blind seed
+from one NL prompt, official TRAIN split replaces discovery (disclosed
+deviation), 14 frozen-val + three 20-task batches, 2 rounds × 2 candidates,
+fresh-batch paired acceptance (wins > losses, z ≥ 1.0), prompt/seed/accepted
+final selection on frozen val.
+
+| solver | direct | seed | system (shipped skill) |
+|---|---|---|---|
+| Claude Haiku 4.5 | 0.800 (pass^2 0.700) | 0.787 (+6/−7 vs direct) | 0.825 (+6/−4, p=0.75) |
+| GPT-5.5 | 0.863 (pass^2 0.800) | 0.825 (+4/−7, p=0.55) | 0.850 (+5/−6, p=1.0) |
+
+All 8 candidate edits were rejected at the fresh-batch gate (Haiku +4/−4,
++3/−5, +2/−0, +1/−3; GPT-5.5 +0/−2, +1/−2, +0/−0, +0/−0); both loops shipped
+the seed, so the "system" column is an identical-skill replicate of the seed
+column — its spread (Haiku 0.787 vs 0.825, GPT-5.5 0.825 vs 0.850) bounds
+harness noise at ±2.5–4pp. Pooled shipped-skill: Haiku 0.806 vs direct
+0.800; GPT-5.5 0.838 vs direct 0.863. No arm differs significantly from
+direct (sign tests p ≥ 0.55). Reading: same pattern as SpreadsheetBench for
+frontier solvers — with the domain policy and tool schemas already in
+context, 80–86% direct success leaves little skill-learnable headroom; the
+gate prevents harmful edits but the loop adds nothing here. Limits: one
+domain, n=40, 2 rounds, no open-weight solver (no free GPUs during run).
+The loop used the official train split directly — the data-discovery stage
+was NOT run (it is defined over static input/output datasets), so this tests
+refinement only, not the full prompt-to-skill pipeline.
+
+## SpreadsheetBench — why frontier solvers do not improve (2026-11-09)
+
+Post-hoc analysis of existing test records/traces (no new rollouts):
+`python scripts/sb_failure_analysis.py`.
+
+1. Frontier failures are almost never wrong values. Of 280 test tasks, Haiku
+   / GPT-5.5 runs have only 7–23 value mismatches; the rest are "expected
+   cell is empty" (90–143) and "no output file" (37–103).
+2. Empty cells = unrecalculated formulas. The comparator loads outputs with
+   `data_only=True`; openpyxl saves formulas without cached values and the
+   harness never recalculates (the candidate skill dir holds only SKILL.md,
+   no recalc.py). 86–95% of empty-cell failures wrote a formula; only 2–8 of
+   72–88 passes did. 56% of test instructions ask for a formula/function;
+   frontier solvers pass 0.10–0.11 of those vs 0.45–0.57 of the rest. (Whether
+   those formulas were correct is unknown — outputs were not retained.)
+3. GPT-5.5 premature completion: 91–142/280 rollouts open with
+   `ACTION: TASK_COMPLETE` before any tool call; 71–101 of those end with no
+   output file. Haiku never does this; its no-output runs include API
+   failures (60/99 zero-token rollouts in seed-haiku-r2).
+4. The loop could not see either failure: the synthetic training pool has
+   13% formula requests (vs 56% on test) and is easier (incumbent 0.38–0.93
+   on generated batches vs 0.26–0.31 on test), and SB reflection receives
+   only the first 260 chars of failed instructions — no traces or verifier
+   messages (`closedloop_sb.py` `instruction_of`). The GPT-5.5 skill even says
+   to use formulas when requested.
+5. Noise exceeds any plausible effect: identical-skill replicates flip 43–56
+   of 280 tasks (Haiku seed 0.314 vs 0.268 with the same skill).
+6. Why Qwen gains: its failures are generic — Qwen3-32B direct → draft cuts
+   no-output 33 → 6 and lifts formula tasks 0.064 → 0.192 (the draft's
+   example code writes computed values). Frontier solvers already have that
+   competence.
+7. Haiku's no-output failures are tool calls written as Anthropic XML
+   (`<function_calls>`) instead of the harness's `Action: {json}` format, so
+   they never execute (62/62, 37/37, 45/45 in direct/seed/loop runs).
+
+## SpreadsheetBench with a shared stored-values note (2026-11-09)
+
+Same skills, one change to the harness for EVERY method: the task prompt
+ends with `configs/sb_stored_values_note.md` (checker reads stored values, no
+recalculation; recalculate with LibreOffice after writing formulas, or write
+values). One run per arm, 280-task test split, scorable tasks only (130-9
+excluded; 3 Haiku rollouts hit the 30-min timeout and are unscored).
+Launcher `scripts/sb_stored_values_eval.py`, table
+`python scripts/sb_stored_values_report.py` (labels `sb-sv-*`).
+
+| solver | method | old (no note) | new (note) | new vs direct (W/L, sign p) |
+|---|---|---|---|---|
+| Claude Haiku 4.5 | direct | 0.290 | 0.679 | -- |
+| Claude Haiku 4.5 | seed = shipped P2S skill | 0.315 | 0.668 | +39/−43, p=0.74 |
+| GPT-5.5 | direct | 0.258 | 0.556 | -- |
+| GPT-5.5 | seed | 0.315 | 0.591 | +67/−57, p=0.42 |
+| GPT-5.5 | shipped P2S skill | 0.262 | **0.631** | +66/−45, p=0.057 |
+
+- The note lifts every method by 29–39pp; formula-request tasks go from
+  ~0.10 to 0.58–0.67 (on par with other tasks). Passing GPT-5.5 rollouts that
+  wrote formulas: 3–8 → 67–74, i.e. most old empty-cell failures were correct
+  formulas without stored results.
+- With the interface fixed, GPT-5.5 orders P2S > seed > direct (+7.5pp vs
+  direct, borderline p=0.057, single run). Haiku's loop shipped its seed, so
+  its P2S = seed ≈ direct.
+- Remaining GPT-5.5 failures are dominated by premature completion: 108–140
+  of 280 rollouts open with `ACTION: TASK_COMPLETE` (fewest with the P2S
+  skill), 80–98 end with no output. Not addressed by this note.
+- Main-table SB numbers are unchanged; this is a separate, harness-fixed
+  evaluation.
 
 ## Superseded/legacy rows (appendix)
 Sonnet SearchQA (self-reflection era): direct 0.894 / seed 0.905 / loop
